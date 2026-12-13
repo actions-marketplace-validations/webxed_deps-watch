@@ -546,7 +546,7 @@ npm = 5
 | `--json` | Машиночитаемый отчёт в stdout; прогресс — в stderr |
 | `--changelogs` | Подтянуть ченджлоги для устаревших зависимостей (только JSON-вывод) |
 | `--security` | Проверить уязвимости OSV.dev для текущих версий |
-| `--audit` | Сводный аудит: advisories, unmaintained/yanked/deprecated, лицензии (включает `--security`; `--transitive` — по всему графу) |
+| `--audit` | Сводный аудит: advisories, unmaintained/yanked/deprecated, лицензии с группировкой по выражению (`licenses_by_id` / секция `LICENSES`; включает `--security`; `--transitive` — по всему графу) |
 | `--deny-license LIST` | С `--audit`: помечать лицензии по списку SPDX-идентификаторов через запятую (лицензия в любой ветви `OR` считается запрещённой) |
 | `--allow-license LIST` | С `--audit`: помечать лицензии, НЕ входящие в список (SPDX-ids или группы `permissive`, `weak-copyleft`, `copyleft`). SPDX-выражения разбираются (`AND` требует все операнды, `OR` — одну ветвь), а неизвестная или неопубликованная лицензия помечается при allow-списке |
 | `--fail-on-audit` | Выход 4, если `--audit` нашёл хоть что-то |

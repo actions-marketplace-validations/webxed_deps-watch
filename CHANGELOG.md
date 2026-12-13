@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.120.0 - 2026-12-12
+Licenses grouped by expression in the audit.
+
+- `--audit` now reports licenses grouped by the exact expression each package
+  declares: `audit.licenses_by_id` in JSON (`license`, `count`, `packages` as
+  purls, biggest group first) and a `LICENSES` section in the text output. That
+  makes "which licenses are we shipping, and under which dependencies" one line
+  per license instead of a per-package list. Packages with no license are not
+  invented into a group; an allow-list still reports them as `license unknown`.
+
 ## 1.119.0 - 2026-12-12
 SBOM input: scan a project that has only a CycloneDX document.
 

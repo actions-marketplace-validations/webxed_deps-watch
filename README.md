@@ -682,7 +682,7 @@ npm = 5
 | `--json` | Machine-readable report on stdout; progress stays on stderr |
 | `--changelogs` | Fetch changelogs for outdated dependencies (JSON output only) |
 | `--security` | Check OSV.dev advisories for the current versions |
-| `--audit` | Consolidated audit: advisories, unmaintained/yanked/deprecated deps, licenses (implies `--security`; add `--transitive` for the lockfile graph) |
+| `--audit` | Consolidated audit: advisories, unmaintained/yanked/deprecated deps, licenses grouped by expression (`licenses_by_id` / a `LICENSES` section; implies `--security`; add `--transitive` for the lockfile graph) |
 | `--deny-license LIST` | With `--audit`: flag licenses matching the comma-separated SPDX ids (a license on any `OR` branch is denied) |
 | `--allow-license LIST` | With `--audit`: flag licenses *not* matching the list (SPDX ids or groups `permissive`, `weak-copyleft`, `copyleft`). SPDX expressions are evaluated (`AND` requires every operand, `OR` one branch), and an unknown or unpublished license is flagged when an allow-list is set |
 | `--fail-on-audit` | Exit 4 when `--audit` reports any finding |

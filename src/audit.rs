@@ -735,6 +735,53 @@ pub fn run(
     }
 }
 
+/// One license expression and the packages that declare it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LicenseGroup {
+    /// The license expression exactly as the registry returned it.
+    pub license: String,
+    /// Package URLs (purl) declaring this license, sorted.
+    pub packages: Vec<String>,
+}
+
+/// Group the checked licenses by expression, biggest group first.
+///
+/// Packages whose license is unknown are not invented into a group; they show
+/// up as `license unknown` findings instead when an allow-list is active.
+pub fn grouped_licenses(report: &Report) -> Vec<LicenseGroup> {
+    let mut map: std::collections::BTreeMap<String, Vec<String>> =
+        std::collections::BTreeMap::new();
+    for entry in &report.licenses {
+        let Some(text) = &entry.license else { continue };
+        let key = text.trim();
+        if key.is_empty() {
+            continue;
+        }
+        map.entry(key.to_string())
+            .or_default()
+            .push(crate::model::purl(
+                entry.ecosystem,
+                &entry.name,
+                &entry.version,
+            ));
+    }
+    let mut groups: Vec<LicenseGroup> = map
+        .into_iter()
+        .map(|(license, mut packages)| {
+            packages.sort();
+            packages.dedup();
+            LicenseGroup { license, packages }
+        })
+        .collect();
+    groups.sort_by(|a, b| {
+        b.packages
+            .len()
+            .cmp(&a.packages.len())
+            .then(a.license.to_lowercase().cmp(&b.license.to_lowercase()))
+    });
+    groups
+}
+
 /// JSON form of an audit block.
 pub fn to_json(report: &Report) -> Value {
     json!({
@@ -754,6 +801,11 @@ pub fn to_json(report: &Report) -> Value {
             "version": l.version,
             "license": l.license,
             "indirect": l.indirect,
+        })).collect::<Vec<_>>(),
+         "licenses_by_id": grouped_licenses(report).iter().map(|g| json!({
+            "license": g.license,
+            "count": g.packages.len(),
+            "packages": g.packages,
         })).collect::<Vec<_>>(),
         "errors": report.errors,
         "truncated": report.truncated,
@@ -900,6 +952,34 @@ mod tests {
             findings.iter().filter(|f| f.kind == Kind::Advisory).count(),
             1
         );
+    }
+
+    #[test]
+    fn grouped_licenses_sort_by_size_and_skip_unknown() {
+        let mut report = Report::default();
+        let lic = |name: &str, license: Option<&str>| License {
+            ecosystem: "cargo",
+            name: name.to_string(),
+            version: "1.0.0".to_string(),
+            license: license.map(String::from),
+            indirect: false,
+        };
+        report.licenses = vec![
+            lic("a", Some("MIT")),
+            lic("b", Some("MIT")),
+            lic("c", Some("Apache-2.0")),
+            lic("d", None),
+        ];
+        let groups = grouped_licenses(&report);
+        assert_eq!(groups.len(), 2);
+        assert_eq!(groups[0].license, "MIT");
+        assert_eq!(groups[0].packages.len(), 2);
+        assert_eq!(
+            groups[0].packages,
+            vec!["pkg:cargo/a@1.0.0", "pkg:cargo/b@1.0.0"]
+        );
+        assert_eq!(groups[1].license, "Apache-2.0");
+        assert_eq!(groups[1].packages.len(), 1);
     }
 
     #[test]

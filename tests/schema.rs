@@ -251,7 +251,10 @@ fn audit_block_matches_schema() {
                 "ecosystem": "cargo", "name": "x", "version": "1.0.0", "license": "MIT",
                 "indirect": false
             }],
-            "errors": 0, "truncated": false
+            "errors": 0, "truncated": false,
+            "licenses_by_id": [{
+                "license": "MIT", "count": 1, "packages": ["pkg:cargo/x@1.0.0"]
+            }]
         }
     });
     validate(&value, &root, &root, "$").expect("audit block must satisfy the schema");

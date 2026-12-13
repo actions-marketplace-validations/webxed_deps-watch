@@ -1711,6 +1711,19 @@ pub fn to_text(report: &Report) -> String {
                 finding.detail
             ));
         }
+        let groups = crate::audit::grouped_licenses(audit);
+        if !groups.is_empty() {
+            out.push_str("  LICENSES\n");
+            for group in &groups {
+                let shown = group.packages.join(", ");
+                out.push_str(&format!(
+                    "    {}: {} ({})\n",
+                    group.license,
+                    group.packages.len(),
+                    shown
+                ));
+            }
+        }
     }
     out
 }

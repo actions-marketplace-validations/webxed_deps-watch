@@ -276,7 +276,7 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["findings", "licenses", "errors", "truncated"],
+          "required": ["findings", "licenses", "licenses_by_id", "errors", "truncated"],
           "properties": {
             "findings": {
               "type": "array",
@@ -317,6 +317,20 @@
                   "version": { "type": "string" },
                   "license": { "type": ["string", "null"] },
                   "indirect": { "type": "boolean" }
+                }
+              }
+            },
+            "licenses_by_id": {
+              "type": "array",
+              "description": "Checked licenses grouped by expression, biggest group first; packages are purls",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["license", "count", "packages"],
+                "properties": {
+                  "license": { "type": "string" },
+                   "count": { "type": "integer", "minimum": 0 },
+                  "packages": { "type": "array", "items": { "type": "string" } }
                 }
               }
             },

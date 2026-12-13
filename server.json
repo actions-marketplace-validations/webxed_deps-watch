@@ -7,12 +7,12 @@
     "url": "https://github.com/webxed/deps-watch",
     "source": "github"
   },
-  "version": "1.119.0",
+  "version": "1.120.0",
   "packages": [
     {
       "registryType": "cargo",
       "identifier": "deps-watch",
-      "version": "1.119.0",
+      "version": "1.120.0",
       "transport": {
         "type": "stdio"
       }

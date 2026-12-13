@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **515** · dependencies: **59,129** ·
-packages with advisories: **6822** · critical/high advisories:
-**1260/9277**.
+Projects: **525** · dependencies: **59,947** ·
+packages with advisories: **6956** · critical/high advisories:
+**1282/9432**.
 
-Last refresh: 2026-12-13T09:58Z · deps-watch: 1.117.1 ·
+Last refresh: 2026-12-13T17:54Z · deps-watch: 1.120.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -90,6 +90,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | pypi | 352 | 255 | 33 | 11 | 46 | — |
 | [GopeedLab/gopeed](https://github.com/GopeedLab/gopeed) | go | 212 | 141 | 16 | 6 | 51 | — |
 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | pypi | 20 | 16 | 6 | 5 | 50 | — |
+| [simplexai-labs/linger](https://github.com/simplexai-labs/linger) | npm | 260 | 151 | 26 | 2 | 53 | — |
 | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | pypi | 230 | 154 | 18 | 6 | 47 | — |
 | [ZToolsCenter/ZTools](https://github.com/ZToolsCenter/ZTools) | npm | 71 | 58 | 11 | 2 | 50 | — |
 | [apache/pouchdb](https://github.com/apache/pouchdb) | npm | 59 | 35 | 42 | 6 | 45 | [#9306](https://github.com/apache/pouchdb/pull/9306) |
@@ -99,6 +100,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | npm | 341 | 171 | 23 | 2 | 46 | — |
 | [ArcReel/ArcReel](https://github.com/ArcReel/ArcReel) | pypi | 111 | 69 | 4 | 6 | 42 | — |
 | [codecentric/spring-boot-admin](https://github.com/codecentric/spring-boot-admin) | maven | 106 | 22 | 36 | 6 | 42 | — |
+| [shakacode/react_on_rails](https://github.com/shakacode/react_on_rails) | rubygems | 286 | 115 | 57 | 8 | 40 | — |
 | [ginlix-ai/LangAlpha](https://github.com/ginlix-ai/LangAlpha) | pypi | 174 | 105 | 27 | 5 | 42 | — |
 | [primefaces/primevue](https://github.com/primefaces/primevue) | npm | 45 | 6 | 32 | 4 | 43 | — |
 | [Zleap-AI/SAG-Wiki](https://github.com/Zleap-AI/SAG-Wiki) | cargo | 284 | 173 | 34 | 9 | 37 | — |
@@ -117,10 +119,12 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | npm | 56 | 28 | 22 | 1 | 37 | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
 | [immich-app/immich](https://github.com/immich-app/immich) | npm | 350 | 254 | 26 | 3 | 35 | — |
 | [dylang/npm-check](https://github.com/dylang/npm-check) | npm | 33 | 2 | 32 | 9 | 29 | — |
+| [sinelaw/fresh](https://github.com/sinelaw/fresh) | cargo | 118 | 78 | 31 | 3 | 35 | — |
 | [3441293738/creatorhub](https://github.com/3441293738/creatorhub) | pypi | 35 | 28 | 3 | 5 | 32 | [#65](https://github.com/3441293738/creatorhub/pull/65) |
 | [aandrew-me/ytDownloader](https://github.com/aandrew-me/ytDownloader) | npm | 7 | 6 | 10 | 1 | 36 | — |
 | [intlify/vue-i18n](https://github.com/intlify/vue-i18n) | npm | 112 | 82 | 14 | 1 | 35 | — |
 | [QuantumNous/new-api](https://github.com/QuantumNous/new-api) | go | 248 | 172 | 15 | 1 | 35 | — |
+| [shiaho777/web-to-app](https://github.com/shiaho777/web-to-app) | maven | 74 | 61 | 19 | 9 | 27 | — |
 | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | npm | 201 | 158 | 25 | 2 | 33 | — |
 | [openbkn-ai/bkn-foundry](https://github.com/openbkn-ai/bkn-foundry) | go | 276 | 95 | 12 | 1 | 34 | — |
 | [pulsejet/memories](https://github.com/pulsejet/memories) | npm | 125 | 35 | 15 | 6 | 28 | — |
@@ -558,6 +562,12 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [scipy/scipy](https://github.com/scipy/scipy) | pypi | 1 | 1 | 0 | 0 | 0 | — |
 | [sebhildebrandt/systeminformation](https://github.com/sebhildebrandt/systeminformation) | npm | 4 | 4 | 0 | 0 | 0 | — |
 | [selkies-project/selkies](https://github.com/selkies-project/selkies) | cargo | 223 | 22 | 2 | 0 | 0 | — |
+| [Shopify/liquid](https://github.com/Shopify/liquid) | rubygems | 2 | 2 | 0 | 0 | 0 | — |
+| [sidekiq/sidekiq](https://github.com/sidekiq/sidekiq) | rubygems | 2 | 2 | 1 | 0 | 0 | — |
+| [simplezhli/flutter_deer](https://github.com/simplezhli/flutter_deer) | pub | 33 | 10 | 0 | 0 | 0 | — |
+| [Sle2p/AniCh](https://github.com/Sle2p/AniCh) | pub | 31 | 23 | 0 | 0 | 0 | — |
+| [slidevjs/slidev](https://github.com/slidevjs/slidev) | npm | 4 | 1 | 0 | 0 | 0 | — |
+| [snownico0722/PaperTodo](https://github.com/snownico0722/PaperTodo) | nuget | 8 | 2 | 0 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes

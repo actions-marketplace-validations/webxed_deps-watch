@@ -74,7 +74,12 @@ const worker = async () => {
   }
 };
 
-try {\n  await Promise.all(Array.from({ length: 8 }, worker));\n} catch (error) {\n  console.warn(metadata fetch stopped early: );\n}
+try {
+  await Promise.all(Array.from({ length: 8 }, worker));
+} catch (error) {
+  // a flaky socket must not fail the whole board build
+  console.warn(`metadata fetch stopped early: ${String(error.message).slice(0, 120)}`);
+}
 for (const p of projects) if (!results[p.slug] && previous[p.slug]) results[p.slug] = previous[p.slug];
 
 writeFileSync(OUT, JSON.stringify({ fetchedAt, repos: results }, null, 2) + '\n');

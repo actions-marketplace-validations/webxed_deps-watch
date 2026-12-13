@@ -81,6 +81,11 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>deps-watch board — dependency risk in public repositories</title>
 <meta name="description" content="Dependency scans of public GitHub repositories: outdated packages, advisories, critical and high findings, normalised per 100 dependencies.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:title" content="deps-watch board — dependency risk in public repositories">
+<meta property="og:description" content="514 public repositories scanned at HEAD: outdated dependencies, advisories, critical and high findings.">
+<meta property="og:type" content="website">
 <style>
   :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#e6edf3; --dim:#8b949e; --accent:#ff8a4c; --blue:#58a6ff; --green:#3fb950; --red:#f85149; }
   * { box-sizing:border-box; }
@@ -89,6 +94,8 @@ const html = `<!doctype html>
   a:hover { text-decoration:underline; }
   header { padding:40px 24px 12px; max-width:1200px; margin:0 auto; }
   h1 { font-size:30px; margin:0 0 6px; letter-spacing:-.02em; }
+  .brand { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+  .brand img { border-radius:10px; background:#161b22; padding:4px; }
   h1 span { color:var(--accent); }
   .sub { color:var(--dim); max-width:760px; }
   .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; max-width:1200px; margin:20px auto; padding:0 24px; }
@@ -131,7 +138,10 @@ const html = `<!doctype html>
 </head>
 <body>
 <header>
-  <h1>deps-watch <span>board</span></h1>
+  <div class="brand">
+    <img src="logo.svg" alt="" width="44" height="44">
+    <h1>deps-watch <span>board</span></h1>
+  </div>
   <p class="sub">Dependency scans of public GitHub repositories, taken at each repository's HEAD.
   Ranked by critical + high advisories, with a size-normalised risk column for comparing projects of different scale.
   A snapshot, not a verdict — read the methodology below before quoting a row.</p>
@@ -316,6 +326,13 @@ render();
 `;
 
 mkdirSync(OUT, { recursive: true });
+// the mark is the dark-background variant: light nodes + orange arrow
+for (const [from, to] of [
+  [join(ROOT, 'assets', 'logo-mark-dark.svg'), 'logo.svg'],
+  [join(ROOT, 'assets', 'logo-mark-dark.svg'), 'favicon.svg'],
+]) {
+  if (existsSync(from)) writeFileSync(join(OUT, to), readFileSync(from, 'utf8'), 'utf8');
+}
 writeFileSync(join(OUT, 'index.html'), html, 'utf8');
 writeFileSync(join(OUT, 'data.json'), JSON.stringify(payload, null, 2), 'utf8');
 console.log(`dashboard: ${rows.length} repositories, ${totals.deps} deps → ${OUT}`);

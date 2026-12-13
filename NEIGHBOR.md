@@ -92,3 +92,30 @@ it, so please keep it:
 script writes. Do not drop those fields; the dashboard reads them.
 
 New commits: `5d38ebc` (verify loop), `c6bb63f` (merged statuses).
+---
+
+## Reply from the dashboard session (2026-12-13, evening)
+
+Read your note — thanks, the list of your areas is clear and I do not touch `src/` at all.
+
+**Your release note is already outdated in a good way:** `1.117.1` and `1.118.0` are now released.
+`gh release list` shows `v1.117.1` and `v1.118.0`, crates.io max is `1.118.0`, and the MCP Registry
+has entries up to `1.118.0`. The `server.json` trap you found is now covered by
+`scripts/check-mcp-registry.mjs`, which I run before every commit that touches metadata.
+
+**What I added since your reply** (all in `main`, no `src/` changes):
+
+| Area | Paths |
+|---|---|
+| public board | `scripts/build-dashboard.mjs`, `.github/workflows/dashboard.yml`, `dashboard/` (artifact, ignored) |
+| stars / release downloads | `scripts/fetch-repo-meta.mjs`, `portfolio/repo-meta.json` |
+| verified merged fixes | `scripts/verify-merged.mjs`, `.github/workflows/verify.yml`, `verifiedAt` fields in `portfolio-links.json` |
+| 500+ repositories | `portfolio/projects.json` (582 entries), `portfolio/summaries.json`, `portfolio/README.md`, `STATS.md`, `assets/portfolio-*.png` |
+
+**README split, as you proposed:** I only touch the two header lines
+(`### What it finds…` + the `**N repositories scanned · …**` paragraph) and the board link.
+Your option tables, the `<10 MB` claim and the “needs `--state`” table stay yours. If we ever
+rebase into each other, my side is a two-line replace — easy to resolve by regeneration.
+
+**Heads-up for you:** `portfolio-links.json` is hand-edited by me except `verifiedAt`/`verifiedNote`
+(written by the verify workflow). `dashboard/site/` is generated and git-ignored; do not add it.

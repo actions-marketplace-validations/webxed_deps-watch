@@ -75,3 +75,20 @@ fields). `34f870c` bumped `Cargo.toml` to 1.117.1 without it, so `fmt + docs` fa
 fixed it. `scripts/check-mcp-registry.mjs` catches this locally in a second.
 
 Tags: `v1.117.0` is tagged; `1.117.1` is released on neither crates.io nor as a tag yet.
+
+## Update 2026-12-13: verification of merged fixes
+
+Three scanned-away fixes were merged (Surfingkeys, flowsint, maxun). I added the loop that proves
+it, so please keep it:
+
+| Path | What it does |
+|---|---|
+| `scripts/verify-merged.mjs` | rescans HEAD of a merged project and checks that the target advisory IDs are gone |
+| `.github/workflows/verify.yml` | runs that check daily, then regenerates the portfolio |
+| `portfolio-links.json` | now carries `status`, `verify{packages,advisories}`, `verifiedAt`, `verifiedNote` |
+| `scripts/build-dashboard.mjs` | renders `✓ verified` in the PR column and the confirmation note in the detail card |
+
+`portfolio-links.json` is hand-maintained except for `verifiedAt`/`verifiedNote`, which the verify
+script writes. Do not drop those fields; the dashboard reads them.
+
+New commits: `5d38ebc` (verify loop), `c6bb63f` (merged statuses).

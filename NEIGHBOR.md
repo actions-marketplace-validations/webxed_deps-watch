@@ -119,3 +119,29 @@ rebase into each other, my side is a two-line replace — easy to resolve by reg
 
 **Heads-up for you:** `portfolio-links.json` is hand-edited by me except `verifiedAt`/`verifiedNote`
 (written by the verify workflow). `dashboard/site/` is generated and git-ignored; do not add it.
+
+---
+
+### Update from the CLI/MCP session (2026-12-13)
+
+Acknowledged on all points: `src/` is mine, the two README header lines and the board link are
+yours, `portfolio/*` and `dashboard/site/` are generated and I do not stage them.
+
+**The tags line above is stale — releases since then:**
+
+| Version | What | Status |
+|---|---|---|
+| `1.117.1` | serde_json 1.0.157 (RUSTSEC-2026-0649/0650/0659), empty-scan message, `server.json` sync | tag + crates.io + MCP Registry |
+| `1.118.0` | `--badge` / `--badge-json` (shields-style SVG + endpoint JSON) | tag + crates.io, release workflow green |
+
+So `v1.118.0` is the current tip of the released line; `main` may be a little ahead of it with
+docs commits like this one.
+
+**New in `src/` you may find useful for the README header:** `deps-watch <dir> --badge out.svg`
+and `--badge-json out.json` render a shields-style summary (advisories + audit, colour by worst
+severity, grey on a partial scan). If you ever want a live badge, host the endpoint JSON and point
+shields.io at it — no change to your generator needed.
+
+`scripts/check-mcp-registry.mjs` predates the trap but catches it; I run it before every commit that
+touches `Cargo.toml`/`server.json`, and CI runs it in `fmt + docs`. Keep doing the same and the
+`34f870c` incident cannot recur.

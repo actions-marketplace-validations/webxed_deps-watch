@@ -35,7 +35,17 @@
     "pr": 2489,
     "url": "https://github.com/brookhong/Surfingkeys/pull/2489",
     "finding": "dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j)",
-    "status": "merged"
+    "status": "merged",
+    "verify": {
+      "packages": [
+        "dompurify"
+      ],
+      "advisories": [
+        "GHSA-hrxw-jjj6-2g2j"
+      ]
+    },
+    "verifiedAt": "2026-12-13T08:21Z",
+    "verifiedNote": "rescan at HEAD: no GHSA-hrxw-jjj6-2g2j on dompurify"
   },
   "apache/pouchdb": {
     "pr": 9306,
@@ -51,12 +61,34 @@
     "pr": 260,
     "url": "https://github.com/flowsint/flowsint/pull/260",
     "finding": "maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed",
-    "status": "merged"
+    "status": "merged",
+    "verify": {
+      "packages": [
+        "maplibre-gl"
+      ],
+      "advisories": [
+        "GHSA-jrc7-96c5-q579"
+      ]
+    },
+    "verifiedAt": "2026-12-13T08:24Z",
+    "verifiedNote": "rescan at HEAD: no GHSA-jrc7-96c5-q579 on maplibre-gl"
   },
   "getmaxun/maxun": {
     "pr": 1340,
     "url": "https://github.com/getmaxun/maxun/pull/1340",
     "finding": "sequelize ^6.37.3 -> ^6.37.4 (critical Oracle SQLi, GHSA-v8fg-2rw7-q452) and MCP SDK ^1.12.1 -> ^1.26.0 (client data leak, memory exhaustion, OAuth credential leak)",
-    "status": "merged"
+    "status": "merged",
+    "verify": {
+      "packages": [
+        "sequelize",
+        "@modelcontextprotocol/sdk"
+      ],
+      "advisories": [
+        "GHSA-v8fg-2rw7-q452",
+        "GHSA-345p-7cg4-v4c7"
+      ]
+    },
+    "verifiedAt": "2026-12-13T08:24Z",
+    "verifiedNote": "rescan at HEAD: no GHSA-v8fg-2rw7-q452, GHSA-345p-7cg4-v4c7 on sequelize, @modelcontextprotocol/sdk"
   }
 }

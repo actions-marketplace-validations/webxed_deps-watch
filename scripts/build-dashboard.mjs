@@ -42,6 +42,9 @@ const rows = projects
       risk: Math.round(risk * 10) / 10,
       scannedAt: s.scannedAt ?? '',
       pr: links[p.slug]?.url ?? null,
+      prState: links[p.slug]?.status ?? null,
+      verifiedAt: links[p.slug]?.verifiedAt ?? null,
+      verifiedNote: links[p.slug]?.verifiedNote ?? null,
       finding: links[p.slug]?.finding ?? null,
     };
   })
@@ -261,7 +264,7 @@ function render() {
       '<td>' + high + '</td>' +
       '<td class="risk"><span class="num-' + (r.risk >= 30 ? 'crit' : r.risk >= 10 ? 'high' : 'ok') + '">' + r.risk.toFixed(1) + '</span></td>' +
       '<td>' + (r.scannedAt ? r.scannedAt.slice(0, 10) : '—') + '</td>' +
-      '<td>' + (r.pr ? '<a href="' + r.pr + '" target="_blank" rel="noopener">PR ↗</a>' : '—') + '</td>' +
+      '<td>' + (r.pr ? '<a href="' + r.pr + '" target="_blank" rel="noopener">' + (r.verifiedAt ? '✓ verified' : 'PR') + ' ↗</a>' : '—') + '</td>' +
       '</tr>';
   }).join('');
 }
@@ -284,6 +287,7 @@ tbody.addEventListener('click', (e) => {
     '<dt>scanned</dt><dd>' + (r.scannedAt || '—') + '</dd>' +
     '</dl>' +
     (r.finding ? '<p><b>Pull request sent:</b> ' + r.finding.replace(/</g, '&lt;') + '</p>' : '') +
+    (r.verifiedAt ? '<p><b>Fix confirmed by scan</b> (' + r.verifiedAt.slice(0, 10) + '): ' + (r.verifiedNote ?? 'the advisory is gone at HEAD') + '</p>' : '') +
     '<p><a href="https://github.com/' + r.slug + '" target="_blank" rel="noopener">open repository ↗</a> · ' +
     '<a href="https://github.com/webxed/deps-watch/tree/main/portfolio" target="_blank" rel="noopener">portfolio data ↗</a></p>';
   detail.classList.add('open');

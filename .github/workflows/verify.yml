@@ -1,0 +1,50 @@
+name: verify
+
+on:
+  schedule:
+    - cron: "37 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: confirm merged fixes by rescanning HEAD
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install deps-watch
+        run: cargo install deps-watch --locked
+
+      - name: Verify the merged pull requests
+        run: node scripts/verify-merged.mjs
+
+      - name: Regenerate the portfolio and the dashboard inputs
+        run: |
+          node scripts/portfolio.mjs
+          node scripts/build-dashboard.mjs
+
+      - name: Commit when something changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portfolio-links.json portfolio/README.md
+          if git diff --cached --quiet; then
+            echo "verification is up to date"
+            exit 0
+          fi
+          git commit -m "chore(portfolio): verify merged fixes by rescanning HEAD"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main
+            if git push; then exit 0; fi
+            echo "push rejected (attempt $attempt); rebasing"
+            sleep 5
+          done
+          exit 1

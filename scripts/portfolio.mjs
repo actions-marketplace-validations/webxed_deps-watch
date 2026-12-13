@@ -62,7 +62,8 @@ const ecoRows = [...rows.reduce((map, r) => {
 }, new Map()).entries()].sort((a, b) => b[1].critical + b[1].high - (a[1].critical + a[1].high));
 
 const STATUS_TEXT = { merged: 'merged', closed: 'closed (superseded)', 'closed-by-policy': 'closed by project policy' };
-const statusOf = (link) => STATUS_TEXT[link.status] ?? 'open';
+const statusOf = (link) =>
+  link.status === 'merged' && link.verifiedAt ? 'merged · verified' : (STATUS_TEXT[link.status] ?? 'open');
 const prCell = (r) => (r.link ? `[#${r.link.pr}](${r.link.url})` : '—');
 
 const readme = `# Portfolio: dependency scans and the PRs they produced

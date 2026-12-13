@@ -15,6 +15,7 @@ git не требуется.
 `cargo install deps-watch --locked`.
 
 - MCP Registry name: `mcp-name: io.github.webxed/deps-watch`
+- mcprush: [Deps Watch MCP](https://mcprush.com/webxed/deps-watch-mcp) — оценка и инструменты в каталоге
 
 ### Что он находит — замер на 500+ публичных репозиториях
 

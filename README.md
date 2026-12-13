@@ -12,6 +12,7 @@
 [![license](https://img.shields.io/crates/l/deps-watch.svg)](LICENSE)
 ![binary size](https://img.shields.io/badge/binary-%3C10%20MB-informational)
 ![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
+[![mcprush](https://mcprush.com/badge/webxed/deps-watch-mcp.svg)](https://mcprush.com/webxed/deps-watch-mcp)
 ![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
 
 Dependency hygiene for nine ecosystems — outdated versions, OSV advisories, license policy and

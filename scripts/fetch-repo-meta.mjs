@@ -26,9 +26,16 @@ const fetchedAt = new Date().toISOString().slice(0, 16) + 'Z';
 
 const api = async (path) => {
   for (let attempt = 0; attempt < 4; attempt += 1) {
-    const res = await fetch(`https://api.github.com${path}`, {
-      headers: { authorization: `Bearer ${TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'deps-watch-meta' },
-    });
+    let res;
+    try {
+      res = await fetch(`https://api.github.com${path}`, {
+        headers: { authorization: `Bearer ${TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'deps-watch-meta' },
+      });
+    } catch (error) {
+      // a flaky socket must not fail the whole board build: back off and keep going
+      await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+      continue;
+    }
     if (res.ok) return res.json();
     if (res.status === 404) return null;
     const wait = Number(res.headers.get('retry-after') ?? 5) * 1000;
@@ -67,7 +74,7 @@ const worker = async () => {
   }
 };
 
-await Promise.all(Array.from({ length: 8 }, worker));
+try {\n  await Promise.all(Array.from({ length: 8 }, worker));\n} catch (error) {\n  console.warn(metadata fetch stopped early: );\n}
 for (const p of projects) if (!results[p.slug] && previous[p.slug]) results[p.slug] = previous[p.slug];
 
 writeFileSync(OUT, JSON.stringify({ fetchedAt, repos: results }, null, 2) + '\n');

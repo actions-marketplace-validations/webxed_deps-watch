@@ -34,11 +34,11 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | apache/pouchdb | body-parser 1.20.3 -> 1.20.9: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828) | [#9306](https://github.com/apache/pouchdb/pull/9306) | open |
 | colbymchenry/codegraph | no dependency automation: 39 of 53 direct deps outdated, one critical advisory (astro 6.3.7), no .github/dependabot.yml | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) | open |
 | 3441293738/creatorhub | Pillow >=12.3.0 -> >=13.0.0: five critical advisories (heap overflows in TIFF/JPEG/FlashPix, stale buffers, Ghostscript argument injection) | [#65](https://github.com/3441293738/creatorhub/pull/65) | open |
-| getmaxun/maxun | sequelize ^6.37.3 -> ^6.37.4 (critical Oracle SQLi, GHSA-v8fg-2rw7-q452) and MCP SDK ^1.12.1 -> ^1.26.0 (client data leak, memory exhaustion, OAuth credential leak) | [#1340](https://github.com/getmaxun/maxun/pull/1340) | open |
-| flowsint/flowsint | maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed | [#260](https://github.com/flowsint/flowsint/pull/260) | open |
-| acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | open |
+| getmaxun/maxun | sequelize ^6.37.3 -> ^6.37.4 (critical Oracle SQLi, GHSA-v8fg-2rw7-q452) and MCP SDK ^1.12.1 -> ^1.26.0 (client data leak, memory exhaustion, OAuth credential leak) | [#1340](https://github.com/getmaxun/maxun/pull/1340) | merged |
+| flowsint/flowsint | maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed | [#260](https://github.com/flowsint/flowsint/pull/260) | merged |
+| acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | closed (superseded) |
 | chojs23/concord | rustls 0.23.44 -> 0.23.49: clears TLS 1.3 encryption-level boundary (GHSA-2mjx-qc3c-rqvc), session Debug secret leak (GHSA-c8m5-c952-6cm4) and brotli decompression DoS (GHSA-h2v8-394m-p7vv) | [#453](https://github.com/chojs23/concord/pull/453) | open |
-| brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | open |
+| brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged |
 
 ## Scanned projects
 
@@ -75,7 +75,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [nodejs/node](https://github.com/nodejs/node) | npm | 226 | 127 | 51 | 5 | 69 | — |
 | [TangSY/echarts-map-demo](https://github.com/TangSY/echarts-map-demo) | npm | 12 | 3 | 44 | 4 | 70 | — |
 | [KnockOutEZ/wigolo](https://github.com/KnockOutEZ/wigolo) | npm | 73 | 56 | 46 | 6 | 66 | — |
-| [open-webui/open-webui](https://github.com/open-webui/open-webui) | npm | 272 | 191 | 41 | 9 | 61 | [#36168](https://github.com/open-webui/open-webui/pull/36168) (policy) |
+| [open-webui/open-webui](https://github.com/open-webui/open-webui) | npm | 272 | 191 | 41 | 9 | 61 | [#36168](https://github.com/open-webui/open-webui/pull/36168) |
 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | npm | 222 | 135 | 30 | 3 | 58 | — |
 | [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | npm | 113 | 85 | 18 | 7 | 54 | — |
 | [pipipi-pikachu/PPTist](https://github.com/pipipi-pikachu/PPTist) | npm | 57 | 21 | 28 | 3 | 56 | — |

@@ -28,12 +28,14 @@
   "acacode/swagger-typescript-api": {
     "pr": 1859,
     "url": "https://github.com/acacode/swagger-typescript-api/pull/1859",
-    "finding": "axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r)"
+    "finding": "axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r)",
+    "status": "closed"
   },
   "brookhong/Surfingkeys": {
     "pr": 2489,
     "url": "https://github.com/brookhong/Surfingkeys/pull/2489",
-    "finding": "dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j)"
+    "finding": "dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j)",
+    "status": "merged"
   },
   "apache/pouchdb": {
     "pr": 9306,
@@ -48,11 +50,13 @@
   "flowsint/flowsint": {
     "pr": 260,
     "url": "https://github.com/flowsint/flowsint/pull/260",
-    "finding": "maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed"
+    "finding": "maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed",
+    "status": "merged"
   },
   "getmaxun/maxun": {
     "pr": 1340,
     "url": "https://github.com/getmaxun/maxun/pull/1340",
-    "finding": "sequelize ^6.37.3 -> ^6.37.4 (critical Oracle SQLi, GHSA-v8fg-2rw7-q452) and MCP SDK ^1.12.1 -> ^1.26.0 (client data leak, memory exhaustion, OAuth credential leak)"
+    "finding": "sequelize ^6.37.3 -> ^6.37.4 (critical Oracle SQLi, GHSA-v8fg-2rw7-q452) and MCP SDK ^1.12.1 -> ^1.26.0 (client data leak, memory exhaustion, OAuth credential leak)",
+    "status": "merged"
   }
 }

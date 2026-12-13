@@ -21,7 +21,7 @@ if (!TOKEN) {
 }
 
 const projects = JSON.parse(readFileSync(PROJECTS, 'utf8')).projects;
-const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
+const previous = existsSync(OUT) ? (JSON.parse(readFileSync(OUT, 'utf8')).repos ?? {}) : {};
 const STARS_ONLY = process.argv.includes('--stars-only');
 const fetchedAt = new Date().toISOString().slice(0, 16) + 'Z';
 

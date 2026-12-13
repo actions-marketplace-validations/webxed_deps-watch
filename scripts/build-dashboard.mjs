@@ -70,7 +70,11 @@ for (const r of rows) {
 }
 
 const generated = new Date().toISOString().slice(0, 16) + 'Z';
-const payload = { rows, totals, byEco, updatedAt, appVersion, generated };
+const payload = { rows, totals, byEco, updatedAt, appVersion, generated, methodologyVersion: '1' };
+const CORRECTION_URL =
+  'https://github.com/webxed/deps-watch/issues/new?template=data-correction.yml&labels=data-correction';
+const correctionUrl = (slug) =>
+  `${CORRECTION_URL}&title=${encodeURIComponent(`Data correction: ${slug}`)}&project=${encodeURIComponent(slug)}`;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -96,6 +100,7 @@ const html = `<!doctype html>
   h1 { font-size:30px; margin:0 0 6px; letter-spacing:-.02em; }
   .brand { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
   .brand img { border-radius:10px; background:#161b22; padding:4px; }
+  .nav { display:flex; gap:8px; align-items:center; margin-top:10px; font-size:13px; color:var(--dim); }
   h1 span { color:var(--accent); }
   .sub { color:var(--dim); max-width:760px; }
   .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; max-width:1200px; margin:20px auto; padding:0 24px; }
@@ -145,6 +150,13 @@ const html = `<!doctype html>
   <p class="sub">Dependency scans of public GitHub repositories, taken at each repository's HEAD.
   Ranked by critical + high advisories, with a size-normalised risk column for comparing projects of different scale.
   A snapshot, not a verdict — read the methodology below before quoting a row.</p>
+  <nav class="nav">
+    <a href="https://github.com/webxed/deps-watch/tree/main/portfolio">portfolio data</a>
+    <span>·</span>
+    <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md">methodology v1</a>
+    <span>·</span>
+    <a href="${CORRECTION_URL}">report an error</a>
+  </nav>
 </header>
 
 <section class="cards">
@@ -209,6 +221,15 @@ const html = `<!doctype html>
       <p>Data: <a href="https://github.com/webxed/deps-watch/tree/main/portfolio">portfolio</a> ·
       methodology and raw numbers in <a href="https://github.com/webxed/deps-watch/blob/main/portfolio/STATS.md">STATS.md</a>.</p>
     </div>
+    <div>
+      <h2>Corrections and right of reply</h2>
+      <p>Every project owner can challenge a row: <a href="${CORRECTION_URL}">open a data-correction issue</a>.
+      We acknowledge within two working days, fix or re-scan when the row is wrong, and add a context
+      note when the number is right but the framing is not. Every correction lands in the public
+      <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md#changelog">methodology changelog</a>.</p>
+      <p>We do not remove a project because its numbers are unpleasant, and we do not rank projects by
+      “code quality” — the board ranks findings, not people.</p>
+    </div>
   </div>
 </div>
 
@@ -216,7 +237,9 @@ const html = `<!doctype html>
 
 <footer>
   Generated ${generated} · deps-watch ${esc(appVersion ?? '?')} · snapshot ${esc(updatedAt ?? '?')} ·
-  <a href="https://github.com/webxed/deps-watch">source</a> · an empty scan means "no known advisory at scan time", not "safe".
+  <a href="https://github.com/webxed/deps-watch">source</a> ·
+  <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md">methodology v1</a> ·
+  an empty scan means "no known advisory at scan time", not "safe".
 </footer>
 
 <script id="data" type="application/json">${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
@@ -299,7 +322,10 @@ tbody.addEventListener('click', (e) => {
     (r.finding ? '<p><b>Pull request sent:</b> ' + r.finding.replace(/</g, '&lt;') + '</p>' : '') +
     (r.verifiedAt ? '<p><b>Fix confirmed by scan</b> (' + r.verifiedAt.slice(0, 10) + '): ' + (r.verifiedNote ?? 'the advisory is gone at HEAD') + '</p>' : '') +
     '<p><a href="https://github.com/' + r.slug + '" target="_blank" rel="noopener">open repository ↗</a> · ' +
-    '<a href="https://github.com/webxed/deps-watch/tree/main/portfolio" target="_blank" rel="noopener">portfolio data ↗</a></p>';
+    '<a href="https://github.com/webxed/deps-watch/tree/main/portfolio" target="_blank" rel="noopener">portfolio data ↗</a> · ' +
+    '<a href="https://github.com/webxed/deps-watch/issues/new?template=data-correction.yml&labels=data-correction&title=' +
+      encodeURIComponent('Data correction: ' + r.slug) + '&project=' + encodeURIComponent(r.slug) +
+      '" target="_blank" rel="noopener">report an error ↗</a></p>';
   detail.classList.add('open');
 });
 document.getElementById('close').addEventListener('click', () => detail.classList.remove('open'));

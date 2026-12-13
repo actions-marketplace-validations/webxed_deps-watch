@@ -1,0 +1,54 @@
+name: Data correction
+description: Something on the deps-watch board is wrong, misleading or unfair to a project.
+title: "Data correction: <owner/repo>"
+labels: ["data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The board is a snapshot, and snapshots are wrong all the time. If a row misrepresents
+        your project — wrong dependency count, a dev-only advisory presented as a product hole,
+        a monorepo counted as one app, a stale scan — say so and it will be fixed.
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      description: owner/repo as it appears on the board
+      placeholder: vercel/next.js
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong
+      options:
+        - The scan is stale (the project was fixed after the snapshot)
+        - Dependencies from examples/, fixtures/ or tests are counted as the product
+        - Dev-only dependencies are presented as runtime risk
+        - A monorepo is counted as a single application
+        - The advisory does not apply (wrong range, withdrawn, or false positive)
+        - The row is unfair in wording or context
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What does the row say, and what should it say instead?
+      placeholder: The board shows 1 650 deps and 116 critical; most of them come from examples/ and are not shipped.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Link to the manifest, advisory, commit or release that proves it
+      placeholder: https://github.com/…/blob/main/package.json
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: Acknowledgement
+      options:
+        - label: I understand this is a public dashboard and the correction will be visible in its changelog.
+          required: true

@@ -905,6 +905,7 @@ fn scan_options_from_args(
         deny_license,
         allow_license,
         epss: flag("epss"),
+        sbom: None,
         cancel: control.map(|c| Arc::clone(&c.cancel)),
         progress: control.and_then(|c| {
             progress_token

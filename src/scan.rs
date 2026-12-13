@@ -45,6 +45,8 @@ pub struct Options {
     pub allow_license: Vec<String>,
     /// EPSS enrichment (`--epss`): attach FIRST.org exploitation estimates.
     pub epss: bool,
+    /// CycloneDX input (`--sbom`): treat the SBOM's components as dependencies.
+    pub sbom: Option<std::path::PathBuf>,
     /// Per-request network timeout for this scan only (`None` = process default).
     /// Applied per worker thread, so concurrent scans never share it.
     pub timeout_secs: Option<u64>,
@@ -370,7 +372,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     // package has to survive when a development one is dropped.
     let mut declarations = 0usize;
     let mut outside = 0usize;
-    let deps = manifest::scan_with(project, |d| {
+    let mut deps = manifest::scan_with(project, |d| {
         declarations += 1;
         if opts.production_only && d.dev == Some(true) {
             return false;
@@ -384,6 +386,43 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         }
         true
     });
+    // `--sbom` adds a CycloneDX component list as another dependency source, so
+    // a project without manifests can still be scanned.
+    if let Some(path) = &opts.sbom {
+        match crate::sbom::load(path) {
+            Ok(extra) => {
+                let mut seen: std::collections::HashSet<(String, String, String)> = deps
+                    .iter()
+                    .map(|d| {
+                        (
+                            d.ecosystem.to_string(),
+                            d.name.to_lowercase(),
+                            d.current.clone(),
+                        )
+                    })
+                    .collect();
+                let mut added = 0usize;
+                for dep in extra {
+                    let key = (
+                        dep.ecosystem.to_string(),
+                        dep.name.to_lowercase(),
+                        dep.current.clone(),
+                    );
+                    if seen.insert(key) {
+                        deps.push(dep);
+                        added += 1;
+                    }
+                }
+                log(format!(
+                    "sbom: {added} component(s) added from {}",
+                    path.display()
+                ));
+            }
+            Err(e) => {
+                eprintln!("warning: {e}; continuing without SBOM components");
+            }
+        }
+    }
     if let Some(cfg) = &dependabot_cfg
         && !cfg.is_empty()
     {

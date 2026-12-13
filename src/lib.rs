@@ -41,6 +41,7 @@ pub mod prcheck;
 pub mod registry;
 pub mod replay;
 pub mod risk;
+pub mod sbom;
 pub mod scan;
 pub mod security;
 pub mod skill;

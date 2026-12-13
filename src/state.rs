@@ -199,7 +199,7 @@ pub fn now_secs() -> u64 {
 /// Options that change what a report contains (and so invalidate a cached one).
 pub fn options_signature(opts: &scan::Options) -> String {
     format!(
-        "v{}-{}{}{}{}{}{}{}{}|a:{}|d:{}|p:{}|s:{}",
+        "v{}-{}{}{}{}{}{}{}{}|a:{}|d:{}|b:{}|p:{}|s:{}",
         env!("CARGO_PKG_VERSION"),
         if opts.security { "s" } else { "-" },
         if opts.transitive { "t" } else { "-" },
@@ -211,9 +211,31 @@ pub fn options_signature(opts: &scan::Options) -> String {
         if opts.epss { "E" } else { "-" },
         opts.allow_license.join(","),
         opts.deny_license.join(","),
+        sbom_signature(&opts.sbom),
         crate::http::proxy_signature(),
         crate::registry::source_signature(),
     )
+}
+
+/// Identity of the `--sbom` input: path plus size and modification time, so a
+/// replaced SBOM invalidates the stored report even when the project tree did
+/// not change.
+fn sbom_signature(path: &Option<std::path::PathBuf>) -> String {
+    let Some(path) = path else {
+        return "-".to_string();
+    };
+    match std::fs::metadata(path) {
+        Ok(meta) => {
+            let mtime = meta
+                .modified()
+                .ok()
+                .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+                .map(|d| d.as_secs())
+                .unwrap_or(0);
+            format!("{}:{}:{mtime}", path.display(), meta.len())
+        }
+        Err(_) => path.display().to_string(),
+    }
 }
 
 /// A report may be reused only when it is complete and error-free.

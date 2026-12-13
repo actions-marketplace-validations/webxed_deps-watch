@@ -118,6 +118,9 @@ OPTIONS
   --metrics-format FMT metrics encoding for --metrics-file/push: prometheus
                        (default) or otel (OTLP/JSON)
   --sbom-diff FILE     compare current deps with a previous CycloneDX file
+  --sbom FILE          read dependencies from a CycloneDX SBOM (components with
+                       a supported purl and a version); the project may have no
+                       manifests at all
   --changed-files FILE manifests changed in this pull request (newline- or
                        NUL-separated, as from `git diff --name-only`); names
                        them in markdown, annotations and JSON. `-` = stdin
@@ -1967,6 +1970,7 @@ fn main() {
         "--baseline",
         "--waivers",
         "--sbom-diff",
+        "--sbom",
         "--format",
         "--badge",
         "--badge-json",
@@ -2038,6 +2042,7 @@ fn main() {
     let mut baseline_file: Option<String> = None;
     let mut waivers_file: Option<String> = None;
     let mut sbom_diff_file: Option<String> = None;
+    let mut sbom_file: Option<String> = None;
     let mut changed_files: Option<Vec<String>> = None;
     let mut config_file: Option<String> = None;
     let mut output_format: Option<String> = None;
@@ -2213,6 +2218,24 @@ fn main() {
             "--sbom-diff" => match next_value(&args, &mut i) {
                 Some(v) => sbom_diff_file = Some(v.to_string()),
                 None => eprintln!("hint: --sbom-diff expects a CycloneDX file; ignoring"),
+            },
+            "--sbom" => match next_value(&args, &mut i) {
+                Some(v) => match deps_watch::sbom::load(std::path::Path::new(&v)) {
+                    Ok(deps) => {
+                        sbom_file = Some(v.to_string());
+                        if !quiet {
+                            eprintln!("sbom: {} component(s) read", deps.len());
+                        }
+                    }
+                    Err(e) => {
+                        eprintln!("error: {e}");
+                        std::process::exit(2);
+                    }
+                },
+                None => {
+                    eprintln!("hint: --sbom expects a CycloneDX file");
+                    std::process::exit(2);
+                }
             },
             "--changed-files" => match next_value(&args, &mut i) {
                 Some(path) => match read_changed_files(path) {
@@ -2704,6 +2727,7 @@ fn main() {
         deny_license: deny_license.clone(),
         allow_license: allow_license.clone(),
         epss: epss || min_epss.is_some(),
+        sbom: sbom_file.as_ref().map(std::path::PathBuf::from),
         cancel: None,
         progress: None,
     };

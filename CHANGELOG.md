@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.119.0 - 2026-12-12
+SBOM input: scan a project that has only a CycloneDX document.
+
+- `--sbom FILE` reads a CycloneDX SBOM and treats every component with a
+  supported `purl` and a version as a dependency, so an SBOM-only project (or a
+  CI job with a generated SBOM and no manifests) gets the full outdated,
+  advisory and audit passes. Supported purl types: cargo, npm, pypi, gem,
+  maven, composer, nuget, golang, pub; anything else is ignored rather than
+  guessed, and a component without a version cannot be looked up.
+- The SBOM identity (path, size, modification time) is part of the incremental
+  report key, so replacing the SBOM invalidates a stored report.
+- A bad SBOM path or JSON is a usage error (exit 2) before any network work.
+
 ## 1.118.0 - 2026-12-12
 Badges for the README and CI dashboards.
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.118.0 - 2026-12-12
+Badges for the README and CI dashboards.
+
+- `--badge FILE` writes a self-contained shields-style SVG summarising the scan:
+  the advisory count and, with `--audit`, the audit findings. The colour follows
+  the worst normalised severity; a partial scan (lookup/OSV errors or a timeout)
+  is grey, so an incomplete run never advertises "clean".
+- `--badge-json FILE` writes the matching shields.io endpoint document
+  (`schemaVersion`, `label`, `message`, `color`) for hosting the badge instead of
+  embedding the SVG.
+
 ## 1.117.1 - 2026-12-12
 Security and clarity fixes found by scanning the project with itself.
 

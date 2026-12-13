@@ -692,6 +692,8 @@ npm = 5
 | `--baseline FILE` | Diff findings against a previous `--json` report |
 | `--waivers FILE` | Suppress waived fingerprints from the delta and `--fail-on-*` gates; reports expired entries |
 | `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit`, `openvex` |
+| `--badge FILE` | Write a self-contained shields-style SVG summarising the scan (advisory count, audit findings, colour by worst severity; grey when the scan was partial) |
+| `--badge-json FILE` | Write the shields.io endpoint JSON (`schemaVersion`, `label`, `message`, `color`) for the same summary |
 | `--max-age-days N` | Report findings open longer than N days (needs `--state`) |
 | `--trend` | Report open-finding trends from the `--state` history: open count, older than 30/90 days, median open age, resolved count and median time to fix (needs `--state` and `--security`/`--audit`); emitted as `trend{}` |
 | `--sla SPEC` | Per-severity SLA in days, e.g. `critical=7,high=30,moderate=90,low=180` (needs `--state`); reported as `sla{}` |

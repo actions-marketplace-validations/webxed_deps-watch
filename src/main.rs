@@ -81,7 +81,9 @@ OPTIONS
                        (TOML: fingerprint, reason, owner, expires)
   --format FMT         output format: text (default), json, sarif, cyclonedx,
                        html, markdown (PR comment / CI step summary), github
-                       (Actions annotations), junit (JUnit XML), openvex (VEX)
+                        (Actions annotations), junit (JUnit XML), openvex (VEX)
+  --badge FILE         write a shields-style SVG summary of the scan
+  --badge-json FILE    write a shields.io endpoint JSON with the same summary
   --max-age-days N     flag findings older than N days (needs --state)
   --adaptive-aging     learn each project's time-to-fix and flag overdue findings
   --trend              show open-finding trends from the --state history
@@ -1966,6 +1968,8 @@ fn main() {
         "--waivers",
         "--sbom-diff",
         "--format",
+        "--badge",
+        "--badge-json",
         "--max-age-days",
         "--sla",
         "--min-cvss",
@@ -2037,6 +2041,8 @@ fn main() {
     let mut changed_files: Option<Vec<String>> = None;
     let mut config_file: Option<String> = None;
     let mut output_format: Option<String> = None;
+    let mut badge_file: Option<String> = None;
+    let mut badge_json_file: Option<String> = None;
     let mut max_age_days: Option<u64> = None;
     let mut adaptive_aging = false;
     let mut trend = false;
@@ -2224,6 +2230,20 @@ fn main() {
             "--format" => match next_value(&args, &mut i) {
                 Some(v) => output_format = Some(v.to_string()),
                 None => eprintln!("hint: --format expects text|json|sarif|cyclonedx; ignoring"),
+            },
+            "--badge" => match next_value(&args, &mut i) {
+                Some(v) => badge_file = Some(v.to_string()),
+                None => {
+                    eprintln!("hint: --badge expects a file path");
+                    std::process::exit(2);
+                }
+            },
+            "--badge-json" => match next_value(&args, &mut i) {
+                Some(v) => badge_json_file = Some(v.to_string()),
+                None => {
+                    eprintln!("hint: --badge-json expects a file path");
+                    std::process::exit(2);
+                }
             },
             "--max-age-days" => match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok())
             {
@@ -3200,6 +3220,23 @@ fn main() {
         }
         None => None,
     };
+
+    // Badges describe the final report, so write them before printing output.
+    if badge_file.is_some() || badge_json_file.is_some() {
+        let badge = deps_watch::badge::from_report(&report);
+        if let Some(path) = &badge_file
+            && let Err(e) = std::fs::write(path, deps_watch::badge::svg(&badge))
+        {
+            eprintln!("error: cannot write badge to {path}: {e}");
+            std::process::exit(1);
+        }
+        if let Some(path) = &badge_json_file
+            && let Err(e) = std::fs::write(path, deps_watch::badge::endpoint_json(&badge))
+        {
+            eprintln!("error: cannot write badge JSON to {path}: {e}");
+            std::process::exit(1);
+        }
+    }
 
     if output == "sarif" {
         println!(

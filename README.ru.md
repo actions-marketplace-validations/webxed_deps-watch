@@ -557,6 +557,8 @@ npm = 5
 | `--baseline FILE` | Дельта находок относительно прошлого `--json` отчёта |
 | `--waivers FILE` | Исключить waiver-находки из дельты и fail-гейтов; показать просроченные |
 | `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit`, `openvex` |
+| `--badge FILE` | Записать самостоятельный shields-style SVG со сводкой скана (число advisories, находки аудита, цвет по худшей severity; серый, если скан частичный) |
+| `--badge-json FILE` | Записать shields.io endpoint-JSON (`schemaVersion`, `label`, `message`, `color`) для той же сводки |
 | `--max-age-days N` | Находки старше N дней (нужен `--state`) |
 | `--trend` | Тренды из истории `--state`: сколько открыто, старше 30/90 дней, медианный возраст, сколько закрыто и медиана времени до закрытия (нужен `--state` и `--security`/`--audit`); выводится как `trend{}` |
 | `--sla SPEC` | SLA по severity в днях, например `critical=7,high=30,moderate=90,low=180` (нужен `--state`) |

@@ -7,6 +7,7 @@
 //! (`deps-watch scan <project>`) or an MCP server (`deps-watch mcp`).
 
 pub mod audit;
+pub mod badge;
 pub mod cache;
 pub mod cache_bundle;
 pub mod cargo_config;

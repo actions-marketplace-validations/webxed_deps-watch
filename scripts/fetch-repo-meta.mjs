@@ -22,6 +22,7 @@ if (!TOKEN) {
 
 const projects = JSON.parse(readFileSync(PROJECTS, 'utf8')).projects;
 const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
+const STARS_ONLY = process.argv.includes('--stars-only');
 const fetchedAt = new Date().toISOString().slice(0, 16) + 'Z';
 
 const api = async (path) => {
@@ -57,10 +58,13 @@ const worker = async () => {
       done += 1;
       continue;
     }
-    let downloads = 0;
-    const releases = (await api(`/repos/${p.slug}/releases?per_page=100`)) ?? [];
-    for (const rel of releases) {
-      for (const asset of rel.assets ?? []) downloads += asset.download_count ?? 0;
+    let downloads = previous[p.slug]?.downloads ?? 0;
+    if (!STARS_ONLY) {
+      const releases = (await api(`/repos/${p.slug}/releases?per_page=100`)) ?? [];
+      downloads = 0;
+      for (const rel of releases) {
+        for (const asset of rel.assets ?? []) downloads += asset.download_count ?? 0;
+      }
     }
     results[p.slug] = {
       stars: repo.stargazers_count ?? 0,

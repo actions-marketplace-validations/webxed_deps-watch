@@ -34,7 +34,7 @@ jobs:
           node-version: 22
 
       - name: Refresh repository metadata (stars, release downloads)
-        run: node scripts/fetch-repo-meta.mjs
+        run: node scripts/fetch-repo-meta.mjs --stars-only
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-12T18:25Z",
- "appVersion": "1.117.0",
+ "updatedAt": "2026-12-13T08:31Z",
+ "appVersion": "1.117.1",
  "summaries": {
   "2dust/v2rayN": {
    "eco": "nuget",
@@ -3804,6 +3804,18 @@
    "errors": 0,
    "scannedAt": "2026-12-12T18:21Z",
    "appVersion": "1.117.0",
+   "commit": null
+  },
+  "brookhong/Surfingkeys": {
+   "eco": "npm",
+   "deps": 35,
+   "outdated": 5,
+   "vulnerable": 0,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-13T08:31Z",
+   "appVersion": "1.117.1",
    "commit": null
   }
  }

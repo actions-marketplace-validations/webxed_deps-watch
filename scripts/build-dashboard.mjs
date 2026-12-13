@@ -7,7 +7,7 @@
  * Input:  portfolio/projects.json, portfolio/summaries.json, portfolio-links.json
  * Output: dashboard/site/index.html, dashboard/site/data.json
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,6 +18,8 @@ const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const projects = read('portfolio/projects.json').projects;
 const { summaries, updatedAt, appVersion } = read('portfolio/summaries.json');
 const links = JSON.parse(readFileSync(join(ROOT, 'portfolio-links.json'), 'utf8'));
+const metaPath = join(ROOT, 'portfolio', 'repo-meta.json');
+const repoMeta = existsSync(metaPath) ? JSON.parse(readFileSync(metaPath, 'utf8')).repos ?? {} : {};
 
 const rows = projects
   .filter((p) => summaries[p.slug] && !summaries[p.slug].scanError && summaries[p.slug].deps > 0)
@@ -27,6 +29,10 @@ const rows = projects
     const risk = (s.critical * 3 + s.high) / Math.max(s.deps, 30) * 100;
     return {
       slug: p.slug,
+      url: `https://github.com/${p.slug}`,
+      stars: repoMeta[p.slug]?.stars ?? null,
+      downloads: repoMeta[p.slug]?.downloads ?? null,
+      archived: repoMeta[p.slug]?.archived ?? false,
       eco: s.eco ?? p.eco ?? '?',
       deps: s.deps,
       outdated: s.outdated ?? 0,
@@ -147,6 +153,8 @@ const html = `<!doctype html>
     <option value="high">sort: high</option>
     <option value="out">sort: outdated share</option>
     <option value="deps">sort: dependencies</option>
+    <option value="stars">sort: stars</option>
+    <option value="downloads">sort: release downloads</option>
     <option value="name">sort: name</option>
   </select>
   <label class="chk"><input type="checkbox" id="only"> only with advisories</label>
@@ -157,7 +165,7 @@ const html = `<!doctype html>
     <thead>
       <tr>
         <th data-k="idx">#</th><th data-k="name">repository</th><th data-k="eco">eco</th>
-        <th data-k="deps">deps</th><th data-k="out">outdated</th><th data-k="vuln">vulnerable</th>
+        <th data-k="deps">deps</th><th data-k="stars">stars</th><th data-k="downloads">downloads</th><th data-k="out">outdated</th><th data-k="vuln">vulnerable</th>
         <th data-k="crit">crit</th><th data-k="high">high</th><th data-k="risk">risk/100</th>
         <th data-k="scan">scanned</th><th>PR</th>
       </tr>
@@ -174,6 +182,8 @@ const html = `<!doctype html>
       it is not a vulnerability score and it does not say a project is unsafe to use.</p>
       <p><b>vulnerable</b> counts packages with at least one known advisory, including transitive and dev
       dependencies. A test runner with an advisory is not a hole in the product.</p>
+      <p><b>stars</b> and <b>downloads</b> come from the GitHub API at build time; downloads count
+      release assets only, so a library published to npm or PyPI can honestly show 0 here.</p>
       <p><b>scanned</b> is the date of the snapshot. Projects fix things daily; a row can be stale the next day.</p>
     </div>
     <div>
@@ -214,9 +224,11 @@ for (const eco of [...new Set(rows.map(r => r.eco))].sort()) {
 }
 
 let state = { k: 'abs', dir: -1 };
+const fmt = (n) => Number(n).toLocaleString('en-US');
 const keyOf = (r) => ({
   risk: r.risk, abs: r.critical * 3 + r.high, crit: r.critical, high: r.high,
   out: r.deps ? r.outdated / r.deps : 0, deps: r.deps, name: r.slug, eco: r.eco, idx: 0, vuln: r.vulnerable,
+  stars: r.stars ?? -1, downloads: r.downloads ?? -1,
 }[state.k]);
 
 function render() {
@@ -238,9 +250,11 @@ function render() {
     const high = r.high ? '<span class="num-high">' + r.high + '</span>' : '<span class="num-ok">0</span>';
     return '<tr data-slug="' + r.slug + '">' +
       '<td>' + (i + 1) + '</td>' +
-      '<td><span class="slug">' + r.slug + '</span></td>' +
+      '<td><a class="slug" href="' + r.url + '" target="_blank" rel="noopener">' + r.slug + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
       '<td><span class="tag">' + r.eco + '</span></td>' +
       '<td>' + r.deps + '</td>' +
+      '<td>' + (r.stars === null ? '—' : fmt(r.stars)) + '</td>' +
+      '<td>' + (r.downloads === null ? '—' : fmt(r.downloads)) + '</td>' +
       '<td>' + outShare + '%<div class="bar"><i style="width:' + Math.min(outShare, 100) + '%"></i></div></td>' +
       '<td>' + r.vulnerable + '</td>' +
       '<td>' + crit + '</td>' +
@@ -260,6 +274,8 @@ tbody.addEventListener('click', (e) => {
   document.getElementById('d-body').innerHTML =
     '<dl>' +
     '<dt>ecosystem</dt><dd>' + r.eco + '</dd>' +
+    '<dt>stars</dt><dd>' + (r.stars === null ? '—' : fmt(r.stars)) + '</dd>' +
+    '<dt>release downloads</dt><dd>' + (r.downloads === null ? '—' : fmt(r.downloads)) + '</dd>' +
     '<dt>dependencies</dt><dd>' + r.deps + '</dd>' +
     '<dt>outdated</dt><dd>' + r.outdated + '</dd>' +
     '<dt>packages with advisories</dt><dd>' + r.vulnerable + '</dd>' +

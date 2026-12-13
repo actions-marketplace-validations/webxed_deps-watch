@@ -32,6 +32,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Refresh repository metadata (stars, release downloads)
+        run: node scripts/fetch-repo-meta.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Render dashboard
         run: node scripts/build-dashboard.mjs
 

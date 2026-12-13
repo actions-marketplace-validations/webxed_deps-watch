@@ -7,6 +7,7 @@ on:
       - "portfolio/**"
       - "dashboard/**"
       - "scripts/build-dashboard.mjs"
+      - "scripts/fetch-repo-meta.mjs"
       - ".github/workflows/dashboard.yml"
   schedule:
     - cron: "23 4 * * *"

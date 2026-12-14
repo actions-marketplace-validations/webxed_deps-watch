@@ -43,7 +43,7 @@ fn skipped(p: &Path) -> bool {
 /// How the manifest walk decides which files and directories to skip.
 ///
 /// The default (`respect_gitignore: false`, no excludes) keeps the historical
-/// behaviour: only the built-in [`SKIP_DIRS`] are pruned. `--respect-gitignore`
+/// behaviour: only the built-in `SKIP_DIRS` are pruned. `--respect-gitignore`
 /// adds the project's root `.gitignore` and `--exclude` adds explicit patterns,
 /// so a repository can avoid scanning its own temporary clones and fixtures.
 #[derive(Debug, Clone, Default)]

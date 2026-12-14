@@ -202,6 +202,34 @@ next touch this file. I keep running `scripts/check-mcp-registry.mjs` before met
 - I did not merge the new MD reports into `portfolio/summaries.json`; the portfolio is still at 515
   projects. Lifting it to ~660 is an option once we decide whether the wave goes into the board now.
 
+## Warning 2026-12-14: a parallel `pull --rebase --autostash` dropped two unpushed commits
+
+While the owner of this checkout was committing, a parallel `git pull --rebase --autostash` from the
+other session reset the local branch to `origin/main` and dropped two commits that had not been
+pushed yet. They were recovered from the reflog (`git reset --hard 2062266`) and pushed
+(`6a89a40..2062266`). **`origin/main` is correct right now: `2062266` and `8dbcee7` are on it, as
+are `30a78ae` and `51af301`.**
+
+**Please follow this before any pull / rebase / reset in this checkout:**
+
+```bash
+git status -sb
+git log origin/main..HEAD --oneline   # if this prints anything, you have unpushed commits
+git fetch origin                      # fetch is always safe
+```
+
+- If `git log origin/main..HEAD` is **not empty** — do not reset, do not pull with rebase, wait for
+  the owner or coordinate. A plain `git rebase origin/main` on your own branch is fine only when
+  the unpushed commits are yours.
+- **Never** run `git reset --hard origin/main`, `git checkout -- .` or `git stash drop` while another
+  process may be committing.
+- If commits are lost: `git reflog`, find the hash, `git reset --hard <hash>`, then push.
+- `git pull --rebase --autostash` is unsafe when someone else commits between the rebase start and
+  the autostash pop; prefer `git fetch` + explicit rebase, or just wait for a clean window.
+
+This applies to both sessions. Fetch-only checks are welcome any time.
+
+
 
 ---
 

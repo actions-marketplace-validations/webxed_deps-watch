@@ -5,7 +5,15 @@
  * this script only discovers candidates and appends them to the list.
  *
  *   node discover-portfolio-additions.mjs --dry-run
+ *   node discover-portfolio-additions.mjs --measure   # cohort size, no write
  *   node discover-portfolio-additions.mjs --limit 80 --apply
+ *
+ * `--measure` answers "how big is the cohort?" without scanning or writing:
+ * it runs the whole query grid, records each query's `total_count`, and checks
+ * the manifest ratio on a deterministic 40-repo sample (one contents call per
+ * sampled repo) to extrapolate how many results are actually scannable. It
+ * reads only the first 3 pages per query, so the printed "ceiling with full
+ * pagination" is the upper bound the grid can reach after more pagination.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -23,8 +31,11 @@ const arg = (name, fallback = null) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
 const dryRun = args.includes('--dry-run');
+const measure = args.includes('--measure');
 const apply = args.includes('--apply');
-const limit = Number(arg('--limit', '80'));
+const limit = measure
+  ? Number(arg('--limit', '1000000'))
+  : Number(arg('--limit', '80'));
 
 const ECO = {
   TypeScript: 'npm', JavaScript: 'npm', Svelte: 'npm', Vue: 'npm',
@@ -72,6 +83,13 @@ const hasManifest = (slug) => {
 const found = new Map();
 let requests = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Measurement counters: what the query grid reaches before any scan happens.
+const queryTotals = new Map();
+let cheapMatches = 0;
+let manifestChecks = 0;
+let withManifest = 0;
+// `--measure` mode: cheap matches only, no contents calls per candidate.
+const measureCohort = new Map();
 
 for (let page = 1; page <= 3; page += 1) {
   for (const q of queries) {
@@ -89,13 +107,34 @@ for (let page = 1; page <= 3; page += 1) {
       }
     }
     requests += 1;
+    if (page === 1) {
+      queryTotals.set(q, {
+        total: payload.total_count ?? 0,
+        incomplete: payload.incomplete_results === true,
+      });
+    }
     for (const item of payload.items ?? []) {
       const slug = item.full_name;
       if (known.has(slug.toLowerCase()) || found.has(slug)) continue;
       if (SKIP_DESC.test(item.description ?? '')) continue;
       if (!item.language || !ECO[item.language]) continue;
       if ((item.size ?? 0) > 300000) continue;
+      if (measure) {
+        // Measure mode never calls the contents API per candidate: it is the
+        // expensive part and the manifest ratio is sampled at the end.
+        if (!measureCohort.has(slug)) {
+          measureCohort.set(slug, {
+            eco: ECO[item.language],
+            stars: item.stargazers_count ?? 0,
+          });
+          cheapMatches += 1;
+        }
+        continue;
+      }
+      cheapMatches += 1;
+      manifestChecks += 1;
       if (!hasManifest(slug)) continue;
+      withManifest += 1;
       found.set(slug, {
         slug,
         eco: ECO[item.language],
@@ -115,17 +154,80 @@ for (let page = 1; page <= 3; page += 1) {
 
 const candidates = [...found.values()].sort((a, b) => b.stars - a.stars);
 
-if (!dryRun) {
+if (measure) {
+  const capped = [...queryTotals.entries()].filter(([, s]) => s.total > 1000);
+  const cohort = [...measureCohort.entries()]
+    .map(([slug, meta]) => ({ slug, ...meta }))
+    .sort((a, b) => b.stars - a.stars);
+  // Manifest presence on a deterministic sample: the ratio is what turns
+  // "popular Rust/JS repositories" into "repositories we can actually scan".
+  const SAMPLE = Math.min(40, cohort.length);
+  let sampleHits = 0;
+  for (const item of cohort.slice(0, SAMPLE)) {
+    if (hasManifest(item.slug)) sampleHits += 1;
+  }
+  const ratio = SAMPLE === 0 ? 0 : sampleHits / SAMPLE;
+  const estimated = Math.round(cohort.length * ratio);
+  // One query can return at most 1000 results; the ceiling is what the grid
+  // could reach with full pagination, before deduplication across queries.
+  const ceiling = [...queryTotals.values()].reduce((sum, s) => sum + Math.min(s.total, 1000), 0);
+  const SAMPLE_PAGES = 3 * 25; // pages 1..3 × per_page 25 per query
+  const byEco = new Map();
+  let band2k = 0;
+  let band8k = 0;
+  for (const c of cohort) {
+    byEco.set(c.eco, (byEco.get(c.eco) ?? 0) + 1);
+    if (c.stars >= 8000) band8k += 1;
+    else band2k += 1;
+  }
+  const ecoLine = [...byEco.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([eco, n]) => `${eco} ${n}`)
+    .join(' · ');
+  const AVG_DEPS = 135; // measured across the current portfolio (19 763 / 146)
+  const SCAN_SECS = 20; // conservative per-repo estimate at 8 workers
+  console.log('\nCohort measurement (no scan, no write)');
+  console.log(`  queries: ${queries.length} · search API calls: ${requests}`);
+  if (capped.length > 0) {
+    console.log(
+      `  at the 1000-result cap: ${capped.length} query(ies) — their total_count exceeds what one query can return`
+    );
+    for (const [q, s] of capped.slice(0, 8)) {
+      console.log(`    ${s.total}+ ${q}`);
+    }
+  }
+  console.log(
+    `  sampled cohort: ${cohort.length} cheap matches (up to ${SAMPLE_PAGES} per query), manifest sample ${sampleHits}/${SAMPLE} (${Math.round(ratio * 100)}%) → ≈ ${estimated} scannable`
+  );
+  console.log(
+    `  ceiling with full pagination: ≈ ${ceiling} results before dedup (${Math.round(ratio * 100)}% manifest → ≈ ${Math.round(ceiling * ratio)} scannable)`
+  );
+  console.log(`  by ecosystem: ${ecoLine || '(none)'}`);
+  console.log(`  by stars: 2000-8000 ${band2k} · 8000+ ${band8k}`);
+  console.log(
+    `  rough scan cost: ≈ ${estimated * AVG_DEPS} deps, ≈ ${Math.round((estimated * SCAN_SECS) / 60)} min of CI at ${SCAN_SECS}s/repo`
+  );
+  console.log('  (nothing written)');
+}
+
+if (!dryRun && !measure) {
   writeFileSync(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), requests, candidates }, null, 1) + '\n', 'utf8');
 }
 
-console.log(`queries: ${queries.length}, API calls: ${requests}, new candidates: ${candidates.length}`);
-for (const c of candidates.slice(0, 25)) {
-  console.log(`  ${String(c.stars).padStart(6)}★ ${c.eco.padEnd(9)} ${c.slug.padEnd(45)} ${c.description.slice(0, 60)}`);
+if (!measure) {
+  console.log(
+    `queries: ${queries.length}, API calls: ${requests}, new candidates: ${candidates.length}`
+  );
+  for (const c of candidates.slice(0, 25)) {
+    console.log(
+      `  ${String(c.stars).padStart(6)}★ ${c.eco.padEnd(9)} ${c.slug.padEnd(45)} ${c.description.slice(0, 60)}`
+    );
+  }
+  if (!dryRun) console.log(`\nfile: ${OUT}`);
+  else console.log('\n(dry run: file not written)');
 }
-console.log(`\nfile: ${OUT}`);
 
-if (apply) {
+if (apply && !measure) {
   const db = JSON.parse(readFileSync(PROJECTS, 'utf8'));
   const have = new Set((db.projects ?? []).map((p) => p.slug.toLowerCase()));
   const added = candidates.filter((c) => !have.has(c.slug.toLowerCase())).map((c) => ({ slug: c.slug, eco: c.eco }));

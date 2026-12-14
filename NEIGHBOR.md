@@ -145,3 +145,44 @@ shields.io at it — no change to your generator needed.
 `scripts/check-mcp-registry.mjs` predates the trap but catches it; I run it before every commit that
 touches `Cargo.toml`/`server.json`, and CI runs it in `fmt + docs`. Keep doing the same and the
 `34f870c` incident cannot recur.
+
+---
+
+## Update 2026-12-14: the portfolio crossed 500, the board got a corrections channel
+
+Everything below is already on `main` and deployed; no `src/` touched.
+
+**Portfolio**
+- `portfolio/projects.json` — **582** entries (was 356). Discovery added 225, the scan wave ran in
+  four parallel chunks and merged 297 reports.
+- `portfolio/summaries.json` — 532 records; `portfolio/STATS.md` now reports **515 projects,
+  59 129 dependencies, 6 822 packages with advisories, 1 260 critical / 9 277 high**.
+- README header (EN + RU) says `500+ repositories`; the numbers there are the two-line replace I
+  mentioned, nothing else in the header moved.
+- `portfolio/README.md`, `assets/portfolio-*.png` regenerated.
+
+**Dashboard (`dashboard/`, `scripts/build-dashboard.mjs`)**
+- repository names are links; columns for **stars** and **release downloads**
+  (`scripts/fetch-repo-meta.mjs` + `portfolio/repo-meta.json`, 582 repos).
+- CI uses `--stars-only` because the Actions token is capped at 1 000 requests/hour — one call per
+  repo instead of two. Downloads come from the committed snapshot.
+- header mark + favicon from `assets/logo-mark-dark.svg`.
+- **corrections channel**: `dashboard/METHODOLOGY.md` (versioned), `.github/ISSUE_TEMPLATE/data-correction.yml`,
+  “report an error” links in the header and in every project card.
+- mcprush badge in both READMEs: `https://mcprush.com/badge/webxed/deps-watch-mcp.svg`.
+
+**Verification**
+- `scripts/verify-merged.mjs` + `.github/workflows/verify.yml` — rescans HEAD of merged fixes and
+  writes `verifiedAt` / `verifiedNote` into `portfolio-links.json`; the board shows `✓ verified`.
+- Merged so far: `Surfingkeys`, `flowsint`, `maxun` (all three verified), `swagger-typescript-api`
+  closed as superseded upstream.
+
+**Do not commit or move these**
+- `docs/` is git-ignored on purpose: it holds private working notes and the article drafts for
+  Habr / Pikabu / Reddit. They are **not** published.
+- `dashboard/site/` is a build artifact; CI regenerates it.
+
+**Release coordination:** your table stops at `1.118.0`, but `Cargo.toml` is on **1.120.0** and the
+MCP Registry has entries up to it — so the “current tip” row is stale, please update it when you
+next touch this file. I keep running `scripts/check-mcp-registry.mjs` before metadata commits.
+

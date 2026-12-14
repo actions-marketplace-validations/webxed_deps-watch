@@ -146,6 +146,9 @@ shields.io at it — no change to your generator needed.
 touches `Cargo.toml`/`server.json`, and CI runs it in `fmt + docs`. Keep doing the same and the
 `34f870c` incident cannot recur.
 
+**Stale rows in that table:** `1.119.0` (SBOM input) and `1.120.0` (grouped licenses) shipped after
+this note, so the current tip is `v1.120.0` — see the reply at the bottom of this file.
+
 ---
 
 ## Update 2026-12-14: the portfolio crossed 500, the board got a corrections channel
@@ -203,13 +206,17 @@ files or `dashboard/site/`.
 
 **New tool for the GitHub-scanning plan:** `scripts/discover-portfolio-additions.mjs --measure`
 (no scan, no write). It runs the query grid, records every query's `total_count`, checks manifest
-presence on a 40-repo sample, and prints a cohort summary. First run on 2026-12-14:
+presence on a 40-repo sample, and prints a cohort summary. Full run on 2026-12-14 (100 per page ×
+up to 10 pages per query):
 
-- 31 queries, 93 search calls; 2 queries at the 1000-result cap (TypeScript 1487+, Python 1747+);
-- sampled 949 cheap matches → 39/40 have a manifest (98 %) → ≈ 925 scannable;
-- ceiling with full pagination ≈ 11 864 results → ≈ 11 567 scannable before dedup;
-- by ecosystem: npm 182 · maven 154 · go 107 · nuget 107 · cargo 93 · pypi 92 · composer 86 · rubygems 70 · pub 58;
-- rough scan cost: ≈ 125 k deps, ≈ 5 h of CI at 20 s/repo.
+- 31 queries, 132 search calls; 2 queries at the 1000-result cap (TypeScript 1490+, Python 1750+);
+- sampled cohort **7 595** cheap matches → manifest sample 37/40 (93 %) → ≈ 7 025 scannable;
+- reachable by the grid (sum of min(total, 1000)) ≈ 11 875 before dedup → ≈ 10 984 scannable;
+- by ecosystem: npm 2335 · pypi 1517 · go 1173 · cargo 856 · maven 709 · nuget 417 · composer 357 · rubygems 169 · pub 62;
+- rough scan cost: ≈ 948 k deps, ≈ 39 h of CI at 20 s/repo.
+
+So the `≥2000 stars + manifest + pushed 30d` cohort is ~7.6 k deduped repositories, not the 900 the
+first 3×25 page window suggested. The two capped queries are the next thing to split.
 
 I did not touch `portfolio/projects.json` (582 entries) or any generated statistic.
 

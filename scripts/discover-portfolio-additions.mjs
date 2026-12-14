@@ -7,6 +7,7 @@
  *   node discover-portfolio-additions.mjs --dry-run
  *   node discover-portfolio-additions.mjs --measure   # cohort size, no write
  *   node discover-portfolio-additions.mjs --limit 80 --apply
+ *   node discover-portfolio-additions.mjs --cohort-cap 1000  # top-N by stars (default)
  *
  * `--measure` answers "how big is the cohort?" without scanning or writing:
  * it runs the whole query grid, records each query's `total_count`, and checks
@@ -41,6 +42,9 @@ const limit = measure
 // discovery keeps its lighter 25×3 window.
 const perPage = Number(arg('--per-page', measure ? '100' : '25'));
 const maxPages = Number(arg('--max-pages', measure ? '10' : '3'));
+// The public cohort stays bounded: beyond ~1000 repositories the scan cost
+// outweighs the value (see docs/COHORT.md). `--cohort-cap 0` disables the cap.
+const cohortCap = Number(arg('--cohort-cap', '1000'));
 
 const ECO = {
   TypeScript: 'npm', JavaScript: 'npm', Svelte: 'npm', Vue: 'npm',
@@ -95,13 +99,35 @@ let manifestChecks = 0;
 let withManifest = 0;
 // `--measure` mode: cheap matches only, no contents calls per candidate.
 const measureCohort = new Map();
+// Slices whose total_count still exceeds the 1000-result window after being
+// split down to a single day.
+const unsplittable = [];
 
-for (let page = 1; page <= maxPages; page += 1) {
-  for (const q of queries) {
+const today = new Date().toISOString().slice(0, 10);
+const nextDay = (date) => {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+};
+const midDay = (from, to) => {
+  const a = Date.parse(`${from}T00:00:00Z`);
+  const b = Date.parse(`${to}T00:00:00Z`);
+  return new Date(a + Math.floor((b - a) / 2)).toISOString().slice(0, 10);
+};
+const withRange = (query, from, to) => query.replace(/pushed:>\S+/, `pushed:${from}..${to}`);
+
+// Work queue of (base query, pushed-date range). In `--measure` a slice with
+// more than 1000 results is split by date instead of pretending the window is
+// the whole cohort.
+const queue = queries.map((query) => ({ query, from: since, to: today }));
+while (queue.length > 0 && found.size < limit) {
+  const work = queue.shift();
+  const q = withRange(work.query, work.from, work.to);
+  for (let page = 1; page <= maxPages; page += 1) {
     if (found.size >= limit) break;
     if (page > 1 && (page - 1) * perPage >= Math.min(queryTotals.get(q)?.total ?? 0, 1000)) {
-      // All results this query can ever return have been read already.
-      continue;
+      // All results this slice can ever return have been read already.
+      break;
     }
     const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&per_page=${perPage}&page=${page}&sort=updated`;
     let payload;
@@ -112,13 +138,26 @@ for (let page = 1; page <= maxPages; page += 1) {
       try {
         payload = gh(url);
       } catch {
-        continue;
+        break;
       }
     }
     requests += 1;
+    const total = payload.total_count ?? 0;
     if (page === 1) {
+      if (measure && total > 1000) {
+        if (work.from < work.to) {
+          const mid = midDay(work.from, work.to);
+          if (mid >= work.from && mid < work.to) {
+            queue.push({ query: work.query, from: work.from, to: mid });
+            queue.push({ query: work.query, from: nextDay(mid), to: work.to });
+            await sleep(2200);
+            break;
+          }
+        }
+        unsplittable.push({ q, total });
+      }
       queryTotals.set(q, {
-        total: payload.total_count ?? 0,
+        total,
         incomplete: payload.incomplete_results === true,
       });
     }
@@ -158,13 +197,16 @@ for (let page = 1; page <= maxPages; page += 1) {
     }
     await sleep(2200);
   }
-  if (found.size >= limit) break;
 }
 
-const candidates = [...found.values()].sort((a, b) => b.stars - a.stars);
+let candidates = [...found.values()].sort((a, b) => b.stars - a.stars);
+if (cohortCap > 0 && candidates.length > cohortCap) {
+  console.log(`cohort cap: keeping top ${cohortCap} of ${candidates.length} by stars`);
+  candidates = candidates.slice(0, cohortCap);
+}
 
 if (measure) {
-  const capped = [...queryTotals.entries()].filter(([, s]) => s.total > 1000);
+  const capped = unsplittable;
   const cohort = [...measureCohort.entries()]
     .map(([slug, meta]) => ({ slug, ...meta }))
     .sort((a, b) => b.stars - a.stars);
@@ -180,6 +222,7 @@ if (measure) {
   // One query can return at most 1000 results; the ceiling is what the grid
   // could reach with full pagination, before deduplication across queries.
   const ceiling = [...queryTotals.values()].reduce((sum, s) => sum + Math.min(s.total, 1000), 0);
+  const slices = queryTotals.size;
   const SAMPLE_PAGES = perPage * maxPages; // window read per query in this run
   const byEco = new Map();
   let band2k = 0;
@@ -196,13 +239,13 @@ if (measure) {
   const AVG_DEPS = 135; // measured across the current portfolio (19 763 / 146)
   const SCAN_SECS = 20; // conservative per-repo estimate at 8 workers
   console.log('\nCohort measurement (no scan, no write)');
-  console.log(`  queries: ${queries.length} · search API calls: ${requests}`);
+  console.log(`  queries: ${queries.length} · slices after date splitting: ${slices} · search API calls: ${requests}`);
   if (capped.length > 0) {
     console.log(
-      `  at the 1000-result cap: ${capped.length} query(ies) — their total_count exceeds what one query can return`
+      `  still over the 1000-result cap on a single day: ${capped.length} slice(s)`
     );
-    for (const [q, s] of capped.slice(0, 8)) {
-      console.log(`    ${s.total}+ ${q}`);
+    for (const s of capped.slice(0, 8)) {
+      console.log(`    ${s.total}+ ${s.q}`);
     }
   }
   console.log(

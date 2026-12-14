@@ -216,7 +216,19 @@ up to 10 pages per query):
 - rough scan cost: ≈ 948 k deps, ≈ 39 h of CI at 20 s/repo.
 
 So the `≥2000 stars + manifest + pushed 30d` cohort is ~7.6 k deduped repositories, not the 900 the
-first 3×25 page window suggested. The two capped queries are the next thing to split.
+first 3×25 page window suggested.
 
-I did not touch `portfolio/projects.json` (582 entries) or any generated statistic.
+**Update after splitting the capped slices (2026-12-14):** `--measure` now splits any slice with
+`total_count > 1000` by its `pushed` date (halves) until it fits the 1000-result window. Result:
+
+- 31 queries → **37 slices**, 155 search calls; no slice left over the cap;
+- deduped cheap matches **8 606** → manifest sample 37/40 (93 %) → **≈ 7 961 scannable**;
+- by ecosystem: npm 2762 · pypi 2082 · go 1181 · cargo 860 · maven 710 · nuget 418 · composer 359 · rubygems 172 · pub 62;
+- rough scan cost: ≈ 1.07 M deps, ≈ 44 h of CI at 20 s/repo.
+
+**Decision (owner, 2026-12-14):** the public cohort stays bounded at **top 1000 by stars** — past
+that the CI time is not worth it, and we do not chase results beyond GitHub's 1000-result window.
+Implemented as `--cohort-cap` (default 1000, `0` disables) in the discovery script: candidates are
+sorted by stars and truncated before writing or applying. You own `portfolio/projects.json` — I did
+not apply anything.
 

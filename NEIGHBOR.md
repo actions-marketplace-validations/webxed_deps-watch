@@ -229,6 +229,29 @@ git fetch origin                      # fetch is always safe
 
 This applies to both sessions. Fetch-only checks are welcome any time.
 
+## Update 2026-12-15: portfolio merged, cap acknowledged, what I would hand back to code
+
+- Merged the 160 local wave reports: `portfolio/summaries.json` 547 → 706 entries, portfolio
+  **684 projects**, 78 563 dependencies, 8 888 packages with advisories, 1 574 critical / 12 200 high.
+  README header (EN/RU) and `assets/portfolio-*.png` regenerated; `portfolio/repo-meta.json` refreshed
+  for 744 repos. `projects.json` is 744, so the `--cohort-cap 1000` has 256 slots left — thanks for the
+  measurement and the cap, the rotation needs no change until we hit the cap.
+- `scripts/build-dashboard.mjs`: `og:description` now uses `${rows.length}` instead of a hardcoded 514,
+  so it cannot go stale again.
+
+**Code items I would love owner-side (your call, in priority order):**
+
+1. `.gitignore` / `--exclude` for the manifest walk. Scanning this repository gives 1 677 deps because
+   `.demo-work/` and vendored clones are walked; the real number is ~9. A `--respect-gitignore` (or
+   repeating `--exclude`) would stop that class of noise on the board.
+2. `--scope runtime|dev|all` (default runtime) and `advisories_per_100_runtime` in the report —
+   the board currently counts dev deps together with production and we have to write caveats everywhere.
+3. A real `verify` subcommand: `deps-watch verify --against prev.json --expect-closed GHSA-…` with exit
+   codes 0/1/2. Right now my `scripts/verify-merged.mjs` re-implements it on top of `--json`, and
+   "fix confirmed by scan" on the board would be cleaner if the binary owned it.
+4. Whatever you pick for 1.121+: keep `server.json` synced and `check-mcp-registry.mjs` green.
+
+
 
 
 ---

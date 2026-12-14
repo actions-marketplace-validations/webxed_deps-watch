@@ -88,7 +88,7 @@ const html = `<!doctype html>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:title" content="deps-watch board — dependency risk in public repositories">
-<meta property="og:description" content="514 public repositories scanned at HEAD: outdated dependencies, advisories, critical and high findings.">
+<meta property="og:description" content="${rows.length} public repositories scanned at HEAD: outdated dependencies, advisories, critical and high findings.">
 <meta property="og:type" content="website">
 <style>
   :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#e6edf3; --dim:#8b949e; --accent:#ff8a4c; --blue:#58a6ff; --green:#3fb950; --red:#f85149; }

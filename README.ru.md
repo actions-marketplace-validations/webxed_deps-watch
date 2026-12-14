@@ -17,7 +17,7 @@ git не требуется.
 - MCP Registry name: `mcp-name: io.github.webxed/deps-watch`
 - mcprush: [Deps Watch MCP](https://mcprush.com/webxed/deps-watch-mcp) — оценка и инструменты в каталоге
 
-### Что он находит — замер на 500+ публичных репозиториях
+### Что он находит — замер на 680+ публичных репозиториях
 
 Живая доска: **<https://webxed.github.io/deps-watch/>** — те же числа в виде фильтруемой таблицы.
 
@@ -33,7 +33,7 @@ git не требуется.
   <a href="portfolio/STATS.md"><img src="assets/portfolio-ecosystems.png" alt="Advisory по экосистемам в просканированном портфолио" width="820"></a>
 </p>
 
-**515 репозиториев · 59 129 зависимостей · 6 822 пакета с advisory · 1 260 critical и 9 277 high.**
+**684 репозитория · 78 563 зависимости · 8 888 пакетов с advisory · 1 574 critical и 12 200 high.**
 Снимок обновляется из CI опубликованным бинарём, и у каждой записи в
 [`portfolio/`](portfolio/README.md) стоит дата скана.
 

@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **525** · dependencies: **59,947** ·
-packages with advisories: **6956** · critical/high advisories:
-**1282/9432**.
+Projects: **684** · dependencies: **78,563** ·
+packages with advisories: **8888** · critical/high advisories:
+**1574/12200**.
 
-Last refresh: 2026-12-13T17:54Z · deps-watch: 1.120.0 ·
+Last refresh: 2026-12-14T15:19Z · deps-watch: 1.117.1 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -49,17 +49,25 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [open-telemetry/opentelemetry-java-instrumentation](https://github.com/open-telemetry/opentelemetry-java-instrumentation) | maven | 886 | 765 | 201 | 154 | 351 | — |
 | [oven-sh/bun](https://github.com/oven-sh/bun) | cargo | 793 | 527 | 252 | 69 | 388 | — |
 | [npm/cli](https://github.com/npm/cli) | npm | 459 | 164 | 192 | 57 | 269 | — |
+| [superlinked/sie](https://github.com/superlinked/sie) | pypi | 394 | 316 | 55 | 40 | 271 | — |
+| [meteor/meteor](https://github.com/meteor/meteor) | npm | 343 | 266 | 213 | 27 | 270 | — |
 | [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) | npm | 555 | 404 | 133 | 48 | 226 | — |
+| [Tencent/WeKnora](https://github.com/Tencent/WeKnora) | go | 507 | 365 | 109 | 22 | 216 | — |
+| [kvcache-ai/ktransformers](https://github.com/kvcache-ai/ktransformers) | pypi | 94 | 79 | 86 | 19 | 173 | — |
 | [getpaseo/paseo](https://github.com/getpaseo/paseo) | npm | 320 | 247 | 102 | 9 | 167 | — |
+| [livekit/agents](https://github.com/livekit/agents) | pypi | 103 | 93 | 20 | 11 | 161 | — |
 | [isomorphic-git/isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) | npm | 64 | 42 | 121 | 27 | 143 | — |
 | [astral-sh/uv](https://github.com/astral-sh/uv) | cargo | 514 | 369 | 57 | 15 | 126 | — |
 | [antares-sql/antares](https://github.com/antares-sql/antares) | npm | 93 | 45 | 58 | 9 | 129 | [#1084](https://github.com/antares-sql/antares/pull/1084) |
 | [jiangrui1994/CloudSaver](https://github.com/jiangrui1994/CloudSaver) | npm | 53 | 20 | 62 | 6 | 131 | — |
 | [mudler/LocalAI](https://github.com/mudler/LocalAI) | go | 757 | 502 | 92 | 18 | 118 | — |
 | [zhayujie/CowAgent](https://github.com/zhayujie/CowAgent) | pypi | 110 | 85 | 44 | 3 | 131 | — |
+| [serengil/deepface](https://github.com/serengil/deepface) | pypi | 26 | 25 | 17 | 6 | 125 | — |
 | [alibaba/spring-ai-alibaba](https://github.com/alibaba/spring-ai-alibaba) | maven | 161 | 129 | 71 | 15 | 114 | — |
+| [dstackai/dstack](https://github.com/dstackai/dstack) | pypi | 206 | 155 | 75 | 16 | 107 | — |
 | [phcode-dev/phoenix](https://github.com/phcode-dev/phoenix) | npm | 95 | 40 | 63 | 8 | 110 | [#3321](https://github.com/phcode-dev/phoenix/pull/3321) |
 | [rocketride-org/rocketride-server](https://github.com/rocketride-org/rocketride-server) | pypi | 264 | 227 | 39 | 13 | 103 | — |
+| [Figma-Linux/figma-linux](https://github.com/Figma-Linux/figma-linux) | npm | 39 | 33 | 47 | 7 | 106 | — |
 | [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | pypi | 126 | 100 | 18 | 7 | 101 | — |
 | [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | pypi | 41 | 33 | 12 | 13 | 93 | — |
 | [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | npm | 98 | 17 | 34 | 4 | 102 | — |
@@ -71,9 +79,12 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [react/react](https://github.com/react/react) | npm | 364 | 279 | 73 | 16 | 79 | — |
 | [supabase/supabase](https://github.com/supabase/supabase) | npm | 518 | 414 | 29 | 11 | 83 | — |
 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | cpp | 151 | 104 | 21 | 11 | 79 | — |
+| [TencentCloud/Octop](https://github.com/TencentCloud/Octop) | pypi | 115 | 86 | 30 | 4 | 83 | — |
 | [Notsfsssf/pixez-flutter](https://github.com/Notsfsssf/pixez-flutter) | pub | 215 | 146 | 75 | 14 | 72 | — |
+| [converge-ai-labs/agent-foundation](https://github.com/converge-ai-labs/agent-foundation) | pypi | 276 | 192 | 51 | 6 | 76 | — |
 | [ollama/ollama](https://github.com/ollama/ollama) | go | 138 | 85 | 39 | 11 | 69 | — |
 | [automeris-io/WebPlotDigitizer](https://github.com/automeris-io/WebPlotDigitizer) | npm | 25 | 3 | 23 | 2 | 78 | — |
+| [the-benchmarker/web-frameworks](https://github.com/the-benchmarker/web-frameworks) | composer | 420 | 191 | 35 | 15 | 65 | — |
 | [wandb/wandb](https://github.com/wandb/wandb) | pypi | 733 | 384 | 52 | 15 | 63 | — |
 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | pypi | 57 | 53 | 9 | 10 | 67 | — |
 | [nodejs/node](https://github.com/nodejs/node) | npm | 226 | 127 | 51 | 5 | 69 | — |
@@ -82,16 +93,21 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [open-webui/open-webui](https://github.com/open-webui/open-webui) | npm | 272 | 191 | 41 | 9 | 61 | [#36168](https://github.com/open-webui/open-webui/pull/36168) |
 | [chthollyphile/folia-major](https://github.com/chthollyphile/folia-major) | npm | 94 | 69 | 30 | 2 | 68 | — |
 | [agentscope-ai/agentscope-java](https://github.com/agentscope-ai/agentscope-java) | maven | 65 | 51 | 39 | 2 | 65 | — |
+| [perses/perses](https://github.com/perses/perses) | go | 375 | 156 | 47 | 2 | 63 | — |
 | [ant-design-blazor/ant-design-blazor](https://github.com/ant-design-blazor/ant-design-blazor) | nuget | 137 | 115 | 53 | 13 | 50 | — |
 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | npm | 222 | 135 | 30 | 3 | 58 | — |
 | [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | npm | 113 | 85 | 18 | 7 | 54 | — |
+| [encoredev/encore](https://github.com/encoredev/encore) | cargo | 404 | 288 | 60 | 16 | 45 | — |
 | [pipipi-pikachu/PPTist](https://github.com/pipipi-pikachu/PPTist) | npm | 57 | 21 | 28 | 3 | 56 | — |
 | [airyland/vux](https://github.com/airyland/vux) | npm | 207 | 56 | 34 | 4 | 54 | — |
 | [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | pypi | 352 | 255 | 33 | 11 | 46 | — |
 | [GopeedLab/gopeed](https://github.com/GopeedLab/gopeed) | go | 212 | 141 | 16 | 6 | 51 | — |
 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | pypi | 20 | 16 | 6 | 5 | 50 | — |
 | [simplexai-labs/linger](https://github.com/simplexai-labs/linger) | npm | 260 | 151 | 26 | 2 | 53 | — |
+| [rohitg00/agentmemory](https://github.com/rohitg00/agentmemory) | npm | 42 | 34 | 8 | 9 | 45 | — |
 | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | pypi | 230 | 154 | 18 | 6 | 47 | — |
+| [getnao/nao](https://github.com/getnao/nao) | npm | 221 | 186 | 38 | 3 | 50 | — |
+| [Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) | maven | 73 | 49 | 46 | 3 | 50 | — |
 | [ZToolsCenter/ZTools](https://github.com/ZToolsCenter/ZTools) | npm | 71 | 58 | 11 | 2 | 50 | — |
 | [apache/pouchdb](https://github.com/apache/pouchdb) | npm | 59 | 35 | 42 | 6 | 45 | [#9306](https://github.com/apache/pouchdb/pull/9306) |
 | [HKUDS/nanobot](https://github.com/HKUDS/nanobot) | pypi | 122 | 91 | 28 | 5 | 46 | — |
@@ -103,9 +119,11 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [shakacode/react_on_rails](https://github.com/shakacode/react_on_rails) | rubygems | 286 | 115 | 57 | 8 | 40 | — |
 | [ginlix-ai/LangAlpha](https://github.com/ginlix-ai/LangAlpha) | pypi | 174 | 105 | 27 | 5 | 42 | — |
 | [primefaces/primevue](https://github.com/primefaces/primevue) | npm | 45 | 6 | 32 | 4 | 43 | — |
+| [netease-youdao/LobsterAI](https://github.com/netease-youdao/LobsterAI) | npm | 184 | 121 | 25 | 1 | 46 | — |
 | [Zleap-AI/SAG-Wiki](https://github.com/Zleap-AI/SAG-Wiki) | cargo | 284 | 173 | 34 | 9 | 37 | — |
 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | pub | 91 | 49 | 21 | 1 | 44 | — |
 | [mwilliamson/mammoth.js](https://github.com/mwilliamson/mammoth.js) | npm | 18 | 12 | 29 | 7 | 38 | — |
+| [OpenSignLabs/OpenSign](https://github.com/OpenSignLabs/OpenSign) | npm | 147 | 72 | 21 | 2 | 43 | — |
 | [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) | pypi | 17 | 13 | 2 | 6 | 38 | — |
 | [anthropics/skills](https://github.com/anthropics/skills) | pypi | 6 | 6 | 2 | 5 | 38 | — |
 | [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | pypi | 29 | 27 | 9 | 6 | 37 | — |
@@ -114,6 +132,9 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [cordiverse/cordis](https://github.com/cordiverse/cordis) | npm | 67 | 34 | 12 | 1 | 41 | — |
 | [maybe-finance/maybe](https://github.com/maybe-finance/maybe) | rubygems | 14 | 13 | 35 | 6 | 35 | — |
 | [pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat) | pypi | 24 | 18 | 3 | 5 | 36 | — |
+| [Christ9038/Ydisks-Xianyu-Helper](https://github.com/Christ9038/Ydisks-Xianyu-Helper) | go | 81 | 64 | 24 | 7 | 34 | — |
+| [miso-belica/sumy](https://github.com/miso-belica/sumy) | pypi | 6 | 5 | 3 | 4 | 37 | — |
+| [redpanda-data/connect](https://github.com/redpanda-data/connect) | go | 676 | 399 | 33 | 9 | 31 | — |
 | [microsoft/vscode](https://github.com/microsoft/vscode) | npm | 450 | 317 | 40 | 3 | 36 | — |
 | [Simon-He95/markstream-vue](https://github.com/Simon-He95/markstream-vue) | npm | 134 | 36 | 22 | 6 | 33 | — |
 | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | npm | 56 | 28 | 22 | 1 | 37 | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
@@ -127,6 +148,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [shiaho777/web-to-app](https://github.com/shiaho777/web-to-app) | maven | 74 | 61 | 19 | 9 | 27 | — |
 | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | npm | 201 | 158 | 25 | 2 | 33 | — |
 | [openbkn-ai/bkn-foundry](https://github.com/openbkn-ai/bkn-foundry) | go | 276 | 95 | 12 | 1 | 34 | — |
+| [dataelement/dsh-desktop](https://github.com/dataelement/dsh-desktop) | npm | 263 | 36 | 14 | 1 | 34 | — |
 | [pulsejet/memories](https://github.com/pulsejet/memories) | npm | 125 | 35 | 15 | 6 | 28 | — |
 | [getmaxun/maxun](https://github.com/getmaxun/maxun) | npm | 123 | 97 | 16 | 1 | 33 | [#1340](https://github.com/getmaxun/maxun/pull/1340) |
 | [oblien/openship](https://github.com/oblien/openship) | npm | 335 | 254 | 17 | 1 | 33 | — |
@@ -135,6 +157,8 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [FxEmbed/FxEmbed](https://github.com/FxEmbed/FxEmbed) | npm | 34 | 4 | 16 | 1 | 32 | — |
 | [vueComponent/ant-design-vue](https://github.com/vueComponent/ant-design-vue) | npm | 203 | 21 | 19 | 2 | 31 | — |
 | [lexmount/moli](https://github.com/lexmount/moli) | cargo | 187 | 119 | 39 | 1 | 32 | — |
+| [dbgate/dbgate](https://github.com/dbgate/dbgate) | npm | 173 | 85 | 11 | 3 | 30 | — |
+| [pure-css/pure](https://github.com/pure-css/pure) | npm | 25 | 4 | 9 | 3 | 30 | — |
 | [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) | pypi | 80 | 71 | 29 | 1 | 31 | — |
 | [vybenetwork/solana-swap-api](https://github.com/vybenetwork/solana-swap-api) | npm | 10 | 6 | 13 | 1 | 30 | — |
 | [mvschwarz/openrig](https://github.com/mvschwarz/openrig) | npm | 59 | 46 | 17 | 3 | 28 | — |
@@ -147,6 +171,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [fastify/fastify](https://github.com/fastify/fastify) | npm | 53 | 33 | 5 | 1 | 27 | — |
 | [langbot-app/LangBot](https://github.com/langbot-app/LangBot) | pypi | 226 | 178 | 14 | 4 | 24 | — |
 | [lima-vm/lima](https://github.com/lima-vm/lima) | go | 390 | 122 | 5 | 0 | 28 | — |
+| [songloft-org/songloft](https://github.com/songloft-org/songloft) | go | 61 | 41 | 28 | 1 | 27 | — |
 | [tiny-craft/tiny-rdm](https://github.com/tiny-craft/tiny-rdm) | npm | 88 | 41 | 21 | 1 | 26 | — |
 | [vercel/chat](https://github.com/vercel/chat) | npm | 146 | 132 | 6 | 5 | 22 | — |
 | [hyperf/hyperf](https://github.com/hyperf/hyperf) | composer | 137 | 97 | 12 | 4 | 23 | — |
@@ -158,16 +183,21 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [Soju06/codex-lb](https://github.com/Soju06/codex-lb) | pypi | 93 | 55 | 9 | 3 | 23 | — |
 | [jackotom/hongguo-drama](https://github.com/jackotom/hongguo-drama) | npm | 17 | 14 | 6 | 1 | 25 | — |
 | [LearningCircuit/local-deep-research](https://github.com/LearningCircuit/local-deep-research) | pypi | 128 | 91 | 15 | 4 | 22 | — |
+| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | pypi | 302 | 130 | 17 | 1 | 25 | — |
 | [bannedbook/fanqiang](https://github.com/bannedbook/fanqiang) | maven | 137 | 98 | 19 | 10 | 15 | — |
 | [microsoft/TypeScript](https://github.com/microsoft/TypeScript) | go | 73 | 38 | 3 | 1 | 24 | — |
 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | npm | 370 | 285 | 14 | 1 | 24 | — |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | cargo | 81 | 70 | 13 | 6 | 19 | — |
 | [henrygd/beszel](https://github.com/henrygd/beszel) | go | 130 | 53 | 6 | 1 | 24 | — |
 | [koodo-reader/koodo-reader](https://github.com/koodo-reader/koodo-reader) | npm | 93 | 63 | 14 | 0 | 25 | — |
+| [JasperFx/marten](https://github.com/JasperFx/marten) | nuget | 79 | 61 | 8 | 0 | 25 | — |
 | [Chalarangelo/30-seconds-of-code](https://github.com/Chalarangelo/30-seconds-of-code) | npm | 24 | 15 | 21 | 4 | 20 | — |
 | [OpenCSGs/csghub](https://github.com/OpenCSGs/csghub) | npm | 126 | 79 | 19 | 8 | 16 | — |
+| [ccch1mneyyy/dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI) | npm | 140 | 56 | 3 | 0 | 24 | — |
+| [drizzle-team/drizzle-orm](https://github.com/drizzle-team/drizzle-orm) | npm | 181 | 163 | 24 | 1 | 23 | — |
 | [react/react-native](https://github.com/react/react-native) | cpp | 210 | 169 | 20 | 1 | 22 | — |
 | [floccusaddon/floccus](https://github.com/floccusaddon/floccus) | npm | 99 | 61 | 13 | 0 | 23 | — |
+| [kestra-io/kestra](https://github.com/kestra-io/kestra) | maven | 180 | 84 | 5 | 0 | 23 | — |
 | [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) | npm | 116 | 92 | 6 | 5 | 17 | — |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | pypi | 22 | 19 | 10 | 3 | 19 | — |
 | [cartography-cncf/cartography](https://github.com/cartography-cncf/cartography) | pypi | 72 | 63 | 10 | 2 | 20 | — |
@@ -182,23 +212,33 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [Kuddev/pebrel](https://github.com/Kuddev/pebrel) | cargo | 204 | 151 | 47 | 1 | 20 | — |
 | [woodpecker-ci/woodpecker](https://github.com/woodpecker-ci/woodpecker) | go | 297 | 137 | 7 | 0 | 21 | — |
 | [ollm/OpenComic](https://github.com/ollm/OpenComic) | npm | 56 | 12 | 2 | 0 | 21 | — |
+| [coleam00/Archon](https://github.com/coleam00/Archon) | npm | 72 | 61 | 8 | 1 | 20 | — |
+| [getkimchi/kimchi](https://github.com/getkimchi/kimchi) | npm | 80 | 50 | 2 | 0 | 21 | — |
+| [JasperFx/wolverine](https://github.com/JasperFx/wolverine) | nuget | 173 | 134 | 17 | 1 | 20 | — |
 | [anomalyco/opencode](https://github.com/anomalyco/opencode) | npm | 280 | 172 | 10 | 0 | 20 | — |
 | [trekhleb/javascript-algorithms](https://github.com/trekhleb/javascript-algorithms) | npm | 11 | 5 | 12 | 1 | 19 | — |
+| [Dash-Industry-Forum/dash.js](https://github.com/Dash-Industry-Forum/dash.js) | npm | 77 | 42 | 15 | 2 | 18 | — |
 | [elastic/elasticsearch](https://github.com/elastic/elasticsearch) | maven | 221 | 170 | 19 | 2 | 17 | — |
 | [farion1231/cc-switch](https://github.com/farion1231/cc-switch) | cargo | 133 | 110 | 44 | 3 | 16 | — |
 | [lbjlaq/Antigravity-Manager](https://github.com/lbjlaq/Antigravity-Manager) | cargo | 109 | 94 | 63 | 1 | 18 | — |
 | [floci-io/floci](https://github.com/floci-io/floci) | maven | 96 | 79 | 15 | 5 | 14 | — |
+| [Graylog2/graylog2-server](https://github.com/Graylog2/graylog2-server) | maven | 194 | 108 | 9 | 3 | 16 | — |
+| [keplergl/kepler.gl](https://github.com/keplergl/kepler.gl) | npm | 487 | 375 | 19 | 3 | 16 | — |
 | [symfony/symfony](https://github.com/symfony/symfony) | composer | 149 | 141 | 22 | 0 | 18 | — |
 | [epicmaxco/vuestic-ui](https://github.com/epicmaxco/vuestic-ui) | npm | 128 | 30 | 12 | 1 | 17 | — |
 | [looplj/axonhub](https://github.com/looplj/axonhub) | go | 379 | 182 | 14 | 8 | 10 | — |
 | [alchemy-run/alchemy](https://github.com/alchemy-run/alchemy) | npm | 93 | 81 | 17 | 2 | 16 | — |
+| [freescout-help-desk/freescout](https://github.com/freescout-help-desk/freescout) | composer | 54 | 53 | 12 | 4 | 14 | — |
 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | npm | 44 | 30 | 22 | 3 | 14 | — |
 | [fatedier/frp](https://github.com/fatedier/frp) | go | 90 | 48 | 16 | 2 | 15 | — |
 | [laravel/framework](https://github.com/laravel/framework) | composer | 96 | 93 | 14 | 0 | 17 | — |
 | [seaweedfs/seaweedfs](https://github.com/seaweedfs/seaweedfs) | go | 730 | 398 | 70 | 3 | 14 | — |
 | [ComicSparks/pikapika](https://github.com/ComicSparks/pikapika) | pub | 60 | 47 | 7 | 8 | 9 | — |
 | [midudev/autoskills](https://github.com/midudev/autoskills) | rubygems | 30 | 21 | 6 | 1 | 16 | — |
+| [netbirdio/netbird](https://github.com/netbirdio/netbird) | go | 418 | 265 | 29 | 3 | 14 | — |
 | [Leantime/leantime](https://github.com/Leantime/leantime) | composer | 158 | 116 | 25 | 4 | 12 | — |
+| [David-Crty/databasement](https://github.com/David-Crty/databasement) | composer | 93 | 35 | 9 | 4 | 12 | — |
+| [JetBrains/koog](https://github.com/JetBrains/koog) | maven | 197 | 147 | 7 | 0 | 16 | — |
 | [AppFlowy-IO/AppFlowy](https://github.com/AppFlowy-IO/AppFlowy) | pub | 225 | 183 | 61 | 1 | 14 | — |
 | [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore) | nuget | 281 | 239 | 19 | 0 | 15 | — |
 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | npm | 154 | 104 | 14 | 2 | 13 | — |
@@ -206,6 +246,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [flowsint/flowsint](https://github.com/flowsint/flowsint) | npm | 176 | 154 | 17 | 4 | 11 | [#260](https://github.com/flowsint/flowsint/pull/260) |
 | [openlayers/openlayers](https://github.com/openlayers/openlayers) | npm | 86 | 43 | 17 | 4 | 11 | — |
 | [code-yeongyu/lazycodex](https://github.com/code-yeongyu/lazycodex) | npm | 28 | 23 | 6 | 5 | 10 | — |
+| [GoogleCloudPlatform/scion](https://github.com/GoogleCloudPlatform/scion) | go | 335 | 221 | 20 | 1 | 14 | — |
 | [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 70 | 40 | 3 | 0 | 14 | — |
 | [babel/babel](https://github.com/babel/babel) | npm | 120 | 14 | 14 | 3 | 11 | — |
 | [ExplosiveCoderflome/AI-Novel-Writing-Assistant](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant) | npm | 97 | 37 | 2 | 0 | 14 | — |
@@ -213,6 +254,8 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [xingpingcn/enhanced-FaaS-in-China](https://github.com/xingpingcn/enhanced-FaaS-in-China) | pypi | 2 | 2 | 1 | 0 | 14 | — |
 | [Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio) | npm | 17 | 7 | 2 | 0 | 14 | — |
 | [ThinkInAIXYZ/deepchat](https://github.com/ThinkInAIXYZ/deepchat) | npm | 145 | 94 | 10 | 1 | 13 | — |
+| [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) | cargo | 41 | 20 | 24 | 3 | 11 | — |
+| [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) | cargo | 294 | 207 | 67 | 0 | 14 | — |
 | [HuLaSpark/HuLa](https://github.com/HuLaSpark/HuLa) | npm | 191 | 108 | 71 | 1 | 12 | — |
 | [eslint/eslint](https://github.com/eslint/eslint) | npm | 120 | 86 | 10 | 2 | 11 | — |
 | [Human-Agent-Society/reef](https://github.com/Human-Agent-Society/reef) | pypi | 36 | 24 | 4 | 0 | 13 | — |
@@ -220,10 +263,13 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [supercorp-ai/supergateway](https://github.com/supercorp-ai/supergateway) | npm | 43 | 12 | 5 | 0 | 12 | — |
 | [salvo-rs/salvo](https://github.com/salvo-rs/salvo) | cargo | 173 | 148 | 25 | 1 | 11 | — |
 | [ZiChuanLan/freebie-radar](https://github.com/ZiChuanLan/freebie-radar) | npm | 29 | 22 | 4 | 1 | 11 | — |
+| [beenuar/AiSOC](https://github.com/beenuar/AiSOC) | pypi | 209 | 136 | 10 | 0 | 12 | — |
+| [linuxfoundation/crowd.dev](https://github.com/linuxfoundation/crowd.dev) | npm | 435 | 311 | 30 | 1 | 11 | — |
 | [langgenius/dify](https://github.com/langgenius/dify) | pypi | 113 | 81 | 7 | 2 | 9 | — |
 | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) | cargo | 107 | 82 | 64 | 0 | 11 | — |
 | [hotwired/turbo](https://github.com/hotwired/turbo) | npm | 13 | 0 | 4 | 0 | 11 | — |
 | [youlaitech/vue3-element-admin](https://github.com/youlaitech/vue3-element-admin) | npm | 74 | 18 | 3 | 0 | 11 | — |
+| [t8y2/motty](https://github.com/t8y2/motty) | go | 53 | 34 | 9 | 7 | 4 | — |
 | [iluwatar/java-design-patterns](https://github.com/iluwatar/java-design-patterns) | maven | 43 | 36 | 7 | 2 | 8 | — |
 | [LMCache/LMCache](https://github.com/LMCache/LMCache) | pypi | 99 | 71 | 14 | 1 | 9 | — |
 | [varletjs/varlet](https://github.com/varletjs/varlet) | npm | 52 | 24 | 8 | 0 | 10 | — |
@@ -235,19 +281,29 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [liyown/ai-trend-publish](https://github.com/liyown/ai-trend-publish) | npm | 56 | 41 | 2 | 0 | 10 | — |
 | [onsager-ai/kirzner](https://github.com/onsager-ai/kirzner) | cargo | 43 | 14 | 23 | 1 | 9 | — |
 | [perplexityai/SPACE](https://github.com/perplexityai/SPACE) | cargo | 327 | 222 | 29 | 0 | 10 | — |
+| [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | go | 163 | 128 | 13 | 1 | 9 | — |
+| [ministackorg/ministack](https://github.com/ministackorg/ministack) | pypi | 89 | 71 | 10 | 1 | 9 | — |
 | [JetBrains/kotlin](https://github.com/JetBrains/kotlin) | maven | 286 | 167 | 13 | 1 | 8 | — |
 | [bitwarden/android](https://github.com/bitwarden/android) | maven | 93 | 33 | 5 | 2 | 7 | — |
+| [darkroomengineering/lenis](https://github.com/darkroomengineering/lenis) | npm | 15 | 14 | 2 | 1 | 8 | — |
 | [openai/codex](https://github.com/openai/codex) | cargo | 270 | 194 | 33 | 0 | 8 | — |
 | [GUI-for-Cores/GUI.for.SingBox](https://github.com/GUI-for-Cores/GUI.for.SingBox) | npm | 83 | 18 | 5 | 1 | 7 | — |
 | [kanriapp/kanri](https://github.com/kanriapp/kanri) | npm | 65 | 40 | 26 | 0 | 8 | — |
 | [envoyproxy/gateway](https://github.com/envoyproxy/gateway) | go | 668 | 213 | 8 | 2 | 6 | — |
 | [pypa/pipenv](https://github.com/pypa/pipenv) | pypi | 18 | 16 | 7 | 1 | 7 | — |
 | [SagerNet/sing-box](https://github.com/SagerNet/sing-box) | go | 244 | 92 | 13 | 3 | 5 | — |
+| [lance-format/lance](https://github.com/lance-format/lance) | cargo | 220 | 95 | 45 | 2 | 6 | — |
+| [microsoft/retina](https://github.com/microsoft/retina) | go | 586 | 255 | 7 | 1 | 7 | — |
 | [denoland/deno](https://github.com/denoland/deno) | cargo | 411 | 178 | 20 | 3 | 4 | — |
 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | pypi | 252 | 158 | 10 | 1 | 6 | — |
 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | pypi | 5 | 4 | 2 | 0 | 7 | — |
 | [acacode/swagger-typescript-api](https://github.com/acacode/swagger-typescript-api) | npm | 29 | 20 | 2 | 0 | 7 | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) |
 | [egoist/mygo](https://github.com/egoist/mygo) | go | 68 | 43 | 27 | 1 | 6 | — |
+| [JetBrains/ideavim](https://github.com/JetBrains/ideavim) | maven | 34 | 25 | 8 | 1 | 6 | — |
+| [openrewrite/rewrite](https://github.com/openrewrite/rewrite) | maven | 115 | 67 | 10 | 0 | 7 | — |
+| [Prism-Shadow/penguin-harness](https://github.com/Prism-Shadow/penguin-harness) | npm | 139 | 99 | 8 | 0 | 7 | — |
+| [symfony/http-kernel](https://github.com/symfony/http-kernel) | composer | 39 | 39 | 7 | 1 | 6 | — |
+| [Tencent/LoopForge](https://github.com/Tencent/LoopForge) | go | 132 | 100 | 10 | 1 | 6 | — |
 | [anomalyco/models.dev](https://github.com/anomalyco/models.dev) | npm | 8 | 5 | 2 | 0 | 6 | — |
 | [google/clusterfuzz](https://github.com/google/clusterfuzz) | pypi | 1 | 1 | 7 | 0 | 6 | — |
 | [gptme/gptme](https://github.com/gptme/gptme) | pypi | 151 | 68 | 27 | 1 | 5 | — |
@@ -261,6 +317,10 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [lapce/floem](https://github.com/lapce/floem) | cargo | 82 | 48 | 30 | 1 | 5 | — |
 | [manyfold3d/manyfold](https://github.com/manyfold3d/manyfold) | rubygems | 154 | 37 | 3 | 1 | 5 | — |
 | [ntex-rs/ntex](https://github.com/ntex-rs/ntex) | cargo | 103 | 74 | 11 | 0 | 6 | — |
+| [esp-rs/esp-hal](https://github.com/esp-rs/esp-hal) | cargo | 249 | 120 | 13 | 2 | 4 | — |
+| [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck) | cargo | 86 | 54 | 22 | 1 | 5 | — |
+| [prisma/studio](https://github.com/prisma/studio) | npm | 109 | 86 | 5 | 1 | 5 | — |
+| [symfony/security-bundle](https://github.com/symfony/security-bundle) | composer | 35 | 32 | 9 | 0 | 6 | — |
 | [tauri-apps/tauri](https://github.com/tauri-apps/tauri) | cargo | 184 | 101 | 11 | 0 | 5 | — |
 | [coreui/coreui-free-vue-admin-template](https://github.com/coreui/coreui-free-vue-admin-template) | npm | 22 | 6 | 4 | 1 | 4 | — |
 | [docmirror/dev-sidecar](https://github.com/docmirror/dev-sidecar) | npm | 38 | 2 | 2 | 0 | 5 | — |
@@ -272,6 +332,9 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [keleus/BewlyCat](https://github.com/keleus/BewlyCat) | npm | 45 | 33 | 2 | 0 | 5 | — |
 | [kubernetes-sigs/kueue](https://github.com/kubernetes-sigs/kueue) | go | 687 | 288 | 22 | 0 | 5 | — |
 | [liguobao/ds-harness-remote](https://github.com/liguobao/ds-harness-remote) | npm | 99 | 61 | 3 | 2 | 3 | — |
+| [dedicatedcode/reitti](https://github.com/dedicatedcode/reitti) | maven | 12 | 10 | 2 | 0 | 5 | — |
+| [symfony/validator](https://github.com/symfony/validator) | composer | 25 | 25 | 7 | 0 | 5 | — |
+| [terramate-io/terramate](https://github.com/terramate-io/terramate) | go | 167 | 117 | 9 | 0 | 5 | — |
 | [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) | npm | 149 | 40 | 18 | 0 | 4 | — |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | go | 56 | 40 | 2 | 1 | 3 | — |
 | [fmhy/edit](https://github.com/fmhy/edit) | npm | 54 | 9 | 3 | 0 | 4 | — |
@@ -292,6 +355,13 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [kubernetes-sigs/kubebuilder](https://github.com/kubernetes-sigs/kubebuilder) | go | 204 | 126 | 18 | 0 | 4 | — |
 | [PHPOffice/PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet) | composer | 19 | 18 | 3 | 1 | 3 | — |
 | [projectsend/projectsend](https://github.com/projectsend/projectsend) | composer | 86 | 72 | 2 | 1 | 3 | — |
+| [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) | cargo | 161 | 83 | 6 | 1 | 3 | — |
+| [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | pypi | 2 | 2 | 1 | 0 | 4 | — |
+| [Dokploy/dokploy](https://github.com/Dokploy/dokploy) | npm | 174 | 142 | 4 | 1 | 3 | — |
+| [HoshinoSuzumi/chronoframe](https://github.com/HoshinoSuzumi/chronoframe) | npm | 98 | 74 | 4 | 1 | 3 | — |
+| [kushagrasinghx/BitChord](https://github.com/kushagrasinghx/BitChord) | maven | 112 | 84 | 3 | 0 | 4 | — |
+| [symfony/serializer](https://github.com/symfony/serializer) | composer | 26 | 26 | 6 | 0 | 4 | — |
+| [synthetic-sciences/openscience](https://github.com/synthetic-sciences/openscience) | npm | 131 | 92 | 8 | 0 | 4 | — |
 | [concord-net/FlClash](https://github.com/concord-net/FlClash) | pub | 187 | 71 | 15 | 0 | 3 | — |
 | [discourse/discourse](https://github.com/discourse/discourse) | rubygems | 215 | 69 | 6 | 0 | 3 | — |
 | [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | go | 422 | 144 | 8 | 0 | 3 | — |
@@ -310,6 +380,19 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [fuma-nama/fumadocs](https://github.com/fuma-nama/fumadocs) | npm | 225 | 101 | 2 | 1 | 2 | — |
 | [omdsh-dev/DSH-better-sidebar](https://github.com/omdsh-dev/DSH-better-sidebar) | npm | 107 | 43 | 4 | 0 | 3 | — |
 | [phpmd/phpmd](https://github.com/phpmd/phpmd) | composer | 14 | 14 | 3 | 0 | 3 | — |
+| [200ok-ch/organice](https://github.com/200ok-ch/organice) | npm | 78 | 61 | 2 | 0 | 3 | — |
+| [cozystack/cozystack](https://github.com/cozystack/cozystack) | go | 234 | 144 | 5 | 0 | 3 | — |
+| [flexprice/flexprice](https://github.com/flexprice/flexprice) | go | 312 | 192 | 10 | 1 | 2 | — |
+| [gloom-sh/gloomberb](https://github.com/gloom-sh/gloomberb) | npm | 33 | 20 | 2 | 0 | 3 | — |
+| [google/adk-go](https://github.com/google/adk-go) | go | 120 | 73 | 3 | 0 | 3 | — |
+| [helloHub1212/dsh-windows-mcp](https://github.com/helloHub1212/dsh-windows-mcp) | npm | 1 | 1 | 1 | 0 | 3 | — |
+| [JetBrains/Exposed](https://github.com/JetBrains/Exposed) | maven | 135 | 88 | 7 | 0 | 3 | — |
+| [kube-vip/kube-vip](https://github.com/kube-vip/kube-vip) | go | 155 | 79 | 4 | 0 | 3 | — |
+| [Nano-Collective/nanocoder](https://github.com/Nano-Collective/nanocoder) | npm | 65 | 42 | 1 | 1 | 2 | — |
+| [peetzweg/opendisplay](https://github.com/peetzweg/opendisplay) | cargo | 57 | 23 | 16 | 0 | 3 | — |
+| [symfony/asset](https://github.com/symfony/asset) | composer | 5 | 5 | 3 | 0 | 3 | — |
+| [symfony/console](https://github.com/symfony/console) | composer | 20 | 20 | 6 | 0 | 3 | — |
+| [symfony/monolog-bridge](https://github.com/symfony/monolog-bridge) | composer | 12 | 11 | 4 | 0 | 3 | — |
 | [huginn/huginn](https://github.com/huginn/huginn) | rubygems | 31 | 5 | 1 | 0 | 2 | — |
 | [NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra) | maven | 91 | 46 | 1 | 0 | 2 | — |
 | [termux/termux-app](https://github.com/termux/termux-app) | maven | 17 | 12 | 2 | 0 | 2 | — |
@@ -334,6 +417,15 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [quic-go/quic-go](https://github.com/quic-go/quic-go) | go | 15 | 11 | 1 | 0 | 2 | — |
 | [realidkroo/Mochy-Music](https://github.com/realidkroo/Mochy-Music) | maven | 76 | 63 | 2 | 0 | 2 | — |
 | [rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next) | maven | 47 | 28 | 3 | 1 | 1 | — |
+| [apache/datafusion-ballista](https://github.com/apache/datafusion-ballista) | cargo | 115 | 39 | 27 | 0 | 2 | — |
+| [cloudnative-pg/cloudnative-pg](https://github.com/cloudnative-pg/cloudnative-pg) | go | 138 | 52 | 2 | 1 | 1 | — |
+| [color-js/color.js](https://github.com/color-js/color.js) | npm | 23 | 21 | 2 | 0 | 2 | — |
+| [databendlabs/openraft](https://github.com/databendlabs/openraft) | cargo | 106 | 88 | 20 | 1 | 1 | — |
+| [dgtlmoon/changedetection.io](https://github.com/dgtlmoon/changedetection.io) | pypi | 55 | 25 | 4 | 0 | 2 | — |
+| [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) | cargo | 118 | 36 | 9 | 0 | 2 | — |
+| [sveltejs/kit](https://github.com/sveltejs/kit) | npm | 33 | 24 | 1 | 0 | 2 | — |
+| [symfony/form](https://github.com/symfony/form) | composer | 28 | 28 | 6 | 0 | 2 | — |
+| [symfony/http-foundation](https://github.com/symfony/http-foundation) | composer | 12 | 12 | 3 | 0 | 2 | — |
 | [earendil-works/pi](https://github.com/earendil-works/pi) | npm | 102 | 57 | 3 | 0 | 1 | — |
 | [flutter/flutter](https://github.com/flutter/flutter) | pub | 191 | 50 | 2 | 0 | 1 | — |
 | [microsoft/playwright](https://github.com/microsoft/playwright) | npm | 134 | 73 | 1 | 0 | 1 | — |
@@ -383,6 +475,19 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [onetimesecret/onetimesecret](https://github.com/onetimesecret/onetimesecret) | rubygems | 191 | 115 | 3 | 0 | 1 | — |
 | [openai-php/client](https://github.com/openai-php/client) | composer | 15 | 9 | 2 | 0 | 1 | — |
 | [RaspAP/raspap-webgui](https://github.com/RaspAP/raspap-webgui) | composer | 23 | 19 | 1 | 0 | 1 | — |
+| [datamodel-code-generator/datamodel-code-generator](https://github.com/datamodel-code-generator/datamodel-code-generator) | pypi | 10 | 9 | 2 | 0 | 1 | — |
+| [GitTools/GitVersion](https://github.com/GitTools/GitVersion) | nuget | 120 | 10 | 2 | 0 | 1 | — |
+| [halo-dev/halo](https://github.com/halo-dev/halo) | maven | 185 | 106 | 1 | 0 | 1 | — |
+| [node-red/node-red](https://github.com/node-red/node-red) | npm | 80 | 37 | 4 | 0 | 1 | — |
+| [PrivateBin/PrivateBin](https://github.com/PrivateBin/PrivateBin) | composer | 18 | 4 | 2 | 0 | 1 | — |
+| [prometheus-community/postgres_exporter](https://github.com/prometheus-community/postgres_exporter) | go | 42 | 17 | 3 | 0 | 1 | — |
+| [qdrant/qdrant](https://github.com/qdrant/qdrant) | cargo | 202 | 69 | 29 | 0 | 1 | — |
+| [quartznet/quartznet](https://github.com/quartznet/quartznet) | nuget | 117 | 63 | 1 | 0 | 1 | — |
+| [square/leakcanary](https://github.com/square/leakcanary) | maven | 63 | 43 | 4 | 0 | 1 | — |
+| [staniel359/muffon](https://github.com/staniel359/muffon) | npm | 41 | 6 | 1 | 0 | 1 | — |
+| [symfony/framework-bundle](https://github.com/symfony/framework-bundle) | composer | 64 | 57 | 3 | 0 | 1 | — |
+| [symfony/mime](https://github.com/symfony/mime) | composer | 13 | 13 | 3 | 0 | 1 | — |
+| [symfony/var-exporter](https://github.com/symfony/var-exporter) | composer | 5 | 5 | 1 | 0 | 1 | — |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 5 | 0 | 0 | 0 | — |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 7 | 0 | 0 | 0 | — |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | pypi | 10 | 5 | 0 | 0 | 0 | — |
@@ -568,6 +673,60 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [Sle2p/AniCh](https://github.com/Sle2p/AniCh) | pub | 31 | 23 | 0 | 0 | 0 | — |
 | [slidevjs/slidev](https://github.com/slidevjs/slidev) | npm | 4 | 1 | 0 | 0 | 0 | — |
 | [snownico0722/PaperTodo](https://github.com/snownico0722/PaperTodo) | nuget | 8 | 2 | 0 | 0 | 0 | — |
+| [ActivityLauncher/ActivityLauncher](https://github.com/ActivityLauncher/ActivityLauncher) | maven | 37 | 25 | 0 | 0 | 0 | — |
+| [akitaonrails/ai-memory](https://github.com/akitaonrails/ai-memory) | cargo | 89 | 36 | 5 | 0 | 0 | — |
+| [alecthomas/chroma](https://github.com/alecthomas/chroma) | go | 19 | 7 | 3 | 0 | 0 | — |
+| [amir1376/ab-download-manager](https://github.com/amir1376/ab-download-manager) | maven | 79 | 10 | 0 | 0 | 0 | — |
+| [apache/arrow-rs](https://github.com/apache/arrow-rs) | cargo | 111 | 40 | 3 | 0 | 0 | — |
+| [apache/fineract](https://github.com/apache/fineract) | maven | 30 | 11 | 0 | 0 | 0 | — |
+| [apache/shenyu](https://github.com/apache/shenyu) | maven | 67 | 53 | 1 | 0 | 0 | — |
+| [bitfireAT/davx5-ose](https://github.com/bitfireAT/davx5-ose) | maven | 85 | 16 | 0 | 0 | 0 | — |
+| [cantools/cantools](https://github.com/cantools/cantools) | pypi | 4 | 4 | 0 | 0 | 0 | — |
+| [charmbracelet/crush](https://github.com/charmbracelet/crush) | go | 202 | 94 | 2 | 0 | 0 | — |
+| [cpamp-hq/cpamp](https://github.com/cpamp-hq/cpamp) | go | 44 | 38 | 1 | 0 | 0 | — |
+| [duplicati/duplicati](https://github.com/duplicati/duplicati) | nuget | 117 | 58 | 0 | 0 | 0 | — |
+| [embabel/embabel-agent](https://github.com/embabel/embabel-agent) | maven | 20 | 19 | 1 | 0 | 0 | — |
+| [euvl/vue-js-modal](https://github.com/euvl/vue-js-modal) | npm | 4 | 0 | 0 | 0 | 0 | — |
+| [Flow-Tube/Flow](https://github.com/Flow-Tube/Flow) | maven | 93 | 68 | 1 | 0 | 0 | — |
+| [github/github-mcp-server](https://github.com/github/github-mcp-server) | go | 55 | 18 | 1 | 0 | 0 | — |
+| [HMCL-dev/HMCL](https://github.com/HMCL-dev/HMCL) | maven | 36 | 4 | 0 | 0 | 0 | — |
+| [home-assistant/android](https://github.com/home-assistant/android) | maven | 89 | 10 | 0 | 0 | 0 | — |
+| [karatelabs/karate](https://github.com/karatelabs/karate) | maven | 20 | 4 | 0 | 0 | 0 | — |
+| [kedacore/keda](https://github.com/kedacore/keda) | go | 361 | 140 | 2 | 0 | 0 | — |
+| [kernalix7/winpodx](https://github.com/kernalix7/winpodx) | pypi | 3 | 1 | 0 | 0 | 0 | — |
+| [laravel/boost](https://github.com/laravel/boost) | composer | 16 | 15 | 0 | 0 | 0 | — |
+| [mc1arke/sonarqube-community-branch-plugin](https://github.com/mc1arke/sonarqube-community-branch-plugin) | maven | 8 | 3 | 0 | 0 | 0 | — |
+| [meta/fresco](https://github.com/meta/fresco) | maven | 3 | 3 | 0 | 0 | 0 | — |
+| [MeteorDevelopment/meteor-client](https://github.com/MeteorDevelopment/meteor-client) | maven | 16 | 5 | 0 | 0 | 0 | — |
+| [mne-tools/mne-python](https://github.com/mne-tools/mne-python) | pypi | 8 | 8 | 2 | 0 | 0 | — |
+| [mozilla/web-ext](https://github.com/mozilla/web-ext) | npm | 55 | 13 | 2 | 0 | 0 | — |
+| [nushell/nushell](https://github.com/nushell/nushell) | cargo | 209 | 52 | 8 | 0 | 0 | — |
+| [nuxt/ui](https://github.com/nuxt/ui) | npm | 28 | 20 | 1 | 0 | 0 | — |
+| [nvdriver/nvdriver](https://github.com/nvdriver/nvdriver) | cargo | 3 | 0 | 0 | 0 | 0 | — |
+| [open-telemetry/opentelemetry-java](https://github.com/open-telemetry/opentelemetry-java) | maven | 59 | 17 | 0 | 0 | 0 | — |
+| [OpenFeign/feign](https://github.com/OpenFeign/feign) | maven | 26 | 10 | 0 | 0 | 0 | — |
+| [owncloud/android](https://github.com/owncloud/android) | maven | 72 | 31 | 1 | 0 | 0 | — |
+| [pac4j/pac4j](https://github.com/pac4j/pac4j) | maven | 38 | 5 | 0 | 0 | 0 | — |
+| [pola-rs/polars](https://github.com/pola-rs/polars) | cargo | 169 | 51 | 5 | 0 | 0 | — |
+| [postcss/postcss](https://github.com/postcss/postcss) | npm | 20 | 6 | 0 | 0 | 0 | — |
+| [prettier/prettier](https://github.com/prettier/prettier) | npm | 183 | 16 | 0 | 0 | 0 | — |
+| [PrismJS/prism](https://github.com/PrismJS/prism) | npm | 44 | 28 | 1 | 0 | 0 | — |
+| [py-pdf/pypdf](https://github.com/py-pdf/pypdf) | pypi | 1 | 1 | 0 | 0 | 0 | — |
+| [scenario-labs/skills](https://github.com/scenario-labs/skills) | pypi | 60 | 13 | 0 | 0 | 0 | — |
+| [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels) | pypi | 6 | 6 | 0 | 0 | 0 | — |
+| [storytold/figcraft](https://github.com/storytold/figcraft) | cargo | 84 | 9 | 9 | 0 | 0 | — |
+| [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | cargo | 94 | 17 | 7 | 0 | 0 | — |
+| [storytold/soundcraft](https://github.com/storytold/soundcraft) | cargo | 43 | 0 | 7 | 0 | 0 | — |
+| [symfony/finder](https://github.com/symfony/finder) | composer | 1 | 1 | 0 | 0 | 0 | — |
+| [symfony/intl](https://github.com/symfony/intl) | composer | 2 | 2 | 0 | 0 | 0 | — |
+| [symfony/process](https://github.com/symfony/process) | composer | 2 | 2 | 1 | 0 | 0 | — |
+| [symfony/yaml](https://github.com/symfony/yaml) | composer | 3 | 3 | 0 | 0 | 0 | — |
+| [T-Auto/dsh-ops](https://github.com/T-Auto/dsh-ops) | npm | 74 | 16 | 2 | 0 | 0 | — |
+| [ta4j/ta4j](https://github.com/ta4j/ta4j) | maven | 3 | 2 | 0 | 0 | 0 | — |
+| [tasks/tasks](https://github.com/tasks/tasks) | maven | 176 | 83 | 2 | 0 | 0 | — |
+| [temporalio/temporal](https://github.com/temporalio/temporal) | go | 222 | 126 | 2 | 0 | 0 | — |
+| [TheOdinProject/theodinproject](https://github.com/TheOdinProject/theodinproject) | rubygems | 93 | 44 | 0 | 0 | 0 | — |
+| [thunderbird/thunderbird-android](https://github.com/thunderbird/thunderbird-android) | maven | 148 | 37 | 0 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes

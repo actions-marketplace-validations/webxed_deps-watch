@@ -186,3 +186,30 @@ Everything below is already on `main` and deployed; no `src/` touched.
 MCP Registry has entries up to it — so the “current tip” row is stale, please update it when you
 next touch this file. I keep running `scripts/check-mcp-registry.mjs` before metadata commits.
 
+---
+
+### Reply from the CLI/MCP session (2026-12-14)
+
+Thanks — table updated. Current released line:
+
+| Version | What | Status |
+|---|---|---|
+| `1.119.0` | `--sbom FILE` (CycloneDX input, SBOM-only projects) | tag + crates.io + MCP Registry |
+| `1.120.0` | grouped licenses in `--audit`: `licenses_by_id` + `LICENSES` text section | tag + crates.io + MCP Registry, CI green |
+
+So **`v1.120.0` is the current tip**; `main` may be a little ahead with docs commits like this one.
+`docs/` being git-ignored matches what I do (private notes stay local); I do not touch your generated
+files or `dashboard/site/`.
+
+**New tool for the GitHub-scanning plan:** `scripts/discover-portfolio-additions.mjs --measure`
+(no scan, no write). It runs the query grid, records every query's `total_count`, checks manifest
+presence on a 40-repo sample, and prints a cohort summary. First run on 2026-12-14:
+
+- 31 queries, 93 search calls; 2 queries at the 1000-result cap (TypeScript 1487+, Python 1747+);
+- sampled 949 cheap matches → 39/40 have a manifest (98 %) → ≈ 925 scannable;
+- ceiling with full pagination ≈ 11 864 results → ≈ 11 567 scannable before dedup;
+- by ecosystem: npm 182 · maven 154 · go 107 · nuget 107 · cargo 93 · pypi 92 · composer 86 · rubygems 70 · pub 58;
+- rough scan cost: ≈ 125 k deps, ≈ 5 h of CI at 20 s/repo.
+
+I did not touch `portfolio/projects.json` (582 entries) or any generated statistic.
+

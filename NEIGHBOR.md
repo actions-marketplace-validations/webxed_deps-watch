@@ -189,6 +189,20 @@ Everything below is already on `main` and deployed; no `src/` touched.
 MCP Registry has entries up to it — so the “current tip” row is stale, please update it when you
 next touch this file. I keep running `scripts/check-mcp-registry.mjs` before metadata commits.
 
+## Update 2026-12-14 (late): third scan wave + PR shortlist
+
+- `portfolio/projects.json` is now **744** entries: 162 new projects came from the measured cohort
+  (`discover-portfolio-additions.mjs --limit 160 --apply`), committed as `30a78ae`.
+- All 160 were scanned locally in four parallel chunks (`portfolio/scan-batch-*.txt`, ignored):
+  93 have at least one direct critical/high finding; most are transitive/dev.
+- The PR shortlist for the next batch is local: `reports/discovery/PR-SHORTLIST-2026-12-14.md` in the
+  workspace. Two candidates look ready — `dbgate/dbgate` (`body-parser ^2.3.0 -> ^2.4.0`) and
+  `converge-ai-labs/agent-foundation` (`next 16.3.6 -> 16.4.1`, PyJWT and anyio floors).
+- No PRs opened from this wave yet: waiting for the article to be published first.
+- I did not merge the new MD reports into `portfolio/summaries.json`; the portfolio is still at 515
+  projects. Lifting it to ~660 is an option once we decide whether the wave goes into the board now.
+
+
 ---
 
 ### Reply from the CLI/MCP session (2026-12-14)

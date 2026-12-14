@@ -7,6 +7,14 @@
 
 # deps-watch (Rust)
 
+[![crates.io](https://img.shields.io/crates/v/deps-watch.svg)](https://crates.io/crates/deps-watch)
+[![downloads](https://img.shields.io/crates/d/deps-watch.svg)](https://crates.io/crates/deps-watch)
+[![license](https://img.shields.io/crates/l/deps-watch.svg)](LICENSE)
+![binary size](https://img.shields.io/badge/binary-%3C10%20MB-informational)
+![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
+[![mcprush](https://mcprush.com/badge/webxed/deps-watch-mcp.svg)](https://mcprush.com/webxed/deps-watch-mcp)
+![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
+
 Гигиена зависимостей для девяти экосистем — устаревшие версии, advisories из OSV, политика
 лицензий и готовность проекта к PR — в одном статическом бинарнике. CLI **и** MCP-сервер,
 git не требуется.
@@ -56,14 +64,15 @@ git не требуется.
 |---|---|
 | [Зачем](#зачем) | Зачем это нужно и чем отличается от Renovate/Dependabot |
 | [Малый и быстрый](#малый-и-быстрый) | Размер, runtime и измеренная скорость |
+| [Куда он вписывается](#куда-он-вписывается) | Сравнение с другими инструментами |
 | [Новое по сравнению с 0.x](#новое-по-сравнению-с-0x) | Что добавила линия 1.x |
 | [Архитектура](#архитектура) | Модули, конвейер скана, сетевой слой |
 | [Установка](#установка) | crates.io, архив, сборка из исходников |
-| [Демо](#демо) | Воспроизводимые сканы шести публичных репозиториев |
+| [Демо](#демо) | Воспроизводимые сканы двенадцати публичных репозиториев |
 | [Снимок безопасности по демо-портфелю](#снимок-безопасности-по-демо-портфелю-2026-12-11) | Находки по демо-проектам |
 | [Использование](#использование) | Готовые команды для каждого режима |
+| [Параметры](#параметры) | Все флаги по группам и что они требуют |
 | [Готовность к pull request](#готовность-к-pull-request) | `pr-check`: примут ли PR |
-| [Параметры](#параметры) | Все флаги по группам и их зависимости |
 | [Коды выхода](#коды-выхода) | 0/1/2/3/4 и что гейтить в CI |
 | [CI и pull request](#ci-и-pull-request) | Baseline, waivers, SARIF, аннотации |
 | [MCP](#mcp) | Инструменты, ресурсы, промпты, конфиг клиента |
@@ -111,6 +120,23 @@ Renovate/Dependabot ищут и обновляют зависимости чер
 реестров, а не инструмент; `--cache-ttl`, `--state` и `--incremental` убирают
 её из повторных прогонов.
 
+## Куда он вписывается
+
+| | Нужен git | Экосистемы | Устаревшие + advisories вместе | Машиночитаемость | Agent-native | Один бинарник |
+|---|---|---|---|---|---|---|
+| **deps-watch** | нет | 9 | да | JSON, SARIF, CycloneDX, OpenVEX, JUnit | MCP-сервер + `skill` | **<10 MB** |
+| Dependabot | да (PR) | поддерживаемые GitHub | только в своих PR обновлений | через GitHub API | нет | нет |
+| Renovate | да (PR) | много | только в своих PR обновлений | через свой конфиг | нет | нет |
+| OSV-Scanner | опционально | много lock-файлов | только advisories | JSON, SARIF | нет | да |
+| Trivy | нет | контейнеры + ФС | только advisories | JSON, SARIF, SBOM | нет | да |
+| `cargo audit` / `pip-audit` / `npm audit` | нет | по одной | только advisories | у каждого своё | нет | у каждого своё |
+
+Ниша выбрана осознанно: это не «ещё один обновлятор», а быстрый первый взгляд,
+который работает по всем экосистемам, не требует доступа к репозиторию и может
+управляться агентом через MCP — включая языковые миграции, где
+`deps-watch upgrade` рендерит knowledge-пакет (release notes, breaking-изменения,
+пошаговый план), а не список версий.
+
 ## Новое по сравнению с 0.x
 
 > **🆕 линия v1.x** — всё ниже новое по сравнению с последним релизом `0.x`
@@ -124,6 +150,18 @@ Renovate/Dependabot ищут и обновляют зависимости чер
   раскладывает на `new` / `fixed` / `still_open`; `--fail-on-new`,
   `--fail-on-severity` и `--fail-on-audit` блокируют CI (код выхода `4`) и
   учитывают `--waivers`.
+- 🆕 **Контекст адвайзори** — с `--security --usage` каждая *прямая* уязвимая
+  зависимость получает пометку, сколько исходных файлов на неё ссылаются
+  (`unused`-адвайзори можно безопасно удалить); транзитивные остаются
+  `(transitive)` и показывают цепочку зависимостей Cargo, которая к ним ведёт
+  (`via reqwest → h2`).
+- 🆕 **Объяснимый risk score** — у каждой security-находки есть `risk` 0–100
+  (`score`, `level`, `factors`), суммируемый из severity, прямой/транзитивной
+  экспозиции, production- или test-использования, наличия фикса и возраста
+  адвайзори; каждый пункт назван, поэтому высокий балл — не чёрный ящик.
+- 🆕 **Происхождение пакетов** — Cargo-находки несут `provenance` (источник и
+  контрольную сумму lock-файла), а `--baseline` отмечает смену источника для той
+  же версии (`(source changed)`), что ловит переехавший зеркальный или git-источник.
 - 🆕 **Сводный аудит** — `--audit` объединяет OSV-адвизории, неподдерживаемые /
   yanked / deprecated пакеты и проверки лицензий в один проход (подразумевает
   `--security`; `--transitive` расширяет его на граф lock-файла); его находки
@@ -155,9 +193,10 @@ Renovate/Dependabot ищут и обновляют зависимости чер
   DNS-over-TLS и per-server транспорт; `deps-watch mcp` теперь учитывает всё это
   (`HTTPS_PROXY` / `NO_PROXY` / `DEPS_WATCH_*` / ближайший `.deps-watch.toml`).
   Docker Compose стенд в [`demo/stand/`](demo/stand/) прогоняет всю модель.
-- 🆕 **Ширина MCP** — три инструмента (`scan_dependencies`, `upgrade_package`,
-  `upgrade_plan`) плюс ресурсы пакетов/спеков, с паритетом policy, экспортов и
-  aging относительно CLI.
+- 🆕 **Ширина MCP** — семь инструментов (`scan_dependencies`, `portfolio_scan`,
+  `dependency_impact`, `compare_baseline`, `explain_finding`, `upgrade_package`,
+  `upgrade_plan`) плюс ресурсы пакетов/спеков/сканов и prompt `deps_digest`, с
+  паритетом policy, экспортов и aging относительно CLI.
 
 ## Архитектура
 
@@ -322,7 +361,7 @@ scripts/test.sh --release      # плюс сборка release-бинаря
 ### Проверка
 
 ```bash
-deps-watch --version           # ●→ deps-watch 1.23.0
+deps-watch --version           # ●→ deps-watch 1.122.0
 deps-watch --help              # все флаги, коды выхода и цели интеграции
 ```
 
@@ -361,6 +400,9 @@ pwsh -File demo\demo.ps1 -Only rust-codex   # один проект
 рядом лежит `timings.txt` с секундами на каждый шаг. `summary.txt` — строка на
 проект (коммит, зависимости, устаревшие, уязвимости, неиспользуемые, ошибки,
 усечение, всего секунд). Подробности — в [`demo/README.md`](demo/README.md).
+
+Для воспроизводимого регрессионного корпуса, закреплённого по SHA и покрывающего
+все девять экосистем (включая офлайн-проверки парсинга), см. [`testbed/`](testbed/).
 
 ## Снимок безопасности по демо-портфелю (2026-12-11)
 
@@ -508,6 +550,62 @@ deps-watch mcp-config --target claude # клиенты в стиле Claude (mcp
 `bump` (`major`/`minor`/`patch`, с учётом правил `0.x`), `repo` и (опционально)
 `changelog`.
 
+### Зависимости команд и опций
+
+Команды вложены, а некоторые опции работают только вместе с другой опцией или
+форматом отчёта. Если такую опцию использовать отдельно, `deps-watch` печатает
+подсказку, а не игнорирует её; отсутствующий обязательный аргумент печатает нужную
+справку. Тот же список — в `deps-watch --help` в разделе `OPTION DEPENDENCIES`.
+
+```text
+deps-watch
+├── [scan] <project>
+│   ├── --json ───────────────── нужен для --changelogs
+│   ├── --security ─────────────┬─ --transitive
+│   │                           ├─ --baseline, --waivers
+│   │                           └─ --fail-on-severity, --fail-on-unknown
+│   ├── --audit (подразумевает --security)
+│   │   ├────────────────────── ─ --transitive
+│   │   ├────────────────────── ─ --deny-license, --fail-on-audit
+│   │   └────────────────────── ─ --baseline, --waivers
+│   ├── --state / --incremental ── --max-age-days, --adaptive-aging
+│   ├── --baseline ────────────── --fail-on-new
+│   ├── --metrics-file / --metrics-push ── --metrics-label, --metrics-format
+│   ├── --record ───────────────── --metadata-only
+│   └── --format json|markdown|github ── --changed-files
+├── mcp
+├── mcp-config [--target T]
+├── schema
+├── skill
+├── cache
+│   ├── export [--cache-dir DIR] [--out FILE]
+│   └── import FILE [--cache-dir DIR]
+├── config
+│   └── explain [--config FILE] [--project DIR] [--json]
+├── plan REPORT.json [--json]
+├── watch <project> [--interval S] [--once] [--max-runs N] …
+├── upgrade
+│   ├── <spec.json> [--out DIR] [--json]
+│   ├── rust|python|node|go|jdk|dotnet|php|ruby …
+│   └── check [--dir DIR] [--local] [--offline] [--json]
+├── pr-check <path|owner/repo> [--json] [--offline]
+└── --update [--json]
+```
+
+| Опция | Требует | Зачем |
+|---|---|---|
+| `--changelogs` | `--json` (или `--format json`) | Текст changelog — поле JSON-отчёта |
+| `--transitive` | `--security` или `--audit` | Расширяет обход графа advisories |
+| `--baseline`, `--waivers` | `--security` или `--audit` | Фильтруют security-находки |
+| `--fail-on-severity`, `--fail-on-unknown`, `--min-cvss`, `--min-epss`, `--policy` | `--security` или `--audit` | Гейтят security-находки |
+| `--fail-on-new` | `--baseline` | Гейтит новые находки в дельте |
+| `--max-age-days`, `--adaptive-aging`, `--trend` | `--state` или `--incremental` | Aging и тренды требуют историю находок |
+| `--sla`, `--fail-on-sla` | `--state` (и `--security`/`--audit`) | Сроки отсчитываются от `first_seen` |
+| `--deny-license`, `--allow-license`, `--fail-on-audit` | `--audit` | Лицензионные находки идут из аудита |
+| `--changed-files` | `--json`, `--format markdown` или `--format github` | Другие форматы его не показывают |
+| `--metrics-label`, `--metrics-format` | `--metrics-file` или `--metrics-push` | Настраивают приёмник метрик |
+| `--metadata-only` | `--record` | Меняет, что сохраняет запись |
+
 ## Параметры
 
 `--waivers` читает:
@@ -611,6 +709,45 @@ npm = 5
 | `--version`, `-V` | Версия |
 | `--update [--json]` | Проверить crates.io и GitHub на новую версию и вывести шаги обновления через Cargo/Git; `--offline` — без сети |
 
+### Матрица политик
+
+`--policy FILE` заменяет одноуровневый severity-гейт небольшим файлом правил.
+Каждое правило сопоставляет условию **состояние** (`info`, `warn` или `fail`), а
+состояние задаёт код выхода (`fail` = 4 по умолчанию, `info`/`warn` = 0):
+
+```toml
+# deps-watch.policy.toml
+mode = "any"            # any (худшее из совпавших) или all (правила для всех находок)
+
+[exit]
+info = 0
+warn = 0
+fail = 4
+
+[[rule]]
+state = "fail"
+severity = "critical"   # severity — нижний порог: совпадает critical и выше
+
+[[rule]]
+state = "fail"
+cvss = 9.0              # нижний порог CVSS v3.1 base score
+
+[[rule]]
+state = "warn"
+package = "openssl*"    # регистронезависимый glob по имени пакета
+
+[[rule]]
+state = "info"
+severity = "moderate"
+```
+
+Внутри правила все условия должны выполняться (`severity`/`cvss` — нижние пороги,
+`ecosystem`/`package`/`advisory` — регистронезависимые glob с `*` и `?`).
+`mode = "any"` сообщает худшее состояние среди любых совпавших находок; `all` —
+худшее состояние среди правил, которые совпадают с *каждой* находкой. Waived
+находки исключаются, как и в остальных гейтах. Плохой файл или правило — ошибка
+использования (exit 2).
+
 ## Готовность к pull request
 
 Скан говорит, что менять; `pr-check` — захочет ли проект это изменение вообще.
@@ -701,6 +838,13 @@ deps-watch:
     paths: [deps-watch.md]
 ```
 
+`--changed-files FILE` передаёт манифесты, которые затронул pull request. Список
+уже есть в CI (`git diff --name-only > changed.txt`); deps-watch сопоставляет его
+с разобранными манифестами, поэтому сам git не запускает. `--format markdown`
+получает секцию "Changed manifests", `--format github` печатает один `notice` на
+манифест, а `--json` добавляет массив `changed_manifests`. Относительные пути
+разрешаются от корня проекта.
+
 `--format github` печатает команды workflow GitHub Actions вместо документа,
 поэтому runner показывает каждую находку inline-аннотацией: critical/high
 advisories и запреты лицензий — ошибки, остальные advisories и audit-находки —
@@ -755,11 +899,12 @@ deps-watch mcp-config --target zed   # печатает JSON ниже с абс�
 В Zed: **Settings → AI → MCP Servers → Add Local Server**, вставить блок, индикатор станет
 зелёным. В MCP-реестре сервер зарегистрирован как `io.github.webxed/deps-watch`.
 
-Экспортирует инструменты:
+Экспортирует семь инструментов:
 
 - `scan_dependencies` — аргументы `project`, `include_changelogs`,
   `include_security`, `include_transitive`, `include_usage`, `include_audit`,
-  `deny_license`, `timeout_secs`, `max_time_secs`, `waivers`, `baseline`,
+  `deny_license`, `allow_license`, `epss`, `respect_gitignore`, `exclude`,
+  `scope`, `timeout_secs`, `max_time_secs`, `waivers`, `baseline`,
   `max_age_days`, `adaptive_aging`, `state`, `format`.
 - `upgrade_package` — аргументы `dir`, `document`, `plan`, `verify`, `drift`,
   `offline`: манифест готового upgrade-пакета, опционально текст одного
@@ -784,6 +929,45 @@ deps-watch mcp-config --target zed   # печатает JSON ниже с абс�
   опускаются, а не приходят как `null`; перечисления в нижнем регистре;
   незнакомые ключи потребитель игнорирует.
 
+- `portfolio_scan` — аргументы `root`, `include_changelogs`, `include_security`,
+  `include_transitive`, `include_usage`, `timeout_secs` и `max_time_secs`:
+  сканирует все проекты под каталогом (корни ищутся до 5 уровней вглубь) и
+  агрегирует счётчики по проектам, общие между проектами зависимости и union
+  устаревших версий. Возвращает JSON.
+- `dependency_impact` — аргументы `project`, `package` и необязательные
+  `ecosystem`, `bump`, `breaking`: оценивает, как апгрейд одной прямой
+  зависимости расходится по коду — какие модули верхнего уровня на неё ссылаются,
+  сколько файлов затронуто, и грубый риск low/medium/high (bump × fan-in).
+- `compare_baseline` — аргументы `current` и `baseline` (пути к двум сохранённым
+  JSON-отчётам): возвращает security-дельту `new`/`fixed`/`still_open`, ту же
+  форму, что даёт `--baseline`. Локально, без сети.
+- `explain_finding` — аргументы `report` (путь к сохранённому JSON-отчёту),
+  `package` и необязательный `version`: возвращает `risk`-балл и `factors` этого
+  пакета, его advisories (severity, `fixed`, published), usage, путь зависимостей
+  `path`, `provenance` и запись `outdated` об апгрейде. Локально, без сети.
+
+JSON-результаты инструментов (`scan_dependencies`, `compare_baseline`,
+`explain_finding`) также несут объект `structuredContent` — тот же JSON, что
+печатает текстовый блок, — так что клиент может читать результат без парсинга
+текста. Текстовый блок остаётся, поэтому клиенты, игнорирующие новое поле, не
+затронуты.
+
+Длинные сканы остаются интерактивными: передайте `params._meta.progressToken` в
+`tools/call`, и сервер шлёт `notifications/progress` (`progressToken`,
+`progress`, `total`, `message` = стадия), пока выполняется `scan_dependencies`.
+Отправьте `notifications/cancelled` с `id` запроса как `params.requestId`, чтобы
+остановить его досрочно; инструмент тогда вернёт частичный отчёт с
+`cancelled: true`, чтобы клиент мог отличить его от полного или прерванного по
+таймауту скана. Те же хуки доступны библиотечным вызывающим через
+`scan::Options::{cancel, progress}`.
+
+Каждый результат `scan_dependencies` несёт `scan_id` и остаётся адресуемым:
+сервер хранит последние восемь отчётов в памяти и отдаёт
+`deps-watch://scan/{id}/report`, `.../findings` и один `.../dependency/{index}`
+на каждую security-находку через `resources/list` и `resources/read`. Агент может
+перечитать отчёт или отдельную находку без повторного скана; неизвестные или
+вытесненные id возвращают ошибку `-32002`.
+
 Готовые upgrade-пакеты отдаются и как **MCP-ресурсы**: каждый документ —
 `deps-watch://upgrade/<package>/<path>`, читается через `resources/read`, так что
 клиент видит `SKILL.md` и `references/*` нативно. Если пакет держит свой
@@ -793,17 +977,27 @@ deps-watch mcp-config --target zed   # печатает JSON ниже с абс�
 Каталоги пакетов берутся из
 `DEPS_WATCH_UPGRADE_DIRS` (список путей ОС), а если переменная не задана — из
 `./upgrade-skill`, если он есть.
-Запросы обрабатываются пулом воркеров; `ping`, `initialize` и `tools/list`
-отвечаются прямо в потоке чтения, поэтому отзывчивы даже когда все воркеры
-заняты сканом. Очередь ограничена 64 ожидающими запросами, после чего сервер
-отвечает `-32000` («server busy») вместо роста памяти. Неизвестные методы
-получают корректную ошибку `-32601`.
+
+**Prompt `deps_digest`** объявляется через `prompts/list` и рендерится через
+`prompts/get` (`name: "deps_digest"`, обязательный `project`, опциональный
+`focus` из `all`/`security`/`updates`). Он даёт агенту готовый сценарий:
+вызвать `scan_dependencies` с security, transitive, usage и changelogs, затем
+свести обновления по bump и находки по `risk` и предложить порядок апгрейда.
+Запросы обрабатываются пулом воркеров; `ping`, `initialize`, `tools/list`,
+`prompts/list` и `prompts/get` отвечаются прямо в потоке чтения, поэтому
+отзывчивы даже когда все воркеры заняты сканом. Очередь ограничена 64
+ожидающими запросами, после чего сервер отвечает `-32000` («server busy») вместо
+роста памяти. Неизвестные методы получают корректную ошибку `-32601`.
 
 MCP-сервер использует тот же дисковый кэш реестров, что и CLI — **включён по
 умолчанию, TTL 1 час**. Флагов у `deps-watch mcp` нет, поэтому кэш управляется
 переменными окружения: `DEPS_WATCH_CACHE_TTL` (секунды, `0` — выключить),
 `DEPS_WATCH_CACHE_DIR` (по умолчанию — системный каталог кэша),
 `DEPS_WATCH_NO_CACHE=1` (отключить).
+
+Тело ответа ограничено 32 MiB. `DEPS_WATCH_MAX_BODY_BYTES` повышает (или
+понижает) лимит на один запуск в пределах 1 MiB–512 MiB; неудачный lookup
+реестра называется в `lookup_errors` отчёта, а не теряется молча.
 
 MCP-сервер применяет те же сетевые настройки, что и скан из CLI: читает
 `HTTPS_PROXY`/`ALL_PROXY`/`HTTP_PROXY`, список bypass из `NO_PROXY`
@@ -928,10 +1122,14 @@ CVE и родные фиды остальных экосистем — один 
 (`critical`/`high`/`moderate`/`low`/`none`) из текста адвайзори, иначе из полосы
 CVSS v3.1.
 `fingerprint` — стабильный id находки (`cargo:lodash:CVE-2020-8203`), не
-зависящий от версии; его же используют `--baseline`, waivers и SARIF. С `--transitive`
-проверяется весь граф lockfile; такие находки помечаются `"indirect": true` и
-`(transitive)` в тексте. Ошибки OSV считаются в `security_errors` — сбой OSV
-никогда не выглядит как «уязвимостей нет».
+зависящий от версии; его же используют `--baseline`, waivers и SARIF
+`partialFingerprints`. С `--transitive` проверяется весь граф lockfile; такие
+находки помечаются `"indirect": true` и `(transitive)` в тексте. Ошибки OSV
+считаются в `security_errors` — сбой OSV никогда не выглядит как «уязвимостей нет».
+`security_summary` разбивает цели по ролям (`production`, `development`,
+`role_unknown`) и несёт `advisories_per_100_runtime`: advisories на runtime-целях
+(production + неизвестная роль) на 100 runtime security targets; `null`, если
+стадия security не запускалась или runtime-целей не было.
 
 ## Карта использования
 
@@ -1094,8 +1292,9 @@ incremental: 12 reused, 0 scanned
 
 - `deps-watch schema` печатает JSON Schema отчёта (`--json`); она же вшита в
   `src/report.schema.json`.
-- Ответы реестров кэшируются на диске (по умолчанию `LOCALAPPDATA` / `XDG_CACHE_HOME`,
-  либо `--cache-dir DIR`) с TTL 1 час (`--cache-ttl SECS`); `--no-cache` отключает.
+- Ответы реестров кэшируются на диске (по умолчанию `LOCALAPPDATA` в Windows,
+  `XDG_CACHE_HOME`/`~/.cache` в остальных случаях, либо `--cache-dir DIR`) с TTL
+  1 час (`--cache-ttl SECS`); `--no-cache` отключает.
   Попадания в кэш помечаются `[cached]` в прогрессе. В том же каталоге и с тем же
   TTL живёт кэш ченджлогов (`changelog-cache.json`).
 
@@ -1434,7 +1633,7 @@ deps-watch upgrade check --dir ./upgrade-skill
 
 ```console
 $ deps-watch --version
-●→ deps-watch 1.21.4
+●→ deps-watch 1.122.0
    9 ecosystems · no git · one binary · CLI + MCP server
 ```
 

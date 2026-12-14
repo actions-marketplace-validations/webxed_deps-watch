@@ -66,7 +66,7 @@ live in [Options](#options); subcommands are listed in the machine index.
 | [New since 0.x](#new-since-0x) | What the 1.x line added |
 | [Architecture](#architecture) | Modules, scan pipeline and the network stack |
 | [Install](#install) | crates.io, prebuilt archive, source, self-checks |
-| [Demo](#demo) | Reproducible scans of six public repositories |
+| [Demo](#demo) | Reproducible scans of twelve public repositories |
 | [Security snapshot of the demo portfolio](#security-snapshot-of-the-demo-portfolio-2026-12-11) | Advisories found across the demos |
 | [Usage](#usage) | Copy-paste recipes for every mode |
 | [Pull-request readiness](#pull-request-readiness) | `pr-check`: would a PR be welcome |
@@ -194,9 +194,10 @@ changes, step-by-step plan) rather than a version list.
 - 🆕 **Self-update check** — `deps-watch --update` asks crates.io and GitHub for
   the latest release and prints the Cargo and Git update steps (`--json` for
   scripting, `--offline` to skip the network).
-- 🆕 **MCP breadth** — three tools (`scan_dependencies`, `upgrade_package`,
-  `upgrade_plan`) plus package/spec resources, with policy, export and aging
-  parity with the CLI.
+- 🆕 **MCP breadth** — seven tools (`scan_dependencies`, `portfolio_scan`,
+  `dependency_impact`, `compare_baseline`, `explain_finding`, `upgrade_package`,
+  `upgrade_plan`) plus package/spec/scan resources and the `deps_digest` prompt,
+  with policy, export and aging parity with the CLI.
 
 ## Architecture
 
@@ -361,7 +362,7 @@ PowerShell-specific Windows job, and an MSRV (`1.100.1`) check.
 ### Check it works
 
 ```bash
-deps-watch --version           # ●→ deps-watch 1.23.0
+deps-watch --version           # ●→ deps-watch 1.122.0
 deps-watch --help              # every flag, exit code and integration target
 ```
 
@@ -911,11 +912,12 @@ In Zed: **Settings → AI → MCP Servers → Add Local Server**, paste the bloc
 dot turns green. The server is registered with the MCP Registry as
 `io.github.webxed/deps-watch`.
 
-It exposes five tools:
+It exposes seven tools:
 
 - `scan_dependencies` with arguments `project`, `include_changelogs`,
   `include_security`, `include_transitive`, `include_usage`, `include_audit`,
-  `deny_license`, `timeout_secs`, `max_time_secs`, `waivers`, `baseline`,
+  `deny_license`, `allow_license`, `epss`, `respect_gitignore`, `exclude`,
+  `scope`, `timeout_secs`, `max_time_secs`, `waivers`, `baseline`,
   `max_age_days`, `adaptive_aging`, `state` and `format`.
 - `upgrade_package` with arguments `dir`, `document`, `plan`, `verify`, `drift`
   and `offline`: returns the manifest of a rendered upgrade package, optionally
@@ -941,6 +943,15 @@ It exposes five tools:
   omitted rather than sent as `null`, enums are lowercase, and consumers should
   ignore keys they do not know.
 
+- `portfolio_scan` with arguments `root`, `include_changelogs`,
+  `include_security`, `include_transitive`, `include_usage`, `timeout_secs` and
+  `max_time_secs`: scans every project under a directory (up to five levels
+  deep) and aggregates per-project counts, dependencies shared across projects
+  and the union of outdated versions. Returns JSON.
+- `dependency_impact` with arguments `project`, `package` and optional
+  `ecosystem`, `bump` and `breaking`: estimates how upgrading one direct
+  dependency ripples through the code — top-level modules that reference it,
+  files touched and a coarse low/medium/high risk (bump × fan-in).
 - `compare_baseline` with arguments `current` and `baseline` (paths to two saved
   JSON reports): returns the `new`/`fixed`/`still_open` security delta, the same
   shape `--baseline` produces. Local, no network.
@@ -1130,7 +1141,11 @@ identity across runs and upgrades. With
 `--transitive` the whole lockfile graph is checked; such findings carry
 `"indirect": true` and are marked `(transitive)` in the text report. Failed OSV
 lookups are counted in `security_errors` — an OSV outage never looks like
-"zero vulnerabilities".
+"zero vulnerabilities". `security_summary` breaks targets down by role
+(`production`, `development`, `role_unknown`) and carries
+`advisories_per_100_runtime`: advisories on runtime targets (production +
+unknown role) per 100 runtime security targets, `null` when the stage did not
+run or no runtime target was checked.
 
 ## Usage map
 
@@ -1640,7 +1655,7 @@ with
 
 ```console
 $ deps-watch --version
-●→ deps-watch 1.23.0
+●→ deps-watch 1.122.0
    9 ecosystems · no git · one binary · CLI + MCP server
 ```
 
@@ -1681,7 +1696,7 @@ sections:
   "#new-since-0x": "1.x changes"
   "#architecture": "modules; pipeline; network stack"
   "#install": "crates.io; prebuilt; from source"
-  "#demo": "six public repositories"
+  "#demo": "twelve public repositories"
   "#security-snapshot-of-the-demo-portfolio-2026-12-11": "advisories across the demos"
   "#usage": "copy-paste recipes"
   "#pull-request-readiness": "pr-check verdicts"

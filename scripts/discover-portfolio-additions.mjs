@@ -36,6 +36,11 @@ const apply = args.includes('--apply');
 const limit = measure
   ? Number(arg('--limit', '1000000'))
   : Number(arg('--limit', '80'));
+// `--measure` reads up to the full 1000-result window per query (100 per page,
+// at most 10 pages) so the cohort size is not truncated by the page cap. Normal
+// discovery keeps its lighter 25×3 window.
+const perPage = Number(arg('--per-page', measure ? '100' : '25'));
+const maxPages = Number(arg('--max-pages', measure ? '10' : '3'));
 
 const ECO = {
   TypeScript: 'npm', JavaScript: 'npm', Svelte: 'npm', Vue: 'npm',
@@ -91,10 +96,14 @@ let withManifest = 0;
 // `--measure` mode: cheap matches only, no contents calls per candidate.
 const measureCohort = new Map();
 
-for (let page = 1; page <= 3; page += 1) {
+for (let page = 1; page <= maxPages; page += 1) {
   for (const q of queries) {
     if (found.size >= limit) break;
-    const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&per_page=25&page=${page}&sort=updated`;
+    if (page > 1 && (page - 1) * perPage >= Math.min(queryTotals.get(q)?.total ?? 0, 1000)) {
+      // All results this query can ever return have been read already.
+      continue;
+    }
+    const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&per_page=${perPage}&page=${page}&sort=updated`;
     let payload;
     try {
       payload = gh(url);
@@ -171,7 +180,7 @@ if (measure) {
   // One query can return at most 1000 results; the ceiling is what the grid
   // could reach with full pagination, before deduplication across queries.
   const ceiling = [...queryTotals.values()].reduce((sum, s) => sum + Math.min(s.total, 1000), 0);
-  const SAMPLE_PAGES = 3 * 25; // pages 1..3 × per_page 25 per query
+  const SAMPLE_PAGES = perPage * maxPages; // window read per query in this run
   const byEco = new Map();
   let band2k = 0;
   let band8k = 0;
@@ -197,10 +206,10 @@ if (measure) {
     }
   }
   console.log(
-    `  sampled cohort: ${cohort.length} cheap matches (up to ${SAMPLE_PAGES} per query), manifest sample ${sampleHits}/${SAMPLE} (${Math.round(ratio * 100)}%) → ≈ ${estimated} scannable`
+    `  sampled cohort: ${cohort.length} cheap matches (window up to ${SAMPLE_PAGES} per query; a query with total_count > 1000 stops at 1000), manifest sample ${sampleHits}/${SAMPLE} (${Math.round(ratio * 100)}%) → ≈ ${estimated} scannable`
   );
   console.log(
-    `  ceiling with full pagination: ≈ ${ceiling} results before dedup (${Math.round(ratio * 100)}% manifest → ≈ ${Math.round(ceiling * ratio)} scannable)`
+    `  reachable by the grid (sum of min(total, 1000)): ≈ ${ceiling} results before dedup (${Math.round(ratio * 100)}% manifest → ≈ ${Math.round(ceiling * ratio)} scannable)`
   );
   console.log(`  by ecosystem: ${ecoLine || '(none)'}`);
   console.log(`  by stars: 2000-8000 ${band2k} · 8000+ ${band8k}`);

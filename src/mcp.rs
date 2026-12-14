@@ -377,6 +377,8 @@ fn handle_request_with(
                         "deny_license": { "type": "string", "description": "With include_audit: comma-separated SPDX identifiers whose use is flagged" },
                         "allow_license": { "type": "string", "description": "With include_audit: comma-separated SPDX identifiers or groups (permissive, weak-copyleft, copyleft); licenses not matching the list are flagged, and so is an unknown license" },
                         "epss": { "type": "boolean", "description": "Attach FIRST.org EPSS exploitation probability and percentile to advisories that name a CVE" },
+                        "respect_gitignore": { "type": "boolean", "description": "Skip manifests ignored by the project's root .gitignore" },
+                        "exclude": { "type": "string", "description": "Comma-separated gitignore-style patterns; manifests matching them are skipped" },
                         "timeout_secs": { "type": "integer", "description": "Per-request network timeout in seconds for this call only (default 20)" },
                         "max_time_secs": { "type": "integer", "description": "Soft overall deadline in seconds: checked between work items, an in-flight request is not interrupted; truncated scans report timed_out" },
                         "waivers": { "type": "string", "description": "Path to a waivers TOML file; active waivers are suppressed from the delta and reported" },
@@ -906,6 +908,18 @@ fn scan_options_from_args(
         allow_license,
         epss: flag("epss"),
         sbom: None,
+        respect_gitignore: flag("respect_gitignore"),
+        exclude: args
+            .get("exclude")
+            .and_then(|x| x.as_str())
+            .map(|list| {
+                list.split(',')
+                    .map(str::trim)
+                    .filter(|token| !token.is_empty())
+                    .map(String::from)
+                    .collect()
+            })
+            .unwrap_or_default(),
         cancel: control.map(|c| Arc::clone(&c.cancel)),
         progress: control.and_then(|c| {
             progress_token

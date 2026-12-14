@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.121.0 - 2026-12-15
+Manifest walk filters: `.gitignore` and explicit excludes.
+
+- `--respect-gitignore` makes the manifest walk honour the project's root
+  `.gitignore` (names, anchored paths, `dir/` markers, `*`/`?` globs). Off by
+  default, so scans keep their historical set of manifests.
+- `--exclude PATTERN` adds gitignore-style patterns (repeatable or
+  comma-separated) and works on its own. On this repository it drops the scan
+  from 1 687 dependencies (temporary clones and fixtures) to 11 real ones.
+- Both options are part of the incremental report key; MCP arguments
+  `respect_gitignore` and `exclude` mirror the CLI.
+
 ## 1.120.0 - 2026-12-12
 Licenses grouped by expression in the audit.
 

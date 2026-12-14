@@ -112,6 +112,9 @@ OPTIONS
   --respect-dependabot honour .github/dependabot.yml (directories, ignore and
                        allow rules, incl. ignore versions); off unless set or
                        DEPS_WATCH_DEPENDABOT=1
+  --respect-gitignore  skip manifests ignored by the project's root .gitignore
+  --exclude PATTERN    skip manifests matching PATTERN (gitignore-style, repeatable
+                       or comma-separated); independent of .gitignore
   --metrics-file FILE  write a metrics exposition file (node_exporter textfile)
   --metrics-push URL   POST the exposition to a Pushgateway / VictoriaMetrics URL
   --metrics-label NAME value of the `project` metric label (default: basename)
@@ -1971,6 +1974,7 @@ fn main() {
         "--waivers",
         "--sbom-diff",
         "--sbom",
+        "--exclude",
         "--format",
         "--badge",
         "--badge-json",
@@ -2067,6 +2071,8 @@ fn main() {
     let mut fail_on_severity: Option<String> = None;
     let mut production_only = false;
     let mut respect_dependabot = false;
+    let mut respect_gitignore = false;
+    let mut exclude: Vec<String> = Vec::new();
     let mut max_major: Option<usize> = None;
     let mut sla_spec: Option<String> = None;
     let mut fail_on_sla = false;
@@ -2086,6 +2092,21 @@ fn main() {
             "--audit" => audit = true,
             "--production-only" | "--exclude-dev" => production_only = true,
             "--respect-dependabot" => respect_dependabot = true,
+            "--respect-gitignore" => respect_gitignore = true,
+            "--exclude" => match next_value(&args, &mut i) {
+                Some(v) => {
+                    for part in v.split(',') {
+                        let part = part.trim();
+                        if !part.is_empty() {
+                            exclude.push(part.to_string());
+                        }
+                    }
+                }
+                None => {
+                    eprintln!("hint: --exclude expects a gitignore-style pattern");
+                    std::process::exit(2);
+                }
+            },
             "--deny-license" => match next_value(&args, &mut i) {
                 Some(value) => {
                     deny_license = value
@@ -2728,6 +2749,8 @@ fn main() {
         allow_license: allow_license.clone(),
         epss: epss || min_epss.is_some(),
         sbom: sbom_file.as_ref().map(std::path::PathBuf::from),
+        respect_gitignore,
+        exclude: exclude.clone(),
         cancel: None,
         progress: None,
     };

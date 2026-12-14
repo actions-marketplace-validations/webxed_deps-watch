@@ -40,7 +40,124 @@ fn skipped(p: &Path) -> bool {
     })
 }
 
+/// How the manifest walk decides which files and directories to skip.
+///
+/// The default (`respect_gitignore: false`, no excludes) keeps the historical
+/// behaviour: only the built-in [`SKIP_DIRS`] are pruned. `--respect-gitignore`
+/// adds the project's root `.gitignore` and `--exclude` adds explicit patterns,
+/// so a repository can avoid scanning its own temporary clones and fixtures.
+#[derive(Debug, Clone, Default)]
+pub struct WalkFilter {
+    /// Honour the project's root `.gitignore` (simple subset: names, anchored
+    /// paths, trailing `/` for directories, `*` and `?` globs).
+    pub respect_gitignore: bool,
+    /// Extra ignore patterns (`--exclude`), same syntax as `.gitignore`.
+    pub exclude: Vec<String>,
+}
+
+/// One parsed ignore pattern.
+#[derive(Debug, Clone)]
+struct IgnorePattern {
+    text: String,
+    /// Pattern anchored to the scan root (contained a `/` or started with one).
+    anchored: bool,
+    /// Only matches directories (the line ended with `/`).
+    dir_only: bool,
+}
+
+impl IgnorePattern {
+    fn parse(line: &str) -> Option<Self> {
+        let mut text = line.trim().to_string();
+        if text.is_empty() || text.starts_with('#') || text.starts_with('!') {
+            // Negation is not supported: ignoring must stay one-directional.
+            return None;
+        }
+        let dir_only = text.ends_with('/');
+        while text.ends_with('/') {
+            text.pop();
+        }
+        let anchored = text.contains('/') || line.trim_start().starts_with('/');
+        let text = text.trim_start_matches('/').to_string();
+        if text.is_empty() {
+            return None;
+        }
+        Some(IgnorePattern {
+            text,
+            anchored,
+            dir_only,
+        })
+    }
+
+    fn matches(&self, rel: &str, is_dir: bool) -> bool {
+        if self.dir_only && !is_dir {
+            return false;
+        }
+        if self.anchored {
+            if crate::policy::glob_match(&self.text, rel) {
+                return true;
+            }
+            // A directory pattern also covers everything inside it.
+            !self.text.contains(['*', '?'])
+                && rel
+                    .strip_prefix(self.text.as_str())
+                    .is_some_and(|rest| rest.starts_with('/'))
+        } else {
+            rel.split('/')
+                .any(|part| crate::policy::glob_match(&self.text, part))
+        }
+    }
+}
+
+/// The set of ignore patterns for one scan.
+#[derive(Debug, Default, Clone)]
+struct IgnoreRules {
+    patterns: Vec<IgnorePattern>,
+}
+
+impl IgnoreRules {
+    fn for_scan(root: &Path, filter: &WalkFilter) -> Self {
+        let mut rules = Self::default();
+        if filter.respect_gitignore
+            && let Ok(text) = std::fs::read_to_string(root.join(".gitignore"))
+        {
+            for line in text.lines() {
+                if let Some(pattern) = IgnorePattern::parse(line) {
+                    rules.patterns.push(pattern);
+                }
+            }
+        }
+        for line in &filter.exclude {
+            for part in line.split(',') {
+                if let Some(pattern) = IgnorePattern::parse(part) {
+                    rules.patterns.push(pattern);
+                }
+            }
+        }
+        rules
+    }
+
+    fn ignores(&self, rel: &str, is_dir: bool) -> bool {
+        self.patterns.iter().any(|p| p.matches(rel, is_dir))
+    }
+}
+
+fn is_ignored(root: &Path, path: &Path, is_dir: bool, rules: &IgnoreRules) -> bool {
+    if rules.patterns.is_empty() {
+        return false;
+    }
+    let Ok(rel) = path.strip_prefix(root) else {
+        return false;
+    };
+    let rel = rel.to_string_lossy().replace('\\', "/");
+    rules.ignores(&rel, is_dir)
+}
+
 fn discover(root: &Path) -> Vec<PathBuf> {
+    discover_with(root, &WalkFilter::default())
+}
+
+fn discover_with(root: &Path, filter: &WalkFilter) -> Vec<PathBuf> {
+    let rules = IgnoreRules::for_scan(root, filter);
     let mut out = Vec::new();
     let mut stack = vec![root.to_path_buf()];
     while let Some(dir) = stack.pop() {
@@ -51,10 +168,13 @@ fn discover(root: &Path) -> Vec<PathBuf> {
             let path = e.path();
             let Ok(ft) = e.file_type() else { continue };
             if ft.is_dir() {
-                if !skipped(&path) {
+                if !skipped(&path) && !is_ignored(root, &path, true, &rules) {
                     stack.push(path);
                 }
             } else if ft.is_file() {
+                if is_ignored(root, &path, false, &rules) {
+                    continue;
+                }
                 // Defensive size cap: skip huge files before any parser reads
                 // them into memory. Metadata errors keep the file.
                 let too_big = e
@@ -1743,8 +1863,18 @@ pub fn scan(root: &Path) -> Vec<Dep> {
 /// policy scoped to one manifest cannot hide a dependency of another, and a
 /// production declaration survives even when the same package is also declared
 /// as a development dependency.
-pub fn scan_with<F: FnMut(&Dep) -> bool>(root: &Path, mut keep: F) -> Vec<Dep> {
-    let files = discover(root);
+pub fn scan_with<F: FnMut(&Dep) -> bool>(root: &Path, keep: F) -> Vec<Dep> {
+    scan_with_walk(root, keep, &WalkFilter::default())
+}
+
+/// Like [`scan_with`], but also applies [`WalkFilter`] (`.gitignore` and
+/// `--exclude`) to the manifest walk.
+pub fn scan_with_walk<F: FnMut(&Dep) -> bool>(
+    root: &Path,
+    mut keep: F,
+    filter: &WalkFilter,
+) -> Vec<Dep> {
+    let files = discover_with(root, filter);
     let cargo_locks = collect_cargo_locks(&files);
     let npm_locks = collect_npm_locks(&files);
     let composer_locks = collect_composer_locks(&files);
@@ -2242,6 +2372,58 @@ mod tests {
 
         let serde = deps.iter().find(|d| d.name == "serde").unwrap();
         assert_eq!(serde.alias, None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn walk_filter_honours_gitignore_and_excludes() {
+        let dir = std::env::temp_dir().join(format!("deps-watch-walk-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let write = |rel: &str, body: &str| {
+            let path = dir.join(rel);
+            if let Some(parent) = path.parent() {
+                std::fs::create_dir_all(parent).unwrap();
+            }
+            std::fs::write(path, body).unwrap();
+        };
+        write(
+            "Cargo.toml",
+            "[package]\nname = \"root\"\nversion = \"0.1.0\"\n[dependencies]\nserde = \"1.0\"\n",
+        );
+        write(".gitignore", "/clones/\n*.generated.json\n");
+        write("clones/Cargo.toml", "[dependencies]\ntime = \"0.1\"\n");
+        write(
+            "fixtures/package.json",
+            "{\"dependencies\":{\"lodash\":\"4.17.21\"}}",
+        );
+        write("kept/Cargo.toml", "[dependencies]\nanyhow = \"1.0\"\n");
+        write("out.generated.json", "{}");
+
+        let default = scan(&dir);
+        assert!(
+            default.iter().any(|d| d.name == "time"),
+            "default walks into clones/"
+        );
+        assert!(default.iter().any(|d| d.name == "lodash"));
+
+        let filtered = scan_with_walk(
+            &dir,
+            |_| true,
+            &WalkFilter {
+                respect_gitignore: true,
+                exclude: vec!["fixtures".to_string()],
+            },
+        );
+        assert!(filtered.iter().any(|d| d.name == "serde"));
+        assert!(filtered.iter().any(|d| d.name == "anyhow"));
+        assert!(
+            !filtered.iter().any(|d| d.name == "time"),
+            ".gitignore should clone out /clones/"
+        );
+        assert!(
+            !filtered.iter().any(|d| d.name == "lodash"),
+            "--exclude fixtures"
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 

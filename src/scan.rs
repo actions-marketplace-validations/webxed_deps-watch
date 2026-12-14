@@ -47,6 +47,11 @@ pub struct Options {
     pub epss: bool,
     /// CycloneDX input (`--sbom`): treat the SBOM's components as dependencies.
     pub sbom: Option<std::path::PathBuf>,
+    /// Honour the project's root `.gitignore` in the manifest walk
+    /// (`--respect-gitignore`).
+    pub respect_gitignore: bool,
+    /// Extra ignore patterns for the manifest walk (`--exclude`).
+    pub exclude: Vec<String>,
     /// Per-request network timeout for this scan only (`None` = process default).
     /// Applied per worker thread, so concurrent scans never share it.
     pub timeout_secs: Option<u64>,
@@ -372,20 +377,27 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     // package has to survive when a development one is dropped.
     let mut declarations = 0usize;
     let mut outside = 0usize;
-    let mut deps = manifest::scan_with(project, |d| {
-        declarations += 1;
-        if opts.production_only && d.dev == Some(true) {
-            return false;
-        }
-        if let Some(cfg) = &dependabot_cfg
-            && !cfg.is_empty()
-            && !cfg.keep_dep(d.ecosystem, project, &d.file)
-        {
-            outside += 1;
-            return false;
-        }
-        true
-    });
+    let mut deps = manifest::scan_with_walk(
+        project,
+        |d| {
+            declarations += 1;
+            if opts.production_only && d.dev == Some(true) {
+                return false;
+            }
+            if let Some(cfg) = &dependabot_cfg
+                && !cfg.is_empty()
+                && !cfg.keep_dep(d.ecosystem, project, &d.file)
+            {
+                outside += 1;
+                return false;
+            }
+            true
+        },
+        &manifest::WalkFilter {
+            respect_gitignore: opts.respect_gitignore,
+            exclude: opts.exclude.clone(),
+        },
+    );
     // `--sbom` adds a CycloneDX component list as another dependency source, so
     // a project without manifests can still be scanned.
     if let Some(path) = &opts.sbom {

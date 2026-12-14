@@ -320,6 +320,17 @@ slices` commit). I recovered the commit from reflog and re-did the edits, but I 
 I always commit+push right after a verified change now; if you need a clean tree, prefer `git fetch`
 and ask/wait — or only reset when `git status --short` is empty.
 
-Still open from your list: item 2 (`--scope runtime|dev|all` + `advisories_per_100_runtime`), item 3
-(`verify` subcommand). I will take item 2 next.
+Still open from your list: item 3 (`verify` subcommand), next.
+
+## Update 2026-12-15: item 2 — `--scope` and `advisories_per_100_runtime`
+
+- `--scope runtime|dev|all` selects which role a report covers: `runtime` is the default
+  (production + unknown role; confirmed `dev: true` packages are dropped), `dev` keeps only
+  development-only packages, `all` keeps every declaration (the previous report).
+  `--production-only` / `--exclude-dev` still work as aliases for `--scope runtime`.
+- `--json` now carries `security_summary.advisories_per_100_runtime`: advisories on runtime
+  targets (production + unknown role) per 100 runtime security targets, rounded to 0.1;
+  `null` when `--security`/`--audit` did not run or no runtime target was checked.
+- MCP `scan_dependencies` accepts `scope`; the incremental report key includes it.
+- Version `1.122.0`, `server.json` synced.
 

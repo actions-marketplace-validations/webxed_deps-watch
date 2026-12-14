@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.122.0 - 2026-12-15
+Dependency role scope and a runtime-only advisory rate.
+
+- `--scope runtime|dev|all` selects which dependency roles a scan reports:
+  `runtime` (default) keeps production and unknown-role packages and drops
+  confirmed `dev: true` ones, `dev` keeps only development-only packages, and
+  `all` restores the full historical report. `--production-only` and
+  `--exclude-dev` remain aliases for `--scope runtime`.
+- `security_summary.advisories_per_100_runtime` reports advisories on runtime
+  dependencies (production + unknown role) per 100 runtime security targets;
+  `null` when no runtime target was checked. The text security line shows it
+  too.
+- The MCP `scan_dependencies` tool accepts `scope`, and the incremental report
+  key includes it.
+
 ## 1.121.0 - 2026-12-15
 Manifest walk filters: `.gitignore` and explicit excludes.
 

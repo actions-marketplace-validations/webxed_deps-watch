@@ -24,7 +24,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 /// Bumped when the stored shape changes.
-const FORMAT: u32 = 5;
+const FORMAT: u32 = 6;
 
 /// Severity bucket used when an advisory has no known severity.
 const UNKNOWN_SEVERITY: &str = "unknown";
@@ -198,15 +198,19 @@ pub fn now_secs() -> u64 {
 
 /// Options that change what a report contains (and so invalidate a cached one).
 pub fn options_signature(opts: &scan::Options) -> String {
+    let scope = match opts.scope {
+        scan::Scope::Runtime => "R",
+        scan::Scope::Dev => "D",
+        scan::Scope::All => "A",
+    };
     format!(
-        "v{}-{}{}{}{}{}{}{}{}{}|a:{}|d:{}|b:{}|x:{}|p:{}|s:{}",
+        "v{}-{}{}{}{}{}{}{}{}|a:{}|d:{}|b:{}|x:{}|sc:{}|p:{}|s:{}",
         env!("CARGO_PKG_VERSION"),
         if opts.security { "s" } else { "-" },
         if opts.transitive { "t" } else { "-" },
         if opts.changelogs { "c" } else { "-" },
         if opts.usage { "u" } else { "-" },
         if opts.audit { "a" } else { "-" },
-        if opts.production_only { "P" } else { "-" },
         if opts.respect_dependabot { "D" } else { "-" },
         if opts.epss { "E" } else { "-" },
         if opts.respect_gitignore { "G" } else { "-" },
@@ -214,6 +218,7 @@ pub fn options_signature(opts: &scan::Options) -> String {
         opts.deny_license.join(","),
         sbom_signature(&opts.sbom),
         opts.exclude.join(","),
+        scope,
         crate::http::proxy_signature(),
         crate::registry::source_signature(),
     )
@@ -886,6 +891,19 @@ mod tests {
         });
         assert_ne!(base, allow);
         assert_ne!(audit, allow);
+
+        // Scope changes which dependencies are reported, so it changes the key too.
+        let scope_all = options_signature(&Options {
+            scope: scan::Scope::All,
+            ..Options::default()
+        });
+        let scope_dev = options_signature(&Options {
+            scope: scan::Scope::Dev,
+            ..Options::default()
+        });
+        assert_ne!(base, scope_all);
+        assert_ne!(base, scope_dev);
+        assert_ne!(scope_all, scope_dev);
     }
 
     #[test]

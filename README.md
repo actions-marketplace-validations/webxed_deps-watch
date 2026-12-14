@@ -715,7 +715,8 @@ npm = 5
 | `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |
 | `--no-discover-mirrors` | Ignore `.cargo/config.toml` registry redirects |
 | `--transitive` | Check the whole lockfile graph (requires `--security` or `--audit`; slower) |
-| `--production-only` | Report only production dependencies (alias `--exclude-dev`): drop confirmed `dev: true` packages from the report and the `--fail-on-*` gates; unknown-role packages are kept |
+| `--scope SCOPE` | Dependency role to report: `runtime` (default; keeps production and unknown-role packages, drops confirmed `dev: true`), `dev` (only development-only packages) or `all` (every declaration) |
+| `--production-only` | Alias for `--scope runtime` (alias `--exclude-dev`) |
 | `--respect-gitignore` | Skip manifests ignored by the project's root `.gitignore` (simple subset: names, anchored paths, `dir/`, `*`/`?` globs); default is off so historical scans do not change |
 | `--exclude PATTERN` | Skip manifests matching PATTERN, gitignore-style (repeatable or comma-separated), independent of `--respect-gitignore`; use it to leave out vendored clones and fixtures |
 | `--usage` | Map where each dependency is imported/used; zero-reference deps are flagged `unused` |

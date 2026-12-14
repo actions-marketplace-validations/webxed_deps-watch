@@ -106,9 +106,9 @@ OPTIONS
   --allow-license LIST with --audit: flag licenses NOT matching LIST
                        (SPDX ids or groups: permissive, weak-copyleft, copyleft)
   --fail-on-audit      exit 4 when --audit reports any finding
-  --production-only    report only production dependencies (alias --exclude-dev):
-                       drop confirmed dev-only packages from the report and the
-                        --fail-on-* gates; unknown-role packages are kept
+  --scope SCOPE        dependency role to report: runtime (default), dev, all
+                       (runtime drops confirmed dev-only packages, keeps unknown)
+  --production-only    alias for --scope runtime (alias --exclude-dev)
   --respect-dependabot honour .github/dependabot.yml (directories, ignore and
                        allow rules, incl. ignore versions); off unless set or
                        DEPS_WATCH_DEPENDABOT=1
@@ -1036,6 +1036,7 @@ WATCH
       --transitive      also check the whole lockfile graph
       --usage           mark dependencies with no source references
       --audit           consolidated audit (advisories, yanked, licenses)
+      --scope SCOPE     dependency role to report: runtime (default), dev, all
       --timeout SECS    per-request network timeout
 "
     );
@@ -1068,7 +1069,22 @@ fn run_watch(args: &[String]) -> i32 {
             "--transitive" => opts.transitive = true,
             "--usage" => opts.usage = true,
             "--audit" => opts.audit = true,
-            "--production-only" | "--exclude-dev" => opts.production_only = true,
+            "--production-only" | "--exclude-dev" => {
+                opts.scope = deps_watch::scan::Scope::Runtime;
+            }
+            "--scope" => match next_value(args, &mut i) {
+                Some(v) => match deps_watch::scan::Scope::parse(v) {
+                    Some(scope) => opts.scope = scope,
+                    None => {
+                        eprintln!("error: --scope expects runtime, dev or all");
+                        return 2;
+                    }
+                },
+                None => {
+                    eprintln!("error: --scope needs a value");
+                    return 2;
+                }
+            },
             "--respect-dependabot" => opts.respect_dependabot = true,
             "--interval" => match next_value(args, &mut i) {
                 Some(v) => match v.parse::<u64>() {
@@ -2069,7 +2085,7 @@ fn main() {
     let mut fail_on_audit = false;
     let mut fail_on_unknown = false;
     let mut fail_on_severity: Option<String> = None;
-    let mut production_only = false;
+    let mut scope = deps_watch::scan::Scope::default();
     let mut respect_dependabot = false;
     let mut respect_gitignore = false;
     let mut exclude: Vec<String> = Vec::new();
@@ -2090,7 +2106,20 @@ fn main() {
             "--adaptive-aging" => adaptive_aging = true,
             "--trend" => trend = true,
             "--audit" => audit = true,
-            "--production-only" | "--exclude-dev" => production_only = true,
+            "--production-only" | "--exclude-dev" => scope = deps_watch::scan::Scope::Runtime,
+            "--scope" => match next_value(&args, &mut i) {
+                Some(v) => match deps_watch::scan::Scope::parse(v) {
+                    Some(parsed) => scope = parsed,
+                    None => {
+                        eprintln!("error: --scope expects runtime, dev or all");
+                        std::process::exit(2);
+                    }
+                },
+                None => {
+                    eprintln!("error: --scope needs a value");
+                    std::process::exit(2);
+                }
+            },
             "--respect-dependabot" => respect_dependabot = true,
             "--respect-gitignore" => respect_gitignore = true,
             "--exclude" => match next_value(&args, &mut i) {
@@ -2743,7 +2772,7 @@ fn main() {
         timeout_secs: Some(timeout_secs),
         usage,
         audit,
-        production_only,
+        scope,
         respect_dependabot,
         deny_license: deny_license.clone(),
         allow_license: allow_license.clone(),

@@ -33,7 +33,7 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["targets", "safe", "vulnerable", "unknown", "skipped", "truncated", "production", "development", "role_unknown"],
+          "required": ["targets", "safe", "vulnerable", "unknown", "skipped", "truncated", "production", "development", "role_unknown", "advisories_per_100_runtime"],
           "properties": {
             "targets": { "type": "integer", "minimum": 0, "description": "Security targets checked" },
             "safe": { "type": "integer", "minimum": 0, "description": "Targets with a completed lookup and no advisories" },
@@ -43,7 +43,8 @@
             "truncated": { "type": "boolean", "description": "True when the deadline cut the security stage short" },
             "production": { "type": "integer", "minimum": 0, "description": "Targets that are production dependencies" },
             "development": { "type": "integer", "minimum": 0, "description": "Targets that are development-only dependencies" },
-            "role_unknown": { "type": "integer", "minimum": 0, "description": "Targets whose production/development role is unknown" }
+            "role_unknown": { "type": "integer", "minimum": 0, "description": "Targets whose production/development role is unknown" },
+            "advisories_per_100_runtime": { "type": ["number", "null"], "description": "Security advisories on runtime dependencies (production + unknown role) per 100 runtime security targets; null when no runtime targets were checked" }
           }
         },
         { "type": "null" }

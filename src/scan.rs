@@ -20,6 +20,46 @@ type ChangelogSlots = Vec<Mutex<Vec<(usize, Option<String>)>>>;
 /// worker threads.
 pub type ProgressHook = dyn Fn(&str, usize, usize) + Send + Sync;
 
+/// Which dependency roles a scan reports (`--scope`).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum Scope {
+    /// Runtime dependencies plus packages with an unknown role (the default).
+    #[default]
+    Runtime,
+    /// Confirmed development-only dependencies.
+    Dev,
+    /// Every dependency, development included (the historical behaviour).
+    All,
+}
+
+impl Scope {
+    pub fn parse(value: &str) -> Option<Self> {
+        match value {
+            "runtime" => Some(Scope::Runtime),
+            "dev" => Some(Scope::Dev),
+            "all" => Some(Scope::All),
+            _ => None,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Scope::Runtime => "runtime",
+            Scope::Dev => "dev",
+            Scope::All => "all",
+        }
+    }
+
+    /// Whether a declaration with the given `dev` role belongs to this scope.
+    pub fn keeps(self, dev: Option<bool>) -> bool {
+        match self {
+            Scope::All => true,
+            Scope::Runtime => dev != Some(true),
+            Scope::Dev => dev == Some(true),
+        }
+    }
+}
+
 /// Runtime options for a scan.
 #[derive(Default)]
 pub struct Options {
@@ -32,9 +72,9 @@ pub struct Options {
     pub usage: bool,
     /// Consolidated audit (`--audit`): advisories, yanked/deprecated, licenses.
     pub audit: bool,
-    /// `--production-only`: drop confirmed dev-only packages from the report
-    /// and the `--fail-on-*` gates (unknown-role packages are kept).
-    pub production_only: bool,
+    /// Dependency role scope (`--scope`): `runtime` (default) drops confirmed
+    /// dev-only packages, `dev` keeps only them, `all` keeps every declaration.
+    pub scope: Scope,
     /// Honour `.github/dependabot.yml` (`--respect-dependabot`): keep only
     /// manifests in its directories, drop updates its `ignore` rules suppress,
     /// and keep only `allow`ed updates actionable.
@@ -85,8 +125,9 @@ pub struct SecuritySummary {
     pub unknown: usize,
     pub skipped: usize,
     pub truncated: bool,
-    /// Targets by production/development role. `--production-only` keeps only
-    /// production and unknown targets, so `development` is 0 in that mode.
+    /// Targets by production/development role. The default `runtime` scope
+    /// keeps production and unknown targets, so `development` is 0 in that
+    /// mode.
     pub production: usize,
     pub development: usize,
     pub role_unknown: usize,
@@ -142,6 +183,27 @@ pub struct Report {
     /// Dependabot policy actually applied (`--respect-dependabot`), `None`
     /// when the flag is off or no config was found.
     pub dependabot: Option<crate::dependabot::Applied>,
+}
+
+impl Report {
+    /// Security advisories on runtime dependencies (production + unknown role)
+    /// per 100 runtime security targets. `None` when the security stage did not
+    /// run or no runtime targets were checked.
+    pub fn advisories_per_100_runtime(&self) -> Option<f64> {
+        let summary = self.security_summary.as_ref()?;
+        let targets = summary.production + summary.role_unknown;
+        if targets == 0 {
+            return None;
+        }
+        let advisories: usize = self
+            .security
+            .iter()
+            .filter(|finding| finding.dev != Some(true))
+            .map(|finding| finding.vulns.len())
+            .sum();
+        let rate = advisories as f64 * 100.0 / targets as f64;
+        Some((rate * 10.0).round() / 10.0)
+    }
 }
 
 fn workers() -> usize {
@@ -381,7 +443,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         project,
         |d| {
             declarations += 1;
-            if opts.production_only && d.dev == Some(true) {
+            if !opts.scope.keeps(d.dev) {
                 return false;
             }
             if let Some(cfg) = &dependabot_cfg
@@ -518,8 +580,8 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     } else {
         (Vec::new(), std::collections::HashMap::new())
     };
-    if opts.production_only {
-        graph.retain(|t| t.dev != Some(true));
+    if opts.scope != Scope::All {
+        graph.retain(|t| opts.scope.keeps(t.dev));
     }
 
     // Package origin and checksum for Cargo findings (its lockfile records
@@ -1391,6 +1453,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
             "production": s.production,
             "development": s.development,
             "role_unknown": s.role_unknown,
+            "advisories_per_100_runtime": report.advisories_per_100_runtime(),
         })),
         "timed_out": report.timed_out,
         "offline": crate::offline::enabled(),
@@ -1594,6 +1657,9 @@ pub fn to_text(report: &Report) -> String {
             s.development,
             s.role_unknown
         );
+        if let Some(rate) = report.advisories_per_100_runtime() {
+            line.push_str(&format!(" · {rate:.1} advisories/100 runtime"));
+        }
         if s.truncated {
             line.push_str(" (truncated)");
         }
@@ -1744,6 +1810,97 @@ pub fn to_text(report: &Report) -> String {
 mod tests {
     use super::*;
     use crate::model::Vuln;
+
+    #[test]
+    fn scope_parses_and_filters_roles() {
+        assert_eq!(Scope::default(), Scope::Runtime);
+        assert_eq!(Scope::parse("runtime"), Some(Scope::Runtime));
+        assert_eq!(Scope::parse("dev"), Some(Scope::Dev));
+        assert_eq!(Scope::parse("all"), Some(Scope::All));
+        assert_eq!(Scope::parse("prod"), None);
+        assert_eq!(Scope::Runtime.as_str(), "runtime");
+        assert_eq!(Scope::Dev.as_str(), "dev");
+        assert_eq!(Scope::All.as_str(), "all");
+        assert!(Scope::Runtime.keeps(Some(false)));
+        assert!(Scope::Runtime.keeps(None));
+        assert!(!Scope::Runtime.keeps(Some(true)));
+        assert!(Scope::Dev.keeps(Some(true)));
+        assert!(!Scope::Dev.keeps(Some(false)));
+        assert!(!Scope::Dev.keeps(None));
+        assert!(Scope::All.keeps(Some(true)));
+        assert!(Scope::All.keeps(None));
+    }
+
+    #[test]
+    fn advisories_per_100_runtime_counts_runtime_advisories() {
+        let vuln = |id: &str| Vuln {
+            id: id.to_string(),
+            summary: String::new(),
+            aliases: Vec::new(),
+            severity: None,
+            fixed: None,
+            published: None,
+            cvss: None,
+            epss: None,
+        };
+        let finding = |name: &str, dev: Option<bool>, count: usize| SecurityFinding {
+            ecosystem: "cargo",
+            name: name.to_string(),
+            current: "1.0.0".to_string(),
+            indirect: false,
+            dev,
+            usage: None,
+            path: Vec::new(),
+            paths: Vec::new(),
+            risk: crate::model::Risk::default(),
+            provenance: None,
+            vulns: (0..count).map(|i| vuln(&format!("GHSA-{i}"))).collect(),
+        };
+        let mut report = Report {
+            project: ".".to_string(),
+            total: 4,
+            outdated: Vec::new(),
+            security: vec![
+                finding("runtime", Some(false), 2),
+                finding("unknown", None, 1),
+                finding("dev", Some(true), 4),
+            ],
+            errors: 0,
+            lookup_errors: Vec::new(),
+            security_errors: 0,
+            security_summary: Some(SecuritySummary {
+                targets: 5,
+                safe: 2,
+                vulnerable: 3,
+                unknown: 0,
+                skipped: 0,
+                truncated: false,
+                production: 2,
+                development: 1,
+                role_unknown: 1,
+            }),
+            timed_out: false,
+            unused: Vec::new(),
+            usage_complete: true,
+            audit: None,
+            dependabot: None,
+        };
+        // 3 advisories on 3 runtime targets (production + unknown role).
+        assert_eq!(report.advisories_per_100_runtime(), Some(100.0));
+        let json = to_json(&report);
+        assert_eq!(
+            json["security_summary"]["advisories_per_100_runtime"],
+            100.0
+        );
+        let text = to_text(&report);
+        assert!(text.contains("100.0 advisories/100 runtime"), "{text}");
+
+        report.security = vec![finding("runtime", Some(false), 1)];
+        assert_eq!(report.advisories_per_100_runtime(), Some(33.3));
+
+        report.security_summary = None;
+        assert_eq!(report.advisories_per_100_runtime(), None);
+    }
 
     #[test]
     fn security_targets_merge_dev_roles() {

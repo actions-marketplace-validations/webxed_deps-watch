@@ -948,6 +948,48 @@ fn production_only_keeps_a_production_version_of_a_dev_package() {
 }
 
 #[test]
+fn scope_selects_dependency_roles() {
+    let dir = temp_project("scope-roles");
+    std::fs::write(
+        dir.join("package.json"),
+        r#"{"dependencies":{"lodash":"4.17.20"},"devDependencies":{"lodash":"3.10.1"}}"#,
+    )
+    .unwrap();
+    let replay = npm_replay(&dir, &[lodash_latest()]);
+
+    let (code, runtime) = scan_json(&dir, &replay, &[]);
+    assert_eq!(code, 0);
+    let outdated = runtime["outdated"].as_array().unwrap();
+    assert_eq!(outdated.len(), 1, "{outdated:?}");
+    assert_eq!(outdated[0]["current"], "4.17.20");
+
+    let (code, dev) = scan_json(&dir, &replay, &["--scope", "dev"]);
+    assert_eq!(code, 0);
+    let outdated = dev["outdated"].as_array().unwrap();
+    assert_eq!(outdated.len(), 1, "{outdated:?}");
+    assert_eq!(outdated[0]["current"], "3.10.1");
+    assert_eq!(outdated[0]["dev"], true);
+
+    let (code, all) = scan_json(&dir, &replay, &["--scope", "all"]);
+    assert_eq!(code, 0);
+    assert_eq!(all["outdated"].as_array().unwrap().len(), 2);
+
+    let bad = run(&[
+        dir.to_str().unwrap(),
+        "--replay",
+        replay.to_str().unwrap(),
+        "--scope",
+        "prod",
+    ]);
+    assert_eq!(bad.status.code(), Some(2));
+    let stderr = String::from_utf8_lossy(&bad.stderr);
+    assert!(
+        stderr.contains("--scope expects runtime, dev or all"),
+        "stderr: {stderr}"
+    );
+}
+
+#[test]
 fn two_aliases_of_one_package_are_both_checked() {
     let dir = temp_project("npm-two-aliases");
     std::fs::write(

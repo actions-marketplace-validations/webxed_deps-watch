@@ -379,6 +379,7 @@ fn handle_request_with(
                         "epss": { "type": "boolean", "description": "Attach FIRST.org EPSS exploitation probability and percentile to advisories that name a CVE" },
                         "respect_gitignore": { "type": "boolean", "description": "Skip manifests ignored by the project's root .gitignore" },
                         "exclude": { "type": "string", "description": "Comma-separated gitignore-style patterns; manifests matching them are skipped" },
+                        "scope": { "type": "string", "enum": ["runtime", "dev", "all"], "description": "Dependency role to report: runtime (default; drops confirmed dev-only deps), dev (only dev-only deps) or all" },
                         "timeout_secs": { "type": "integer", "description": "Per-request network timeout in seconds for this call only (default 20)" },
                         "max_time_secs": { "type": "integer", "description": "Soft overall deadline in seconds: checked between work items, an in-flight request is not interrupted; truncated scans report timed_out" },
                         "waivers": { "type": "string", "description": "Path to a waivers TOML file; active waivers are suppressed from the delta and reported" },
@@ -902,7 +903,17 @@ fn scan_options_from_args(
         timeout_secs,
         usage: flag("include_usage"),
         audit: flag("include_audit"),
-        production_only: flag("production_only"),
+        scope: args
+            .get("scope")
+            .and_then(|x| x.as_str())
+            .and_then(scan::Scope::parse)
+            .unwrap_or_else(|| {
+                if flag("production_only") {
+                    scan::Scope::Runtime
+                } else {
+                    scan::Scope::default()
+                }
+            }),
         respect_dependabot: flag("respect_dependabot"),
         deny_license,
         allow_license,

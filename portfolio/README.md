@@ -28,7 +28,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 
 | Project | Finding | Pull request | Status |
 |---|---|---|---|
-| antares-sql/antares | mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution) | [#1084](https://github.com/antares-sql/antares/pull/1084) | open |
+| antares-sql/antares | mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution) | [#1084](https://github.com/antares-sql/antares/pull/1084) | merged · verified |
 | phcode-dev/phoenix | critical cross-spawn@7.0.6 (GHSA-ghv9-86vm-4v8m, Windows command injection via batch files) — floor raised to ^7.1.0 | [#3321](https://github.com/phcode-dev/phoenix/pull/3321) | open |
 | open-webui/open-webui | two critical advisories on the auth path: PyJWT 2.13.0 (GHSA-ffc3-869f-jxw9) and authlib 1.7.2 (GHSA-6v38-4h7w-rj9h); chromadb has no patched release. PR closed by the project bot: contributions need a maintainer invitation, base branch dev, a linked issue and CLA text | [#36168](https://github.com/open-webui/open-webui/pull/36168) | closed by project policy |
 | apache/pouchdb | body-parser 1.20.3 -> 1.20.9: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828) | [#9306](https://github.com/apache/pouchdb/pull/9306) | open |

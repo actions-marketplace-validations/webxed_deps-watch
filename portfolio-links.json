@@ -18,7 +18,18 @@
   "antares-sql/antares": {
     "pr": 1084,
     "url": "https://github.com/antares-sql/antares/pull/1084",
-    "finding": "mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution)"
+    "finding": "mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution)",
+    "status": "merged",
+    "verify": {
+      "packages": [
+        "mysql2"
+      ],
+      "advisories": [
+        "GHSA-3f6p-5ww8-9rcr"
+      ]
+    },
+    "verifiedAt": "2026-12-14T15:38Z",
+    "verifiedNote": "rescan at HEAD: no GHSA-3f6p-5ww8-9rcr on mysql2"
   },
   "chojs23/concord": {
     "pr": 453,

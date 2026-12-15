@@ -127,5 +127,10 @@
     },
     "verifiedNote": "rescan at HEAD: no GHSA-2464-fhr4-w9xw, GHSA-673q-mjm6-r5xr, GHSA-ffc3-869f-jxw9, GHSA-82r6-8w77-94w6 on next, PyJWT, anyio",
     "verifiedAt": "2026-12-15T12:07Z"
+  },
+  "prisma/studio": {
+    "pr": 1668,
+    "url": "https://github.com/prisma/studio/pull/1668",
+    "finding": "vitest 4.0.17 -> 4.1.0 (critical UI server file read/exec), happy-dom 20.8.9 -> 21.0.4 (high import alias RCE); pnpm-lock refreshed"
   }
 }

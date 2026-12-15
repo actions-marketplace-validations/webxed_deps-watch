@@ -282,7 +282,18 @@ if (!measure) {
 if (apply && !measure) {
   const db = JSON.parse(readFileSync(PROJECTS, 'utf8'));
   const have = new Set((db.projects ?? []).map((p) => p.slug.toLowerCase()));
-  const added = candidates.filter((c) => !have.has(c.slug.toLowerCase())).map((c) => ({ slug: c.slug, eco: c.eco }));
+  let fresh = candidates.filter((c) => !have.has(c.slug.toLowerCase()));
+  // The cohort cap bounds the whole portfolio, not just one discovery run: the
+  // candidates are already sorted by stars, so only the remaining slots are
+  // filled.
+  if (cohortCap > 0) {
+    const room = Math.max(0, cohortCap - (db.projects ?? []).length);
+    if (fresh.length > room) {
+      console.log(`cohort cap: adding top ${room} of ${fresh.length} new candidates (portfolio ${(db.projects ?? []).length}/${cohortCap})`);
+      fresh = fresh.slice(0, room);
+    }
+  }
+  const added = fresh.map((c) => ({ slug: c.slug, eco: c.eco }));
   db.projects = [...(db.projects ?? []), ...added].sort((a, b) => a.slug.localeCompare(b.slug));
   db.updatedAt = new Date().toISOString().slice(0, 16) + 'Z';
   writeFileSync(PROJECTS, JSON.stringify(db, null, 1) + '\n', 'utf8');

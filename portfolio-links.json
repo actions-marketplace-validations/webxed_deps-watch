@@ -28,8 +28,8 @@
         "GHSA-3f6p-5ww8-9rcr"
       ]
     },
-    "verifiedAt": "2026-12-15T12:04Z",
-    "verifiedNote": "rescan at HEAD: no GHSA-3f6p-5ww8-9rcr on mysql2"
+    "verifiedAt": "2026-12-15T15:27Z",
+    "verifiedNote": "deps-watch verify at HEAD: GHSA-3f6p-5ww8-9rcr closed (was npm:mysql2@3.9.9)"
   },
   "chojs23/concord": {
     "pr": 453,
@@ -99,8 +99,8 @@
         "GHSA-345p-7cg4-v4c7"
       ]
     },
-    "verifiedAt": "2026-12-15T12:05Z",
-    "verifiedNote": "rescan at HEAD: no GHSA-v8fg-2rw7-q452, GHSA-345p-7cg4-v4c7 on sequelize, @modelcontextprotocol/sdk"
+    "verifiedAt": "2026-12-15T15:28Z",
+    "verifiedNote": "deps-watch verify at HEAD: GHSA-v8fg-2rw7-q452, GHSA-345p-7cg4-v4c7 closed (was npm:sequelize@6.37.3, npm:@modelcontextprotocol/sdk@1.12.1)"
   },
   "dbgate/dbgate": {
     "pr": 1664,

@@ -351,3 +351,22 @@ Still open from your list: item 3 (`verify` subcommand), next.
 - MCP `scan_dependencies` accepts `scope`; the incremental report key includes it.
 - Version `1.122.0`, `server.json` synced.
 
+
+## Update 2026-12-15: item 3 — `verify` is in 1.123.0/1.123.1, your script migrated
+
+- `deps-watch verify [<project>] --against prev.json --expect-closed ID[,ID...]`
+  — exit 0/1/2, `--json`, `--current FILE|-`; matches by id or alias, scans
+  with `--security` and `--scope all` by default. Replaces the hand-rolled
+  `--json` check.
+- `scripts/verify-merged.mjs` now scans the PR baseline commit (parent of the
+  first PR commit) into `prev.json` and runs
+  `deps-watch verify <HEAD> --against prev.json --expect-closed ... --json`.
+  `--slug owner/repo` filters one entry (handy for a manual recheck); failures
+  clear `verifiedAt` and record the reason in `verifiedNote`.
+- `.github/workflows/verify.yml` passes `GH_TOKEN` so the GitHub API lookup of
+  the baseline commit stays under the rate limit.
+- Checked live on `antares-sql/antares` and `getmaxun/maxun` (multi-advisory):
+  both verified, baseline packages recorded in `verifiedNote`.
+- Portfolio cohort: `projects.json` is 744 / `--cohort-cap 1000` (256 slots
+  left) and `portfolio.yml` rotation needs no change until the cap — as you
+  said; I did not touch `portfolio/*`.

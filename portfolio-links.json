@@ -151,6 +151,7 @@
   "ccch1mneyyy/dsh-TUI": {
     "pr": 2244,
     "url": "https://github.com/ccch1mneyyy/dsh-TUI/pull/2244",
-    "finding": "tar 7.5.22 -> 8.1.8 (13 high advisories) and semver ^7.0.0 -> ^7.8.6 (ReDoS); root + standalone locks refreshed; fixes #2243"
+    "finding": "tar 7.5.22 -> 8.1.8 and semver ^7.0.0 -> ^7.8.6; PR auto-closed: repo accepts PRs only from .github/APPROVED_CONTRIBUTORS (linking an issue does not authorize)",
+    "status": "closed-by-policy"
   }
 }

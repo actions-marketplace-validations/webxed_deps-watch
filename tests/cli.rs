@@ -1237,3 +1237,206 @@ fn pr_check_treats_a_cla_file_as_a_gate() {
             .any(|r| r["kind"] == "cla-required")
     );
 }
+
+// ---- verify ---------------------------------------------------------------
+
+fn verify_fixture(
+    name: &str,
+    security: serde_json::Value,
+    security_errors: usize,
+) -> std::path::PathBuf {
+    let dir = temp_project(name);
+    let report = serde_json::json!({
+        "project": "fixture",
+        "total": 1,
+        "errors": 0,
+        "lookup_errors": [],
+        "outdated": [],
+        "security": security,
+        "security_errors": security_errors,
+        "security_summary": {
+            "targets": 1, "safe": 0, "vulnerable": 0, "unknown": 0,
+            "skipped": 0, "truncated": false, "production": 1,
+            "development": 0, "role_unknown": 0
+        },
+        "timed_out": false,
+        "unused": [],
+        "usage_complete": true
+    });
+    let path = dir.join("report.json");
+    std::fs::write(&path, serde_json::to_string_pretty(&report).unwrap()).unwrap();
+    path
+}
+
+fn open_advisory() -> serde_json::Value {
+    serde_json::json!([{
+        "ecosystem": "cargo",
+        "name": "demo",
+        "current": "1.0.0",
+        "vulns": [{"id": "RUSTSEC-1", "summary": "bad", "aliases": ["GHSA-aaaa"]}]
+    }])
+}
+
+#[test]
+fn verify_confirms_closed_and_still_open_advisories() {
+    let baseline = verify_fixture("verify-baseline", open_advisory(), 0);
+    let clean = verify_fixture("verify-clean", serde_json::json!([]), 0);
+    let open = verify_fixture("verify-open", open_advisory(), 0);
+
+    let out = run(&[
+        "verify",
+        "--against",
+        baseline.to_str().unwrap(),
+        "--current",
+        clean.to_str().unwrap(),
+        "--expect-closed",
+        "GHSA-aaaa",
+    ]);
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "{}{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+    assert!(String::from_utf8_lossy(&out.stdout).contains("closed: GHSA-aaaa"));
+
+    let out = run(&[
+        "verify",
+        "--against",
+        baseline.to_str().unwrap(),
+        "--current",
+        open.to_str().unwrap(),
+        "--expect-closed",
+        "GHSA-aaaa",
+        "--json",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    let value: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(value["ok"], false);
+    assert_eq!(value["still_open"][0]["id"], "GHSA-aaaa");
+
+    let out = run(&[
+        "verify",
+        "--against",
+        clean.to_str().unwrap(),
+        "--current",
+        clean.to_str().unwrap(),
+        "--expect-closed",
+        "GHSA-aaaa",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&out.stdout).contains("not in baseline: GHSA-aaaa"));
+
+    let out = run(&[
+        "verify",
+        "--current",
+        clean.to_str().unwrap(),
+        "--expect-closed",
+        "GHSA-aaaa",
+    ]);
+    assert_eq!(out.status.code(), Some(0));
+
+    let incomplete = verify_fixture("verify-incomplete", serde_json::json!([]), 1);
+    let out = run(&[
+        "verify",
+        "--current",
+        incomplete.to_str().unwrap(),
+        "--expect-closed",
+        "GHSA-aaaa",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&out.stdout).contains("scan incomplete"));
+}
+
+#[test]
+fn verify_scans_a_project_and_accepts_stdin() {
+    let dir = temp_project("verify-scan-project");
+    let baseline = verify_fixture("verify-scan-baseline", open_advisory(), 0);
+    let cache = dir.join("cache");
+    let out = run(&[
+        "verify",
+        dir.to_str().unwrap(),
+        "--against",
+        baseline.to_str().unwrap(),
+        "--expect-closed",
+        "GHSA-aaaa",
+        "--offline",
+        "--no-cache",
+        "--cache-dir",
+        cache.to_str().unwrap(),
+        "--quiet",
+    ]);
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "{}{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+    assert!(String::from_utf8_lossy(&out.stdout).contains("closed: GHSA-aaaa"));
+
+    // `--current -` reads the current report from stdin.
+    let clean = verify_fixture("verify-stdin-clean", serde_json::json!([]), 0);
+    let report = std::fs::read(&clean).unwrap();
+    let mut child = std::process::Command::new(exe())
+        .args([
+            "verify",
+            "--against",
+            baseline.to_str().unwrap(),
+            "--current",
+            "-",
+            "--expect-closed",
+            "GHSA-aaaa",
+        ])
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .expect("spawn verify stdin");
+    use std::io::Write;
+    child.stdin.as_mut().unwrap().write_all(&report).unwrap();
+    let out = child.wait_with_output().unwrap();
+    assert_eq!(out.status.code(), Some(0));
+}
+
+#[test]
+fn verify_usage_and_report_errors_exit_two() {
+    let out = run(&["verify"]);
+    assert_eq!(out.status.code(), Some(2));
+    let out = run(&["verify", "help"]);
+    assert_eq!(out.status.code(), Some(0));
+    let out = run(&["verify", "--expect-closed", "GHSA-a", "--unknown"]);
+    assert_eq!(out.status.code(), Some(2));
+    let out = run(&[
+        "verify",
+        "--current",
+        "missing.json",
+        "--expect-closed",
+        "GHSA-a",
+    ]);
+    assert_eq!(out.status.code(), Some(2));
+
+    let dir = temp_project("verify-bad-json");
+    let bad = dir.join("bad.json");
+    std::fs::write(&bad, "{not json}").unwrap();
+    let out = run(&[
+        "verify",
+        "--current",
+        bad.to_str().unwrap(),
+        "--expect-closed",
+        "GHSA-a",
+    ]);
+    assert_eq!(out.status.code(), Some(2));
+
+    let project = temp_project("verify-bad-scope");
+    let out = run(&[
+        "verify",
+        project.to_str().unwrap(),
+        "--expect-closed",
+        "GHSA-a",
+        "--scope",
+        "nope",
+    ]);
+    assert_eq!(out.status.code(), Some(2));
+}

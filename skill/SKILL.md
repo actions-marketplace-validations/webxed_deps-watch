@@ -56,6 +56,9 @@ deps-watch . --usage --json
 # CI gate: only findings new since the stored report, waivers honored
 deps-watch . --security --json --baseline prev.json --waivers waivers.toml --fail-on-new
 
+# confirm expected advisories are closed (0 closed, 1 still open/incomplete, 2 usage)
+deps-watch verify . --against prev.json --expect-closed GHSA-xxxx
+
 # several projects at once
 deps-watch . --portfolio ~/src --json
 
@@ -108,7 +111,9 @@ Top-level keys: `project`, `total`, `errors`, `security_errors`, `timed_out`,
 ## MCP instead of the CLI
 
 `deps-watch mcp` serves the same scan over JSON-RPC 2.0 on stdio (tools
-`scan_dependencies`, `upgrade_package`, `upgrade_plan`). Print a ready-to-paste
+`scan_dependencies`, `portfolio_scan`, `dependency_impact`, `compare_baseline`,
+`explain_finding`, `upgrade_package`, `upgrade_plan`, plus the `deps_digest` prompt).
+Print a ready-to-paste
 client config with
 `deps-watch mcp-config --target zed|claude|opencode|vscode|codex|dsh`.
 Use MCP when the client supports it; use this skill (the CLI) when it does not.

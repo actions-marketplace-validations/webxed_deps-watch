@@ -506,6 +506,9 @@ deps-watch /path/to/project --no-cache
 # waivers with expiry (excluded from the delta and fail gates)
 deps-watch /path/to/project --security --baseline last.json --waivers waivers.toml
 
+# confirm expected advisories are closed (exit 0/1/2)
+deps-watch verify . --against prev.json --expect-closed GHSA-xxxx
+
 # exports: SARIF for code scanning, CycloneDX SBOM, static HTML
 deps-watch /path/to/project --format sarif > deps-watch.sarif
 deps-watch /path/to/project --format cyclonedx > sbom.json
@@ -546,6 +549,14 @@ deps-watch mcp-config                 # Zed (context_servers)
 deps-watch mcp-config --target claude # Claude-style clients (mcpServers)
 ```
 
+`deps-watch verify [<project>] --against prev.json --expect-closed ID...` confirms
+that expected advisories are closed: it scans with security enabled, loads the
+previous `--json` report, and exits `0` when every expected ID (matched by id or
+alias) was in the baseline and is gone now, `1` when one is still open, missing
+from the baseline or the scan is incomplete, and `2` on bad usage or a report
+error. `--current FILE` verifies an existing report (or `-` for stdin), and
+`--json` prints the verdict.
+
 ### Command and option dependencies
 
 Commands nest, and some options only take effect together with another option or
@@ -579,6 +590,7 @@ deps-watch
 ├── config
 │   └── explain [--config FILE] [--project DIR] [--json]
 ├── plan REPORT.json [--json]
+├── verify [<project>] --against FILE --expect-closed ID… [--current FILE]
 ├── watch <project> [--interval S] [--once] [--max-runs N] …
 ├── upgrade
 │   ├── <spec.json> [--out DIR] [--json]
@@ -1719,7 +1731,7 @@ sections:
   "#license": "MIT"
 cli:
   default: "scan [project]"
-  commands: [pr-check, cache, config, plan, watch, upgrade, mcp, mcp-config, skill, schema]
+  commands: [pr-check, cache, config, plan, verify, watch, upgrade, mcp, mcp-config, skill, schema]
   flags: "deps-watch --help"
   schemas:
     report: "deps-watch schema"

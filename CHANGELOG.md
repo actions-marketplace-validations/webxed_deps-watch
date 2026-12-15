@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.123.0 - 2026-12-15
+`verify` subcommand to confirm closed advisories.
+
+- `deps-watch verify [<project>] --against prev.json --expect-closed ID[,ID...]`
+  scans the project with security enabled and confirms every expected advisory,
+  matched by id or alias, was present in `--against` (when given) and is absent
+  from the current report. `--current FILE` verifies an existing report (or `-`
+  for stdin); `--json` prints the verdict. Exit codes: 0 closed, 1 still open
+  or incomplete scan, 2 usage or report error.
+- `--scope`, `--transitive`, `--timeout`, `--max-time`, `--offline`,
+  `--cache-dir`, `--replay` and `--record` are accepted for the scan.
+
 ## 1.122.0 - 2026-12-15
 Dependency role scope and a runtime-only advisory rate.
 

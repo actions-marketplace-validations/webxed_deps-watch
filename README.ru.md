@@ -489,6 +489,9 @@ deps-watch /path/to/project --audit --deny-license GPL-3.0,AGPL-3.0 --fail-on-au
 # waivers со сроком (исключаются из дельты и fail-гейтов)
 deps-watch /path/to/project --security --baseline last.json --waivers waivers.toml
 
+# подтвердить, что ожидаемые advisories закрыты (exit 0/1/2)
+deps-watch verify . --against prev.json --expect-closed GHSA-xxxx
+
 # экспорт: SARIF для code scanning, CycloneDX SBOM, статичный HTML
 deps-watch /path/to/project --format sarif > deps-watch.sarif
 deps-watch /path/to/project --format cyclonedx > sbom.json
@@ -549,6 +552,13 @@ deps-watch mcp-config --target claude # клиенты в стиле Claude (mcp
 `bump` (`major`/`minor`/`patch`, с учётом правил `0.x`), `repo` и (опционально)
 `changelog`.
 
+`deps-watch verify [<project>] --against prev.json --expect-closed ID...` подтверждает,
+что ожидаемые advisories закрыты: он сканирует проект с включённым security, читает
+предыдущий `--json`-отчёт и выходит с `0`, если каждый ожидаемый ID (по id или алиасу)
+был в baseline и теперь отсутствует, с `1` — если какой-то ещё открыт, его не было в
+baseline или скан неполный, и с `2` при ошибке аргументов или отчёта. `--current FILE`
+проверяет готовый отчёт (или `-` для stdin), `--json` печатает вердикт.
+
 ### Зависимости команд и опций
 
 Команды вложены, а некоторые опции работают только вместе с другой опцией или
@@ -582,6 +592,7 @@ deps-watch
 ├── config
 │   └── explain [--config FILE] [--project DIR] [--json]
 ├── plan REPORT.json [--json]
+├── verify [<project>] --against FILE --expect-closed ID… [--current FILE]
 ├── watch <project> [--interval S] [--once] [--max-runs N] …
 ├── upgrade
 │   ├── <spec.json> [--out DIR] [--json]

@@ -63,6 +63,8 @@ USAGE
   deps-watch cache export|import                move the on-disk caches as one JSON bundle
   deps-watch config explain                     show effective settings and their sources
   deps-watch plan REPORT.json [--json]          recommend an update order from a scan report
+  deps-watch verify [<project>] --against prev.json --expect-closed ID
+                                                confirm expected advisories are closed
   deps-watch watch <project> [--interval S]      scan periodically and emit JSONL deltas
   deps-watch upgrade <spec.json> [--out DIR]    render an upgrade-knowledge package
   deps-watch pr-check <path|owner/repo> [--json]
@@ -1042,6 +1044,356 @@ WATCH
     );
 }
 
+fn print_verify_help() {
+    print!(
+        "\
+VERIFY
+  deps-watch verify [<project>] --against prev.json --expect-closed ID[,ID...]
+  deps-watch verify --current report.json --against prev.json --expect-closed ID
+
+      Confirms that security advisories that were open in a previous JSON
+      report are gone from the current scan. With no <project> the current
+      directory is scanned; --current verifies an existing scan report instead.
+      Each expected ID is matched by advisory id or alias, must be present in
+      --against when given, and must be absent from the current report.
+
+      --against FILE       previous --json report; when set, every expected ID
+                           must have been present there
+      --expect-closed ID   advisory ID to confirm closed; repeatable or
+                           comma-separated
+      --current FILE       verify this report instead of scanning (or -)
+      --json               machine-readable verdict on stdout
+      --transitive         also check the whole lockfile graph
+      --scope SCOPE        runtime|dev|all (default all for verify)
+      --timeout SECS       per-request network timeout (default 20)
+      --max-time SECS      soft overall deadline
+      --offline            use only local caches
+      --no-cache           do not reuse the registry cache
+      --cache-dir DIR      cache directory
+      --cache-ttl SECS     cache TTL (default 3600)
+      --replay FILE        answer network requests from a recording
+      --record FILE        record network responses to FILE
+      --respect-gitignore  skip manifests ignored by the root .gitignore
+      --exclude PATTERN    skip matching manifests (repeatable or comma-separated)
+      --quiet              no progress on stderr
+
+      Exit codes: 0 all expected advisories closed; 1 one is still open, missing
+      from --against, or the scan is incomplete; 2 usage or report error.
+"
+    );
+}
+
+fn verify_value<'a>(args: &'a [String], i: &mut usize) -> Option<&'a str> {
+    match args.get(*i + 1) {
+        Some(value) if value == "-" || !value.starts_with('-') => {
+            *i += 1;
+            Some(value.as_str())
+        }
+        _ => None,
+    }
+}
+
+fn load_verify_report(path: &str) -> Result<deps_watch::scan::Report, String> {
+    let text = if path == "-" {
+        let mut text = String::new();
+        std::io::Read::read_to_string(&mut std::io::stdin(), &mut text)
+            .map_err(|e| format!("cannot read stdin: {e}"))?;
+        text
+    } else {
+        std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?
+    };
+    let value: serde_json::Value =
+        serde_json::from_str(&text).map_err(|e| format!("{path}: not JSON: {e}"))?;
+    deps_watch::scan::report_from_json(&value)
+        .ok_or_else(|| format!("{path}: not a deps-watch scan report (missing fields)"))
+}
+
+fn run_verify(args: &[String]) -> i32 {
+    if matches!(
+        args.first().map(String::as_str),
+        Some("help" | "--help" | "-h")
+    ) {
+        print_verify_help();
+        return 0;
+    }
+    if args.is_empty() {
+        eprintln!("error: verify needs --expect-closed and a project or --current");
+        print_verify_help();
+        return 2;
+    }
+    let mut project: Option<String> = None;
+    let mut against: Option<String> = None;
+    let mut current: Option<String> = None;
+    let mut expected: Vec<String> = Vec::new();
+    let mut json = false;
+    let mut transitive = false;
+    let mut scope = deps_watch::scan::Scope::All;
+    let mut timeout_secs: u64 = 20;
+    let mut max_time_secs: u64 = 0;
+    let mut offline = false;
+    let mut no_cache = false;
+    let mut cache_dir: Option<String> = None;
+    let mut cache_ttl_secs: u64 = 3600;
+    let mut replay: Option<String> = None;
+    let mut record: Option<String> = None;
+    let mut respect_gitignore = false;
+    let mut exclude: Vec<String> = Vec::new();
+    let mut quiet = false;
+
+    let mut i = 0;
+    while i < args.len() {
+        let arg = args[i].as_str();
+        match arg {
+            "--json" => json = true,
+            "--transitive" => transitive = true,
+            "--offline" => offline = true,
+            "--no-cache" => no_cache = true,
+            "--quiet" => quiet = true,
+            "--respect-gitignore" => respect_gitignore = true,
+            "--security" => {}
+            "--against" => match verify_value(args, &mut i) {
+                Some(value) => against = Some(value.to_string()),
+                None => {
+                    eprintln!("error: --against needs a report file");
+                    return 2;
+                }
+            },
+            "--current" => match verify_value(args, &mut i) {
+                Some(value) => current = Some(value.to_string()),
+                None => {
+                    eprintln!("error: --current needs a report file");
+                    return 2;
+                }
+            },
+            "--expect-closed" => match verify_value(args, &mut i) {
+                Some(value) => {
+                    for part in value.split(',') {
+                        let part = part.trim();
+                        if !part.is_empty() {
+                            expected.push(part.to_string());
+                        }
+                    }
+                }
+                None => {
+                    eprintln!("error: --expect-closed needs an advisory ID");
+                    return 2;
+                }
+            },
+            "--scope" => match next_value(args, &mut i) {
+                Some(value) => match deps_watch::scan::Scope::parse(value) {
+                    Some(parsed) => scope = parsed,
+                    None => {
+                        eprintln!("error: --scope expects runtime, dev or all");
+                        return 2;
+                    }
+                },
+                None => {
+                    eprintln!("error: --scope needs a value");
+                    return 2;
+                }
+            },
+            "--timeout" => match next_value(args, &mut i) {
+                Some(value) => match value.parse::<u64>() {
+                    Ok(parsed) => timeout_secs = parsed,
+                    Err(_) => {
+                        eprintln!("error: --timeout needs a number of seconds");
+                        return 2;
+                    }
+                },
+                None => {
+                    eprintln!("error: --timeout needs a value");
+                    return 2;
+                }
+            },
+            "--max-time" => match next_value(args, &mut i) {
+                Some(value) => match value.parse::<u64>() {
+                    Ok(parsed) => max_time_secs = parsed,
+                    Err(_) => {
+                        eprintln!("error: --max-time needs a number of seconds");
+                        return 2;
+                    }
+                },
+                None => {
+                    eprintln!("error: --max-time needs a value");
+                    return 2;
+                }
+            },
+            "--cache-dir" => match next_value(args, &mut i) {
+                Some(value) => cache_dir = Some(value.to_string()),
+                None => {
+                    eprintln!("error: --cache-dir needs a directory");
+                    return 2;
+                }
+            },
+            "--cache-ttl" => match next_value(args, &mut i) {
+                Some(value) => match value.parse::<u64>() {
+                    Ok(parsed) => cache_ttl_secs = parsed,
+                    Err(_) => {
+                        eprintln!("error: --cache-ttl needs a number of seconds");
+                        return 2;
+                    }
+                },
+                None => {
+                    eprintln!("error: --cache-ttl needs a value");
+                    return 2;
+                }
+            },
+            "--replay" => match verify_value(args, &mut i) {
+                Some(value) => replay = Some(value.to_string()),
+                None => {
+                    eprintln!("error: --replay needs a file");
+                    return 2;
+                }
+            },
+            "--record" => match next_value(args, &mut i) {
+                Some(value) => record = Some(value.to_string()),
+                None => {
+                    eprintln!("error: --record needs a file");
+                    return 2;
+                }
+            },
+            "--exclude" => match verify_value(args, &mut i) {
+                Some(value) => {
+                    for part in value.split(',') {
+                        let part = part.trim();
+                        if !part.is_empty() {
+                            exclude.push(part.to_string());
+                        }
+                    }
+                }
+                None => {
+                    eprintln!("error: --exclude expects a gitignore-style pattern");
+                    return 2;
+                }
+            },
+            other if other.starts_with('-') && other != "-" => {
+                eprintln!("error: unknown verify option {other:?}");
+                print_verify_help();
+                return 2;
+            }
+            other => {
+                if project.is_some() {
+                    eprintln!("error: unexpected argument {other:?}");
+                    return 2;
+                }
+                project = Some(other.to_string());
+            }
+        }
+        i += 1;
+    }
+
+    if expected.is_empty() {
+        eprintln!("error: verify needs at least one --expect-closed advisory ID");
+        print_verify_help();
+        return 2;
+    }
+    if current.is_some() && project.is_some() {
+        eprintln!("error: pass either a project directory or --current, not both");
+        return 2;
+    }
+    if against.as_deref() == Some("-") && current.as_deref() == Some("-") {
+        eprintln!("error: --against and --current cannot both read stdin");
+        return 2;
+    }
+    if record.is_some() && replay.is_some() {
+        eprintln!("error: --record and --replay cannot be combined");
+        return 2;
+    }
+    if record.is_some() && offline {
+        eprintln!("error: --record needs the network, so it cannot be combined with --offline");
+        return 2;
+    }
+
+    let baseline = match &against {
+        Some(path) => match load_verify_report(path) {
+            Ok(report) => Some(report),
+            Err(e) => {
+                eprintln!("error: {e}");
+                return 2;
+            }
+        },
+        None => None,
+    };
+
+    let current_report = if let Some(path) = &current {
+        match load_verify_report(path) {
+            Ok(report) => report,
+            Err(e) => {
+                eprintln!("error: {e}");
+                return 2;
+            }
+        }
+    } else {
+        let project = project.unwrap_or_else(|| ".".to_string());
+        let path = std::path::PathBuf::from(&project);
+        if !path.is_dir() {
+            eprintln!("error: {project}: not a directory");
+            return 2;
+        }
+        deps_watch::offline::set(offline);
+        if let Some(record_path) = record.as_deref() {
+            if let Err(e) =
+                deps_watch::replay::start_record(std::path::Path::new(record_path), false)
+            {
+                eprintln!("error: {e}");
+                return 2;
+            }
+        } else if let Some(replay_path) = replay.as_deref()
+            && let Err(e) = deps_watch::replay::start_replay(std::path::Path::new(replay_path))
+        {
+            eprintln!("error: {e}");
+            return 2;
+        }
+        deps_watch::http::set_timeout_secs(timeout_secs);
+        if !no_cache && cache_ttl_secs > 0 {
+            let cache_path = cache_dir
+                .map(std::path::PathBuf::from)
+                .or_else(deps_watch::cache::default_dir);
+            deps_watch::cache::init(cache_path.clone(), cache_ttl_secs);
+            deps_watch::changelog::init(cache_path.clone(), cache_ttl_secs);
+            deps_watch::http_cache::init(cache_path);
+        }
+        let deadline = if max_time_secs > 0 {
+            Some(std::time::Instant::now() + std::time::Duration::from_secs(max_time_secs))
+        } else {
+            None
+        };
+        let opts = deps_watch::scan::Options {
+            security: true,
+            transitive,
+            quiet,
+            deadline,
+            timeout_secs: Some(timeout_secs),
+            scope,
+            respect_gitignore,
+            exclude,
+            ..Default::default()
+        };
+        let report = deps_watch::scan::run(&path, &opts);
+        if deps_watch::replay::recording()
+            && let Err(e) = deps_watch::replay::flush()
+        {
+            eprintln!("error: cannot write recording: {e}");
+            return 2;
+        }
+        report
+    };
+
+    let outcome = deps_watch::verify::verify(baseline.as_ref(), &current_report, &expected);
+    if json {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(
+                &outcome.to_json(&current_report.project, against.as_deref(),)
+            )
+            .unwrap_or_else(|_| "{}".to_string())
+        );
+    } else {
+        print!("{}", outcome.to_text(&current_report.project));
+    }
+    if outcome.ok() { 0 } else { 1 }
+}
+
 fn run_watch(args: &[String]) -> i32 {
     if args
         .iter()
@@ -1953,6 +2305,9 @@ fn main() {
         }
         "plan" => {
             std::process::exit(run_plan(&args[1..]));
+        }
+        "verify" => {
+            std::process::exit(run_verify(&args[1..]));
         }
         "watch" => {
             std::process::exit(run_watch(&args[1..]));

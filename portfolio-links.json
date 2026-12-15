@@ -28,7 +28,7 @@
         "GHSA-3f6p-5ww8-9rcr"
       ]
     },
-    "verifiedAt": "2026-12-15T15:27Z",
+    "verifiedAt": "2026-12-15T15:58Z",
     "verifiedNote": "deps-watch verify at HEAD: GHSA-3f6p-5ww8-9rcr closed (was npm:mysql2@3.9.9)"
   },
   "chojs23/concord": {

@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **698** · dependencies: **79,125** ·
-packages with advisories: **8955** · critical/high advisories:
-**1583/12254**.
+Projects: **712** · dependencies: **79,817** ·
+packages with advisories: **9032** · critical/high advisories:
+**1610/12335**.
 
-Last refresh: 2026-12-14T19:27Z · deps-watch: 1.122.0 ·
+Last refresh: 2026-12-15T23:17Z · deps-watch: 1.123.1 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -100,6 +100,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [open-webui/open-webui](https://github.com/open-webui/open-webui) | npm | 272 | 191 | 41 | 9 | 61 | [#36168](https://github.com/open-webui/open-webui/pull/36168) |
 | [chthollyphile/folia-major](https://github.com/chthollyphile/folia-major) | npm | 94 | 69 | 30 | 2 | 68 | — |
 | [agentscope-ai/agentscope-java](https://github.com/agentscope-ai/agentscope-java) | maven | 65 | 51 | 39 | 2 | 65 | — |
+| [wiremock/wiremock](https://github.com/wiremock/wiremock) | maven | 73 | 30 | 5 | 22 | 44 | — |
 | [perses/perses](https://github.com/perses/perses) | go | 375 | 156 | 47 | 2 | 63 | — |
 | [ant-design-blazor/ant-design-blazor](https://github.com/ant-design-blazor/ant-design-blazor) | nuget | 137 | 115 | 53 | 13 | 50 | — |
 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | npm | 222 | 135 | 30 | 3 | 58 | — |
@@ -237,6 +238,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [looplj/axonhub](https://github.com/looplj/axonhub) | go | 379 | 182 | 14 | 8 | 10 | — |
 | [alchemy-run/alchemy](https://github.com/alchemy-run/alchemy) | npm | 93 | 81 | 17 | 2 | 16 | — |
 | [freescout-help-desk/freescout](https://github.com/freescout-help-desk/freescout) | composer | 54 | 53 | 12 | 4 | 14 | — |
+| [zauberzeug/nicegui](https://github.com/zauberzeug/nicegui) | pypi | 65 | 41 | 4 | 2 | 16 | — |
 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | npm | 44 | 30 | 22 | 3 | 14 | — |
 | [fatedier/frp](https://github.com/fatedier/frp) | go | 90 | 48 | 16 | 2 | 15 | — |
 | [laravel/framework](https://github.com/laravel/framework) | composer | 96 | 93 | 14 | 0 | 17 | — |
@@ -268,6 +270,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [eslint/eslint](https://github.com/eslint/eslint) | npm | 120 | 86 | 10 | 2 | 11 | — |
 | [Human-Agent-Society/reef](https://github.com/Human-Agent-Society/reef) | pypi | 36 | 24 | 4 | 0 | 13 | — |
 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | pypi | 33 | 28 | 7 | 3 | 10 | — |
+| [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex) | npm | 11 | 1 | 8 | 2 | 11 | — |
 | [rust-lang/rust](https://github.com/rust-lang/rust) | cargo | 323 | 178 | 47 | 2 | 10 | — |
 | [supercorp-ai/supergateway](https://github.com/supercorp-ai/supergateway) | npm | 43 | 12 | 5 | 0 | 12 | — |
 | [salvo-rs/salvo](https://github.com/salvo-rs/salvo) | cargo | 173 | 148 | 25 | 1 | 11 | — |
@@ -346,6 +349,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [symfony/validator](https://github.com/symfony/validator) | composer | 25 | 25 | 7 | 0 | 5 | — |
 | [terramate-io/terramate](https://github.com/terramate-io/terramate) | go | 167 | 117 | 9 | 0 | 5 | — |
 | [unopim/unopim](https://github.com/unopim/unopim) | composer | 43 | 25 | 2 | 0 | 5 | — |
+| [xpipe-io/xpipe](https://github.com/xpipe-io/xpipe) | maven | 49 | 15 | 2 | 1 | 4 | — |
 | [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) | npm | 149 | 40 | 18 | 0 | 4 | — |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | go | 56 | 40 | 2 | 1 | 3 | — |
 | [fmhy/edit](https://github.com/fmhy/edit) | npm | 54 | 9 | 3 | 0 | 4 | — |
@@ -441,6 +445,8 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [symfony/form](https://github.com/symfony/form) | composer | 28 | 28 | 6 | 0 | 2 | — |
 | [symfony/http-foundation](https://github.com/symfony/http-foundation) | composer | 12 | 12 | 3 | 0 | 2 | — |
 | [tractorjuice/arc-kit](https://github.com/tractorjuice/arc-kit) | npm | 8 | 8 | 4 | 0 | 2 | — |
+| [web-infra-dev/rspack](https://github.com/web-infra-dev/rspack) | cargo | 176 | 50 | 17 | 0 | 2 | — |
+| [xiufengsun/TokenTracker](https://github.com/xiufengsun/TokenTracker) | npm | 49 | 27 | 18 | 0 | 2 | — |
 | [earendil-works/pi](https://github.com/earendil-works/pi) | npm | 102 | 57 | 3 | 0 | 1 | — |
 | [flutter/flutter](https://github.com/flutter/flutter) | pub | 191 | 50 | 2 | 0 | 1 | — |
 | [microsoft/playwright](https://github.com/microsoft/playwright) | npm | 134 | 73 | 1 | 0 | 1 | — |
@@ -503,6 +509,8 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [symfony/framework-bundle](https://github.com/symfony/framework-bundle) | composer | 64 | 57 | 3 | 0 | 1 | — |
 | [symfony/mime](https://github.com/symfony/mime) | composer | 13 | 13 | 3 | 0 | 1 | — |
 | [symfony/var-exporter](https://github.com/symfony/var-exporter) | composer | 5 | 5 | 1 | 0 | 1 | — |
+| [wallabag/wallabag](https://github.com/wallabag/wallabag) | composer | 129 | 77 | 1 | 0 | 1 | — |
+| [zaproxy/zaproxy](https://github.com/zaproxy/zaproxy) | maven | 17 | 11 | 2 | 0 | 1 | — |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 5 | 0 | 0 | 0 | — |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 7 | 0 | 0 | 0 | — |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | pypi | 10 | 5 | 0 | 0 | 0 | — |
@@ -748,6 +756,12 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [totec448-spec/chat-on-steroids](https://github.com/totec448-spec/chat-on-steroids) | npm | 26 | 3 | 0 | 0 | 0 | — |
 | [ubicloud/ubicloud](https://github.com/ubicloud/ubicloud) | rubygems | 23 | 13 | 1 | 0 | 0 | — |
 | [vimeo/psalm](https://github.com/vimeo/psalm) | composer | 28 | 22 | 0 | 0 | 0 | — |
+| [wanghongenpin/proxypin](https://github.com/wanghongenpin/proxypin) | pub | 37 | 14 | 0 | 0 | 0 | — |
+| [we-promise/sure](https://github.com/we-promise/sure) | rubygems | 72 | 55 | 19 | 0 | 0 | — |
+| [WebGoat/WebGoat](https://github.com/WebGoat/WebGoat) | maven | 4 | 0 | 0 | 0 | 0 | — |
+| [WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools) | npm | 1 | 1 | 0 | 0 | 0 | — |
+| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | cargo | 4 | 2 | 1 | 0 | 0 | — |
+| [YunaiV/ruoyi-vue-pro](https://github.com/YunaiV/ruoyi-vue-pro) | maven | 5 | 5 | 0 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes

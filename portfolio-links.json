@@ -132,5 +132,10 @@
     "pr": 1668,
     "url": "https://github.com/prisma/studio/pull/1668",
     "finding": "vitest 4.0.17 -> 4.1.0 (critical UI server file read/exec), happy-dom 20.8.9 -> 21.0.4 (high import alias RCE); pnpm-lock refreshed"
+  },
+  "esp-rs/esp-hal": {
+    "pr": 7114,
+    "url": "https://github.com/esp-rs/esp-hal/pull/7114",
+    "finding": "optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check)"
   }
 }

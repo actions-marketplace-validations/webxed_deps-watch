@@ -70,6 +70,11 @@
       "repo": "prisma/studio",
       "number": 1668,
       "note": "vitest 4.0.17 -> 4.1.0 (critical UI server file read/exec), happy-dom 20.8.9 -> 21.0.4 (hi"
+    },
+    {
+      "repo": "esp-rs/esp-hal",
+      "number": 7114,
+      "note": "optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length "
     }
   ],
   "issues": [

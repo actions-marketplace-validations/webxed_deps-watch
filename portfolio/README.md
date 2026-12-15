@@ -39,6 +39,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | dbgate/dbgate | body-parser ^2.3.0 -> ^2.4.0: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828); yarn.lock refreshed | [#1664](https://github.com/dbgate/dbgate/pull/1664) | open |
 | flowsint/flowsint | maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed | [#260](https://github.com/flowsint/flowsint/pull/260) | merged · verified |
 | acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | closed (superseded) |
+| esp-rs/esp-hal | optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check) | [#7114](https://github.com/esp-rs/esp-hal/pull/7114) | open |
 | prisma/studio | vitest 4.0.17 -> 4.1.0 (critical UI server file read/exec), happy-dom 20.8.9 -> 21.0.4 (high import alias RCE); pnpm-lock refreshed | [#1668](https://github.com/prisma/studio/pull/1668) | open |
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged · verified |
 | chojs23/concord | rustls 0.23.44 -> 0.23.49: clears TLS 1.3 encryption-level boundary (GHSA-2mjx-qc3c-rqvc), session Debug secret leak (GHSA-c8m5-c952-6cm4) and brotli decompression DoS (GHSA-h2v8-394m-p7vv) | [#453](https://github.com/chojs23/concord/pull/453) | open |
@@ -323,7 +324,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [lapce/floem](https://github.com/lapce/floem) | cargo | 82 | 48 | 30 | 1 | 5 | — |
 | [manyfold3d/manyfold](https://github.com/manyfold3d/manyfold) | rubygems | 154 | 37 | 3 | 1 | 5 | — |
 | [ntex-rs/ntex](https://github.com/ntex-rs/ntex) | cargo | 103 | 74 | 11 | 0 | 6 | — |
-| [esp-rs/esp-hal](https://github.com/esp-rs/esp-hal) | cargo | 249 | 120 | 13 | 2 | 4 | — |
+| [esp-rs/esp-hal](https://github.com/esp-rs/esp-hal) | cargo | 249 | 120 | 13 | 2 | 4 | [#7114](https://github.com/esp-rs/esp-hal/pull/7114) |
 | [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck) | cargo | 86 | 54 | 22 | 1 | 5 | — |
 | [prisma/studio](https://github.com/prisma/studio) | npm | 109 | 86 | 5 | 1 | 5 | [#1668](https://github.com/prisma/studio/pull/1668) |
 | [symfony/security-bundle](https://github.com/symfony/security-bundle) | composer | 35 | 32 | 9 | 0 | 6 | — |

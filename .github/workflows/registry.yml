@@ -63,7 +63,19 @@ jobs:
         run: ./mcp-publisher login github-oidc
 
       - name: Publish the server
-        run: ./mcp-publisher publish
+        run: |
+          set +e
+          output="$(./mcp-publisher publish 2>&1)"
+          status=$?
+          printf '%s\n' "$output"
+          if [ "$status" -eq 0 ]; then
+            exit 0
+          fi
+          if printf '%s' "$output" | grep -q '"code":"version_already_exists"'; then
+            echo "version already published; treating as success"
+            exit 0
+          fi
+          exit "$status"
 
       - name: Verify the registry entry
         run: |

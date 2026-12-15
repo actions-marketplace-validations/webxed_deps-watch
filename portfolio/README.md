@@ -30,6 +30,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 |---|---|---|---|
 | antares-sql/antares | mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution) | [#1084](https://github.com/antares-sql/antares/pull/1084) | merged · verified |
 | phcode-dev/phoenix | critical cross-spawn@7.0.6 (GHSA-ghv9-86vm-4v8m, Windows command injection via batch files) — floor raised to ^7.1.0 | [#3321](https://github.com/phcode-dev/phoenix/pull/3321) | open |
+| AstrBotDevs/AstrBot | Python floors (pillow 13, aiohttp 3.14.5, pypdf 7.4, cryptography 51, filelock 4.6.1, mcp 1.30, pyjwt 2.15.1, pip 26.3.1, otel-api 1.46.1, certifi 2026.11.20) + dashboard npm pins; fixes #11939 | [#11940](https://github.com/AstrBotDevs/AstrBot/pull/11940) | open |
 | converge-ai-labs/agent-foundation | next 16.3.6 -> 16.4.1 (two critical RCE), PyJWT floor 2.14.0, anyio floor 4.14.2; closes issue #2317 | [#2318](https://github.com/converge-ai-labs/agent-foundation/pull/2318) | merged · verified |
 | open-webui/open-webui | two critical advisories on the auth path: PyJWT 2.13.0 (GHSA-ffc3-869f-jxw9) and authlib 1.7.2 (GHSA-6v38-4h7w-rj9h); chromadb has no patched release. PR closed by the project bot: contributions need a maintainer invitation, base branch dev, a linked issue and CLA text | [#36168](https://github.com/open-webui/open-webui/pull/36168) | closed by project policy |
 | apache/pouchdb | body-parser 1.20.3 -> 1.20.9: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828) | [#9306](https://github.com/apache/pouchdb/pull/9306) | open |
@@ -37,6 +38,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | 3441293738/creatorhub | Pillow >=12.3.0 -> >=13.0.0: five critical advisories (heap overflows in TIFF/JPEG/FlashPix, stale buffers, Ghostscript argument injection) | [#65](https://github.com/3441293738/creatorhub/pull/65) | open |
 | getmaxun/maxun | sequelize ^6.37.3 -> ^6.37.4 (critical Oracle SQLi, GHSA-v8fg-2rw7-q452) and MCP SDK ^1.12.1 -> ^1.26.0 (client data leak, memory exhaustion, OAuth credential leak) | [#1340](https://github.com/getmaxun/maxun/pull/1340) | merged · verified |
 | dbgate/dbgate | body-parser ^2.3.0 -> ^2.4.0: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828); yarn.lock refreshed | [#1664](https://github.com/dbgate/dbgate/pull/1664) | open |
+| ccch1mneyyy/dsh-TUI | tar 7.5.22 -> 8.1.8 (13 high advisories) and semver ^7.0.0 -> ^7.8.6 (ReDoS); root + standalone locks refreshed; fixes #2243 | [#2244](https://github.com/ccch1mneyyy/dsh-TUI/pull/2244) | open |
 | flowsint/flowsint | maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed | [#260](https://github.com/flowsint/flowsint/pull/260) | merged · verified |
 | t8y2/motty | website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed | [#3191](https://github.com/t8y2/motty/pull/3191) | open |
 | acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | closed (superseded) |
@@ -73,7 +75,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [phcode-dev/phoenix](https://github.com/phcode-dev/phoenix) | npm | 95 | 40 | 63 | 8 | 110 | [#3321](https://github.com/phcode-dev/phoenix/pull/3321) |
 | [rocketride-org/rocketride-server](https://github.com/rocketride-org/rocketride-server) | pypi | 264 | 227 | 39 | 13 | 103 | — |
 | [Figma-Linux/figma-linux](https://github.com/Figma-Linux/figma-linux) | npm | 39 | 33 | 47 | 7 | 106 | — |
-| [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | pypi | 126 | 100 | 18 | 7 | 101 | — |
+| [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | pypi | 126 | 100 | 18 | 7 | 101 | [#11940](https://github.com/AstrBotDevs/AstrBot/pull/11940) |
 | [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | pypi | 41 | 33 | 12 | 13 | 93 | — |
 | [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | npm | 98 | 17 | 34 | 4 | 102 | — |
 | [ruvnet/RuView](https://github.com/ruvnet/RuView) | cargo | 268 | 164 | 80 | 14 | 91 | — |
@@ -198,7 +200,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [JasperFx/marten](https://github.com/JasperFx/marten) | nuget | 79 | 61 | 8 | 0 | 25 | — |
 | [Chalarangelo/30-seconds-of-code](https://github.com/Chalarangelo/30-seconds-of-code) | npm | 24 | 15 | 21 | 4 | 20 | — |
 | [OpenCSGs/csghub](https://github.com/OpenCSGs/csghub) | npm | 126 | 79 | 19 | 8 | 16 | — |
-| [ccch1mneyyy/dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI) | npm | 140 | 56 | 3 | 0 | 24 | — |
+| [ccch1mneyyy/dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI) | npm | 140 | 56 | 3 | 0 | 24 | [#2244](https://github.com/ccch1mneyyy/dsh-TUI/pull/2244) |
 | [drizzle-team/drizzle-orm](https://github.com/drizzle-team/drizzle-orm) | npm | 181 | 163 | 24 | 1 | 23 | — |
 | [traceloop/openllmetry](https://github.com/traceloop/openllmetry) | pypi | 67 | 64 | 22 | 3 | 21 | — |
 | [react/react-native](https://github.com/react/react-native) | cpp | 210 | 169 | 20 | 1 | 22 | — |

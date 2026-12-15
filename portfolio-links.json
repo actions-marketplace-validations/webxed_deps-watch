@@ -142,5 +142,15 @@
     "pr": 3191,
     "url": "https://github.com/t8y2/motty/pull/3191",
     "finding": "website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed"
+  },
+  "AstrBotDevs/AstrBot": {
+    "pr": 11940,
+    "url": "https://github.com/AstrBotDevs/AstrBot/pull/11940",
+    "finding": "Python floors (pillow 13, aiohttp 3.14.5, pypdf 7.4, cryptography 51, filelock 4.6.1, mcp 1.30, pyjwt 2.15.1, pip 26.3.1, otel-api 1.46.1, certifi 2026.11.20) + dashboard npm pins; fixes #11939"
+  },
+  "ccch1mneyyy/dsh-TUI": {
+    "pr": 2244,
+    "url": "https://github.com/ccch1mneyyy/dsh-TUI/pull/2244",
+    "finding": "tar 7.5.22 -> 8.1.8 (13 high advisories) and semver ^7.0.0 -> ^7.8.6 (ReDoS); root + standalone locks refreshed; fixes #2243"
   }
 }

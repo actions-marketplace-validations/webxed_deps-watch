@@ -80,6 +80,16 @@
       "repo": "t8y2/motty",
       "number": 3191,
       "note": "website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie e"
+    },
+    {
+      "repo": "AstrBotDevs/AstrBot",
+      "number": 11940,
+      "note": "Python floors (pillow 13, aiohttp 3.14.5, pypdf 7.4, cryptography 51, filelock 4.6.1, mcp "
+    },
+    {
+      "repo": "ccch1mneyyy/dsh-TUI",
+      "number": 2244,
+      "note": "tar 7.5.22 -> 8.1.8 (13 high advisories) and semver ^7.0.0 -> ^7.8.6 (ReDoS); root + stand"
     }
   ],
   "issues": [
@@ -97,6 +107,16 @@
       "repo": "redpanda-data/connect",
       "number": 5418,
       "note": "containerd 1.7.12 -> 1.7.27, nats-server 2.9.23 -> 2.10.27; PR blocked by repo permissions, branch in fork"
+    },
+    {
+      "repo": "AstrBotDevs/AstrBot",
+      "number": 11939,
+      "note": "dependency audit: 16 direct deps below advisory fixes (pillow, aiohttp, pypdf, cryptography, mcp, axios…)"
+    },
+    {
+      "repo": "ccch1mneyyy/dsh-TUI",
+      "number": 2243,
+      "note": "dependency audit: tar 7.5.22 (13 high) and semver 7.0.0"
     }
   ]
 }

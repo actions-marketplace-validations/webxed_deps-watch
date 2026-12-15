@@ -92,6 +92,11 @@
       "repo": "yapfast/yapfast",
       "number": 621,
       "note": "zip 0.6.6 pinned via webrtc-sys-build =0.3.18"
+    },
+    {
+      "repo": "redpanda-data/connect",
+      "number": 5418,
+      "note": "containerd 1.7.12 -> 1.7.27, nats-server 2.9.23 -> 2.10.27; PR blocked by repo permissions, branch in fork"
     }
   ]
 }

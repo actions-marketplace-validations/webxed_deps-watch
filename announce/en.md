@@ -1,6 +1,5 @@
 # deps-watch — announcement texts (en)
 
-Article (RU) about the scans and the merged PRs: <https://habr.com/ru/articles/1120018/> (Habr, December 15, 2026).
 
 Updated for 1.115.0. Every number is checkable in `portfolio/README.md`.
 

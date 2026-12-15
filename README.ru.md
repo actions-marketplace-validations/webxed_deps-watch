@@ -28,7 +28,6 @@ git не требуется.
 ### Что он находит — замер на 680+ публичных репозиториях
 
 Живая доска: **<https://webxed.github.io/deps-watch/>** — те же числа в виде фильтруемой таблицы.
-Статья на Habr: **<https://habr.com/ru/articles/1120018/>**.
 
 <p align="center">
   <a href="portfolio/STATS.md"><img src="assets/portfolio-overview.png" alt="Портфолио в цифрах: пакеты, уязвимые пакеты и advisory" width="820"></a>

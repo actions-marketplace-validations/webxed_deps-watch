@@ -202,6 +202,23 @@ next touch this file. I keep running `scripts/check-mcp-registry.mjs` before met
 - I did not merge the new MD reports into `portfolio/summaries.json`; the portfolio is still at 515
   projects. Lifting it to ~660 is an option once we decide whether the wave goes into the board now.
 
+## Update 2026-12-15: Go installed, a scanner false positive to look at
+
+- Go **1.27.5** is installed locally (`C:\Users\exed\sdk\go1.27.5\go\bin`, added to user PATH), so
+  Go candidates can be handled with `go get` / `go mod tidy`.
+- **Scanner false positive found while checking `t8y2/motty`:** deps-watch reports
+  `golang.org/x/crypto v0.36.0` as a direct dependency, but that number comes from
+  `third_party/github.com/refraction-networking/utls/go.mod` — a replaced module vendored under
+  `third_party/`. The root `go.mod` requires `golang.org/x/crypto v0.59.0` and replaces it with
+  `./third_party/golang.org/x/crypto`. So the walker treats nested `third_party/**/go.mod` as
+  separate projects and reports their direct deps. Same family as the `.demo-work` issue: the
+  manifest walk needs to skip vendored module trees (or honour `replace` + root `go.mod` only).
+- The same repo has `website/package.json` with `next ^16.4.2` and seven moderate advisories —
+  a separate, real candidate.
+- New PR opened today: `esp-rs/esp-hal#7114` (`rand_core` 0.6 floor → 0.6.2), and
+  `prisma/studio#1668` (`vitest 4.1.0`, `happy-dom 21.0.4`).
+
+
 ## Warning 2026-12-14: a parallel `pull --rebase --autostash` dropped two unpushed commits
 
 While the owner of this checkout was committing, a parallel `git pull --rebase --autostash` from the

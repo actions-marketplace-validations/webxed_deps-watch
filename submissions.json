@@ -55,6 +55,16 @@
       "repo": "getmaxun/maxun",
       "number": 1340,
       "note": "sequelize 6.37.4 + MCP SDK 1.26.0"
+    },
+    {
+      "repo": "dbgate/dbgate",
+      "number": 1664,
+      "note": "body-parser ^2.3.0 -> ^2.4.0: DoS via trailing bytes after a compressed body (GHSA-27r3-jx"
+    },
+    {
+      "repo": "converge-ai-labs/agent-foundation",
+      "number": 2318,
+      "note": "next 16.3.6 -> 16.4.1 (two critical RCE), PyJWT floor 2.14.0, anyio floor 4.14.2; closes i"
     }
   ],
   "issues": [

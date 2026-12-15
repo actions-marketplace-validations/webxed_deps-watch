@@ -101,5 +101,15 @@
     },
     "verifiedAt": "2026-12-13T08:24Z",
     "verifiedNote": "rescan at HEAD: no GHSA-v8fg-2rw7-q452, GHSA-345p-7cg4-v4c7 on sequelize, @modelcontextprotocol/sdk"
+  },
+  "dbgate/dbgate": {
+    "pr": 1664,
+    "url": "https://github.com/dbgate/dbgate/pull/1664",
+    "finding": "body-parser ^2.3.0 -> ^2.4.0: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828); yarn.lock refreshed"
+  },
+  "converge-ai-labs/agent-foundation": {
+    "pr": 2318,
+    "url": "https://github.com/converge-ai-labs/agent-foundation/pull/2318",
+    "finding": "next 16.3.6 -> 16.4.1 (two critical RCE), PyJWT floor 2.14.0, anyio floor 4.14.2; closes issue #2317"
   }
 }

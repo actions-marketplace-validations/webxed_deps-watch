@@ -30,11 +30,13 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 |---|---|---|---|
 | antares-sql/antares | mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution) | [#1084](https://github.com/antares-sql/antares/pull/1084) | merged · verified |
 | phcode-dev/phoenix | critical cross-spawn@7.0.6 (GHSA-ghv9-86vm-4v8m, Windows command injection via batch files) — floor raised to ^7.1.0 | [#3321](https://github.com/phcode-dev/phoenix/pull/3321) | open |
+| converge-ai-labs/agent-foundation | next 16.3.6 -> 16.4.1 (two critical RCE), PyJWT floor 2.14.0, anyio floor 4.14.2; closes issue #2317 | [#2318](https://github.com/converge-ai-labs/agent-foundation/pull/2318) | open |
 | open-webui/open-webui | two critical advisories on the auth path: PyJWT 2.13.0 (GHSA-ffc3-869f-jxw9) and authlib 1.7.2 (GHSA-6v38-4h7w-rj9h); chromadb has no patched release. PR closed by the project bot: contributions need a maintainer invitation, base branch dev, a linked issue and CLA text | [#36168](https://github.com/open-webui/open-webui/pull/36168) | closed by project policy |
 | apache/pouchdb | body-parser 1.20.3 -> 1.20.9: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828) | [#9306](https://github.com/apache/pouchdb/pull/9306) | open |
 | colbymchenry/codegraph | no dependency automation: 39 of 53 direct deps outdated, one critical advisory (astro 6.3.7), no .github/dependabot.yml | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) | open |
 | 3441293738/creatorhub | Pillow >=12.3.0 -> >=13.0.0: five critical advisories (heap overflows in TIFF/JPEG/FlashPix, stale buffers, Ghostscript argument injection) | [#65](https://github.com/3441293738/creatorhub/pull/65) | open |
 | getmaxun/maxun | sequelize ^6.37.3 -> ^6.37.4 (critical Oracle SQLi, GHSA-v8fg-2rw7-q452) and MCP SDK ^1.12.1 -> ^1.26.0 (client data leak, memory exhaustion, OAuth credential leak) | [#1340](https://github.com/getmaxun/maxun/pull/1340) | merged · verified |
+| dbgate/dbgate | body-parser ^2.3.0 -> ^2.4.0: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828); yarn.lock refreshed | [#1664](https://github.com/dbgate/dbgate/pull/1664) | open |
 | flowsint/flowsint | maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed | [#260](https://github.com/flowsint/flowsint/pull/260) | merged · verified |
 | acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | closed (superseded) |
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged · verified |
@@ -81,7 +83,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | cpp | 151 | 104 | 21 | 11 | 79 | — |
 | [TencentCloud/Octop](https://github.com/TencentCloud/Octop) | pypi | 115 | 86 | 30 | 4 | 83 | — |
 | [Notsfsssf/pixez-flutter](https://github.com/Notsfsssf/pixez-flutter) | pub | 215 | 146 | 75 | 14 | 72 | — |
-| [converge-ai-labs/agent-foundation](https://github.com/converge-ai-labs/agent-foundation) | pypi | 276 | 192 | 51 | 6 | 76 | — |
+| [converge-ai-labs/agent-foundation](https://github.com/converge-ai-labs/agent-foundation) | pypi | 276 | 192 | 51 | 6 | 76 | [#2318](https://github.com/converge-ai-labs/agent-foundation/pull/2318) |
 | [ollama/ollama](https://github.com/ollama/ollama) | go | 138 | 85 | 39 | 11 | 69 | — |
 | [automeris-io/WebPlotDigitizer](https://github.com/automeris-io/WebPlotDigitizer) | npm | 25 | 3 | 23 | 2 | 78 | — |
 | [the-benchmarker/web-frameworks](https://github.com/the-benchmarker/web-frameworks) | composer | 420 | 191 | 35 | 15 | 65 | — |
@@ -157,7 +159,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [FxEmbed/FxEmbed](https://github.com/FxEmbed/FxEmbed) | npm | 34 | 4 | 16 | 1 | 32 | — |
 | [vueComponent/ant-design-vue](https://github.com/vueComponent/ant-design-vue) | npm | 203 | 21 | 19 | 2 | 31 | — |
 | [lexmount/moli](https://github.com/lexmount/moli) | cargo | 187 | 119 | 39 | 1 | 32 | — |
-| [dbgate/dbgate](https://github.com/dbgate/dbgate) | npm | 173 | 85 | 11 | 3 | 30 | — |
+| [dbgate/dbgate](https://github.com/dbgate/dbgate) | npm | 173 | 85 | 11 | 3 | 30 | [#1664](https://github.com/dbgate/dbgate/pull/1664) |
 | [pure-css/pure](https://github.com/pure-css/pure) | npm | 25 | 4 | 9 | 3 | 30 | — |
 | [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) | pypi | 80 | 71 | 29 | 1 | 31 | — |
 | [vybenetwork/solana-swap-api](https://github.com/vybenetwork/solana-swap-api) | npm | 10 | 6 | 13 | 1 | 30 | — |

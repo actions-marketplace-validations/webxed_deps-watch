@@ -137,5 +137,10 @@
     "pr": 7114,
     "url": "https://github.com/esp-rs/esp-hal/pull/7114",
     "finding": "optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check)"
+  },
+  "t8y2/motty": {
+    "pr": 3191,
+    "url": "https://github.com/t8y2/motty/pull/3191",
+    "finding": "website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed"
   }
 }

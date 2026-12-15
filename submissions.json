@@ -75,6 +75,11 @@
       "repo": "esp-rs/esp-hal",
       "number": 7114,
       "note": "optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length "
+    },
+    {
+      "repo": "t8y2/motty",
+      "number": 3191,
+      "note": "website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie e"
     }
   ],
   "issues": [

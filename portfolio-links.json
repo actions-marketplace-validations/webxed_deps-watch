@@ -28,7 +28,7 @@
         "GHSA-3f6p-5ww8-9rcr"
       ]
     },
-    "verifiedAt": "2026-12-14T15:38Z",
+    "verifiedAt": "2026-12-15T12:04Z",
     "verifiedNote": "rescan at HEAD: no GHSA-3f6p-5ww8-9rcr on mysql2"
   },
   "chojs23/concord": {
@@ -55,7 +55,7 @@
         "GHSA-hrxw-jjj6-2g2j"
       ]
     },
-    "verifiedAt": "2026-12-13T08:21Z",
+    "verifiedAt": "2026-12-15T12:04Z",
     "verifiedNote": "rescan at HEAD: no GHSA-hrxw-jjj6-2g2j on dompurify"
   },
   "apache/pouchdb": {
@@ -81,7 +81,7 @@
         "GHSA-jrc7-96c5-q579"
       ]
     },
-    "verifiedAt": "2026-12-13T08:24Z",
+    "verifiedAt": "2026-12-15T12:04Z",
     "verifiedNote": "rescan at HEAD: no GHSA-jrc7-96c5-q579 on maplibre-gl"
   },
   "getmaxun/maxun": {
@@ -99,7 +99,7 @@
         "GHSA-345p-7cg4-v4c7"
       ]
     },
-    "verifiedAt": "2026-12-13T08:24Z",
+    "verifiedAt": "2026-12-15T12:05Z",
     "verifiedNote": "rescan at HEAD: no GHSA-v8fg-2rw7-q452, GHSA-345p-7cg4-v4c7 on sequelize, @modelcontextprotocol/sdk"
   },
   "dbgate/dbgate": {
@@ -110,6 +110,22 @@
   "converge-ai-labs/agent-foundation": {
     "pr": 2318,
     "url": "https://github.com/converge-ai-labs/agent-foundation/pull/2318",
-    "finding": "next 16.3.6 -> 16.4.1 (two critical RCE), PyJWT floor 2.14.0, anyio floor 4.14.2; closes issue #2317"
+    "finding": "next 16.3.6 -> 16.4.1 (two critical RCE), PyJWT floor 2.14.0, anyio floor 4.14.2; closes issue #2317",
+    "status": "merged",
+    "verify": {
+      "packages": [
+        "next",
+        "PyJWT",
+        "anyio"
+      ],
+      "advisories": [
+        "GHSA-2464-fhr4-w9xw",
+        "GHSA-673q-mjm6-r5xr",
+        "GHSA-ffc3-869f-jxw9",
+        "GHSA-82r6-8w77-94w6"
+      ]
+    },
+    "verifiedNote": "rescan at HEAD: no GHSA-2464-fhr4-w9xw, GHSA-673q-mjm6-r5xr, GHSA-ffc3-869f-jxw9, GHSA-82r6-8w77-94w6 on next, PyJWT, anyio",
+    "verifiedAt": "2026-12-15T12:07Z"
   }
 }

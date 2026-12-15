@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "portfolio/**"
+      - "portfolio-links.json"
+      - "submissions.json"
       - "dashboard/**"
       - "scripts/build-dashboard.mjs"
       - "scripts/fetch-repo-meta.mjs"

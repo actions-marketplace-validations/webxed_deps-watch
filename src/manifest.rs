@@ -156,11 +156,79 @@ fn discover(root: &Path) -> Vec<PathBuf> {
     discover_with(root, &WalkFilter::default())
 }
 
+/// Local directories named by `replace` statements in a `go.mod` file.
+///
+/// Go projects commonly vendor replaced modules under `third_party/`; those
+/// directories are dependencies, not additional projects. Only local replace
+/// targets (paths starting with `.`, `/` or a Windows drive) are returned.
+fn go_local_replace_dirs(go_mod: &Path) -> Vec<PathBuf> {
+    let Ok(text) = std::fs::read_to_string(go_mod) else {
+        return Vec::new();
+    };
+    let base = go_mod.parent().unwrap_or_else(|| Path::new("."));
+    let mut out = Vec::new();
+    let mut in_block = false;
+    for raw in text.lines() {
+        let line = match raw.split_once("//") {
+            Some((before, _)) => before.trim(),
+            None => raw.trim(),
+        };
+        if line.is_empty() {
+            continue;
+        }
+        if line.starts_with("replace (") || line.starts_with("replace(") {
+            in_block = true;
+            continue;
+        }
+        if in_block && line == ")" {
+            in_block = false;
+            continue;
+        }
+        let statement = if in_block {
+            line
+        } else if let Some(rest) = line.strip_prefix("replace ") {
+            rest.trim()
+        } else {
+            continue;
+        };
+        let Some((_, rhs)) = statement.split_once("=>") else {
+            continue;
+        };
+        let mut parts = rhs.split_whitespace();
+        let Some(first) = parts.next() else { continue };
+        if parts.next().is_some() {
+            continue;
+        }
+        let target = first.trim_matches(|c| c == '"' || c == '\'');
+        let is_local = target.starts_with('.')
+            || target.starts_with('/')
+            || target.starts_with('\\')
+            || target.chars().nth(1) == Some(':');
+        if is_local {
+            out.push(base.join(target));
+        }
+    }
+    out
+}
+
+fn is_go_replaced(dir: &Path, root: &Path, skips: &[PathBuf]) -> bool {
+    if skips.is_empty() {
+        return false;
+    }
+    let canon = dir.canonicalize().unwrap_or_else(|_| dir.to_path_buf());
+    canon != root && skips.iter().any(|skip| canon.starts_with(skip))
+}
+
 fn discover_with(root: &Path, filter: &WalkFilter) -> Vec<PathBuf> {
     let rules = IgnoreRules::for_scan(root, filter);
+    let root_canon = root.canonicalize().unwrap_or_else(|_| root.to_path_buf());
+    let mut go_skips: Vec<PathBuf> = Vec::new();
     let mut out = Vec::new();
     let mut stack = vec![root.to_path_buf()];
     while let Some(dir) = stack.pop() {
+        if is_go_replaced(&dir, &root_canon, &go_skips) {
+            continue;
+        }
         let Ok(entries) = std::fs::read_dir(&dir) else {
             continue;
         };
@@ -182,6 +250,17 @@ fn discover_with(root: &Path, filter: &WalkFilter) -> Vec<PathBuf> {
                     .map(|m| m.len() > MAX_MANIFEST_BYTES)
                     .unwrap_or(false);
                 if !too_big {
+                    if path.file_name().is_some_and(|n| n == "go.mod") {
+                        for target in go_local_replace_dirs(&path) {
+                            let canon = target.canonicalize().unwrap_or(target);
+                            if canon != root_canon
+                                && canon.starts_with(&root_canon)
+                                && !go_skips.contains(&canon)
+                            {
+                                go_skips.push(canon);
+                            }
+                        }
+                    }
                     out.push(path);
                 }
             }
@@ -2734,6 +2813,57 @@ mod tests {
         assert_eq!(deps.len(), 2, "deps: {deps:?}");
         assert!(!deps[0].indirect);
         assert!(deps[1].indirect);
+    }
+
+    #[test]
+    fn go_replaced_module_dirs_are_not_scanned_as_projects() {
+        let dir = std::env::temp_dir().join(format!("deps-watch-goreplace-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let write = |rel: &str, body: &str| {
+            let path = dir.join(rel);
+            if let Some(parent) = path.parent() {
+                std::fs::create_dir_all(parent).unwrap();
+            }
+            std::fs::write(path, body).unwrap();
+        };
+        write(
+            "go.mod",
+            "module example.com/root\n\ngo 1.26\n\nrequire golang.org/x/crypto v0.59.0\n\nreplace (\n    golang.org/x/crypto => ./third_party/golang.org/x/crypto\n    github.com/refraction-networking/utls => ./third_party/github.com/refraction-networking/utls\n)\nreplace example.com/direct => ./third_party/direct\n",
+        );
+        write(
+            "third_party/golang.org/x/crypto/go.mod",
+            "module golang.org/x/crypto\n\ngo 1.26\n\nrequire example.com/inside v0.1.0\n",
+        );
+        write(
+            "third_party/github.com/refraction-networking/utls/go.mod",
+            "module github.com/refraction-networking/utls\n\ngo 1.26\n\nrequire golang.org/x/crypto v0.36.0\n",
+        );
+        write(
+            "third_party/direct/go.mod",
+            "module example.com/direct\n\ngo 1.26\n\nrequire example.com/direct-dep v0.2.0\n",
+        );
+        write(
+            "services/api/go.mod",
+            "module example.com/api\n\ngo 1.26\n\nrequire example.com/kept v1.0.0\n",
+        );
+
+        let deps = scan(&dir);
+        assert!(
+            deps.iter()
+                .any(|d| d.name == "golang.org/x/crypto" && d.current == "v0.59.0"),
+            "root direct dependency is kept: {deps:?}"
+        );
+        assert!(
+            deps.iter().any(|d| d.name == "example.com/kept"),
+            "a nested module not replaced by the root is still scanned: {deps:?}"
+        );
+        assert!(
+            !deps.iter().any(|d| d.current == "v0.36.0"),
+            "replaced module must not be walked as a project: {deps:?}"
+        );
+        assert!(!deps.iter().any(|d| d.name == "example.com/inside"));
+        assert!(!deps.iter().any(|d| d.name == "example.com/direct-dep"));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

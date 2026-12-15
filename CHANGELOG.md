@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.123.1 - 2026-12-15
+Do not scan Go modules vendored through local `replace`.
+
+- The manifest walk skips directories named by local `replace` targets in
+  `go.mod` (for example `./third_party/...`), so replaced modules are no longer
+  reported as extra projects with their own direct deps. `vendor/` was already
+  skipped; real nested modules outside replaced paths are still scanned.
+
 ## 1.123.0 - 2026-12-15
 `verify` subcommand to confirm closed advisories.
 

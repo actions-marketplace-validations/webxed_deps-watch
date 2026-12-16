@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.124.0 - 2026-12-16
+`--sbom` accepts SPDX 2.x JSON alongside CycloneDX.
+
+- The SBOM input detects the format by `spdxVersion` (SPDX) vs `components`
+  (CycloneDX). SPDX `packages[]` become dependencies through the purl in
+  `externalRefs[].referenceLocator`; the purl version wins, and a purl without
+  a version falls back to the package's `versionInfo`. Packages without a
+  usable purl are skipped and duplicates collapse — the same contract as
+  CycloneDX components. `--sbom-diff` remains CycloneDX-only.
+- Purl qualifiers and subpath are stripped before the version split, so an
+  `@` inside a qualifier no longer poses as a version.
+
 ## 1.123.1 - 2026-12-15
 Do not scan Go modules vendored through local `replace`.
 

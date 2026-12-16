@@ -85,7 +85,8 @@ pub struct Options {
     pub allow_license: Vec<String>,
     /// EPSS enrichment (`--epss`): attach FIRST.org exploitation estimates.
     pub epss: bool,
-    /// CycloneDX input (`--sbom`): treat the SBOM's components as dependencies.
+    /// SBOM input (`--sbom`, CycloneDX or SPDX 2.x JSON): treat the SBOM's
+    /// components/packages as dependencies.
     pub sbom: Option<std::path::PathBuf>,
     /// Honour the project's root `.gitignore` in the manifest walk
     /// (`--respect-gitignore`).
@@ -460,7 +461,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
             exclude: opts.exclude.clone(),
         },
     );
-    // `--sbom` adds a CycloneDX component list as another dependency source, so
+    // `--sbom` adds a CycloneDX/SPDX component list as another dependency source, so
     // a project without manifests can still be scanned.
     if let Some(path) = &opts.sbom {
         match crate::sbom::load(path) {

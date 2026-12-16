@@ -123,9 +123,9 @@ OPTIONS
   --metrics-format FMT metrics encoding for --metrics-file/push: prometheus
                        (default) or otel (OTLP/JSON)
   --sbom-diff FILE     compare current deps with a previous CycloneDX file
-  --sbom FILE          read dependencies from a CycloneDX SBOM (components with
-                       a supported purl and a version); the project may have no
-                       manifests at all
+  --sbom FILE          read dependencies from a CycloneDX or SPDX 2.x JSON SBOM
+                       (components/packages with a supported purl); the project
+                       may have no manifests at all
   --changed-files FILE manifests changed in this pull request (newline- or
                        NUL-separated, as from `git diff --name-only`); names
                        them in markdown, annotations and JSON. `-` = stdin
@@ -2638,7 +2638,7 @@ fn main() {
                     }
                 },
                 None => {
-                    eprintln!("hint: --sbom expects a CycloneDX file");
+                    eprintln!("hint: --sbom expects a CycloneDX or SPDX JSON file");
                     std::process::exit(2);
                 }
             },

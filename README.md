@@ -712,7 +712,7 @@ npm = 5
 | `--trend` | Report open-finding trends from the `--state` history: open count, older than 30/90 days, median open age, resolved count and median time to fix (needs `--state` and `--security`/`--audit`); emitted as `trend{}` |
 | `--sla SPEC` | Per-severity SLA in days, e.g. `critical=7,high=30,moderate=90,low=180` (needs `--state`); reported as `sla{}` |
 | `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |
-| `--sbom FILE` | Read dependencies from a CycloneDX SBOM: every component with a supported `purl` and a version is scanned as a dependency, so a project with no manifests can still be checked |
+| `--sbom FILE` | Read dependencies from a CycloneDX or SPDX 2.x JSON SBOM: every component/package with a supported `purl` is scanned as a dependency (SPDX falls back to `versionInfo` when the purl carries no version), so a project with no manifests can still be checked |
 | `--changed-files FILE` | Manifests changed in this PR (newline- or NUL-separated, as from `git diff --name-only`); named in `markdown`, `github` and `json`. `-` reads stdin |
 | `--fail-on-new` | Exit 4 when `--baseline` reports new findings |
 | `--fail-on-severity L` | Exit 4 when a finding is at/above `low`/`moderate`/`high`/`critical` |

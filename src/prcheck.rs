@@ -40,9 +40,9 @@ impl Verdict {
 /// One finding behind the verdict.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Reason {
-    /// Stable machine kind: `invitation-required`, `cla-required`,
-    /// `base-branch`, `issue-link-required`, `policy-bot`, `no-policy`,
-    /// `lookup-failed`.
+    /// Stable machine kind: `invitation-required`, `approved-contributors`,
+    /// `cla-required`, `base-branch`, `issue-link-required`, `policy-bot`,
+    /// `no-policy`, `lookup-failed`.
     pub kind: &'static str,
     /// Parsed value, e.g. the required base branch.
     pub value: Option<String>,
@@ -67,6 +67,7 @@ pub struct Report {
 
 const GATES: &[&str] = &[
     "invitation-required",
+    "approved-contributors",
     "cla-required",
     "base-branch",
     "issue-link-required",
@@ -110,7 +111,7 @@ fn check_local(target: &str) -> Report {
         let Ok(text) = read_capped(&path) else {
             continue;
         };
-        policy_seen |= kind != Kind::Workflow;
+        policy_seen |= !matches!(kind, Kind::Workflow | Kind::Conduct);
         files.push(relative_label(root, &path));
         analyze(
             kind,
@@ -128,7 +129,9 @@ fn check_local(target: &str) -> Report {
 enum Kind {
     Template,
     Contributing,
+    Conduct,
     Cla,
+    ApprovedContributors,
     Workflow,
 }
 
@@ -150,8 +153,15 @@ fn local_candidates(root: &Path) -> Vec<(PathBuf, Kind)> {
         "CONTRIBUTING.md",
         "CONTRIBUTING",
         ".github/CONTRIBUTING.md",
+        ".github/contributing.md",
         "docs/CONTRIBUTING.md",
         "docs/CONTRIBUTING",
+        "docs/contributing.md",
+        "docs/contributing.en.md",
+        "CODE_OF_CONDUCT.md",
+        "CODE_OF_CONDUCT",
+        ".github/CODE_OF_CONDUCT.md",
+        "docs/CODE_OF_CONDUCT.md",
         "CLA.md",
         "CLA",
         ".github/CLA.md",
@@ -159,14 +169,37 @@ fn local_candidates(root: &Path) -> Vec<(PathBuf, Kind)> {
         ".github/cla.md",
         "docs/CLA.md",
     ] {
-        let kind = if name.contains("PULL_REQUEST") || name.contains("pull_request") {
+        let lower = name.to_ascii_lowercase();
+        let kind = if lower.contains("pull_request_template") {
             Kind::Template
-        } else if name.contains("CONTRIBUTING") {
+        } else if lower.contains("code_of_conduct") {
+            Kind::Conduct
+        } else if lower.contains("contributing") {
             Kind::Contributing
         } else {
             Kind::Cla
         };
         push(root.join(name), kind);
+    }
+    // An approved-contributors allowlist is the gate itself, regardless of
+    // whether CONTRIBUTING points at it.
+    if let Ok(entries) = std::fs::read_dir(root.join(".github")) {
+        let mut found: Vec<PathBuf> = entries
+            .flatten()
+            .map(|e| e.path())
+            .filter(|p| p.is_file())
+            .collect();
+        found.sort();
+        for p in found {
+            let lower = p
+                .file_name()
+                .and_then(|n| n.to_str())
+                .map(str::to_ascii_lowercase)
+                .unwrap_or_default();
+            if is_approved_contributors_name(&lower) {
+                push(p, Kind::ApprovedContributors);
+            }
+        }
     }
     // GitHub also accepts a directory of templates.
     for dir in [
@@ -306,8 +339,16 @@ fn check_github(target: &str, owner: &str, repo: &str) -> Report {
         ("CONTRIBUTING.md", Kind::Contributing),
         ("CONTRIBUTING", Kind::Contributing),
         (".github/CONTRIBUTING.md", Kind::Contributing),
+        (".github/contributing.md", Kind::Contributing),
         ("docs/CONTRIBUTING.md", Kind::Contributing),
         ("docs/CONTRIBUTING", Kind::Contributing),
+        ("docs/contributing.md", Kind::Contributing),
+        ("docs/contributing.en.md", Kind::Contributing),
+        ("CODE_OF_CONDUCT.md", Kind::Conduct),
+        ("CODE_OF_CONDUCT", Kind::Conduct),
+        (".github/CODE_OF_CONDUCT.md", Kind::Conduct),
+        ("docs/CODE_OF_CONDUCT.md", Kind::Conduct),
+        (".github/APPROVED_CONTRIBUTORS", Kind::ApprovedContributors),
         ("CLA.md", Kind::Cla),
         ("CLA", Kind::Cla),
         (".github/CLA.md", Kind::Cla),
@@ -324,7 +365,7 @@ fn check_github(target: &str, owner: &str, repo: &str) -> Report {
         let url = format!("https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{path}");
         match get_text(&url) {
             Ok(Some(text)) => {
-                policy_seen |= kind != Kind::Workflow;
+                policy_seen |= !matches!(kind, Kind::Workflow | Kind::Conduct);
                 files.push(path.clone());
                 analyze(kind, &path, &text, &mut reasons, &mut requirements);
             }
@@ -370,8 +411,12 @@ fn collect_listing(
             out.push((path, Kind::Template));
         } else if lower == "contributing.md" || lower == "contributing" {
             out.push((path, Kind::Contributing));
+        } else if lower.starts_with("code_of_conduct") {
+            out.push((path, Kind::Conduct));
         } else if lower == "cla.md" || lower == "cla" {
             out.push((path, Kind::Cla));
+        } else if is_approved_contributors_name(&lower) {
+            out.push((path, Kind::ApprovedContributors));
         } else if prefix.contains("workflows")
             && (lower.ends_with(".yml") || lower.ends_with(".yaml"))
         {
@@ -422,12 +467,22 @@ fn analyze(
         }
     }
 
-    if matches!(kind, Kind::Template | Kind::Contributing | Kind::Cla)
-        && (mentions(&lower, &["invitation", "invited", "by-invitation"])
-            || lower.contains("explicitly asked")
-            || lower.contains("asked me to open")
-            || lower.contains("do not open a pull request")
-            || lower.contains("do not open pull request"))
+    if matches!(
+        kind,
+        Kind::Template | Kind::Contributing | Kind::Conduct | Kind::Cla
+    ) && (mentions(
+        &lower,
+        &[
+            "invitation",
+            "invited",
+            "by-invitation",
+            "invite-only",
+            "invite only",
+        ],
+    ) || lower.contains("explicitly asked")
+        || lower.contains("asked me to open")
+        || lower.contains("do not open a pull request")
+        || lower.contains("do not open pull request"))
     {
         push(
             reasons,
@@ -437,6 +492,30 @@ fn analyze(
                 source: source.to_string(),
                 detail: format!("{source}: the project accepts invited contributions only"),
             },
+        );
+    }
+
+    let approves_contributors = lower.contains("approved contributors")
+        || lower.contains("approved_contributors")
+        || lower.contains("approved-contributors");
+    if (matches!(
+        kind,
+        Kind::Template | Kind::Contributing | Kind::Conduct | Kind::Cla
+    ) && approves_contributors)
+        || kind == Kind::ApprovedContributors
+    {
+        push(
+            reasons,
+            Reason {
+                kind: "approved-contributors",
+                value: None,
+                source: source.to_string(),
+                detail: format!("{source}: pull requests are limited to approved contributors"),
+            },
+        );
+        require(
+            requirements,
+            "be an approved contributor (allowlist or write access)",
         );
     }
 
@@ -531,6 +610,16 @@ fn analyze(
 
 fn mentions(lower: &str, needles: &[&str]) -> bool {
     needles.iter().any(|n| lower.contains(n))
+}
+
+fn is_approved_contributors_name(lower: &str) -> bool {
+    matches!(
+        lower,
+        "approved_contributors"
+            | "approved_contributors.md"
+            | "approved-contributors"
+            | "approved-contributors.md"
+    )
 }
 
 /// A whole word, so `cla` matches "CLA" and "CLA." but not "class".
@@ -769,6 +858,69 @@ mod tests {
                 .any(|r| r.value.as_deref() == Some("dev"))
         );
         assert!(report.requirements.iter().any(|r| r.contains("CLA")));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn approved_contributors_file_is_a_gate() {
+        let dir = temp("approved-file");
+        write(
+            &dir,
+            ".github/APPROVED_CONTRIBUTORS",
+            "# explicit allowlist\nAlice\nBob\n",
+        );
+        let report = check_local(dir.to_str().unwrap());
+        assert_eq!(report.verdict, Verdict::Gated, "{:?}", report.reasons);
+        assert!(
+            report
+                .reasons
+                .iter()
+                .any(|r| r.kind == "approved-contributors")
+        );
+        assert!(
+            report
+                .files
+                .iter()
+                .any(|f| f.ends_with(".github/APPROVED_CONTRIBUTORS"))
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn approved_contributors_wording_in_contributing_is_a_gate() {
+        let dir = temp("approved-wording");
+        write(
+            &dir,
+            "docs/contributing.en.md",
+            "Pull requests are accepted from approved contributors only.\n",
+        );
+        let report = check_local(dir.to_str().unwrap());
+        assert_eq!(report.verdict, Verdict::Gated, "{:?}", report.reasons);
+        assert!(
+            report
+                .reasons
+                .iter()
+                .any(|r| r.kind == "approved-contributors")
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn invite_only_wording_in_code_of_conduct_is_a_gate() {
+        let dir = temp("invite-only");
+        write(
+            &dir,
+            "CODE_OF_CONDUCT.md",
+            "Feature proposals are invite-only.\n",
+        );
+        let report = check_local(dir.to_str().unwrap());
+        assert_eq!(report.verdict, Verdict::Gated, "{:?}", report.reasons);
+        assert!(
+            report
+                .reasons
+                .iter()
+                .any(|r| r.kind == "invitation-required")
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 

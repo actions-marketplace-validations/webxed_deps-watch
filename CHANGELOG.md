@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.125.0 - 2026-12-17
+`pr-check` detects approved-contributors allowlist gates.
+
+- An allowlist file (`.github/APPROVED_CONTRIBUTORS` and `approved_contributors`
+  variants) is a gate with the new `approved-contributors` reason kind, even
+  when it is discovered only through the `.github` listing.
+- Policy text in `CONTRIBUTING*`, `docs/contributing*`, `CODE_OF_CONDUCT*` and
+  PR templates now recognises "approved contributors only" and "invite-only"
+  wording.
+
 ## 1.124.0 - 2026-12-16
 `--sbom` accepts SPDX 2.x JSON alongside CycloneDX.
 

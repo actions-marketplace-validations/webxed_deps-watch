@@ -1151,6 +1151,29 @@ fn pr_check_reports_gated_with_reasons() {
 }
 
 #[test]
+fn pr_check_detects_approved_contributors_gate() {
+    let dir = temp_project("prcheck-approved");
+    std::fs::create_dir_all(dir.join(".github")).unwrap();
+    std::fs::write(dir.join(".github/APPROVED_CONTRIBUTORS"), "Alice\nBob\n").unwrap();
+    let out = run(&["pr-check", dir.to_str().unwrap(), "--json"]);
+    assert_eq!(out.status.code(), Some(0));
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(v["verdict"], "gated", "{v}");
+    let reasons = v["reasons"].as_array().unwrap();
+    assert!(
+        reasons.iter().any(|r| r["kind"] == "approved-contributors"),
+        "{reasons:?}"
+    );
+    assert!(
+        v["files"].as_array().unwrap().iter().any(|f| f
+            .as_str()
+            .unwrap_or("")
+            .ends_with(".github/APPROVED_CONTRIBUTORS")),
+        "{v}"
+    );
+}
+
+#[test]
 fn pr_check_reports_open_and_unknown() {
     let open = temp_project("prcheck-open");
     std::fs::create_dir_all(open.join(".github")).unwrap();

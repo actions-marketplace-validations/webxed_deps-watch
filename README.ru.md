@@ -769,13 +769,14 @@ deps-watch pr-check open-webui/open-webui --json
 deps-watch pr-check hardhat --offline --json
 ```
 
-Читает `.github/PULL_REQUEST_TEMPLATE*`, `CONTRIBUTING*`, `CLA*` и workflow-файлы,
-затем выносит один из трёх вердиктов:
+Читает `.github/PULL_REQUEST_TEMPLATE*`, `CONTRIBUTING*` (включая
+`docs/contributing*`), `CODE_OF_CONDUCT*`, `CLA*`, `.github/APPROVED_CONTRIBUTORS`
+и workflow-файлы, затем выносит один из трёх вердиктов:
 
 | Вердикт | Значение |
 |---|---|
 | `open` | Блокировок не найдено; требования шаблона перечислены |
-| `gated` | Требуются приглашение, CLA, конкретная базовая ветка или ссылка на issue |
+| `gated` | Требуются приглашение, allowlist approved-contributors, CLA, конкретная базовая ветка или ссылка на issue |
 | `unknown` | Файлы ничего не говорят — без догадок |
 
 `--json` выдаёт `target`, `source`, `verdict`, `reasons[]`, `requirements[]`

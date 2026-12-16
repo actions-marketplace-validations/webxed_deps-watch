@@ -625,13 +625,14 @@ deps-watch pr-check open-webui/open-webui --json
 deps-watch pr-check hardhat --offline --json
 ```
 
-It reads `.github/PULL_REQUEST_TEMPLATE*`, `CONTRIBUTING*`, `CLA*` and
-workflow files, then answers with one of three verdicts:
+It reads `.github/PULL_REQUEST_TEMPLATE*`, `CONTRIBUTING*` (including
+`docs/contributing*`), `CODE_OF_CONDUCT*`, `CLA*`, `.github/APPROVED_CONTRIBUTORS`
+and workflow files, then answers with one of three verdicts:
 
 | Verdict | Meaning |
 |---|---|
 | `open` | No gate found; PR template requirements are listed |
-| `gated` | Invitation, CLA, a pinned base branch or a linked issue is required |
+| `gated` | Invitation, approved-contributors allowlist, CLA, a pinned base branch or a linked issue is required |
 | `unknown` | The files do not say — never a guess |
 
 ```text

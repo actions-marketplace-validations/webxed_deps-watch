@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T23:17Z",
+ "updatedAt": "2026-12-16T14:32Z",
  "appVersion": "1.123.1",
  "summaries": {
   "2dust/v2rayN": {
@@ -34,13 +34,15 @@
   },
   "affaan-m/ECC": {
    "eco": "npm",
-   "deps": 44,
-   "outdated": 30,
-   "vulnerable": 22,
-   "critical": 3,
-   "high": 14,
+   "deps": 31,
+   "outdated": 11,
+   "vulnerable": 16,
+   "critical": 2,
+   "high": 10,
    "errors": 0,
-   "scannedAt": "2026-12-11T10:04Z"
+   "scannedAt": "2026-12-16T14:32Z",
+   "appVersion": "1.123.1",
+   "commit": null
   },
   "anomalyco/opencode": {
    "eco": "npm",
@@ -294,13 +296,15 @@
   },
   "earendil-works/pi": {
    "eco": "npm",
-   "deps": 102,
-   "outdated": 57,
-   "vulnerable": 3,
+   "deps": 92,
+   "outdated": 44,
+   "vulnerable": 2,
    "critical": 0,
-   "high": 1,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-10T20:11Z"
+   "scannedAt": "2026-12-16T14:32Z",
+   "appVersion": "1.123.1",
+   "commit": null
   },
   "elastic/elasticsearch": {
    "eco": "maven",
@@ -470,13 +474,15 @@
   },
   "golang/go": {
    "eco": "go",
-   "deps": 24,
-   "outdated": 15,
-   "vulnerable": 6,
+   "deps": 37,
+   "outdated": 27,
+   "vulnerable": 4,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-10T20:06Z"
+   "scannedAt": "2026-12-16T14:31Z",
+   "appVersion": "1.123.1",
+   "commit": null
   },
   "google-gemini/gemini-cli": {
    "eco": "npm",
@@ -614,13 +620,15 @@
   },
   "JuliusBrussee/caveman": {
    "eco": "go",
-   "deps": 56,
-   "outdated": 40,
-   "vulnerable": 2,
-   "critical": 1,
-   "high": 3,
+   "deps": 37,
+   "outdated": 24,
+   "vulnerable": 1,
+   "critical": 0,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-10T20:12Z"
+   "scannedAt": "2026-12-16T14:32Z",
+   "appVersion": "1.123.1",
+   "commit": null
   },
   "junegunn/fzf": {
    "eco": "go",
@@ -654,13 +662,15 @@
   },
   "kubernetes/kubernetes": {
    "eco": "go",
-   "deps": 422,
-   "outdated": 144,
-   "vulnerable": 8,
+   "deps": 442,
+   "outdated": 165,
+   "vulnerable": 9,
    "critical": 0,
-   "high": 3,
+   "high": 4,
    "errors": 0,
-   "scannedAt": "2026-12-10T20:09Z"
+   "scannedAt": "2026-12-16T14:31Z",
+   "appVersion": "1.123.1",
+   "commit": null
   },
   "langchain-ai/langchain": {
    "eco": "pypi",
@@ -1062,13 +1072,15 @@
   },
   "rustdesk/rustdesk": {
    "eco": "cargo",
-   "deps": 107,
-   "outdated": 82,
-   "vulnerable": 64,
+   "deps": 182,
+   "outdated": 144,
+   "vulnerable": 65,
    "critical": 0,
-   "high": 11,
+   "high": 7,
    "errors": 2,
-   "scannedAt": "2026-12-10T20:07Z"
+   "scannedAt": "2026-12-16T14:31Z",
+   "appVersion": "1.123.1",
+   "commit": null
   },
   "ruvnet/RuView": {
    "eco": "cargo",
@@ -1212,13 +1224,15 @@
   },
   "TauricResearch/TradingAgents": {
    "eco": "npm",
-   "deps": 29,
-   "outdated": 9,
+   "deps": 21,
+   "outdated": 7,
    "vulnerable": 1,
    "critical": 1,
    "high": 2,
    "errors": 0,
-   "scannedAt": "2026-12-10T20:11Z"
+   "scannedAt": "2026-12-16T14:32Z",
+   "appVersion": "1.123.1",
+   "commit": null
   },
   "team-spotube/spotube": {
    "eco": "maven",
@@ -7693,6 +7707,102 @@
    "high": 16,
    "errors": 0,
    "scannedAt": "2026-12-15T23:17Z",
+   "appVersion": "1.123.1",
+   "commit": null
+  },
+  "zephir-lang/zephir": {
+   "eco": "composer",
+   "deps": 3,
+   "outdated": 2,
+   "vulnerable": 0,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-16T14:29Z",
+   "appVersion": "1.123.1",
+   "commit": null
+  },
+  "zeromicro/go-zero": {
+   "eco": "go",
+   "deps": 165,
+   "outdated": 90,
+   "vulnerable": 6,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-16T14:29Z",
+   "appVersion": "1.123.1",
+   "commit": null
+  },
+  "zhouxiaoka/autoclip": {
+   "eco": "pypi",
+   "deps": 86,
+   "outdated": 72,
+   "vulnerable": 47,
+   "critical": 2,
+   "high": 49,
+   "errors": 0,
+   "scannedAt": "2026-12-16T14:29Z",
+   "appVersion": "1.123.1",
+   "commit": null
+  },
+  "zhukunpenglinyutong/jetbrains-cc-gui": {
+   "eco": "maven",
+   "deps": 27,
+   "outdated": 21,
+   "vulnerable": 3,
+   "critical": 0,
+   "high": 1,
+   "errors": 0,
+   "scannedAt": "2026-12-16T14:29Z",
+   "appVersion": "1.123.1",
+   "commit": null
+  },
+  "zizmorcore/zizmor": {
+   "eco": "cargo",
+   "deps": 54,
+   "outdated": 27,
+   "vulnerable": 5,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-16T14:29Z",
+   "appVersion": "1.123.1",
+   "commit": null
+  },
+  "zly2006/zhihu-plus-plus": {
+   "eco": "maven",
+   "deps": 100,
+   "outdated": 15,
+   "vulnerable": 12,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-16T14:29Z",
+   "appVersion": "1.123.1",
+   "commit": null
+  },
+  "zumerlab/snapdom": {
+   "eco": "npm",
+   "deps": 0,
+   "outdated": 0,
+   "vulnerable": 0,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-16T14:29Z",
+   "appVersion": "1.123.1",
+   "commit": null
+  },
+  "zzet/gortex": {
+   "eco": "go",
+   "deps": 358,
+   "outdated": 35,
+   "vulnerable": 9,
+   "critical": 4,
+   "high": 19,
+   "errors": 45,
+   "scannedAt": "2026-12-16T14:31Z",
    "appVersion": "1.123.1",
    "commit": null
   }

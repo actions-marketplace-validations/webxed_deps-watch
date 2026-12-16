@@ -141,7 +141,24 @@
   "t8y2/motty": {
     "pr": 3191,
     "url": "https://github.com/t8y2/motty/pull/3191",
-    "finding": "website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed"
+    "finding": "website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed",
+    "status": "merged",
+    "verify": {
+      "packages": [
+        "next"
+      ],
+      "advisories": [
+        "GHSA-7qx7-33qx-rqx2",
+        "GHSA-f3mh-rxg3-f5g2",
+        "GHSA-mfr8-8qww-v76h",
+        "GHSA-pc58-hwjq-p385",
+        "GHSA-rhh4-g77r-r9qj",
+        "GHSA-vc7v-qv4w-wrv8",
+        "GHSA-vvgp-ww4w-46vf"
+      ]
+    },
+    "verifiedAt": "2026-12-16T10:02Z",
+    "verifiedNote": "deps-watch verify at HEAD: GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-mfr8-8qww-v76h, GHSA-pc58-hwjq-p385, GHSA-rhh4-g77r-r9qj, GHSA-vc7v-qv4w-wrv8, GHSA-vvgp-ww4w-46vf closed (was npm:next@16.4.2)"
   },
   "AstrBotDevs/AstrBot": {
     "pr": 11940,

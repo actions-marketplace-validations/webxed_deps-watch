@@ -1,9 +1,13 @@
 {
- "updatedAt": "2026-12-14T14:10Z",
+ "updatedAt": "2026-12-16T23:15Z",
  "projects": [
   {
    "slug": "0xPlaygrounds/rig",
    "eco": "cargo"
+  },
+  {
+   "slug": "11ty/buildawesome",
+   "eco": "npm"
   },
   {
    "slug": "200ok-ch/organice",
@@ -24,6 +28,14 @@
   {
    "slug": "4xmen/anubias",
    "eco": "npm"
+  },
+  {
+   "slug": "521xueweihan/GitHub520",
+   "eco": "pypi"
+  },
+  {
+   "slug": "99designs/gqlgen",
+   "eco": "go"
   },
   {
    "slug": "aandrew-me/ytDownloader",
@@ -54,7 +66,15 @@
    "eco": "maven"
   },
   {
+   "slug": "ActivityWatch/activitywatch",
+   "eco": "pypi"
+  },
+  {
    "slug": "addyosmani/agent-skills",
+   "eco": "npm"
+  },
+  {
+   "slug": "advplyr/audiobookshelf",
    "eco": "npm"
   },
   {
@@ -70,12 +90,28 @@
    "eco": "cargo"
   },
   {
+   "slug": "agent-substrate/substrate",
+   "eco": "go"
+  },
+  {
+   "slug": "agentgateway/agentgateway",
+   "eco": "cargo"
+  },
+  {
    "slug": "agentscope-ai/agentscope-java",
    "eco": "maven"
   },
   {
    "slug": "ahujasid/mcp-for-blender",
    "eco": "pypi"
+  },
+  {
+   "slug": "ai-openshell/openshell",
+   "eco": "cargo"
+  },
+  {
+   "slug": "AIEraDev/Clypra",
+   "eco": "npm"
   },
   {
    "slug": "airyland/vux",
@@ -94,8 +130,16 @@
    "eco": "go"
   },
   {
+   "slug": "aleo-labs-protocol/leo",
+   "eco": "cargo"
+  },
+  {
    "slug": "AlexsJones/llmfit",
    "eco": "cargo"
+  },
+  {
+   "slug": "algolia/docsearch",
+   "eco": "npm"
   },
   {
    "slug": "alibaba/open-code-review",
@@ -122,8 +166,20 @@
    "eco": "cargo"
   },
   {
+   "slug": "anchore/grype",
+   "eco": "go"
+  },
+  {
+   "slug": "andrewyng/openworker",
+   "eco": "cargo"
+  },
+  {
    "slug": "angr/angr",
    "eco": "pypi"
+  },
+  {
+   "slug": "ankitects/anki",
+   "eco": "cargo"
   },
   {
    "slug": "anomalyco/models.dev",
@@ -163,6 +219,10 @@
   },
   {
    "slug": "apache/arrow-rs",
+   "eco": "cargo"
+  },
+  {
+   "slug": "apache/datafusion",
    "eco": "cargo"
   },
   {
@@ -214,6 +274,10 @@
    "eco": "maven"
   },
   {
+   "slug": "apostrophecms/apostrophe",
+   "eco": "npm"
+  },
+  {
    "slug": "AppFlowy-IO/AppFlowy",
    "eco": "pub"
   },
@@ -226,6 +290,10 @@
    "eco": "npm"
   },
   {
+   "slug": "apple/embedding-atlas",
+   "eco": "npm"
+  },
+  {
    "slug": "ArchiveBox/ArchiveBox",
    "eco": "pypi"
   },
@@ -234,8 +302,16 @@
    "eco": "pypi"
   },
   {
+   "slug": "argoproj/argo-cd",
+   "eco": "go"
+  },
+  {
    "slug": "argoproj/argo-workflows",
    "eco": "go"
+  },
+  {
+   "slug": "astral-sh/ruff",
+   "eco": "cargo"
   },
   {
    "slug": "astral-sh/uv",
@@ -262,7 +338,23 @@
    "eco": "pypi"
   },
   {
+   "slug": "Automattic/harper",
+   "eco": "cargo"
+  },
+  {
+   "slug": "Automattic/mongoose",
+   "eco": "npm"
+  },
+  {
    "slug": "automeris-io/WebPlotDigitizer",
+   "eco": "npm"
+  },
+  {
+   "slug": "avajs/ava",
+   "eco": "npm"
+  },
+  {
+   "slug": "awslabs/aidlc-workflows",
    "eco": "npm"
   },
   {
@@ -294,8 +386,20 @@
    "eco": "maven"
   },
   {
+   "slug": "better-auth/better-auth",
+   "eco": "npm"
+  },
+  {
+   "slug": "bevyengine/bevy",
+   "eco": "cargo"
+  },
+  {
    "slug": "bggRGjQaUbCoE/PiliPlus",
    "eco": "pub"
+  },
+  {
+   "slug": "BigBodyCobain/Shadowbroker",
+   "eco": "pypi"
   },
   {
    "slug": "BigPizzaV3/CodexPlusPlus",
@@ -318,6 +422,10 @@
    "eco": "go"
   },
   {
+   "slug": "blacklanternsecurity/bbot",
+   "eco": "pypi"
+  },
+  {
    "slug": "BlockRunAI/ClawRouter",
    "eco": "npm"
   },
@@ -326,12 +434,20 @@
    "eco": "composer"
   },
   {
+   "slug": "bluewave-labs/Checkmate",
+   "eco": "npm"
+  },
+  {
    "slug": "bmax121/APatch",
    "eco": "maven"
   },
   {
    "slug": "BookStackApp/BookStack",
    "eco": "composer"
+  },
+  {
+   "slug": "bottlerocket-os/bottlerocket",
+   "eco": "cargo"
   },
   {
    "slug": "brightdata/brightdata-mcp",
@@ -346,8 +462,16 @@
    "eco": "pypi"
   },
   {
+   "slug": "browserbase/stagehand",
+   "eco": "npm"
+  },
+  {
    "slug": "buefy/buefy",
    "eco": "npm"
+  },
+  {
+   "slug": "bytecodealliance/wasmtime",
+   "eco": "cargo"
   },
   {
    "slug": "BytePioneer-AI/codex-host",
@@ -370,6 +494,10 @@
    "eco": "pypi"
   },
   {
+   "slug": "casey/just",
+   "eco": "cargo"
+  },
+  {
    "slug": "ccch1mneyyy/dsh-Go",
    "eco": "pub"
   },
@@ -386,6 +514,10 @@
    "eco": "pub"
   },
   {
+   "slug": "chaijs/chai",
+   "eco": "npm"
+  },
+  {
    "slug": "Chalarangelo/30-seconds-of-code",
    "eco": "npm"
   },
@@ -396,6 +528,10 @@
   {
    "slug": "chenhg5/cc-connect",
    "eco": "go"
+  },
+  {
+   "slug": "Choices-js/Choices",
+   "eco": "npm"
   },
   {
    "slug": "Christ9038/Ydisks-Xianyu-Helper",
@@ -410,12 +546,32 @@
    "eco": "npm"
   },
   {
+   "slug": "cli/cli",
+   "eco": "go"
+  },
+  {
    "slug": "ClickHouse/clickhouse-go",
    "eco": "go"
   },
   {
+   "slug": "clockworklabs/SpacetimeDB",
+   "eco": "cargo"
+  },
+  {
    "slug": "cloud-hypervisor/cloud-hypervisor",
    "eco": "cargo"
+  },
+  {
+   "slug": "cloudflare/cloudflare-os",
+   "eco": "npm"
+  },
+  {
+   "slug": "cloudflare/kumo",
+   "eco": "npm"
+  },
+  {
+   "slug": "cloudflare/workers-sdk",
+   "eco": "npm"
   },
   {
    "slug": "cloudnative-pg/cloudnative-pg",
@@ -435,6 +591,10 @@
   },
   {
    "slug": "coder/xum",
+   "eco": "npm"
+  },
+  {
+   "slug": "CodeWithCJ/SparkyFitness",
    "eco": "npm"
   },
   {
@@ -482,6 +642,10 @@
    "eco": "pypi"
   },
   {
+   "slug": "convex/convex-backend",
+   "eco": "npm"
+  },
+  {
    "slug": "coollabsio/coolify",
    "eco": "composer"
   },
@@ -491,6 +655,10 @@
   },
   {
    "slug": "cordiverse/cordis",
+   "eco": "npm"
+  },
+  {
+   "slug": "coreui/coreui-free-react-admin-template",
    "eco": "npm"
   },
   {
@@ -530,6 +698,10 @@
    "eco": "npm"
   },
   {
+   "slug": "cssnano/cssnano",
+   "eco": "npm"
+  },
+  {
    "slug": "cure53/DOMPurify",
    "eco": "npm"
   },
@@ -550,6 +722,10 @@
    "eco": "rubygems"
   },
   {
+   "slug": "dandavison/delta",
+   "eco": "cargo"
+  },
+  {
    "slug": "danger/danger",
    "eco": "rubygems"
   },
@@ -564,6 +740,10 @@
   {
    "slug": "danog/MadelineProto",
    "eco": "composer"
+  },
+  {
+   "slug": "dapr/dapr",
+   "eco": "go"
   },
   {
    "slug": "darkroomengineering/lenis",
@@ -598,6 +778,10 @@
    "eco": "npm"
   },
   {
+   "slug": "dbt-labs/dbt",
+   "eco": "cargo"
+  },
+  {
    "slug": "dcloudio/hello-uniapp",
    "eco": "npm"
   },
@@ -626,6 +810,10 @@
    "eco": "npm"
   },
   {
+   "slug": "dellacmatt/WOW",
+   "eco": "npm"
+  },
+  {
    "slug": "deltazefiro/Amarok-Hider",
    "eco": "maven"
   },
@@ -636,6 +824,10 @@
   {
    "slug": "detekt/detekt",
    "eco": "maven"
+  },
+  {
+   "slug": "Devolutions/IronRDP",
+   "eco": "cargo"
   },
   {
    "slug": "dgtlmoon/changedetection.io",
@@ -650,8 +842,16 @@
    "eco": "npm"
   },
   {
+   "slug": "DioxusLabs/blitz",
+   "eco": "cargo"
+  },
+  {
    "slug": "discourse/discourse",
    "eco": "rubygems"
+  },
+  {
+   "slug": "dlt-hub/dlt",
+   "eco": "pypi"
   },
   {
    "slug": "Docile-Alligator/Infinity-For-Reddit",
@@ -698,6 +898,10 @@
    "eco": "pypi"
   },
   {
+   "slug": "dubzzz/fast-check",
+   "eco": "npm"
+  },
+  {
    "slug": "dundee/gdu",
    "eco": "go"
   },
@@ -738,11 +942,23 @@
    "eco": "npm"
   },
   {
+   "slug": "electron/minimal-repro",
+   "eco": "npm"
+  },
+  {
    "slug": "element-hq/element-x-android",
    "eco": "maven"
   },
   {
+   "slug": "elie222/inbox-zero",
+   "eco": "npm"
+  },
+  {
    "slug": "elie222/rakazo",
+   "eco": "npm"
+  },
+  {
+   "slug": "elk-zone/elk",
    "eco": "npm"
   },
   {
@@ -766,8 +982,16 @@
    "eco": "maven"
   },
   {
+   "slug": "embeddings-benchmark/mteb",
+   "eco": "pypi"
+  },
+  {
    "slug": "emberjs/ember.js",
    "eco": "npm"
+  },
+  {
+   "slug": "emmett-framework/granian",
+   "eco": "cargo"
   },
   {
    "slug": "encoredev/encore",
@@ -782,7 +1006,15 @@
    "eco": "go"
   },
   {
+   "slug": "EpicGames/lore",
+   "eco": "cargo"
+  },
+  {
    "slug": "epicmaxco/vuestic-ui",
+   "eco": "npm"
+  },
+  {
+   "slug": "erkamyaman/unslop-anything",
    "eco": "npm"
   },
   {
@@ -798,12 +1030,24 @@
    "eco": "cargo"
   },
   {
+   "slug": "espanso/espanso",
+   "eco": "cargo"
+  },
+  {
    "slug": "EthanYoQ/Pagekin",
    "eco": "npm"
   },
   {
+   "slug": "ethereum/consensus-specs",
+   "eco": "pypi"
+  },
+  {
    "slug": "euvl/vue-js-modal",
    "eco": "npm"
+  },
+  {
+   "slug": "evalstate/fast-agent",
+   "eco": "pypi"
   },
   {
    "slug": "evcc-io/evcc",
@@ -830,8 +1074,24 @@
    "eco": "maven"
   },
   {
+   "slug": "eythaann/Seelen-UI",
+   "eco": "cargo"
+  },
+  {
+   "slug": "facefusion/facefusion",
+   "eco": "pypi"
+  },
+  {
+   "slug": "fantastic-admin/basic",
+   "eco": "npm"
+  },
+  {
    "slug": "farion1231/cc-switch",
    "eco": "cargo"
+  },
+  {
+   "slug": "fastify/fast-json-stringify",
+   "eco": "npm"
   },
   {
    "slug": "fastify/fastify",
@@ -844,6 +1104,10 @@
   {
    "slug": "fastlane/Xcodeproj",
    "eco": "rubygems"
+  },
+  {
+   "slug": "fastly/pushpin",
+   "eco": "cargo"
   },
   {
    "slug": "fatedier/frp",
@@ -870,6 +1134,10 @@
    "eco": "nuget"
   },
   {
+   "slug": "firebase/firebase-tools",
+   "eco": "npm"
+  },
+  {
    "slug": "firecrawl/firecrawl",
    "eco": "npm"
   },
@@ -880,6 +1148,10 @@
   {
    "slug": "fishjar/kiss-translator",
    "eco": "npm"
+  },
+  {
+   "slug": "fission/fission",
+   "eco": "go"
   },
   {
    "slug": "fla-org/flash-linear-attention",
@@ -934,12 +1206,20 @@
    "eco": "npm"
   },
   {
+   "slug": "Foundry376/Mailspring",
+   "eco": "npm"
+  },
+  {
    "slug": "frappe/helpdesk",
    "eco": "npm"
   },
   {
    "slug": "freeCodeCamp/devdocs",
    "eco": "rubygems"
+  },
+  {
+   "slug": "freelensapp/freelens",
+   "eco": "npm"
   },
   {
    "slug": "freescout-help-desk/freescout",
@@ -956,6 +1236,10 @@
   {
    "slug": "FreshRSS/FreshRSS",
    "eco": "composer"
+  },
+  {
+   "slug": "FrigadeHQ/yogurt",
+   "eco": "npm"
   },
   {
    "slug": "fuma-nama/fumadocs",
@@ -986,6 +1270,10 @@
    "eco": "cargo"
   },
   {
+   "slug": "Gentleman-Programming/engram",
+   "eco": "go"
+  },
+  {
    "slug": "getgrav/grav",
    "eco": "composer"
   },
@@ -1010,8 +1298,16 @@
    "eco": "go"
   },
   {
+   "slug": "getzep/graphiti",
+   "eco": "pypi"
+  },
+  {
    "slug": "ggml-org/llama.cpp",
    "eco": "cpp"
+  },
+  {
+   "slug": "gildas-lormeau/zip.js",
+   "eco": "npm"
   },
   {
    "slug": "gin-gonic/gin",
@@ -1024,6 +1320,10 @@
   {
    "slug": "github-changelog-generator/github-changelog-generator",
    "eco": "rubygems"
+  },
+  {
+   "slug": "github/awesome-copilot",
+   "eco": "npm"
   },
   {
    "slug": "github/github-mcp-server",
@@ -1043,6 +1343,10 @@
   },
   {
    "slug": "gkjohnson/three-mesh-bvh",
+   "eco": "npm"
+  },
+  {
+   "slug": "glincker/thesvg",
    "eco": "npm"
   },
   {
@@ -1074,19 +1378,51 @@
    "eco": "go"
   },
   {
+   "slug": "google/adk-python",
+   "eco": "pypi"
+  },
+  {
+   "slug": "google/closure-compiler",
+   "eco": "npm"
+  },
+  {
    "slug": "google/clusterfuzz",
    "eco": "pypi"
+  },
+  {
+   "slug": "google/go-github",
+   "eco": "go"
   },
   {
    "slug": "google/tunix",
    "eco": "pypi"
   },
   {
+   "slug": "googleapis/python-genai",
+   "eco": "pypi"
+  },
+  {
+   "slug": "GoogleChrome/chrome-extensions-samples",
+   "eco": "npm"
+  },
+  {
+   "slug": "GoogleChrome/lighthouse-ci",
+   "eco": "npm"
+  },
+  {
    "slug": "GoogleCloudPlatform/scion",
    "eco": "go"
   },
   {
+   "slug": "googlemaps/google-maps-services-js",
+   "eco": "npm"
+  },
+  {
    "slug": "GopeedLab/gopeed",
+   "eco": "go"
+  },
+  {
+   "slug": "gotify/server",
    "eco": "go"
   },
   {
@@ -1100,6 +1436,10 @@
   {
    "slug": "Graphify-Labs/graphify",
    "eco": "pypi"
+  },
+  {
+   "slug": "GraphiteEditor/Graphite",
+   "eco": "cargo"
   },
   {
    "slug": "Graylog2/graylog2-server",
@@ -1118,6 +1458,14 @@
    "eco": "composer"
   },
   {
+   "slug": "h4ckf0r0day/obscura",
+   "eco": "cargo"
+  },
+  {
+   "slug": "hafrey1/LunaTV-config",
+   "eco": "npm"
+  },
+  {
    "slug": "hairyhenderson/gomplate",
    "eco": "go"
   },
@@ -1130,8 +1478,16 @@
    "eco": "npm"
   },
   {
+   "slug": "harbor-framework/harbor",
+   "eco": "pypi"
+  },
+  {
    "slug": "harry0703/MoneyPrinterTurbo",
    "eco": "pypi"
+  },
+  {
+   "slug": "hatchet-dev/hatchet",
+   "eco": "go"
   },
   {
    "slug": "HelixDB/helix-db",
@@ -1148,6 +1504,10 @@
   {
    "slug": "henrygd/beszel",
    "eco": "go"
+  },
+  {
+   "slug": "HeyPuter/puter",
+   "eco": "npm"
   },
   {
    "slug": "hiddify/hiddify-app",
@@ -1170,12 +1530,20 @@
    "eco": "maven"
   },
   {
+   "slug": "holoviz/panel",
+   "eco": "pypi"
+  },
+  {
    "slug": "HolyArrs/HolyArrs",
    "eco": "go"
   },
   {
    "slug": "home-assistant/android",
    "eco": "maven"
+  },
+  {
+   "slug": "homeassistant-ai/ha-mcp",
+   "eco": "pypi"
   },
   {
    "slug": "Homebrew/brew",
@@ -1198,6 +1566,10 @@
    "eco": "npm"
   },
   {
+   "slug": "hslr-s/sun-panel",
+   "eco": "npm"
+  },
+  {
    "slug": "huginn/huginn",
    "eco": "rubygems"
   },
@@ -1214,6 +1586,10 @@
    "eco": "pypi"
   },
   {
+   "slug": "hydralauncher/hydra",
+   "eco": "cargo"
+  },
+  {
    "slug": "hyperf/hyperf",
    "eco": "composer"
   },
@@ -1226,8 +1602,16 @@
    "eco": "npm"
   },
   {
+   "slug": "illuspas/Node-Media-Server",
+   "eco": "npm"
+  },
+  {
    "slug": "iluwatar/java-design-patterns",
    "eco": "maven"
+  },
+  {
+   "slug": "immerjs/immer",
+   "eco": "npm"
   },
   {
    "slug": "immich-app/immich",
@@ -1238,7 +1622,27 @@
    "eco": "pub"
   },
   {
+   "slug": "ineo6/hosts",
+   "eco": "npm"
+  },
+  {
    "slug": "infiniflow/ragflow",
+   "eco": "pypi"
+  },
+  {
+   "slug": "infracost/infracost",
+   "eco": "go"
+  },
+  {
+   "slug": "inkeep/openknowledge",
+   "eco": "npm"
+  },
+  {
+   "slug": "inovector/mixpost",
+   "eco": "npm"
+  },
+  {
+   "slug": "internetarchive/openlibrary",
    "eco": "pypi"
   },
   {
@@ -1274,12 +1678,24 @@
    "eco": "pypi"
   },
   {
+   "slug": "jd-opensource/nutui",
+   "eco": "npm"
+  },
+  {
+   "slug": "jdx/mise",
+   "eco": "cargo"
+  },
+  {
    "slug": "jekyll/jekyll",
    "eco": "rubygems"
   },
   {
    "slug": "jellyfin/jellyfin",
    "eco": "nuget"
+  },
+  {
+   "slug": "jellyfin/jellyfin-web",
+   "eco": "npm"
   },
   {
    "slug": "jenkins-x/jx",
@@ -1306,6 +1722,10 @@
    "eco": "maven"
   },
   {
+   "slug": "JetBrains/thinkrail",
+   "eco": "npm"
+  },
+  {
    "slug": "jiangrui1994/CloudSaver",
    "eco": "npm"
   },
@@ -1322,12 +1742,20 @@
    "eco": "npm"
   },
   {
+   "slug": "jonobr1/two.js",
+   "eco": "npm"
+  },
+  {
    "slug": "jsdoc/jsdoc",
    "eco": "npm"
   },
   {
    "slug": "jsdom/jsdom",
    "eco": "npm"
+  },
+  {
+   "slug": "juanfont/headscale",
+   "eco": "go"
   },
   {
    "slug": "JuliusBrussee/caveman",
@@ -1362,12 +1790,20 @@
    "eco": "pub"
   },
   {
+   "slug": "kata-containers/kata-containers",
+   "eco": "cargo"
+  },
+  {
    "slug": "kdn251/interviews",
    "eco": "maven"
   },
   {
    "slug": "kedacore/keda",
    "eco": "go"
+  },
+  {
+   "slug": "kelektiv/node-cron",
+   "eco": "npm"
   },
   {
    "slug": "keleus/BewlyCat",
@@ -1414,8 +1850,20 @@
    "eco": "cargo"
   },
   {
+   "slug": "KoljaB/RealtimeSTT",
+   "eco": "pypi"
+  },
+  {
+   "slug": "KoljaB/RealtimeTTS",
+   "eco": "pypi"
+  },
+  {
    "slug": "koodo-reader/koodo-reader",
    "eco": "npm"
+  },
+  {
+   "slug": "kovidgoyal/kitty",
+   "eco": "pypi"
   },
   {
    "slug": "krahets/hello-algo",
@@ -1442,6 +1890,10 @@
    "eco": "cargo"
   },
   {
+   "slug": "kunchenguid/lavish-axi",
+   "eco": "npm"
+  },
+  {
    "slug": "kushagrasinghx/BitChord",
    "eco": "maven"
   },
@@ -1450,7 +1902,15 @@
    "eco": "pypi"
   },
   {
+   "slug": "kysely-org/kysely",
+   "eco": "npm"
+  },
+  {
    "slug": "lance-format/lance",
+   "eco": "cargo"
+  },
+  {
+   "slug": "lancedb/lancedb",
    "eco": "cargo"
   },
   {
@@ -1459,6 +1919,10 @@
   },
   {
    "slug": "langchain-ai/langchain",
+   "eco": "pypi"
+  },
+  {
+   "slug": "langchain-ai/open-swe",
    "eco": "pypi"
   },
   {
@@ -1506,6 +1970,10 @@
    "eco": "pypi"
   },
   {
+   "slug": "Lemxy/WinRust",
+   "eco": "cargo"
+  },
+  {
    "slug": "Leonxlnx/taste-skill",
    "eco": "npm"
   },
@@ -1518,12 +1986,20 @@
    "eco": "cargo"
   },
   {
+   "slug": "libnyanpasu/clash-nyanpasu",
+   "eco": "cargo"
+  },
+  {
    "slug": "libracoder/kiri",
    "eco": "cargo"
   },
   {
    "slug": "LibrePDF/OpenPDF",
    "eco": "maven"
+  },
+  {
+   "slug": "librosa/librosa",
+   "eco": "pypi"
   },
   {
    "slug": "liguobao/ds-harness-remote",
@@ -1554,6 +2030,10 @@
    "eco": "npm"
   },
   {
+   "slug": "liyupi/sql-generator",
+   "eco": "npm"
+  },
+  {
    "slug": "LMCache/LMCache",
    "eco": "pypi"
   },
@@ -1578,6 +2058,14 @@
    "eco": "go"
   },
   {
+   "slug": "lovell/sharp",
+   "eco": "npm"
+  },
+  {
+   "slug": "lsd-rs/lsd",
+   "eco": "cargo"
+  },
+  {
    "slug": "lusingander/serie",
    "eco": "cargo"
   },
@@ -1588,6 +2076,10 @@
   {
    "slug": "macrozheng/mall",
    "eco": "maven"
+  },
+  {
+   "slug": "magnitudedev/magnitude",
+   "eco": "cargo"
   },
   {
    "slug": "Mahmud0808/Iconify",
@@ -1602,6 +2094,10 @@
    "eco": "maven"
   },
   {
+   "slug": "ManimCommunity/manim",
+   "eco": "pypi"
+  },
+  {
    "slug": "manyfold3d/manyfold",
    "eco": "rubygems"
   },
@@ -1610,12 +2106,20 @@
    "eco": "go"
   },
   {
+   "slug": "markedjs/marked",
+   "eco": "npm"
+  },
+  {
    "slug": "marko-js/marko",
    "eco": "npm"
   },
   {
    "slug": "mastodon/mastodon",
    "eco": "rubygems"
+  },
+  {
+   "slug": "mattpocock/sandcastle",
+   "eco": "npm"
   },
   {
    "slug": "max-sixty/worktrunk",
@@ -1642,8 +2146,24 @@
    "eco": "npm"
   },
   {
+   "slug": "MemMachine/MemMachine",
+   "eco": "pypi"
+  },
+  {
+   "slug": "meta/buck2",
+   "eco": "cargo"
+  },
+  {
+   "slug": "meta/flow",
+   "eco": "cargo"
+  },
+  {
    "slug": "meta/fresco",
    "eco": "maven"
+  },
+  {
+   "slug": "meta/jscodeshift",
+   "eco": "npm"
   },
   {
    "slug": "meteor/meteor",
@@ -1662,8 +2182,20 @@
    "eco": "go"
   },
   {
+   "slug": "michael-denyer/pstack-claude",
+   "eco": "npm"
+  },
+  {
+   "slug": "micro/go-micro",
+   "eco": "go"
+  },
+  {
    "slug": "microsoft/apm",
    "eco": "pypi"
+  },
+  {
+   "slug": "microsoft/coreutils",
+   "eco": "cargo"
   },
   {
    "slug": "microsoft/markitdown",
@@ -1676,6 +2208,10 @@
   {
    "slug": "microsoft/retina",
    "eco": "go"
+  },
+  {
+   "slug": "microsoft/tgrep",
+   "eco": "cargo"
   },
   {
    "slug": "microsoft/TypeScript",
@@ -1694,12 +2230,32 @@
    "eco": "maven"
   },
   {
+   "slug": "MikeMcl/decimal.js",
+   "eco": "npm"
+  },
+  {
+   "slug": "Minglink/dsh-infinite-gen-5",
+   "eco": "npm"
+  },
+  {
+   "slug": "Minidoracat/mcp-feedback-enhanced",
+   "eco": "npm"
+  },
+  {
    "slug": "MiniMax-AI/minimax-code",
    "eco": "npm"
   },
   {
    "slug": "ministackorg/ministack",
    "eco": "pypi"
+  },
+  {
+   "slug": "miroslavpejic85/mirotalk",
+   "eco": "npm"
+  },
+  {
+   "slug": "miroslavpejic85/mirotalksfu",
+   "eco": "npm"
   },
   {
    "slug": "Misakago/langcore-live2d-studio",
@@ -1716,6 +2272,10 @@
   {
    "slug": "mne-tools/mne-python",
    "eco": "pypi"
+  },
+  {
+   "slug": "mochajs/mocha",
+   "eco": "npm"
   },
   {
    "slug": "MoeKoeMusic/MoeKoeMusic",
@@ -1758,6 +2318,10 @@
    "eco": "maven"
   },
   {
+   "slug": "mscdex/ssh2",
+   "eco": "npm"
+  },
+  {
    "slug": "mudler/LocalAI",
    "eco": "go"
   },
@@ -1798,12 +2362,20 @@
    "eco": "go"
   },
   {
+   "slug": "netbox-community/netbox",
+   "eco": "pypi"
+  },
+  {
    "slug": "netease-youdao/LobsterAI",
    "eco": "npm"
   },
   {
    "slug": "NeuralNomadsAI/CodeNomad",
    "eco": "cargo"
+  },
+  {
+   "slug": "newton-physics/newton",
+   "eco": "pypi"
   },
   {
    "slug": "nextcloud/server",
@@ -1842,6 +2414,10 @@
    "eco": "npm"
   },
   {
+   "slug": "NomaDamas/k-skill",
+   "eco": "npm"
+  },
+  {
    "slug": "Notsfsssf/pixez-flutter",
    "eco": "pub"
   },
@@ -1854,8 +2430,16 @@
    "eco": "npm"
   },
   {
+   "slug": "npm/node-semver",
+   "eco": "npm"
+  },
+  {
    "slug": "ntex-rs/ntex",
    "eco": "cargo"
+  },
+  {
+   "slug": "numpy/numpy",
+   "eco": "pypi"
   },
   {
    "slug": "nushell/nushell",
@@ -1870,7 +2454,15 @@
    "eco": "cargo"
   },
   {
+   "slug": "NVIDIA-NeMo/Switchyard",
+   "eco": "cargo"
+  },
+  {
    "slug": "NVIDIA/auto-ontology",
+   "eco": "pypi"
+  },
+  {
+   "slug": "NVIDIA/garak",
    "eco": "pypi"
   },
   {
@@ -1878,8 +2470,16 @@
    "eco": "pypi"
   },
   {
+   "slug": "NVIDIA/TransformerEngine",
+   "eco": "pypi"
+  },
+  {
    "slug": "Nwflower/Reims-Go",
    "eco": "go"
+  },
+  {
+   "slug": "nwjs/nw.js",
+   "eco": "npm"
   },
   {
    "slug": "oblien/openship",
@@ -1894,8 +2494,16 @@
    "eco": "rubygems"
   },
   {
+   "slug": "OhMyGuus/I-Still-Dont-Care-About-Cookies",
+   "eco": "npm"
+  },
+  {
    "slug": "ollama/ollama",
    "eco": "go"
+  },
+  {
+   "slug": "ollama/ollama-python",
+   "eco": "pypi"
   },
   {
    "slug": "ollm/OpenComic",
@@ -1954,8 +2562,28 @@
    "eco": "npm"
   },
   {
+   "slug": "openai/openai-agents-js",
+   "eco": "npm"
+  },
+  {
+   "slug": "openai/openai-agents-python",
+   "eco": "pypi"
+  },
+  {
+   "slug": "openai/openai-node",
+   "eco": "npm"
+  },
+  {
+   "slug": "openai/openai-python",
+   "eco": "pypi"
+  },
+  {
    "slug": "openbkn-ai/bkn-foundry",
    "eco": "go"
+  },
+  {
+   "slug": "openclaw/acpx",
+   "eco": "npm"
   },
   {
    "slug": "openclaw/openclaw",
@@ -1970,6 +2598,10 @@
    "eco": "maven"
   },
   {
+   "slug": "openfilm/openfilm",
+   "eco": "npm"
+  },
+  {
    "slug": "opengeos/RustGIS",
    "eco": "cargo"
   },
@@ -1978,24 +2610,56 @@
    "eco": "npm"
   },
   {
+   "slug": "OpenListTeam/OpenList",
+   "eco": "go"
+  },
+  {
+   "slug": "Openpanel-dev/openpanel",
+   "eco": "npm"
+  },
+  {
    "slug": "openrewrite/rewrite",
    "eco": "maven"
+  },
+  {
+   "slug": "openseadragon/openseadragon",
+   "eco": "npm"
   },
   {
    "slug": "OpenSignLabs/OpenSign",
    "eco": "npm"
   },
   {
+   "slug": "orval-labs/orval",
+   "eco": "npm"
+  },
+  {
+   "slug": "osm-search/Nominatim",
+   "eco": "pypi"
+  },
+  {
    "slug": "oven-sh/bun",
    "eco": "cargo"
+  },
+  {
+   "slug": "OWASP/Nettacker",
+   "eco": "pypi"
   },
   {
    "slug": "owncloud/android",
    "eco": "maven"
   },
   {
+   "slug": "oxc-project/tsrs",
+   "eco": "cargo"
+  },
+  {
    "slug": "pac4j/pac4j",
    "eco": "maven"
+  },
+  {
+   "slug": "palxiao/poster-design",
+   "eco": "npm"
   },
   {
    "slug": "Panniantong/Agent-Reach",
@@ -2006,7 +2670,19 @@
    "eco": "npm"
   },
   {
+   "slug": "paperjs/paper.js",
+   "eco": "npm"
+  },
+  {
+   "slug": "paradedb/paradedb",
+   "eco": "cargo"
+  },
+  {
    "slug": "parse-community/parse-server",
+   "eco": "npm"
+  },
+  {
+   "slug": "payloadcms/payload",
    "eco": "npm"
   },
   {
@@ -2030,12 +2706,20 @@
    "eco": "go"
   },
   {
+   "slug": "pgdogdev/pgdog",
+   "eco": "cargo"
+  },
+  {
    "slug": "phcode-dev/phoenix",
    "eco": "npm"
   },
   {
    "slug": "PHP-CS-Fixer/PHP-CS-Fixer",
    "eco": "composer"
+  },
+  {
+   "slug": "php/frankenphp",
+   "eco": "go"
   },
   {
    "slug": "phpmd/phpmd",
@@ -2050,6 +2734,10 @@
    "eco": "composer"
   },
   {
+   "slug": "physicsdolphin/nv-uefi-unlocker",
+   "eco": "cargo"
+  },
+  {
    "slug": "PimpinPumpkin/Vela",
    "eco": "maven"
   },
@@ -2060,6 +2748,22 @@
   {
    "slug": "pipipi-pikachu/PPTist",
    "eco": "npm"
+  },
+  {
+   "slug": "pixlcore/xyops",
+   "eco": "npm"
+  },
+  {
+   "slug": "plastic-labs/honcho",
+   "eco": "pypi"
+  },
+  {
+   "slug": "plotly/dash",
+   "eco": "pypi"
+  },
+  {
+   "slug": "podman-container-tools/podman",
+   "eco": "go"
   },
   {
    "slug": "pola-rs/polars",
@@ -2084,6 +2788,14 @@
   {
    "slug": "Predidit/Kazumi",
    "eco": "pub"
+  },
+  {
+   "slug": "PrefectHQ/fastmcp",
+   "eco": "pypi"
+  },
+  {
+   "slug": "PrefectHQ/prefect",
+   "eco": "pypi"
   },
   {
    "slug": "pressly/goose",
@@ -2114,11 +2826,23 @@
    "eco": "npm"
   },
   {
+   "slug": "pritunl/pritunl",
+   "eco": "pypi"
+  },
+  {
    "slug": "PrivateBin/PrivateBin",
    "eco": "composer"
   },
   {
+   "slug": "processing/p5.js",
+   "eco": "npm"
+  },
+  {
    "slug": "projectdiscovery/katana",
+   "eco": "go"
+  },
+  {
+   "slug": "projectdiscovery/nuclei",
    "eco": "go"
   },
   {
@@ -2138,7 +2862,15 @@
    "eco": "rubygems"
   },
   {
+   "slug": "Pumpkin-MC/Pumpkin",
+   "eco": "cargo"
+  },
+  {
    "slug": "pure-css/pure",
+   "eco": "npm"
+  },
+  {
+   "slug": "pwa-builder/PWABuilder",
    "eco": "npm"
   },
   {
@@ -2146,7 +2878,15 @@
    "eco": "pypi"
   },
   {
+   "slug": "pydata/xarray",
+   "eco": "pypi"
+  },
+  {
    "slug": "pypa/pipenv",
+   "eco": "pypi"
+  },
+  {
+   "slug": "pytest-dev/pytest",
    "eco": "pypi"
   },
   {
@@ -2160,6 +2900,10 @@
   {
    "slug": "qier222/YesPlayMusic",
    "eco": "pub"
+  },
+  {
+   "slug": "quantumlib/Cirq",
+   "eco": "pypi"
   },
   {
    "slug": "QuantumNous/new-api",
@@ -2182,12 +2926,32 @@
    "eco": "rubygems"
   },
   {
+   "slug": "radix-ui/primitives",
+   "eco": "npm"
+  },
+  {
    "slug": "rails/rails",
    "eco": "rubygems"
   },
   {
+   "slug": "ranaroussi/yfinance",
+   "eco": "pypi"
+  },
+  {
+   "slug": "rany2/edge-tts",
+   "eco": "pypi"
+  },
+  {
    "slug": "RaspAP/raspap-webgui",
    "eco": "composer"
+  },
+  {
+   "slug": "react-grid-layout/react-grid-layout",
+   "eco": "npm"
+  },
+  {
+   "slug": "react/metro",
+   "eco": "npm"
   },
   {
    "slug": "react/react",
@@ -2202,8 +2966,20 @@
    "eco": "maven"
   },
   {
+   "slug": "readthedocs/readthedocs.org",
+   "eco": "pypi"
+  },
+  {
    "slug": "realidkroo/Mochy-Music",
    "eco": "maven"
+  },
+  {
+   "slug": "realworld-apps/vue-realworld-example-app",
+   "eco": "npm"
+  },
+  {
+   "slug": "redis-rs/redis-rs",
+   "eco": "cargo"
   },
   {
    "slug": "RediSearch/RediSearch",
@@ -2214,8 +2990,28 @@
    "eco": "go"
   },
   {
+   "slug": "reflex-dev/reflex",
+   "eco": "pypi"
+  },
+  {
+   "slug": "remix-run/react-router",
+   "eco": "npm"
+  },
+  {
+   "slug": "remoteintech/remote-jobs",
+   "eco": "npm"
+  },
+  {
    "slug": "Renhuai123/ziwei-doushu",
    "eco": "npm"
+  },
+  {
+   "slug": "repowise-dev/repowise",
+   "eco": "pypi"
+  },
+  {
+   "slug": "restatedev/restate",
+   "eco": "cargo"
   },
   {
    "slug": "rocketride-org/rocketride-server",
@@ -2322,12 +3118,24 @@
    "eco": "pypi"
   },
   {
+   "slug": "serverless/serverless",
+   "eco": "npm"
+  },
+  {
    "slug": "shadcn-ui/ui",
    "eco": "npm"
   },
   {
+   "slug": "shadowsocks/shadowsocks-rust",
+   "eco": "cargo"
+  },
+  {
    "slug": "shadowsocks/shadowsocks-windows",
    "eco": "nuget"
+  },
+  {
+   "slug": "shaka-project/shaka-player",
+   "eco": "npm"
   },
   {
    "slug": "shakacode/react_on_rails",
@@ -2390,8 +3198,20 @@
    "eco": "npm"
   },
   {
+   "slug": "sindresorhus/file-type",
+   "eco": "npm"
+  },
+  {
    "slug": "sinelaw/fresh",
    "eco": "cargo"
+  },
+  {
+   "slug": "skim-rs/skim",
+   "eco": "cargo"
+  },
+  {
+   "slug": "slackapi/node-slack-sdk",
+   "eco": "npm"
   },
   {
    "slug": "Sle2p/AniCh",
@@ -2402,6 +3222,10 @@
    "eco": "npm"
   },
   {
+   "slug": "smol-machines/smolvm",
+   "eco": "cargo"
+  },
+  {
    "slug": "Snailclimb/JavaGuide",
    "eco": "npm"
   },
@@ -2410,12 +3234,28 @@
    "eco": "nuget"
   },
   {
+   "slug": "software-mansion/argent",
+   "eco": "npm"
+  },
+  {
    "slug": "Soju06/codex-lb",
    "eco": "pypi"
   },
   {
    "slug": "songloft-org/songloft",
    "eco": "go"
+  },
+  {
+   "slug": "soxoj/maigret",
+   "eco": "pypi"
+  },
+  {
+   "slug": "spencermountain/compromise",
+   "eco": "npm"
+  },
+  {
+   "slug": "spencermountain/spacetime",
+   "eco": "npm"
   },
   {
    "slug": "spring-projects/spring-boot",
@@ -2446,11 +3286,43 @@
    "eco": "pypi"
   },
   {
+   "slug": "storytold/cadcraft",
+   "eco": "cargo"
+  },
+  {
+   "slug": "storytold/craft-anything",
+   "eco": "cargo"
+  },
+  {
+   "slug": "storytold/craft-launcher",
+   "eco": "cargo"
+  },
+  {
+   "slug": "storytold/deckcraft",
+   "eco": "cargo"
+  },
+  {
+   "slug": "storytold/designcraft",
+   "eco": "cargo"
+  },
+  {
+   "slug": "storytold/effectcraft",
+   "eco": "cargo"
+  },
+  {
    "slug": "storytold/figcraft",
    "eco": "cargo"
   },
   {
    "slug": "storytold/filmcraft",
+   "eco": "cargo"
+  },
+  {
+   "slug": "storytold/gridcraft",
+   "eco": "cargo"
+  },
+  {
+   "slug": "storytold/lightcraft",
    "eco": "cargo"
   },
   {
@@ -2464,6 +3336,22 @@
   {
    "slug": "storytold/wordcraft",
    "eco": "cargo"
+  },
+  {
+   "slug": "strands-agents/harness-sdk",
+   "eco": "npm"
+  },
+  {
+   "slug": "strawberry-graphql/strawberry",
+   "eco": "pypi"
+  },
+  {
+   "slug": "streamyfin/streamyfin",
+   "eco": "npm"
+  },
+  {
+   "slug": "stumpy-dev/stumpy",
+   "eco": "pypi"
   },
   {
    "slug": "supabase/supabase",
@@ -2554,6 +3442,10 @@
    "eco": "composer"
   },
   {
+   "slug": "sympy/sympy",
+   "eco": "pypi"
+  },
+  {
    "slug": "syncthing/syncthing",
    "eco": "go"
   },
@@ -2574,7 +3466,15 @@
    "eco": "maven"
   },
   {
+   "slug": "tailscale/tailscale",
+   "eco": "go"
+  },
+  {
    "slug": "TangSY/echarts-map-demo",
+   "eco": "npm"
+  },
+  {
+   "slug": "TanStack/router",
    "eco": "npm"
   },
   {
@@ -2674,6 +3574,14 @@
    "eco": "maven"
   },
   {
+   "slug": "TiddlyWiki/TiddlyWiki5",
+   "eco": "npm"
+  },
+  {
+   "slug": "timgit/pg-boss",
+   "eco": "npm"
+  },
+  {
    "slug": "timqian/chinese-independent-blogs",
    "eco": "npm"
   },
@@ -2684,6 +3592,10 @@
   {
    "slug": "tinygo-org/tinygo",
    "eco": "go"
+  },
+  {
+   "slug": "tinygrad/tinygrad",
+   "eco": "pypi"
   },
   {
    "slug": "tipsy/profile-summary-for-github",
@@ -2726,8 +3638,16 @@
    "eco": "npm"
   },
   {
+   "slug": "tranxuanthang/lrcget",
+   "eco": "npm"
+  },
+  {
    "slug": "trekhleb/javascript-algorithms",
    "eco": "npm"
+  },
+  {
+   "slug": "trufflesecurity/trufflehog",
+   "eco": "go"
   },
   {
    "slug": "twbs/bootstrap",
@@ -2746,19 +3666,55 @@
    "eco": "npm"
   },
   {
+   "slug": "un-pany/v3-admin-vite",
+   "eco": "npm"
+  },
+  {
    "slug": "unopim/unopim",
    "eco": "composer"
+  },
+  {
+   "slug": "unovue/inspira-ui",
+   "eco": "npm"
+  },
+  {
+   "slug": "usebruno/bruno",
+   "eco": "npm"
+  },
+  {
+   "slug": "usesend/useSend",
+   "eco": "npm"
   },
   {
    "slug": "varletjs/varlet",
    "eco": "npm"
   },
   {
+   "slug": "vectordotdev/vector",
+   "eco": "cargo"
+  },
+  {
+   "slug": "vega/vega",
+   "eco": "npm"
+  },
+  {
+   "slug": "vercel-labs/agent-browser",
+   "eco": "cargo"
+  },
+  {
    "slug": "vercel-labs/agent-desktop",
    "eco": "cargo"
   },
   {
+   "slug": "vercel-labs/ui",
+   "eco": "npm"
+  },
+  {
    "slug": "vercel/chat",
+   "eco": "npm"
+  },
+  {
+   "slug": "vercel/eve",
    "eco": "npm"
   },
   {
@@ -2774,12 +3730,20 @@
    "eco": "maven"
   },
   {
+   "slug": "vllm-project/llm-compressor",
+   "eco": "pypi"
+  },
+  {
    "slug": "vllm-project/vllm-ascend",
    "eco": "pypi"
   },
   {
    "slug": "Vonng/ddia",
    "eco": "pypi"
+  },
+  {
+   "slug": "vortex-data/vortex",
+   "eco": "cargo"
   },
   {
    "slug": "VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy",
@@ -2798,12 +3762,20 @@
    "eco": "npm"
   },
   {
+   "slug": "vuetifyjs/vuetify",
+   "eco": "npm"
+  },
+  {
    "slug": "vybenetwork/solana-swap-api",
    "eco": "npm"
   },
   {
    "slug": "wabarc/wayback",
    "eco": "go"
+  },
+  {
+   "slug": "walidboulanouar/freefall",
+   "eco": "pypi"
   },
   {
    "slug": "wallabag/wallabag",
@@ -2822,6 +3794,10 @@
    "eco": "rubygems"
   },
   {
+   "slug": "wealthfolio/wealthfolio",
+   "eco": "cargo"
+  },
+  {
    "slug": "web-infra-dev/rspack",
    "eco": "cargo"
   },
@@ -2830,7 +3806,19 @@
    "eco": "maven"
   },
   {
+   "slug": "webpack/webpack-dev-server",
+   "eco": "npm"
+  },
+  {
    "slug": "wechatsync/Wechatsync",
+   "eco": "npm"
+  },
+  {
+   "slug": "wechaty/wechaty",
+   "eco": "npm"
+  },
+  {
+   "slug": "Wei-Shaw/claude-relay-service",
    "eco": "npm"
   },
   {
@@ -2838,8 +3826,16 @@
    "eco": "npm"
   },
   {
+   "slug": "wevm/wagmi",
+   "eco": "npm"
+  },
+  {
    "slug": "WhiteBr1ck/agy-powertools",
    "eco": "npm"
+  },
+  {
+   "slug": "wild-linker/wild",
+   "eco": "cargo"
   },
   {
    "slug": "wiremock/wiremock",
@@ -2848,6 +3844,10 @@
   {
    "slug": "woodpecker-ci/woodpecker",
    "eco": "go"
+  },
+  {
+   "slug": "wotakumoe/wotaku",
+   "eco": "npm"
   },
   {
    "slug": "wrong-nebula/sculta",
@@ -2898,12 +3898,20 @@
    "eco": "npm"
   },
   {
+   "slug": "youshandefeiyang/sub-web-modify",
+   "eco": "npm"
+  },
+  {
    "slug": "yt-dlp/yt-dlp",
    "eco": "pypi"
   },
   {
    "slug": "ytdl-org/youtube-dl",
    "eco": "pypi"
+  },
+  {
+   "slug": "yudaocode/yudao-ui-admin-vue3",
+   "eco": "npm"
   },
   {
    "slug": "YunaiV/ruoyi-vue-pro",
@@ -2916,6 +3924,10 @@
   {
    "slug": "zauberzeug/nicegui",
    "eco": "pypi"
+  },
+  {
+   "slug": "zcreativelabs/react-simple-maps",
+   "eco": "npm"
   },
   {
    "slug": "zed-industries/gpui",
@@ -2962,8 +3974,16 @@
    "eco": "cargo"
   },
   {
+   "slug": "zloirock/core-js",
+   "eco": "npm"
+  },
+  {
    "slug": "zly2006/zhihu-plus-plus",
    "eco": "maven"
+  },
+  {
+   "slug": "zotero/zotero",
+   "eco": "npm"
   },
   {
    "slug": "ZToolsCenter/ZTools",
@@ -2971,6 +3991,10 @@
   },
   {
    "slug": "zumerlab/snapdom",
+   "eco": "npm"
+  },
+  {
+   "slug": "zyronon/TypeWords",
    "eco": "npm"
   },
   {

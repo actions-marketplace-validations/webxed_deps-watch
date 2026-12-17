@@ -100,6 +100,11 @@
       "repo": "longbridge/nsh",
       "number": 6467,
       "note": "12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in "
+    },
+    {
+      "repo": "Wei-Shaw/claude-relay-service",
+      "number": 1305,
+      "note": "lockfile refresh: axios 1.11.0 -> 1.22.0 (32 advisories), compression, morgan, element-plus, postcss, nodemailer 7.0.13 — 43 direct advisory findings closed"
     }
   ],
   "issues": [

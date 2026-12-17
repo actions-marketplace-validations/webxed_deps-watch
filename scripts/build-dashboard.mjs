@@ -136,6 +136,16 @@ const html = `<!doctype html>
   .fixed-chip { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; border:1px solid var(--line); border-radius:999px; padding:3px 10px; color:var(--fg); }
   .fixed-chip:hover { border-color:rgba(240,180,0,.6); text-decoration:none; color:var(--gold); }
   .star-inline { color:var(--gold); }
+  .req-strip { max-width:1200px; margin:14px auto 0; padding:0 24px; }
+  .req-box { border:1px solid var(--line); background:var(--panel); border-radius:14px; padding:16px 18px; display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; justify-content:space-between; }
+  .req-copy { min-width:0; max-width:560px; }
+  .req-copy h2 { margin:0 0 4px; font-size:17px; }
+  .req-sub { color:var(--dim); font-size:13px; margin:0; }
+  .req-form { display:flex; gap:8px; flex-wrap:wrap; align-items:center; flex:1 1 380px; justify-content:flex-end; }
+  .req-form input[type=text] { background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:14px; min-width:260px; flex:1 1 260px; }
+  .req-form input[type=text]:focus { outline:none; border-color:var(--blue); }
+  .req-hint { width:100%; color:var(--dim); font-size:12px; margin:0; }
+  .req-hint code { color:var(--fg); }
   .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; max-width:1200px; margin:8px auto 0; padding:0 24px; }
   input[type=search], select { background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; }
   input[type=search] { flex:1 1 260px; }
@@ -210,6 +220,22 @@ const html = `<!doctype html>
       <div class="fixed-chips">${fixed.map((r) => `<a class="fixed-chip" href="${r.pr}" target="_blank" rel="noopener">${r.slug} ↗</a>`).join('')}</div>
     </div>
     <button class="fixed-btn" id="onlyFixed" type="button" aria-pressed="false">★ Show only these ${fixed.length}</button>
+  </div>
+</section>
+
+<section class="req-strip" id="check">
+  <div class="req-box">
+    <div class="req-copy">
+      <h2>Check your repository</h2>
+      <p class="req-sub">Paste a public GitHub URL (or <code>owner/repo</code>). It opens a scan request issue; the <b>scan request</b> workflow downloads HEAD, runs deps-watch and posts the report in that issue.</p>
+    </div>
+    <form class="req-form" id="scanForm" action="https://github.com/webxed/deps-watch/issues/new" method="get" target="_blank">
+      <input type="hidden" name="template" value="scan-request.yml">
+      <input type="hidden" name="title" id="scanTitle" value="Scan request:">
+      <input type="text" name="repository" id="scanRepo" placeholder="https://github.com/owner/repo" aria-label="Repository URL or owner/repo" required autocomplete="off" spellcheck="false">
+      <button class="fixed-btn" type="submit">Check it →</button>
+    </form>
+    <p class="req-hint">Only public repositories; nothing is executed — only manifests and lockfiles are read. Prefer locally? <code>deps-watch /path/to/repo --security --audit --transitive</code></p>
   </div>
 </section>
 
@@ -394,6 +420,14 @@ document.querySelectorAll('th[data-k]').forEach(th => {
 q.addEventListener('input', render);
 ecoSel.addEventListener('change', render);
 only.addEventListener('change', render);
+const scanForm = document.getElementById('scanForm');
+const scanRepo = document.getElementById('scanRepo');
+const scanTitle = document.getElementById('scanTitle');
+if (scanForm) scanForm.addEventListener('submit', () => {
+  const raw = (scanRepo.value || '').trim();
+  const m = raw.match(/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/) || raw.match(/^([A-Za-z0-9][A-Za-z0-9_.-]*)\/([A-Za-z0-9][A-Za-z0-9_.-]*)$/);
+  if (m) scanTitle.value = 'Scan request: ' + m[1] + '/' + m[2];
+});
 onlyFixedBtn.addEventListener('click', () => {
   onlyFixed = !onlyFixed;
   onlyFixedBtn.setAttribute('aria-pressed', String(onlyFixed));

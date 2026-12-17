@@ -1,0 +1,33 @@
+name: Scan request
+description: Ask deps-watch to scan a public GitHub repository
+title: "Scan request: "
+labels: ["scan-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The repository is downloaded at HEAD and scanned with
+        `deps-watch --security --audit --transitive --scope all`; the report is
+        posted back in this issue by the **scan request** workflow.
+
+        Only public repositories can be scanned. Nothing from the repository is
+        executed — deps-watch reads manifests and lockfiles, and queries OSV and
+        the package registries for versions and advisories.
+
+        A scan is a snapshot at HEAD, not a security verdict.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      description: Public GitHub repository URL or owner/repo
+      placeholder: "https://github.com/owner/repo"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything to look at specifically? (optional)
+      description: Optional context — a suspicious package, an ecosystem, a monorepo layout.
+      placeholder: "We care about runtime dependencies only; examples/ is a demo."
+    validations:
+      required: false

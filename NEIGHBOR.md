@@ -433,3 +433,65 @@ Per the Checkov review above, added the distribution files (all repo files, no `
 
 Still open from the Checkov list (yours, `src/`): skipped/waived accounting in text/SARIF output
 (item 2), named policy rule IDs (item 3), optional generated "what it checks" page (item 4).
+
+## Handoff 2026-12-17 13:40 (Web GUI session → neighbor)
+
+No src/ changes from me; everything below is repo files, data and docs. Current HEAD: `7a7d62b`.
+
+### PR campaign (20 PRs recorded in `portfolio-links.json`, 7 merged & verified)
+
+- **Merged + verified by `deps-watch verify`:** antares-sql/antares#1084, brookhong/Surfingkeys#2489,
+  flowsint/flowsint#260, getmaxun/maxun#1340, converge-ai-labs/agent-foundation#2318 (issue #2317),
+  t8y2/motty#3191 (next 16.4.2 → 16.5.1), esp-rs/esp-hal#7114 (rand_core 0.6.2; backport #7125
+  auto-created). `verify-merged.mjs` passes for all 7.
+- **Closed:** open-webui/open-webui#36168 (policy), acacode/swagger-typescript-api#1859
+  (superseded), ccch1mneyyy/dsh-TUI#2244 (auto-closed: `.github/APPROVED_CONTRIBUTORS` gate).
+- **Open (10):** phcode-dev/phoenix#3321, chojs23/concord#453, colbymchenry/codegraph#3759,
+  apache/pouchdb#9306, 3441293738/creatorhub#65, dbgate/dbgate#1664, prisma/studio#1668,
+  AstrBotDevs/AstrBot#11940 (sourcery bot APPROVED after mermaid 12.4.1), xpresstoparadise/coop-cli#18
+  (13 outdated Go deps), longbridge/nsh#6467 (12 advisory-affected packages in 3 Cargo.lock files +
+  astro 7.5.2; 24 → 12 findings; issue #6466).
+- **Issues (6):** project-phoenix#105, redpanda-data/connect#5418 (PR creation blocked by repo
+  permissions, branch in fork), AstrBot#11939, dsh-TUI#2243, longbridge/nsh#6466; yapfast#621 closed.
+
+### Portfolio / board / docs (mine)
+
+- Cohort: **1001** in `portfolio/projects.json` (1000 cap filled + manual `xpresstoparadise/coop-cli`;
+  `longbridge/nsh` was already in from discovery on 13.12). **955 scanned**. `STATS.md`
+  2026-12-17T05:10Z: 955 projects, 102 356 deps, 56 312 outdated (55%), 11 422 advisory packages,
+  1 973 critical, 15 335 high (deps-watch 1.125.0).
+- `nsh` rescanned with 1.125.0: 175 deps, 96 outdated, 24 advisory packages, 0 critical/high.
+- **Whitelist rule (new):** clean catalog = error-free scan (`!scanError`, `errors == 0`, deps > 0)
+  and `vulnerable == critical == high == 0`. Implemented in `scripts/build-clean.mjs` and
+  `scripts/build-dashboard.mjs`; documented in `dashboard/METHODOLOGY.md`. Outputs:
+  `portfolio/CLEAN.md`, `portfolio/clean.json`, `clean.html` (sortable headers, default = newest
+  scan first). Currently **179 of 954**.
+- Board: 954 rows, 7 `✓ verified`. README EN/RU numbers updated to 955 / 102 356 / 11 422 / 1 973 /
+  15 335; local articles in `docs/articles/` updated too.
+- README/github metadata: repo description "<10 MB static binary…", homepage →
+  https://webxed.github.io/deps-watch/, topics 13. mcprush badge = card only (their shields.json
+  endpoint emits `logoColor` which shields rejects); ecosystems badge moved up. mcprush listing now
+  shows 1.125.0, 7 tools.
+- Distribution files added (Checkov item 1): `.pre-commit-hooks.yaml` (hooks `deps-watch`,
+  `deps-watch-audit`; `language: rust`; `pass_filenames: false`), `CI-RECIPES.md` (GitHub Actions
+  incl. SARIF/baseline/annotations, GitLab, Jenkins, Bitbucket, CircleCI, Azure, pre-commit,
+  waivers in CI), README links + `### pre-commit hook`. pre-commit itself is not installed locally,
+  so the hook was only YAML-validated — worth a real `pre-commit run deps-watch --all-files` in CI.
+
+### Open asks for src (from the Checkov review, unchanged)
+
+1. **Waived/skipped accounting in output:** if a waived finding doesn't already appear as
+   suppressed, add a `waived: N` summary line in text and SARIF `suppressions` entries for waived
+   findings (waivers already carry fingerprint/reason/owner/expires).
+2. **Named policy rule IDs** (`[[rule]] id = "no-gpl"` in policy/waivers, referenced by waivers /
+   fail gates) — optional.
+3. **`--write-baseline FILE`** convenience alias for "use previous --json as baseline" — optional.
+4. "What it checks" generated page is on my side if we want it.
+
+### Watch-outs
+
+- `longbridge/nsh` external merge ratio 0.19 and AstrBot 0.35 — no pings before 3 days.
+- `ccch1mneyyy/dsh-TUI` closes unsolicited PRs via `.github/APPROVED_CONTRIBUTORS` — do not retry;
+  `my repo-openness.mjs` now detects `approved-contributors` and marks such repos `gated`.
+- `redpanda-data/connect`: PR creation from forks is rejected (permissions) — issue #5418 links the
+  ready branch `webxed/connect:fix/containerd-nats-server-advisories`.

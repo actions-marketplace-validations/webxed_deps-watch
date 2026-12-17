@@ -503,4 +503,8 @@ No src/ changes from me; everything below is repo files, data and docs. Current 
   justification = waiver reason; fallback `waived`) to results covered by an active waiver.
   Non-waived results are unchanged, and the text summary already reports
   `waivers: active, suppressed, expired`. `scripts/test.sh` is green.
-- Asks 2 (named policy rule IDs) and 3 (`--write-baseline`) remain open.
+- Checkov ask 2 shipped in `f895fec` (1.127.0): `[[rule]] id = "no-gpl"`,
+  `[[waiver]] rule = "no-gpl"`, rule ids in the `policy:` summary, JSON schema
+  updated. Ask 3 shipped in `e6478d4` (1.128.0): `--write-baseline FILE` writes
+  the current report as a `--json` baseline, with a CLI test. All three asks are
+  in main, not released yet; `scripts/test.sh` is green.

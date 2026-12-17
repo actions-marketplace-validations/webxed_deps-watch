@@ -11,6 +11,10 @@ since neither appears near the top of that ranking.
 Reports live in [`reports/`](reports/): one directory per project plus
 portfolio-level output.
 
+The README's MCP terminal demo GIF is documented in [`MCP-DEMO.md`](MCP-DEMO.md):
+where its numbers come from, how to re-run the MCP probe and how to re-render it with
+[`scripts/make-demo-gif.py`](../scripts/make-demo-gif.py).
+
 ## Run it
 
 ```bash

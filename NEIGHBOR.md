@@ -581,9 +581,9 @@ Repo files only, no `src/` change. HEAD after this push: `ea1775f`.
   commit (`cargo build --locked`), runs
   `deps-watch . --security --transitive --scope all --exclude demo,.agents --fail-on-severity high --quiet --format markdown`
   (writes to the step summary) and checks the Rust language pin with
-  `deps-watch upgrade rust --project . --json`. If `range.from != latest` the job fails
-  ("Rust version pin is behind stable"); exit 1 "no releases between X (exclusive) and X (inclusive)"
-  is treated as up-to-date. Excludes are needed because `demo/` and `.agents/` carry fake fixture
+  `deps-watch upgrade rust --project . --json`. If `range.from != latest` the job prints a GitHub warning
+  (`::warning title=Rust version pin is behind stable::...`) and stays green (user: warning only, not a gate);
+  exit 1 "no releases between X (exclusive) and X (inclusive)" is treated as up-to-date. Excludes are needed because `demo/` and `.agents/` carry fake fixture
   manifests (stan, example.com/stand) that would poison lookups.
 - This exposed a real drift: `Cargo.toml` `rust-version` was still `1.100.0` while CHANGELOG/README/
   the msrv CI job said `1.100.1`. Fixed `Cargo.toml` to `rust-version = "1.100.1"` (commit `c09a5ed`);

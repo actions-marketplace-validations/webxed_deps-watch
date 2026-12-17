@@ -143,6 +143,71 @@ The on-disk cache is on by default; persist it between runs to cut network time:
       - run: deps-watch . --security --cache-dir .dw-cache --fail-on-severity high
 ```
 
+## The composite Action
+
+`webxed/deps-watch` is also a composite GitHub Action: `uses: webxed/deps-watch@main` installs
+deps-watch and runs it against the checkout.
+
+```yaml
+      - uses: actions/checkout@v7
+      - name: deps-watch
+        uses: webxed/deps-watch@main
+        with:
+          args: "--security --transitive --fail-on-severity high --quiet"
+```
+
+| Input | Default | Meaning |
+|---|---|---|
+| `path` | `.` | project directory to scan |
+| `args` | `--security --transitive --fail-on-severity high --quiet` | deps-watch arguments |
+| `format` | (text) | `text`, `json`, `sarif`, `github`, `markdown`, `junit`, `html`, `cyclonedx`, `openvex` |
+| `output` | stdout | write the report to this file |
+| `version` | `latest` | exact deps-watch version to install from crates.io |
+| `install-rust` | `true` | install the Rust toolchain first |
+
+The action exposes `exit-code` (`0` ok, `1` lookup error, `2` usage, `3` truncated, `4` policy gate).
+
+```yaml
+      - name: Scan (SARIF)
+        id: dw
+        uses: webxed/deps-watch@main
+        with:
+          format: sarif
+          output: deps-watch.sarif
+          args: "--security --transitive --fail-on-severity high --quiet"
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always()
+        with:
+          sarif_file: deps-watch.sarif
+```
+
+## Add the bot to your repository
+
+Two copy-paste files live in [`templates/`](templates/):
+
+- **[`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml)** — copy to
+  `.github/workflows/deps-watch-bot.yml`. A `/scan` comment on any issue or pull request of your
+  repository summons a scan:
+
+  | Comment | What it scans |
+  |---|---|
+  | `/scan` | the repository where the workflow runs |
+  | `/scan owner/repo` or `/scan https://github.com/owner/repo` | any public GitHub repository |
+  | `@deps-watch /scan owner/repo` | the mention form |
+
+  The bot reacts with 👀, downloads HEAD as a tarball (no code is executed), runs
+  `deps-watch --security --audit --transitive --scope all --format markdown` and replies with the
+  report in the same thread. It needs `issues: write` and `pull-requests: write`.
+- **[`templates/deps-watch-ci.yml`](templates/deps-watch-ci.yml)** — copy to
+  `.github/workflows/deps-watch.yml` for automatic scans on push, pull request and a weekly
+  schedule through the composite action.
+
+Workflow files only take effect from the default branch: a contributor with write access adds
+them in a PR (or commits directly); a workflow proposed from a fork starts running once the PR is
+merged. The bot workflow is a thin caller — the logic lives in this repository's reusable
+`scan-bot.yml`, so bug fixes land there without touching your copy (pin the ref to a tag or commit
+in both templates if you prefer a fixed version).
+
 ## pre-commit
 
 The repository ships [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) with two hooks:

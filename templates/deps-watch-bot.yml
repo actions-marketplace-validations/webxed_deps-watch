@@ -1,0 +1,33 @@
+# Copy this file to .github/workflows/deps-watch-bot.yml in your repository.
+#
+# The bot answers /scan comments on any issue or pull request of your repository:
+#
+#   /scan                 scans this repository (the one where the workflow runs)
+#   /scan owner/repo      scans any public GitHub repository
+#   /scan https://github.com/owner/repo
+#   @deps-watch /scan ..  equivalent mention form
+#
+# It calls the reusable workflow in webxed/deps-watch. The ref @main tracks
+# main; pin it to a tag or commit if you prefer a fixed version. Nothing from
+# the scanned repository is executed — deps-watch only reads manifests and
+# lockfiles and queries OSV and the package registries.
+#
+# Enabling it: the workflow file must be on the default branch. A contributor
+# with write access can add it in a PR (or commit it directly); workflows added
+# from a fork only run once the PR is merged.
+
+name: deps-watch bot
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  deps-watch:
+    if: github.event.comment.user.type != 'Bot' && (contains(github.event.comment.body, '/scan') || contains(github.event.comment.body, '/deps-watch') || contains(github.event.comment.body, '@deps-watch'))
+    uses: webxed/deps-watch/.github/workflows/scan-bot.yml@main

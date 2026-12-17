@@ -1,0 +1,88 @@
+name: scan-bot
+
+# Reusable "/scan" bot for any repository.
+#
+# Add this caller to .github/workflows/deps-watch-bot.yml in your repository
+# (see templates/deps-watch-bot.yml):
+#
+#     jobs:
+#       deps-watch:
+#         uses: webxed/deps-watch/.github/workflows/scan-bot.yml@main
+#
+# Then comment on any issue or pull request of your repository:
+#
+#     /scan                 scans the repository where the workflow runs
+#     /scan owner/repo      scans any public GitHub repository
+#     @deps-watch /scan ... equivalent mention form
+#
+# Nothing from the scanned repository is executed — deps-watch only reads
+# manifests and lockfiles and queries OSV and the package registries.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  request:
+    name: parse the /scan command
+    if: github.event.comment.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    outputs:
+      repo: ${{ steps.parse.outputs.repo }}
+    steps:
+      - name: Parse the command
+        id: parse
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          DEFAULT_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re, sys
+          body = os.environ.get("COMMENT_BODY") or ""
+          default_repo = os.environ.get("DEFAULT_REPO") or ""
+          m = re.search(r"(?i)(?:/scan\b|/deps-watch\b|@deps-watch\b)(.*)", body, re.S)
+          if not m:
+              print("active=false")
+              print("repo=")
+              sys.exit(0)
+          rest = m.group(1)
+          repo = None
+          u = re.search(r"github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)", rest)
+          if u:
+              repo = u.group(1) + "/" + u.group(2)
+          else:
+              r = re.search(r"(?<![A-Za-z0-9_./:-])([A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*)", rest)
+              if r:
+                  repo = r.group(1)
+          if repo:
+              repo = repo.rstrip(".,;:)]")
+              if repo.endswith(".git"):
+                  repo = repo[:-4]
+              if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
+                  repo = None
+          if not repo:
+              repo = default_repo
+          print("active=true")
+          print("repo=" + repo)
+          PY
+
+      - name: Acknowledge the command
+        if: steps.parse.outputs.active == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/issues/comments/$COMMENT_ID/reactions" -f content=eyes >/dev/null || true
+
+  scan:
+    name: scan the requested repository
+    needs: request
+    if: needs.request.outputs.repo != ''
+    uses: ./.github/workflows/scan-repo.yml
+    with:
+      repo: ${{ needs.request.outputs.repo }}
+      issue: ${{ github.event.issue.number }}
+      requester: ${{ github.event.comment.user.login }}

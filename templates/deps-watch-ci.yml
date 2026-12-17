@@ -1,0 +1,29 @@
+# Copy this file to .github/workflows/deps-watch.yml in your repository.
+#
+# Automatic dependency hygiene on every push and pull request, plus a weekly
+# scheduled run. Fails the job (exit 4) on high/critical advisories in the
+# manifest and the transitive lockfile graph. Uses the composite action from
+# webxed/deps-watch; pin @main to a tag or commit for a fixed version.
+
+name: deps-watch
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deps-watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: deps-watch
+        uses: webxed/deps-watch@main
+        with:
+          args: "--security --transitive --fail-on-severity high --quiet"

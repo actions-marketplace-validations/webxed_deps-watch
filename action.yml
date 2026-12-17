@@ -1,0 +1,88 @@
+name: deps-watch
+description: Dependency hygiene for nine ecosystems — outdated versions, OSV advisories, license policy, PR-readiness checks and upgrade plans, in one static binary (CLI + MCP server).
+author: webxed
+branding:
+  icon: shield
+  color: orange
+
+inputs:
+  path:
+    description: Project directory to scan
+    required: false
+    default: '.'
+  args:
+    description: deps-watch arguments (default gates high/critical advisories in the transitive graph)
+    required: false
+    default: '--security --transitive --fail-on-severity high --quiet'
+  format:
+    description: Report format — text, json, sarif, github, markdown, junit, html, cyclonedx, openvex (empty = text)
+    required: false
+    default: ''
+  output:
+    description: Write the report to this file instead of stdout
+    required: false
+    default: ''
+  version:
+    description: deps-watch version to install from crates.io — latest or an exact version
+    required: false
+    default: 'latest'
+  install-rust:
+    description: Install the Rust toolchain with dtolnay/rust-toolchain before installing deps-watch
+    required: false
+    default: 'true'
+
+outputs:
+  exit-code:
+    description: deps-watch exit code — 0 ok, 1 lookup errors, 2 usage, 3 truncated, 4 policy gate failed
+    value: ${{ steps.scan.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install Rust
+      if: inputs.install-rust == 'true'
+      uses: dtolnay/rust-toolchain@stable
+
+    - name: Install deps-watch
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        if command -v deps-watch >/dev/null 2>&1; then
+          deps-watch --version
+          exit 0
+        fi
+        if [ -z "$INPUT_VERSION" ] || [ "$INPUT_VERSION" = "latest" ]; then
+          cargo install deps-watch --locked
+        else
+          cargo install deps-watch --locked --version "$INPUT_VERSION"
+        fi
+
+    - name: Scan dependencies
+      id: scan
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_ARGS: ${{ inputs.args }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_OUTPUT: ${{ inputs.output }}
+      run: |
+        set -uo pipefail
+        cmd=(deps-watch "$INPUT_PATH")
+        if [ -n "$INPUT_FORMAT" ]; then
+          cmd+=(--format "$INPUT_FORMAT")
+        fi
+        extra=()
+        if [ -n "$INPUT_ARGS" ]; then
+          read -r -a extra <<< "$INPUT_ARGS"
+          cmd+=("${extra[@]}")
+        fi
+        rc=0
+        if [ -n "$INPUT_OUTPUT" ]; then
+          "${cmd[@]}" > "$INPUT_OUTPUT" || rc=$?
+        else
+          "${cmd[@]}" || rc=$?
+        fi
+        echo "exit-code=$rc" >> "$GITHUB_OUTPUT"
+        exit "$rc"

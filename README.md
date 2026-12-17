@@ -43,6 +43,8 @@ Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a
 and 15 335 high.** The snapshot is refreshed from CI by the published binary, and every entry in
 [`portfolio/`](portfolio/README.md) carries the date it was scanned.
 
+Also a catalog of repositories with no known advisories at scan time: [`portfolio/CLEAN.md`](portfolio/CLEAN.md) · [the clean page on the board](https://webxed.github.io/deps-watch/clean.html).
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/rust-logo-dark.svg">

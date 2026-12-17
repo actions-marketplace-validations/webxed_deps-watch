@@ -39,6 +39,9 @@ jobs:
       - name: Regenerate the portfolio
         run: node scripts/portfolio.mjs
 
+      - name: Build the clean repository catalog
+        run: node scripts/build-clean.mjs
+
       - name: Render the charts in the README header
         run: |
           python3 -m pip install --quiet pillow

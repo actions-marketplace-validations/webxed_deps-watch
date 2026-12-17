@@ -63,6 +63,10 @@ The process:
 We do not remove a project from the board because its numbers are unpleasant, and we do not accept
 requests to rank projects by "quality" — the board ranks findings, not people.
 
+## Clean repositories catalog
+
+`portfolio/CLEAN.md` and `clean.html` on the board list repositories where the scan found **no package with a known advisory** at HEAD: scanned successfully, dependencies > 0, `vulnerable == 0`, `critical == 0`, `high == 0`. Outdated dependencies are shown next to each entry and are not treated as problems. The catalog is built from the same `summaries.json` snapshot by `scripts/build-clean.mjs`; it is a snapshot statement, not a safety verdict, and entries can leave the catalog on the next scan.
+
 ## Changelog
 
 | Version | Date | Change |

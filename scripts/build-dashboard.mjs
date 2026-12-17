@@ -69,6 +69,12 @@ for (const r of rows) {
   e.high += r.high;
 }
 
+// "clean" = no package with a known advisory at scan time (snapshot, not a safety verdict)
+const clean = rows
+  .filter((r) => r.vulnerable === 0 && r.critical === 0 && r.high === 0)
+  .sort((a, b) => (b.stars ?? -1) - (a.stars ?? -1) || a.slug.localeCompare(b.slug));
+const cleanUpToDate = clean.filter((r) => r.outdated === 0).length;
+
 const generated = new Date().toISOString().slice(0, 16) + 'Z';
 const payload = { rows, totals, byEco, updatedAt, appVersion, generated, methodologyVersion: '1' };
 const CORRECTION_URL =
@@ -152,6 +158,8 @@ const html = `<!doctype html>
   A snapshot, not a verdict — read the methodology below before quoting a row.</p>
   <nav class="nav">
     <a href="https://github.com/webxed/deps-watch/tree/main/portfolio">portfolio data</a>
+    <span>·</span>
+    <a href="clean.html">clean repositories (${clean.length})</a>
     <span>·</span>
     <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md">methodology v1</a>
     <span>·</span>
@@ -361,4 +369,130 @@ for (const [from, to] of [
 }
 writeFileSync(join(OUT, 'index.html'), html, 'utf8');
 writeFileSync(join(OUT, 'data.json'), JSON.stringify(payload, null, 2), 'utf8');
+
+// --- clean.html: static catalog of repositories with no known advisories ---
+const cleanRowsHtml = clean
+  .map(
+    (r) =>
+      '<tr>' +
+      '<td><a class="slug" href="' + r.url + '" target="_blank" rel="noopener">' + r.slug + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
+      '<td><span class="tag">' + r.eco + '</span></td>' +
+      '<td>' + r.deps + '</td>' +
+      '<td>' + r.outdated + (r.outdated === 0 ? ' <span class="tag">up to date</span>' : '') + '</td>' +
+      '<td>' + (r.stars === null ? '—' : r.stars.toLocaleString('en-US')) + '</td>' +
+      '<td>' + (r.scannedAt ? r.scannedAt.slice(0, 10) : '—') + '</td>' +
+      '</tr>',
+  )
+  .join('\n');
+
+const cleanJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Clean repositories — no known dependency advisories',
+  description: `Public GitHub repositories where the deps-watch scan found no package with a known advisory at HEAD (${clean.length} of ${rows.length} scanned).`,
+  numberOfItems: clean.length,
+  itemListElement: clean.map((r, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: r.slug,
+    url: r.url,
+  })),
+};
+
+const cleanHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean repositories — no known advisories · deps-watch board</title>
+<meta name="description" content="${clean.length} public GitHub repositories where deps-watch found no package with a known advisory at HEAD (${cleanUpToDate} also fully up to date). Outdated dependencies are shown; this is a snapshot, not a safety verdict.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:title" content="Clean repositories — no known advisories · deps-watch board">
+<meta property="og:description" content="${clean.length} of ${rows.length} scanned public repositories have no package with a known advisory at HEAD.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">${JSON.stringify(cleanJsonLd).replace(/</g, '\\u003c')}</script>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#e6edf3; --dim:#8b949e; --accent:#ff8a4c; --blue:#58a6ff; --green:#3fb950; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  header { padding:40px 24px 12px; max-width:1200px; margin:0 auto; }
+  h1 { font-size:30px; margin:0 0 6px; letter-spacing:-.02em; }
+  .brand { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+  .brand img { border-radius:10px; background:#161b22; padding:4px; }
+  h1 span { color:var(--green); }
+  .sub { color:var(--dim); max-width:820px; }
+  .nav { display:flex; gap:8px; align-items:center; margin-top:10px; font-size:13px; color:var(--dim); flex-wrap:wrap; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:inline-block; margin:16px 0 0; }
+  .card b { font-size:24px; font-variant-numeric:tabular-nums; margin-right:6px; }
+  .card small { color:var(--dim); text-transform:uppercase; letter-spacing:.06em; font-size:12px; }
+  .wrap { max-width:1200px; margin:16px auto 60px; padding:0 24px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { text-align:right; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align:left; }
+  th { color:var(--dim); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:.05em; position:sticky; top:0; background:var(--bg); }
+  tbody tr:hover { background:#1b2130; }
+  .slug { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+  .tag { font-size:11px; color:var(--dim); border:1px solid var(--line); border-radius:999px; padding:1px 7px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-top:22px; }
+  .panel h2 { margin:0 0 8px; font-size:17px; }
+  .panel p { color:var(--dim); }
+  footer { border-top:1px solid var(--line); padding:18px 24px 40px; color:var(--dim); font-size:13px; max-width:1200px; margin:0 auto; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="logo.svg" alt="" width="44" height="44">
+    <h1>clean <span>repositories</span></h1>
+  </div>
+  <p class="sub">Public GitHub repositories in the deps-watch portfolio where the scan found <b>no package with a known advisory</b> at HEAD.
+  Outdated dependencies are shown and are not counted as problems. <b>Clean is a snapshot statement, not a safety verdict</b>:
+  it says no known advisory matched the scanned tree on the scan date, dev and transitive dependencies included.</p>
+  <nav class="nav">
+    <a href="index.html">← the board (risk ranking)</a>
+    <span>·</span>
+    <a href="https://github.com/webxed/deps-watch/blob/main/portfolio/CLEAN.md">catalog on GitHub</a>
+    <span>·</span>
+    <a href="https://github.com/webxed/deps-watch/blob/main/portfolio/clean.json">clean.json</a>
+    <span>·</span>
+    <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md">methodology v1</a>
+  </nav>
+  <div class="card"><b>${clean.length}</b><small>clean of ${rows.length} scanned</small></div>
+  <div class="card" style="margin-left:10px"><b>${cleanUpToDate}</b><small>also fully up to date</small></div>
+</header>
+
+<div class="wrap">
+  <table>
+    <thead>
+      <tr><th>repository</th><th>eco</th><th>deps</th><th>outdated</th><th>stars</th><th>scanned</th></tr>
+    </thead>
+    <tbody>
+${cleanRowsHtml}
+    </tbody>
+  </table>
+</div>
+
+<div class="panel wrap" style="max-width:1200px">
+  <h2>How to read this catalog</h2>
+  <p><b>Clean</b> means the scan at HEAD matched no known advisory (OSV/GHSA/RustSec) for any dependency package, transitive and dev included.
+  It does not mean the project is safe or well maintained; an advisory published after the scan date will not show up here until the next scan.</p>
+  <p><b>Outdated</b> counts dependencies behind the latest release. The <span class="tag">up to date</span> tag marks repositories with none.
+  A row can be wrong or stale: <a href="https://github.com/webxed/deps-watch/issues/new?template=data-correction.yml&labels=data-correction">report an error</a>.</p>
+  <p>Data: <a href="https://github.com/webxed/deps-watch/tree/main/portfolio">portfolio data</a> · <a href="https://github.com/webxed/deps-watch/blob/main/portfolio/CLEAN.md">CLEAN.md</a> ·
+  <a href="https://github.com/webxed/deps-watch/blob/main/portfolio/clean.json">clean.json</a>.</p>
+</div>
+
+<footer>
+  Generated ${generated} · deps-watch ${esc(appVersion ?? '?')} · snapshot ${esc(updatedAt ?? '?')} ·
+  <a href="https://github.com/webxed/deps-watch">source</a> ·
+  <a href="index.html">the board</a> ·
+  an empty scan means "no known advisory at scan time", not "safe".
+</footer>
+</body>
+</html>
+`;
+writeFileSync(join(OUT, 'clean.html'), cleanHtml, 'utf8');
 console.log(`dashboard: ${rows.length} repositories, ${totals.deps} deps → ${OUT}`);

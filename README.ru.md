@@ -45,6 +45,8 @@ git не требуется.
 Снимок обновляется из CI опубликованным бинарём, и у каждой записи в
 [`portfolio/`](portfolio/README.md) стоит дата скана.
 
+Отдельный каталог репозиториев, где на момент скана не нашлось известных advisory: [`portfolio/CLEAN.md`](portfolio/CLEAN.md) · [страница «clean» на доске](https://webxed.github.io/deps-watch/clean.html).
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/rust-logo-dark.svg">

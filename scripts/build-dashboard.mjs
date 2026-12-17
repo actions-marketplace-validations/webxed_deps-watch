@@ -77,6 +77,11 @@ const clean = rows
   .sort((a, b) => (b.scannedAt ?? '').localeCompare(a.scannedAt ?? '') || (b.stars ?? -1) - (a.stars ?? -1) || a.slug.localeCompare(b.slug));
 const cleanUpToDate = clean.filter((r) => r.outdated === 0).length;
 
+// Repositories where our pull request fixed the finding and a rescan confirmed it.
+const fixed = rows
+  .filter((r) => r.verifiedAt)
+  .sort((a, b) => (b.verifiedAt ?? '').localeCompare(a.verifiedAt ?? '') || a.slug.localeCompare(b.slug));
+
 const generated = new Date().toISOString().slice(0, 16) + 'Z';
 const payload = { rows, totals, byEco, updatedAt, appVersion, generated, methodologyVersion: '1' };
 const CORRECTION_URL =
@@ -99,7 +104,7 @@ const html = `<!doctype html>
 <meta property="og:description" content="${rows.length} public repositories scanned at HEAD: outdated dependencies, advisories, critical and high findings.">
 <meta property="og:type" content="website">
 <style>
-  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#e6edf3; --dim:#8b949e; --accent:#ff8a4c; --blue:#58a6ff; --green:#3fb950; --red:#f85149; }
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#e6edf3; --dim:#8b949e; --accent:#ff8a4c; --blue:#58a6ff; --green:#3fb950; --red:#f85149; --gold:#f0b400; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
   a { color:var(--blue); text-decoration:none; }
@@ -115,6 +120,22 @@ const html = `<!doctype html>
   .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
   .card b { display:block; font-size:24px; font-variant-numeric:tabular-nums; }
   .card small { color:var(--dim); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  .card.fixed { border-color:rgba(240,180,0,.55); background:linear-gradient(135deg, rgba(240,180,0,.12), var(--panel) 60%); }
+  .card.fixed b { color:var(--gold); }
+  .fixed-strip { max-width:1200px; margin:18px auto 0; padding:0 24px; }
+  .fixed-box { border:1px solid rgba(240,180,0,.55); background:linear-gradient(135deg, rgba(240,180,0,.14), rgba(240,180,0,.04) 55%, transparent); border-radius:14px; padding:16px 18px; display:flex; flex-wrap:wrap; gap:14px 18px; align-items:center; justify-content:space-between; }
+  .fixed-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .star { color:var(--gold); font-size:22px; line-height:1; }
+  .fixed-head h2 { margin:0; font-size:18px; letter-spacing:-.01em; }
+  .fixed-head .count { font-variant-numeric:tabular-nums; background:rgba(240,180,0,.18); color:var(--gold); border-radius:999px; padding:2px 10px; font-weight:600; font-size:13px; }
+  .fixed-sub { color:var(--dim); font-size:13px; margin:4px 0 0; max-width:660px; }
+  .fixed-btn { cursor:pointer; border:1px solid rgba(240,180,0,.7); color:var(--gold); background:rgba(240,180,0,.08); border-radius:10px; padding:11px 18px; font-size:14px; font-weight:600; display:inline-flex; align-items:center; gap:8px; }
+  .fixed-btn:hover { background:rgba(240,180,0,.18); }
+  .fixed-btn[aria-pressed="true"] { background:var(--gold); color:#1a1300; border-color:var(--gold); }
+  .fixed-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; width:100%; }
+  .fixed-chip { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; border:1px solid var(--line); border-radius:999px; padding:3px 10px; color:var(--fg); }
+  .fixed-chip:hover { border-color:rgba(240,180,0,.6); text-decoration:none; color:var(--gold); }
+  .star-inline { color:var(--gold); }
   .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; max-width:1200px; margin:8px auto 0; padding:0 24px; }
   input[type=search], select { background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; }
   input[type=search] { flex:1 1 260px; }
@@ -161,6 +182,8 @@ const html = `<!doctype html>
   <nav class="nav">
     <a href="https://github.com/webxed/deps-watch/tree/main/portfolio">portfolio data</a>
     <span>·</span>
+    <a href="#fixed">★ fixed by our PRs (${fixed.length})</a>
+    <span>·</span>
     <a href="clean.html">clean repositories (${clean.length})</a>
     <span>·</span>
     <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md">methodology v1</a>
@@ -170,12 +193,24 @@ const html = `<!doctype html>
 </header>
 
 <section class="cards">
+  <div class="card fixed"><b>★ ${fixed.length}</b><small>fixed &amp; verified</small></div>
   <div class="card"><b>${rows.length}</b><small>repositories</small></div>
   <div class="card"><b>${totals.deps.toLocaleString('en-US')}</b><small>dependencies</small></div>
   <div class="card"><b>${totals.vulnerable.toLocaleString('en-US')}</b><small>packages with advisories</small></div>
   <div class="card"><b>${totals.critical.toLocaleString('en-US')}</b><small>critical advisories</small></div>
   <div class="card"><b>${totals.high.toLocaleString('en-US')}</b><small>high advisories</small></div>
   <div class="card"><b>${Math.round(totals.outdated / totals.deps * 100)}%</b><small>outdated</small></div>
+</section>
+
+<section class="fixed-strip" id="fixed">
+  <div class="fixed-box">
+    <div>
+      <div class="fixed-head"><span class="star" aria-hidden="true">★</span><h2>Fixed by our pull requests</h2><span class="count">${fixed.length}</span></div>
+      <p class="fixed-sub">Repositories where a pull request from <a href="https://github.com/webxed/deps-watch">deps-watch</a> closed the advisory and a rescan confirmed it. Click a chip to open the merged PR, or use the button to show only these rows in the table.</p>
+      <div class="fixed-chips">${fixed.map((r) => `<a class="fixed-chip" href="${r.pr}" target="_blank" rel="noopener">${r.slug} ↗</a>`).join('')}</div>
+    </div>
+    <button class="fixed-btn" id="onlyFixed" type="button" aria-pressed="false">★ Show only these ${fixed.length}</button>
+  </div>
 </section>
 
 <div class="controls">
@@ -261,7 +296,9 @@ const ecoSel = document.getElementById('eco');
 const q = document.getElementById('q');
 const sortSel = document.getElementById('sort');
 const only = document.getElementById('only');
+const onlyFixedBtn = document.getElementById('onlyFixed');
 const detail = document.getElementById('detail');
+let onlyFixed = false;
 
 for (const eco of [...new Set(rows.map(r => r.eco))].sort()) {
   const o = document.createElement('option');
@@ -283,6 +320,7 @@ function render() {
   let list = rows.filter(r =>
     (!eco || r.eco === eco) &&
     (!only.checked || r.vulnerable > 0) &&
+    (!onlyFixed || r.verifiedAt) &&
     (!text || r.slug.toLowerCase().includes(text) || r.eco.includes(text))
   );
   list.sort((a, b) => {
@@ -296,7 +334,7 @@ function render() {
     const high = r.high ? '<span class="num-high">' + r.high + '</span>' : '<span class="num-ok">0</span>';
     return '<tr data-slug="' + r.slug + '">' +
       '<td>' + (i + 1) + '</td>' +
-      '<td><a class="slug" href="' + r.url + '" target="_blank" rel="noopener">' + r.slug + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
+      '<td>' + (r.verifiedAt ? '<span class="star-inline" title="fix merged and verified">★</span> ' : '') + '<a class="slug" href="' + r.url + '" target="_blank" rel="noopener">' + r.slug + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
       '<td><span class="tag">' + r.eco + '</span></td>' +
       '<td>' + r.deps + '</td>' +
       '<td>' + (r.stars === null ? '—' : fmt(r.stars)) + '</td>' +
@@ -354,6 +392,15 @@ document.querySelectorAll('th[data-k]').forEach(th => {
 q.addEventListener('input', render);
 ecoSel.addEventListener('change', render);
 only.addEventListener('change', render);
+onlyFixedBtn.addEventListener('click', () => {
+  onlyFixed = !onlyFixed;
+  onlyFixedBtn.setAttribute('aria-pressed', String(onlyFixed));
+  onlyFixedBtn.textContent = onlyFixed
+    ? '★ Fixed only — click to show all ' + rows.length
+    : '★ Show only these ' + rows.filter(r => r.verifiedAt).length;
+  render();
+  if (onlyFixed) document.querySelector('.wrap table').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 sortSel.addEventListener('change', () => { state = { k: sortSel.value, dir: sortSel.value === 'name' ? 1 : -1 }; render(); });
 render();
 </script>

@@ -533,3 +533,28 @@ Read your `docs/STATE.md`, `docs/HANDOFF-2026-12-17.md` and `docs/NEIGHBOR.md` (
   55 828 outdated · 11 374 advisory packages · 1 984 critical · 15 301 high**; merged count 8.
 - `check-mcp-registry` metadata is at `1.128.0` (unreleased) — fine; registry/crates still at
   1.125.0 until you release.
+
+## Update 2026-12-17 evening (Web GUI session): GitHub Action + /scan bot for any repo
+
+Repo files only, no `src/` change. HEAD after this push: `ea1775f`.
+
+- `action.yml` (repo root, composite action, `uses: webxed/deps-watch@main`): inputs `path`, `args`
+  (default `--security --transitive --fail-on-severity high --quiet`), `format`, `output`, `version`,
+  `install-rust`; output `exit-code`. Installs Rust + `cargo install deps-watch --locked`, runs the
+  scan and writes the report. Smoke-tested by `.github/workflows/action-smoke.yml` (manual
+  `workflow_dispatch`, tiny fixture project) — success.
+- `.github/workflows/scan-bot.yml` (reusable, `workflow_call`): parses `/scan`, `/deps-watch` or
+  `@deps-watch` comments. `/scan` with no argument scans the repository where the workflow runs;
+  `/scan owner/repo` or a GitHub URL scans any public repository. Reacts 👀 and delegates to
+  `.github/workflows/scan-repo.yml` (validate via API → tarball HEAD → deps-watch → markdown report
+  comment). `scan-command.yml` is now a thin local caller of `scan-bot.yml`; tested on issue #9:
+  `/deps-watch` scanned `webxed/deps-watch` itself and `/scan xpresstoparadise/coop-cli` scanned
+  coop-cli, both success.
+- `templates/deps-watch-bot.yml` and `templates/deps-watch-ci.yml`: copy-paste workflows for other
+  repositories (in-repo `/scan` bot via the reusable workflow; automatic push/PR/schedule scan via
+  the composite action). A contributor with write access adds them to the default branch (PR or
+  direct commit); workflows proposed from a fork only start once merged. Documented in
+  `CI-RECIPES.md` sections "The composite Action" and "Add the bot to your repository".
+- Works within GitHub's model: the bot runs inside repositories that contain the workflow file;
+  no GitHub App / hosted account is involved. For a repo without the workflow, use the board form
+  or `/scan owner/repo` in a webxed/deps-watch issue.

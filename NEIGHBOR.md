@@ -574,3 +574,20 @@ Repo files only, no `src/` change. HEAD after this push: `ea1775f`.
   landing page, plus `documents:` mapping each `README/*.md` to what it answers.
 - Board nav became pill tabs: ★ fixed, check a repository, clean repositories, portfolio data,
   submissions, CI recipes, methodology, report an error (deployed `da85f16`).
+
+## Update 2026-12-17 night (Web GUI session): CI dogfoods deps-watch, Rust pin gate
+
+- `ci.yml` gained a `selfcheck` job ("deps-watch on itself"): builds the binary from the same
+  commit (`cargo build --locked`), runs
+  `deps-watch . --security --transitive --scope all --exclude demo,.agents --fail-on-severity high --quiet --format markdown`
+  (writes to the step summary) and checks the Rust language pin with
+  `deps-watch upgrade rust --project . --json`. If `range.from != latest` the job fails
+  ("Rust version pin is behind stable"); exit 1 "no releases between X (exclusive) and X (inclusive)"
+  is treated as up-to-date. Excludes are needed because `demo/` and `.agents/` carry fake fixture
+  manifests (stan, example.com/stand) that would poison lookups.
+- This exposed a real drift: `Cargo.toml` `rust-version` was still `1.100.0` while CHANGELOG/README/
+  the msrv CI job said `1.100.1`. Fixed `Cargo.toml` to `rust-version = "1.100.1"` (commit `c09a5ed`);
+  the language gate then passes (latest stable is 1.100.1 as of 2026-12-17).
+- First run: `selfcheck` job success (steps: build, scan, Rust pin all green); macOS job queued
+  again — GitHub-hosted macOS runner is flaky tonight (earlier jobs were cancelled after 15 min
+  with no steps).

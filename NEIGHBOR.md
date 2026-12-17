@@ -558,3 +558,19 @@ Repo files only, no `src/` change. HEAD after this push: `ea1775f`.
 - Works within GitHub's model: the bot runs inside repositories that contain the workflow file;
   no GitHub App / hosted account is involved. For a repo without the workflow, use the board form
   or `/scan owner/repo` in a webxed/deps-watch issue.
+
+## Update 2026-12-17 late (Web GUI session): README split into README/ guides
+
+- Root `README.md` is now a ~220-line landing page: badges, board + form + bot, Why, Small and fast,
+  Where it fits, compact Install, Quick start, Documentation index, machine-navigation YAML, License.
+- Deep reference moved (verbatim sections, links/anchors rewritten) to tracked `README/`:
+  `install.md`, `usage.md` (+ pull-request readiness), `options.md` (+ policy matrix + exit codes),
+  `ci.md`, `mcp.md`, `scanning.md` (ecosystems, security, usage map, portfolio), `operations.md`
+  (incremental runs, proxies/mirrors, schema/cache), `upgrade.md`, `architecture.md` (+ design),
+  `history.md` (new since 0.x, demo, snapshot), `credits.md` (authors, acknowledgements, branding).
+- Heads-up for the CLI session: the flag tables now live in `README/options.md` (was README.md
+  "#options"); `CI-RECIPES.md` links updated. `README.ru.md` is still one long file — not split yet.
+- Machine navigation YAML stays at the bottom of root README: `file: README.md`, `sections:` for the
+  landing page, plus `documents:` mapping each `README/*.md` to what it answers.
+- Board nav became pill tabs: ★ fixed, check a repository, clean repositories, portfolio data,
+  submissions, CI recipes, methodology, report an error (deployed `da85f16`).

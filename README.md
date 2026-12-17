@@ -18,6 +18,8 @@
 Dependency hygiene for nine ecosystems — outdated versions, OSV advisories, license policy and
 PR readiness — in one static binary. CLI **and** an MCP server, no git required.
 
+[Русская версия](README.ru.md)
+
 Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 `cargo install deps-watch --locked`.
 
@@ -204,6 +206,7 @@ documents:
   "README/architecture.md": "modules; pipeline; network stack; design principles"
   "README/history.md": "1.x changes; demo; advisories snapshot"
   "README/credits.md": "authors; acknowledgements; branding"
+  "README/ru/": "русский справочник — те же гайды (install, usage, options, ci, mcp, scanning, operations, upgrade, architecture, history, credits)"
 cli:
   default: "scan [project]"
   commands: [pr-check, cache, config, plan, verify, watch, upgrade, mcp, mcp-config, skill, schema]

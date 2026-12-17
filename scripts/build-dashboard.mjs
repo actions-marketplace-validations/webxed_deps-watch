@@ -217,7 +217,8 @@ const html = `<!doctype html>
   <input type="search" id="q" placeholder="Filter by owner/repo or ecosystem…" autocomplete="off">
   <select id="eco"><option value="">all ecosystems</option></select>
   <select id="sort">
-    <option value="abs" selected>sort: critical + high</option>
+    <option value="verified" selected>sort: ★ verified first</option>
+    <option value="abs">sort: critical + high</option>
     <option value="risk">sort: risk per 100 deps (deps ≥ 30)</option>
     <option value="crit">sort: critical</option>
     <option value="high">sort: high</option>
@@ -237,7 +238,7 @@ const html = `<!doctype html>
         <th data-k="idx">#</th><th data-k="name">repository</th><th data-k="eco">eco</th>
         <th data-k="deps">deps</th><th data-k="stars">stars</th><th data-k="downloads">downloads</th><th data-k="out">outdated</th><th data-k="vuln">vulnerable</th>
         <th data-k="crit">crit</th><th data-k="high">high</th><th data-k="risk">risk/100</th>
-        <th data-k="scan">scanned</th><th>PR</th>
+        <th data-k="scan">scanned</th><th data-k="verified">PR</th>
       </tr>
     </thead>
     <tbody id="rows"></tbody>
@@ -306,12 +307,13 @@ for (const eco of [...new Set(rows.map(r => r.eco))].sort()) {
   ecoSel.appendChild(o);
 }
 
-let state = { k: 'abs', dir: -1 };
+let state = { k: 'verified', dir: -1 };
 const fmt = (n) => Number(n).toLocaleString('en-US');
 const keyOf = (r) => ({
   risk: r.risk, abs: r.critical * 3 + r.high, crit: r.critical, high: r.high,
   out: r.deps ? r.outdated / r.deps : 0, deps: r.deps, name: r.slug, eco: r.eco, idx: 0, vuln: r.vulnerable,
   stars: r.stars ?? -1, downloads: r.downloads ?? -1,
+  verified: r.verifiedAt ?? '',
 }[state.k]);
 
 function render() {

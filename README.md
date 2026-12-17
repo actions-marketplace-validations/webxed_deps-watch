@@ -74,6 +74,7 @@ live in [Options](#options); subcommands are listed in the machine index.
 | [Options](#options) | Every flag, grouped, with what it requires |
 | [Exit codes](#exit-codes) | 0/1/2/3/4 and what to gate on in CI |
 | [CI and pull requests](#ci-and-pull-requests) | Baselines, waivers, SARIF, annotations |
+| [CI recipes](CI-RECIPES.md) | Copy-paste recipes: GitHub Actions, GitLab CI, Jenkins, Bitbucket, CircleCI, Azure Pipelines, pre-commit |
 | [MCP](#mcp) | Server tools, resources, prompts, client config |
 | [Ecosystems](#ecosystems) | Which manifests and lockfiles are read |
 | [Security](#security) | OSV advisories, the transitive graph, fail gates |
@@ -370,6 +371,23 @@ deps-watch --help              # every flag, exit code and integration target
 Then wire it into your agent, for example
 `deps-watch mcp-config --target zed` (or `claude`, `vscode`, `codex`, `opencode`,
 `dsh`).
+
+### pre-commit hook
+
+The repository ships [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) with two hooks: `deps-watch`
+(security gate, `--fail-on-severity high`) and `deps-watch-audit` (`--audit --fail-on-audit`).
+
+```yaml
+repos:
+  - repo: https://github.com/webxed/deps-watch
+    rev: v1.125.0
+    hooks:
+      - id: deps-watch
+```
+
+`language: rust` builds the binary from the checkout, so the machine running the hook needs cargo;
+`files` limits the hook to manifest and lockfile changes, and the hook scans the project root
+(`pass_filenames: false`). Details and argument overrides: [CI-RECIPES.md · pre-commit](CI-RECIPES.md#pre-commit).
 
 ## Demo
 
@@ -815,6 +833,10 @@ are excluded, exactly like the other gates. A bad file or rule is a usage error
 | 4 | policy violation (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major` / `--min-cvss`), or `upgrade check` found drift/tampering. `--policy` uses its own `[exit]` map (`fail` = 4 by default) |
 
 ## CI and pull requests
+
+Full copy-paste recipes for GitHub Actions, GitLab CI, Jenkins, Bitbucket Pipelines, CircleCI,
+Azure Pipelines and the pre-commit hook live in [CI-RECIPES.md](CI-RECIPES.md); this section
+covers the report formats and flags those recipes use.
 
 `--format markdown` prints a compact report meant for a PR comment or a CI step
 summary: a metrics table plus collapsible sections for outdated dependencies,

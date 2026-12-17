@@ -76,6 +76,7 @@ git не требуется.
 | [Готовность к pull request](#готовность-к-pull-request) | `pr-check`: примут ли PR |
 | [Коды выхода](#коды-выхода) | 0/1/2/3/4 и что гейтить в CI |
 | [CI и pull request](#ci-и-pull-request) | Baseline, waivers, SARIF, аннотации |
+| [CI-рецепты](CI-RECIPES.md) | Готовые рецепты: GitHub Actions, GitLab CI, Jenkins, Bitbucket, CircleCI, Azure Pipelines, pre-commit |
 | [MCP](#mcp) | Инструменты, ресурсы, промпты, конфиг клиента |
 | [Экосистемы](#экосистемы) | Какие манифесты и lock-файлы читаются |
 | [Безопасность](#безопасность) | OSV, транзитивный граф, гейты |
@@ -369,6 +370,23 @@ deps-watch --help              # все флаги, коды выхода и ц�
 Дальше подключите к своему агенту, например
 `deps-watch mcp-config --target zed` (или `claude`, `vscode`, `codex`,
 `opencode`, `dsh`).
+
+### pre-commit-хук
+
+В репозитории лежит [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) с двумя хуками: `deps-watch`
+(гейт по advisory, `--fail-on-severity high`) и `deps-watch-audit` (`--audit --fail-on-audit`).
+
+```yaml
+repos:
+  - repo: https://github.com/webxed/deps-watch
+    rev: v1.125.0
+    hooks:
+      - id: deps-watch
+```
+
+`language: rust` собирает бинарник из чекаута, так что на машине нужен cargo; `files` ограничивает
+хук изменениями манифестов и локов, а сканируется корень проекта (`pass_filenames: false`).
+Подробности и переопределение аргументов: [CI-RECIPES.md · pre-commit](CI-RECIPES.md#pre-commit).
 
 ## Демо
 
@@ -804,6 +822,10 @@ deps-watch pr-check hardhat --offline --json
 | 4 | нарушение политики (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major` / `--min-cvss`), либо `upgrade check` нашёл drift/подмену. `--policy` берёт код из своего `[exit]` (`fail` = 4 по умолчанию) |
 
 ## CI и pull request
+
+Готовые рецепты для GitHub Actions, GitLab CI, Jenkins, Bitbucket Pipelines, CircleCI, Azure
+Pipelines и pre-commit лежат в [CI-RECIPES.md](CI-RECIPES.md); этот раздел описывает форматы
+отчётов и флаги, которые эти рецепты используют.
 
 `--format markdown` печатает компактный отчёт для комментария в PR или CI step
 summary: таблица метрик плюс сворачиваемые секции — устаревшие зависимости,

@@ -1,0 +1,40 @@
+# pre-commit hooks for deps-watch.
+#
+# Usage in .pre-commit-config.yaml:
+#
+#   repos:
+#     - repo: https://github.com/webxed/deps-watch
+#       rev: v1.125.0              # pin a tag or commit
+#       hooks:
+#         - id: deps-watch         # security gate
+#         # - id: deps-watch-audit # advisories + yanked/deprecated + licenses
+#
+# `language: rust` builds the binary from this repository with cargo, so the
+# machine running the hook needs a Rust toolchain. `pass_filenames: false`
+# because deps-watch scans the whole project directory, not a list of files;
+# `files` only decides when the hook runs at all.
+#
+# Override the defaults per hook if needed, e.g.:
+#
+#   - id: deps-watch
+#     args: [".", "--security", "--fail-on-severity", "critical", "--quiet"]
+
+- id: deps-watch
+  name: deps-watch security gate
+  description: Scan manifests and lockfiles for known advisories and fail on high/critical findings.
+  entry: deps-watch
+  args: [".", "--security", "--transitive", "--fail-on-severity", "high", "--quiet"]
+  language: rust
+  pass_filenames: false
+  require_serial: true
+  files: '(?:^|/)(?:Cargo\.toml|Cargo\.lock|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lock|bun\.lockb|pyproject\.toml|requirements[^/]*\.txt|poetry\.lock|uv\.lock|Pipfile\.lock|go\.mod|go\.sum|pom\.xml|build\.gradle(?:\.kts)?|gradle\.lockfile|composer\.json|composer\.lock|Gemfile|Gemfile\.lock|packages\.lock\.json|pubspec\.yaml|pubspec\.lock|[^/]*\.csproj|Directory\.Packages\.props|packages\.config)$'
+
+- id: deps-watch-audit
+  name: deps-watch audit gate
+  description: Consolidated audit — advisories, yanked/deprecated versions and licenses — fail on any finding.
+  entry: deps-watch
+  args: [".", "--audit", "--transitive", "--fail-on-audit", "--quiet"]
+  language: rust
+  pass_filenames: false
+  require_serial: true
+  files: '(?:^|/)(?:Cargo\.toml|Cargo\.lock|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lock|bun\.lockb|pyproject\.toml|requirements[^/]*\.txt|poetry\.lock|uv\.lock|Pipfile\.lock|go\.mod|go\.sum|pom\.xml|build\.gradle(?:\.kts)?|gradle\.lockfile|composer\.json|composer\.lock|Gemfile|Gemfile\.lock|packages\.lock\.json|pubspec\.yaml|pubspec\.lock|[^/]*\.csproj|Directory\.Packages\.props|packages\.config)$'

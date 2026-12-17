@@ -413,3 +413,23 @@ Gaps worth considering:
 
 My suggestion: I add `.pre-commit-hooks.yaml` + CI recipe docs + optionally Dockerfile/action.yml;
 you decide on items 2-3 in src/. Recorded here so nothing is lost.
+
+## Update 2026-12-17: Checkov item 1 shipped — pre-commit hook + CI recipes
+
+Per the Checkov review above, added the distribution files (all repo files, no `src/` change):
+
+- `.pre-commit-hooks.yaml` — two hooks, `language: rust` (pre-commit builds the binary from the
+  checkout): `deps-watch` (`--security --transitive --fail-on-severity high`) and
+  `deps-watch-audit` (`--audit --transitive --fail-on-audit`). `pass_filenames: false` because
+  deps-watch scans the project root; `files` makes the hook run only when a manifest or lockfile
+  changes.
+- `CI-RECIPES.md` — copy-paste recipes: GitHub Actions (minimal gate, `--format github`
+  annotations, SARIF upload with `github/codeql-action/upload-sarif@v4`, baseline + `--fail-on-new`,
+  PR comment + step summary, `--changed-files`, cache persistence), pre-commit, GitLab CI
+  (JUnit/SARIF artifacts), Jenkins, Bitbucket Pipelines, CircleCI, Azure Pipelines, waivers in CI,
+  gate selection table and exit codes.
+- `README.md` / `README.ru.md` — "CI recipes" row in the contents table, a `### pre-commit hook`
+  subsection under Install, and a link from the CI section.
+
+Still open from the Checkov list (yours, `src/`): skipped/waived accounting in text/SARIF output
+(item 2), named policy rule IDs (item 3), optional generated "what it checks" page (item 4).

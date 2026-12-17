@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T05:10Z",
+ "updatedAt": "2026-12-17T10:02Z",
  "appVersion": "1.125.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -30,7 +30,9 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:04Z"
+   "scannedAt": "2026-12-17T09:57Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "affaan-m/ECC": {
    "eco": "npm",
@@ -336,13 +338,15 @@
   },
   "excalidraw/excalidraw": {
    "eco": "npm",
-   "deps": 116,
-   "outdated": 92,
-   "vulnerable": 6,
-   "critical": 5,
-   "high": 17,
+   "deps": 55,
+   "outdated": 40,
+   "vulnerable": 3,
+   "critical": 4,
+   "high": 16,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:10Z"
+   "scannedAt": "2026-12-17T09:59Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "farion1231/cc-switch": {
    "eco": "cargo",
@@ -514,13 +518,15 @@
   },
   "google-gemini/gemini-cli": {
    "eco": "npm",
-   "deps": 181,
-   "outdated": 143,
-   "vulnerable": 32,
-   "critical": 4,
-   "high": 22,
+   "deps": 120,
+   "outdated": 103,
+   "vulnerable": 22,
+   "critical": 5,
+   "high": 15,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:25Z"
+   "scannedAt": "2026-12-17T10:02Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "Graphify-Labs/graphify": {
    "eco": "pypi",
@@ -598,13 +604,15 @@
   },
   "immich-app/immich": {
    "eco": "npm",
-   "deps": 350,
-   "outdated": 254,
-   "vulnerable": 26,
+   "deps": 258,
+   "outdated": 196,
+   "vulnerable": 23,
    "critical": 3,
-   "high": 35,
-   "errors": 2,
-   "scannedAt": "2026-12-11T11:14Z"
+   "high": 32,
+   "errors": 1,
+   "scannedAt": "2026-12-17T10:00Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "infiniflow/ragflow": {
    "eco": "pypi",
@@ -760,7 +768,9 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:04Z"
+   "scannedAt": "2026-12-17T09:57Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "localsend/localsend": {
    "eco": "pub",
@@ -826,13 +836,15 @@
   },
   "microsoft/playwright": {
    "eco": "npm",
-   "deps": 134,
-   "outdated": 73,
+   "deps": 25,
+   "outdated": 12,
    "vulnerable": 1,
    "critical": 0,
    "high": 1,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:25Z"
+   "scannedAt": "2026-12-17T10:02Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "microsoft/TypeScript": {
    "eco": "go",
@@ -888,7 +900,8 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:09Z"
+   "scannedAt": "2026-12-17T09:59Z",
+   "scanError": "Command failed: tar -xzf /home/runner/work/_temp/portfolio-scan/mrdoob__three.js.tar.gz -C /home/runner/work/_temp/portfolio-scan/mrdoob__three.js --strip-components=1"
   },
   "n8n-io/n8n": {
    "eco": "npm",
@@ -905,12 +918,14 @@
   "NationalSecurityAgency/ghidra": {
    "eco": "maven",
    "deps": 91,
-   "outdated": 46,
+   "outdated": 47,
    "vulnerable": 1,
    "critical": 0,
    "high": 2,
    "errors": 1,
-   "scannedAt": "2026-12-11T11:26Z"
+   "scannedAt": "2026-12-17T10:02Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "nextcloud/server": {
    "eco": "composer",
@@ -936,23 +951,27 @@
   },
   "nexu-io/open-design": {
    "eco": "npm",
-   "deps": 95,
-   "outdated": 74,
-   "vulnerable": 14,
+   "deps": 63,
+   "outdated": 52,
+   "vulnerable": 11,
    "critical": 12,
-   "high": 87,
-   "errors": 1,
-   "scannedAt": "2026-12-11T11:23Z"
+   "high": 80,
+   "errors": 0,
+   "scannedAt": "2026-12-17T10:02Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "nodejs/node": {
    "eco": "npm",
-   "deps": 226,
-   "outdated": 127,
-   "vulnerable": 51,
-   "critical": 5,
-   "high": 69,
-   "errors": 3,
-   "scannedAt": "2026-12-11T11:06Z"
+   "deps": 167,
+   "outdated": 98,
+   "vulnerable": 32,
+   "critical": 2,
+   "high": 48,
+   "errors": 0,
+   "scannedAt": "2026-12-17T09:59Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "NousResearch/hermes-agent": {
    "eco": "pypi",
@@ -1040,13 +1059,15 @@
   },
   "paperclipai/paperclip": {
    "eco": "npm",
-   "deps": 201,
-   "outdated": 158,
-   "vulnerable": 25,
-   "critical": 2,
-   "high": 33,
+   "deps": 160,
+   "outdated": 130,
+   "vulnerable": 19,
+   "critical": 1,
+   "high": 4,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:14Z"
+   "scannedAt": "2026-12-17T10:00Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "pbakaus/impeccable": {
    "eco": "cargo",
@@ -1218,13 +1239,15 @@
   },
   "Significant-Gravitas/AutoGPT": {
    "eco": "pypi",
-   "deps": 253,
-   "outdated": 146,
-   "vulnerable": 5,
+   "deps": 202,
+   "outdated": 107,
+   "vulnerable": 4,
    "critical": 0,
-   "high": 3,
+   "high": 1,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:03Z"
+   "scannedAt": "2026-12-17T09:57Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "Snailclimb/JavaGuide": {
    "eco": "npm",
@@ -1250,23 +1273,27 @@
   },
   "stablyai/orca": {
    "eco": "npm",
-   "deps": 234,
-   "outdated": 131,
+   "deps": 101,
+   "outdated": 43,
    "vulnerable": 3,
    "critical": 0,
    "high": 1,
    "errors": 1,
-   "scannedAt": "2026-12-11T11:04Z"
+   "scannedAt": "2026-12-17T09:57Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "supabase/supabase": {
    "eco": "npm",
-   "deps": 518,
-   "outdated": 414,
-   "vulnerable": 29,
-   "critical": 11,
-   "high": 83,
+   "deps": 442,
+   "outdated": 374,
+   "vulnerable": 31,
+   "critical": 25,
+   "high": 126,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:21Z"
+   "scannedAt": "2026-12-17T10:01Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "symfony/symfony": {
    "eco": "composer",
@@ -1336,13 +1363,15 @@
   },
   "thedotmack/claude-mem": {
    "eco": "npm",
-   "deps": 154,
-   "outdated": 104,
-   "vulnerable": 14,
-   "critical": 2,
-   "high": 13,
-   "errors": 1,
-   "scannedAt": "2026-12-11T11:12Z"
+   "deps": 121,
+   "outdated": 81,
+   "vulnerable": 9,
+   "critical": 3,
+   "high": 6,
+   "errors": 0,
+   "scannedAt": "2026-12-17T09:59Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "topjohnwu/Magisk": {
    "eco": "maven",

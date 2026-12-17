@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **955** · dependencies: **102,356** ·
-packages with advisories: **11422** · critical/high advisories:
-**1973/15335**.
+Projects: **954** · dependencies: **101,592** ·
+packages with advisories: **11374** · critical/high advisories:
+**1984/15301**.
 
-Last refresh: 2026-12-17T05:10Z · deps-watch: 1.125.0 ·
+Last refresh: 2026-12-17T10:02Z · deps-watch: 1.125.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -69,6 +69,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [livekit/agents](https://github.com/livekit/agents) | pypi | 103 | 93 | 20 | 11 | 161 | — |
 | [advplyr/audiobookshelf](https://github.com/advplyr/audiobookshelf) | npm | 37 | 28 | 84 | 13 | 159 | — |
 | [isomorphic-git/isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) | npm | 64 | 42 | 121 | 27 | 143 | — |
+| [supabase/supabase](https://github.com/supabase/supabase) | npm | 442 | 374 | 31 | 25 | 126 | — |
 | [apostrophecms/apostrophe](https://github.com/apostrophecms/apostrophe) | npm | 199 | 124 | 46 | 14 | 134 | — |
 | [antares-sql/antares](https://github.com/antares-sql/antares) | npm | 93 | 45 | 58 | 9 | 129 | [#1084](https://github.com/antares-sql/antares/pull/1084) |
 | [MemMachine/MemMachine](https://github.com/MemMachine/MemMachine) | pypi | 46 | 44 | 43 | 6 | 132 | — |
@@ -89,9 +90,8 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [abhigyanpatwari/GitNexus](https://github.com/abhigyanpatwari/GitNexus) | npm | 154 | 72 | 32 | 8 | 97 | — |
 | [yetone/cumora](https://github.com/yetone/cumora) | npm | 83 | 72 | 46 | 6 | 96 | — |
 | [dlt-hub/dlt](https://github.com/dlt-hub/dlt) | pypi | 90 | 83 | 55 | 10 | 90 | — |
-| [nexu-io/open-design](https://github.com/nexu-io/open-design) | npm | 95 | 74 | 14 | 12 | 87 | — |
 | [react/react](https://github.com/react/react) | npm | 293 | 255 | 78 | 17 | 79 | — |
-| [supabase/supabase](https://github.com/supabase/supabase) | npm | 518 | 414 | 29 | 11 | 83 | — |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | npm | 63 | 52 | 11 | 12 | 80 | — |
 | [ruvnet/RuView](https://github.com/ruvnet/RuView) | cargo | 283 | 243 | 82 | 11 | 81 | — |
 | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | npm | 221 | 187 | 28 | 19 | 69 | — |
 | [TencentCloud/Octop](https://github.com/TencentCloud/Octop) | pypi | 115 | 86 | 30 | 4 | 83 | — |
@@ -102,7 +102,6 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [wandb/wandb](https://github.com/wandb/wandb) | pypi | 733 | 384 | 52 | 15 | 63 | — |
 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | cpp | 82 | 61 | 18 | 10 | 67 | — |
 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | pypi | 57 | 53 | 9 | 10 | 67 | — |
-| [nodejs/node](https://github.com/nodejs/node) | npm | 226 | 127 | 51 | 5 | 69 | — |
 | [TangSY/echarts-map-demo](https://github.com/TangSY/echarts-map-demo) | npm | 12 | 3 | 44 | 4 | 70 | — |
 | [pgdogdev/pgdog](https://github.com/pgdogdev/pgdog) | cargo | 137 | 56 | 48 | 23 | 50 | — |
 | [KnockOutEZ/wigolo](https://github.com/KnockOutEZ/wigolo) | npm | 73 | 56 | 46 | 6 | 66 | — |
@@ -136,6 +135,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [HKUDS/nanobot](https://github.com/HKUDS/nanobot) | pypi | 122 | 91 | 28 | 5 | 46 | — |
 | [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | pypi | 86 | 72 | 47 | 2 | 49 | — |
 | [jellyfin/jellyfin-web](https://github.com/jellyfin/jellyfin-web) | npm | 60 | 25 | 12 | 1 | 50 | — |
+| [nodejs/node](https://github.com/nodejs/node) | npm | 167 | 98 | 32 | 2 | 48 | — |
 | [andrewyng/openworker](https://github.com/andrewyng/openworker) | cargo | 138 | 97 | 55 | 3 | 47 | — |
 | [NVIDIA/TransformerEngine](https://github.com/NVIDIA/TransformerEngine) | pypi | 16 | 15 | 9 | 4 | 46 | — |
 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | npm | 306 | 167 | 23 | 2 | 47 | — |
@@ -171,7 +171,6 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [Simon-He95/markstream-vue](https://github.com/Simon-He95/markstream-vue) | npm | 134 | 36 | 22 | 6 | 33 | — |
 | [zyronon/TypeWords](https://github.com/zyronon/TypeWords) | npm | 29 | 25 | 5 | 0 | 39 | — |
 | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | npm | 56 | 28 | 22 | 1 | 37 | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
-| [immich-app/immich](https://github.com/immich-app/immich) | npm | 350 | 254 | 26 | 3 | 35 | — |
 | [dylang/npm-check](https://github.com/dylang/npm-check) | npm | 33 | 2 | 32 | 9 | 29 | — |
 | [sinelaw/fresh](https://github.com/sinelaw/fresh) | cargo | 118 | 78 | 31 | 3 | 35 | — |
 | [3441293738/creatorhub](https://github.com/3441293738/creatorhub) | pypi | 35 | 28 | 3 | 5 | 32 | [#65](https://github.com/3441293738/creatorhub/pull/65) |
@@ -180,7 +179,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [intlify/vue-i18n](https://github.com/intlify/vue-i18n) | npm | 112 | 82 | 14 | 1 | 35 | — |
 | [QuantumNous/new-api](https://github.com/QuantumNous/new-api) | go | 248 | 172 | 15 | 1 | 35 | — |
 | [shiaho777/web-to-app](https://github.com/shiaho777/web-to-app) | maven | 74 | 61 | 19 | 9 | 27 | — |
-| [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | npm | 201 | 158 | 25 | 2 | 33 | — |
+| [immich-app/immich](https://github.com/immich-app/immich) | npm | 258 | 196 | 23 | 3 | 32 | — |
 | [openbkn-ai/bkn-foundry](https://github.com/openbkn-ai/bkn-foundry) | go | 276 | 95 | 12 | 1 | 34 | — |
 | [dataelement/dsh-desktop](https://github.com/dataelement/dsh-desktop) | npm | 263 | 36 | 14 | 1 | 34 | — |
 | [hslr-s/sun-panel](https://github.com/hslr-s/sun-panel) | npm | 101 | 75 | 26 | 9 | 26 | — |
@@ -222,7 +221,6 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [vercel/chat](https://github.com/vercel/chat) | npm | 146 | 132 | 6 | 5 | 22 | — |
 | [hyperf/hyperf](https://github.com/hyperf/hyperf) | composer | 137 | 97 | 12 | 4 | 23 | — |
 | [oceanbase/powercontext](https://github.com/oceanbase/powercontext) | pypi | 232 | 168 | 49 | 5 | 22 | — |
-| [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | npm | 181 | 143 | 32 | 4 | 22 | — |
 | [spring-projects/spring-boot](https://github.com/spring-projects/spring-boot) | maven | 60 | 20 | 16 | 5 | 21 | — |
 | [electerm/electerm](https://github.com/electerm/electerm) | npm | 79 | 11 | 5 | 1 | 25 | — |
 | [parse-community/parse-server](https://github.com/parse-community/parse-server) | npm | 84 | 22 | 8 | 1 | 25 | — |
@@ -246,7 +244,6 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [zzet/gortex](https://github.com/zzet/gortex) | go | 358 | 35 | 9 | 4 | 19 | — |
 | [lancedb/lancedb](https://github.com/lancedb/lancedb) | cargo | 144 | 94 | 35 | 0 | 23 | — |
 | [vortex-data/vortex](https://github.com/vortex-data/vortex) | cargo | 226 | 71 | 13 | 1 | 22 | — |
-| [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) | npm | 116 | 92 | 6 | 5 | 17 | — |
 | [cartography-cncf/cartography](https://github.com/cartography-cncf/cartography) | pypi | 72 | 63 | 10 | 2 | 20 | — |
 | [ikuaitu/vue-fabric-editor](https://github.com/ikuaitu/vue-fabric-editor) | npm | 59 | 20 | 8 | 2 | 20 | — |
 | [n8n-io/nod](https://github.com/n8n-io/nod) | npm | 114 | 34 | 1 | 0 | 22 | — |
@@ -264,6 +261,8 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [getkimchi/kimchi](https://github.com/getkimchi/kimchi) | npm | 80 | 50 | 2 | 0 | 21 | — |
 | [JasperFx/wolverine](https://github.com/JasperFx/wolverine) | nuget | 173 | 134 | 17 | 1 | 20 | — |
 | [strands-agents/harness-sdk](https://github.com/strands-agents/harness-sdk) | npm | 177 | 133 | 27 | 2 | 19 | — |
+| [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) | npm | 55 | 40 | 3 | 4 | 16 | — |
+| [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | npm | 120 | 103 | 22 | 5 | 15 | — |
 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | npm | 209 | 167 | 11 | 0 | 20 | — |
 | [Dash-Industry-Forum/dash.js](https://github.com/Dash-Industry-Forum/dash.js) | npm | 77 | 42 | 15 | 2 | 18 | — |
 | [holoviz/panel](https://github.com/holoviz/panel) | pypi | 28 | 16 | 1 | 3 | 17 | — |
@@ -296,7 +295,6 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [yudaocode/yudao-ui-admin-vue3](https://github.com/yudaocode/yudao-ui-admin-vue3) | npm | 69 | 40 | 5 | 1 | 15 | — |
 | [AppFlowy-IO/AppFlowy](https://github.com/AppFlowy-IO/AppFlowy) | pub | 225 | 183 | 61 | 1 | 14 | — |
 | [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore) | nuget | 281 | 239 | 19 | 0 | 15 | — |
-| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | npm | 154 | 104 | 14 | 2 | 13 | — |
 | [vuejs/vue](https://github.com/vuejs/vue) | npm | 69 | 10 | 12 | 3 | 12 | — |
 | [flowsint/flowsint](https://github.com/flowsint/flowsint) | npm | 176 | 154 | 17 | 4 | 11 | [#260](https://github.com/flowsint/flowsint/pull/260) |
 | [openlayers/openlayers](https://github.com/openlayers/openlayers) | npm | 86 | 43 | 17 | 4 | 11 | — |
@@ -363,6 +361,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [OhMyGuus/I-Still-Dont-Care-About-Cookies](https://github.com/OhMyGuus/I-Still-Dont-Care-About-Cookies) | npm | 3 | 2 | 10 | 0 | 10 | — |
 | [JetBrains/kotlin](https://github.com/JetBrains/kotlin) | maven | 286 | 167 | 13 | 1 | 8 | — |
 | [rust-lang/rust](https://github.com/rust-lang/rust) | cargo | 417 | 239 | 42 | 1 | 8 | — |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | npm | 121 | 81 | 9 | 3 | 6 | — |
 | [bitwarden/android](https://github.com/bitwarden/android) | maven | 93 | 33 | 5 | 2 | 7 | — |
 | [darkroomengineering/lenis](https://github.com/darkroomengineering/lenis) | npm | 15 | 14 | 2 | 1 | 8 | — |
 | [openai/openai-node](https://github.com/openai/openai-node) | npm | 27 | 25 | 5 | 0 | 9 | — |
@@ -418,6 +417,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [software-mansion/argent](https://github.com/software-mansion/argent) | npm | 50 | 30 | 6 | 0 | 6 | — |
 | [tailscale/tailscale](https://github.com/tailscale/tailscale) | go | 398 | 182 | 16 | 0 | 6 | — |
 | [fatedier/frp](https://github.com/fatedier/frp) | go | 68 | 31 | 4 | 1 | 4 | — |
+| [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | npm | 160 | 130 | 19 | 1 | 4 | — |
 | [tauri-apps/tauri](https://github.com/tauri-apps/tauri) | cargo | 181 | 105 | 13 | 0 | 5 | — |
 | [coreui/coreui-free-vue-admin-template](https://github.com/coreui/coreui-free-vue-admin-template) | npm | 22 | 6 | 4 | 1 | 4 | — |
 | [docmirror/dev-sidecar](https://github.com/docmirror/dev-sidecar) | npm | 38 | 2 | 2 | 0 | 5 | — |
@@ -483,7 +483,6 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [usesend/useSend](https://github.com/usesend/useSend) | npm | 112 | 99 | 4 | 0 | 4 | — |
 | [concord-net/FlClash](https://github.com/concord-net/FlClash) | pub | 187 | 71 | 15 | 0 | 3 | — |
 | [discourse/discourse](https://github.com/discourse/discourse) | rubygems | 215 | 69 | 6 | 0 | 3 | — |
-| [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | pypi | 253 | 146 | 5 | 0 | 3 | — |
 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | npm | 21 | 7 | 1 | 1 | 2 | — |
 | [wenzhixin/bootstrap-table](https://github.com/wenzhixin/bootstrap-table) | npm | 52 | 8 | 3 | 1 | 2 | — |
 | [AnalyseDeCircuit/oxideterm](https://github.com/AnalyseDeCircuit/oxideterm) | cargo | 328 | 209 | 28 | 1 | 2 | — |
@@ -522,7 +521,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [zloirock/core-js](https://github.com/zloirock/core-js) | npm | 15 | 9 | 6 | 0 | 3 | — |
 | [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) | npm | 124 | 18 | 15 | 0 | 2 | — |
 | [huginn/huginn](https://github.com/huginn/huginn) | rubygems | 31 | 5 | 1 | 0 | 2 | — |
-| [NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra) | maven | 91 | 46 | 1 | 0 | 2 | — |
+| [NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra) | maven | 91 | 47 | 1 | 0 | 2 | — |
 | [openai/codex](https://github.com/openai/codex) | cargo | 290 | 208 | 36 | 0 | 2 | — |
 | [termux/termux-app](https://github.com/termux/termux-app) | maven | 17 | 12 | 2 | 0 | 2 | — |
 | [zed-industries/zed](https://github.com/zed-industries/zed) | cargo | 289 | 193 | 35 | 0 | 2 | — |
@@ -575,10 +574,11 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [storytold/deckcraft](https://github.com/storytold/deckcraft) | cargo | 39 | 26 | 13 | 1 | 1 | — |
 | [streamyfin/streamyfin](https://github.com/streamyfin/streamyfin) | npm | 98 | 63 | 1 | 0 | 2 | — |
 | [flutter/flutter](https://github.com/flutter/flutter) | pub | 191 | 50 | 2 | 0 | 1 | — |
-| [microsoft/playwright](https://github.com/microsoft/playwright) | npm | 134 | 73 | 1 | 0 | 1 | — |
+| [microsoft/playwright](https://github.com/microsoft/playwright) | npm | 25 | 12 | 1 | 0 | 1 | — |
 | [PowerShell/PowerShell](https://github.com/PowerShell/PowerShell) | nuget | 66 | 40 | 2 | 0 | 1 | — |
 | [qier222/YesPlayMusic](https://github.com/qier222/YesPlayMusic) | pub | 26 | 14 | 2 | 0 | 1 | — |
-| [stablyai/orca](https://github.com/stablyai/orca) | npm | 234 | 131 | 3 | 0 | 1 | — |
+| [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | pypi | 202 | 107 | 4 | 0 | 1 | — |
+| [stablyai/orca](https://github.com/stablyai/orca) | npm | 101 | 43 | 3 | 0 | 1 | — |
 | [syncthing/syncthing](https://github.com/syncthing/syncthing) | go | 108 | 46 | 2 | 0 | 1 | — |
 | [4xmen/anubias](https://github.com/4xmen/anubias) | npm | 48 | 28 | 26 | 0 | 1 | — |
 | [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) | npm | 18 | 8 | 1 | 0 | 1 | — |
@@ -686,7 +686,6 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [mastodon/mastodon](https://github.com/mastodon/mastodon) | rubygems | 261 | 55 | 0 | 0 | 0 | — |
 | [microsoft/TypeScript](https://github.com/microsoft/TypeScript) | go | 43 | 20 | 1 | 0 | 0 | — |
 | [morluto/rea](https://github.com/morluto/rea) | npm | 89 | 15 | 2 | 0 | 0 | — |
-| [mrdoob/three.js](https://github.com/mrdoob/three.js) | npm | 16 | 5 | 0 | 0 | 0 | — |
 | [nextcloud/server](https://github.com/nextcloud/server) | composer | 78 | 22 | 4 | 0 | 0 | — |
 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | pypi | 4 | 4 | 1 | 0 | 0 | — |
 | [Predidit/Kazumi](https://github.com/Predidit/Kazumi) | pub | 60 | 43 | 0 | 0 | 0 | — |

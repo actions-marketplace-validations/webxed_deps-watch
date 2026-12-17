@@ -12,8 +12,8 @@
 [![license](https://img.shields.io/crates/l/deps-watch.svg)](LICENSE)
 ![binary size](https://img.shields.io/badge/binary-%3C10%20MB-informational)
 ![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
-[![Deps Watch MCP server](https://mcprush.com/badge/deps-watch-mcp/card.svg)](https://mcprush.com/to/deps-watch-mcp?ref=badge)
 ![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
+[![Deps Watch MCP server](https://mcprush.com/badge/deps-watch-mcp/card.svg)](https://mcprush.com/to/deps-watch-mcp?ref=badge)
 
 Dependency hygiene for nine ecosystems — outdated versions, OSV advisories, license policy and
 PR readiness — in one static binary. CLI **and** an MCP server, no git required.

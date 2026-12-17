@@ -12,8 +12,8 @@
 [![license](https://img.shields.io/crates/l/deps-watch.svg)](LICENSE)
 ![binary size](https://img.shields.io/badge/binary-%3C10%20MB-informational)
 ![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
-[![Deps Watch MCP server](https://mcprush.com/badge/deps-watch-mcp/card.svg)](https://mcprush.com/to/deps-watch-mcp?ref=badge)
 ![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
+[![Deps Watch MCP server](https://mcprush.com/badge/deps-watch-mcp/card.svg)](https://mcprush.com/to/deps-watch-mcp?ref=badge)
 
 Гигиена зависимостей для девяти экосистем — устаревшие версии, advisories из OSV, политика
 лицензий и готовность проекта к PR — в одном статическом бинарнике. CLI **и** MCP-сервер,

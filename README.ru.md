@@ -12,7 +12,8 @@
 [![license](https://img.shields.io/crates/l/deps-watch.svg)](LICENSE)
 ![binary size](https://img.shields.io/badge/binary-%3C10%20MB-informational)
 ![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
-[![mcprush](https://mcprush.com/badge/webxed/deps-watch-mcp.svg)](https://mcprush.com/webxed/deps-watch-mcp)
+[![Deps Watch MCP server](https://mcprush.com/badge/deps-watch-mcp/card.svg)](https://mcprush.com/to/deps-watch-mcp?ref=badge)
+[![mcprush](https://img.shields.io/endpoint?url=https%3A%2F%2Fmcprush.com%2Fbadge%2Fdeps-watch-mcp%2Fshields.json)](https://mcprush.com/to/deps-watch-mcp?ref=badge)
 ![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
 
 Гигиена зависимостей для девяти экосистем — устаревшие версии, advisories из OSV, политика

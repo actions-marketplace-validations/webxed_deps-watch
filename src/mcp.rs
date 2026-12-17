@@ -972,12 +972,19 @@ fn call_tool_with(params: Option<&Value>, control: Option<&Control>) -> Value {
             }
 
             // Waivers: suppress from the delta and expose the summary.
+            let mut waiver_reasons = HashMap::new();
             let active_waivers = args
                 .get("waivers")
                 .and_then(|x| x.as_str())
                 .and_then(|path| crate::waivers::Waivers::load(Path::new(path)).ok())
                 .map(|waivers| {
                     let (active, expired) = waivers.active(&crate::waivers::Waivers::today());
+                    for waiver in &waivers.items {
+                        if active.contains(&waiver.fingerprint) {
+                            waiver_reasons
+                                .insert(waiver.fingerprint.clone(), waiver.reason.clone());
+                        }
+                    }
                     let findings = crate::delta::findings(&report);
                     let block = waivers.report_json(&active, &expired, &findings);
                     if let Some(obj) = value.as_object_mut() {
@@ -1120,8 +1127,13 @@ fn call_tool_with(params: Option<&Value>, control: Option<&Control>) -> Value {
                 .unwrap_or("json")
                 .to_ascii_lowercase();
             let text = match format.as_str() {
-                "sarif" => serde_json::to_string_pretty(&crate::export::sarif(&report, project))
-                    .unwrap_or_default(),
+                "sarif" => serde_json::to_string_pretty(&crate::export::sarif_with_waivers(
+                    &report,
+                    project,
+                    &active_waivers,
+                    &waiver_reasons,
+                ))
+                .unwrap_or_default(),
                 "cyclonedx" => serde_json::to_string_pretty(&crate::export::cyclonedx(&report))
                     .unwrap_or_default(),
                 "html" => crate::export::html(

@@ -902,6 +902,11 @@ Waiver'ы пропускаются, так что исключение гаси�
         run: deps-watch . --security --audit --format junit > deps-watch.xml
 ```
 
+`--format sarif` помечает каждый waived advisory записью `suppressions`
+(`kind: external`, `status: accepted`, justification из reason waiver'а), чтобы
+code scanning показывал его как подавленный, а не как новую тревогу. Текстовая
+сводка по-прежнему печатает `waivers: active, suppressed, expired`.
+
 Скан завершается с кодом 4 при нарушении политики, поэтому job падает, а отчёт
 всё равно создаётся — публикуйте его через `if: always()`. `upgrade check
 --format markdown` даёт такой же блок для upgrade-пакета.

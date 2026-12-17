@@ -3672,8 +3672,13 @@ fn main() {
     if output == "sarif" {
         println!(
             "{}",
-            serde_json::to_string_pretty(&deps_watch::export::sarif(&report, &project))
-                .unwrap_or_default()
+            serde_json::to_string_pretty(&deps_watch::export::sarif_with_waivers(
+                &report,
+                &project,
+                &active_waivers,
+                &waiver_reasons,
+            ))
+            .unwrap_or_default()
         );
     } else if output == "cyclonedx" {
         println!(

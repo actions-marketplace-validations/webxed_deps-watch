@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.126.0 - 2026-12-17
+SARIF output marks waived advisories as suppressed.
+
+- `--format sarif` (CLI and MCP) now attaches a `suppressions` entry
+  (`kind: external`, `status: accepted`, justification from the waiver reason)
+  to every result covered by an active waiver. Results without a waiver are
+  unchanged, and the summary text still reports `waivers: active, suppressed,
+  expired`.
+
 ## 1.125.0 - 2026-12-17
 `pr-check` detects approved-contributors allowlist gates.
 

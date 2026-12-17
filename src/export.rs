@@ -5,16 +5,36 @@ use crate::delta::{self, Finding};
 use crate::model::{Bump, Dep};
 use crate::scan::Report;
 use serde_json::{Value, json};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// SARIF 2.1.0 document for the security findings in `report`.
 pub fn sarif(report: &Report, project: &str) -> Value {
+    sarif_with_waivers(report, project, &BTreeSet::new(), &HashMap::new())
+}
+
+/// SARIF 2.1.0 document that marks waived advisories with `suppressions`.
+pub fn sarif_with_waivers(
+    report: &Report,
+    project: &str,
+    waived: &BTreeSet<String>,
+    reasons: &HashMap<String, String>,
+) -> Value {
     let findings = delta::findings(report);
     let mut rules = Vec::with_capacity(findings.len());
     let mut results = Vec::with_capacity(findings.len());
     for finding in &findings {
         rules.push(rule(finding));
-        results.push(result(finding, project));
+        let justification = if waived.contains(&finding.fingerprint) {
+            Some(
+                reasons
+                    .get(&finding.fingerprint)
+                    .filter(|reason| !reason.trim().is_empty())
+                    .map_or("waived", String::as_str),
+            )
+        } else {
+            None
+        };
+        results.push(result(finding, project, justification));
     }
     // Registry audit findings (yanked/deprecated/licensed) are not OSV
     // advisories, so they do not collide with the security results above.
@@ -54,8 +74,8 @@ fn rule(finding: &Finding) -> Value {
     })
 }
 
-fn result(finding: &Finding, project: &str) -> Value {
-    json!({
+fn result(finding: &Finding, project: &str, waiver: Option<&str>) -> Value {
+    let mut value = json!({
         "ruleId": finding.fingerprint,
         "level": level(finding.severity.as_deref()),
         "message": {
@@ -70,7 +90,15 @@ fn result(finding: &Finding, project: &str) -> Value {
                 "artifactLocation": { "uri": project }
             }
         }]
-    })
+    });
+    if let Some(justification) = waiver {
+        value["suppressions"] = json!([{
+            "kind": "external",
+            "status": "accepted",
+            "justification": justification
+        }]);
+    }
+    value
 }
 
 fn level(severity: Option<&str>) -> &'static str {
@@ -1713,6 +1741,39 @@ mod tests {
         assert!(
             doc["runs"][0]["results"][0]["partialFingerprints"]["depsWatchFingerprint/v1"]
                 .is_string()
+        );
+    }
+
+    #[test]
+    fn sarif_marks_waived_findings_as_suppressed() {
+        let report = report();
+        let finding = &report.security[0];
+        let fingerprint =
+            crate::delta::vuln_fingerprint(finding.ecosystem, &finding.name, &finding.vulns[0]);
+        let waived: BTreeSet<String> = [fingerprint.clone()].into_iter().collect();
+        let reasons: HashMap<String, String> = [(fingerprint.clone(), "not reachable".to_string())]
+            .into_iter()
+            .collect();
+
+        assert!(
+            sarif(&report, "demo")["runs"][0]["results"][0]
+                .get("suppressions")
+                .is_none()
+        );
+
+        let doc = sarif_with_waivers(&report, "demo", &waived, &reasons);
+        let result = &doc["runs"][0]["results"][0];
+        assert_eq!(result["ruleId"], fingerprint.as_str());
+        let suppressions = result["suppressions"].as_array().unwrap();
+        assert_eq!(suppressions.len(), 1);
+        assert_eq!(suppressions[0]["kind"], "external");
+        assert_eq!(suppressions[0]["status"], "accepted");
+        assert_eq!(suppressions[0]["justification"], "not reachable");
+
+        let no_reason = sarif_with_waivers(&report, "demo", &waived, &HashMap::new());
+        assert_eq!(
+            no_reason["runs"][0]["results"][0]["suppressions"][0]["justification"],
+            "waived"
         );
     }
 

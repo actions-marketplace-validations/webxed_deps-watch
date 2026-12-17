@@ -285,7 +285,7 @@ steps:
 ## Waivers in CI
 
 Keep waivers in the repository and pass them to the gate; waived findings are excluded from the
-delta, the annotations and every `--fail-on-*` gate:
+delta, the annotations and every `--fail-on-*` gate, and SARIF output marks them as suppressed:
 
 ```toml
 # .deps-watch-waivers.toml

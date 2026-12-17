@@ -909,6 +909,11 @@ an audit finding is a `<failure>`, a waived advisory is `<skipped>`, a failed
 lookup is an `<error>`, and an available update is a passing test case whose
 `<system-out>` records the bump. Publish it with your CI's test-results step.
 
+`--format sarif` marks each waived advisory with a `suppressions` entry
+(`kind: external`, `status: accepted`, justification from the waiver reason), so
+code scanning shows it as suppressed rather than as a new alert. The text
+summary still reports `waivers: active, suppressed, expired`.
+
 ```yaml
       - name: JUnit report
         if: always()

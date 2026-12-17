@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T23:15Z",
+ "updatedAt": "2026-12-17T00:33Z",
  "projects": [
   {
    "slug": "0xPlaygrounds/rig",
@@ -3876,6 +3876,10 @@
   {
    "slug": "xpipe-io/xpipe",
    "eco": "maven"
+  },
+  {
+   "slug": "xpresstoparadise/coop-cli",
+   "eco": "go"
   },
   {
    "slug": "yangzongzhuan/RuoYi-Vue3",

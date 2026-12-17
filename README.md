@@ -25,7 +25,7 @@ Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 
 ### What it finds, measured on 950+ public repositories
 
-Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a filterable table.
+Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a filterable table, plus a **Check your repository** form: it opens a scan request issue and the workflow posts the deps-watch report in that issue (no repository code is executed — manifests and lockfiles only).
 
 <p align="center">
   <a href="portfolio/STATS.md"><img src="assets/portfolio-overview.png" alt="Portfolio at a glance: packages, vulnerable packages and advisory counts" width="820"></a>

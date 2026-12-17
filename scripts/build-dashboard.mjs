@@ -114,6 +114,9 @@ const html = `<!doctype html>
   .brand { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
   .brand img { border-radius:10px; background:#161b22; padding:4px; }
   .nav { display:flex; gap:8px; align-items:center; margin-top:10px; font-size:13px; color:var(--dim); }
+  .nav { flex-wrap:wrap; }
+  .nav a { padding:2px 9px; border:1px solid var(--line); border-radius:999px; background:var(--panel); }
+  .nav a:hover { border-color:var(--blue); text-decoration:none; }
   h1 span { color:var(--accent); }
   .sub { color:var(--dim); max-width:760px; }
   .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; max-width:1200px; margin:20px auto; padding:0 24px; }
@@ -190,14 +193,13 @@ const html = `<!doctype html>
   Ranked by critical + high advisories, with a size-normalised risk column for comparing projects of different scale.
   A snapshot, not a verdict — read the methodology below before quoting a row.</p>
   <nav class="nav">
-    <a href="https://github.com/webxed/deps-watch/tree/main/portfolio">portfolio data</a>
-    <span>·</span>
     <a href="#fixed">★ fixed by our PRs (${fixed.length})</a>
-    <span>·</span>
+    <a href="#check">check a repository</a>
     <a href="clean.html">clean repositories (${clean.length})</a>
-    <span>·</span>
+    <a href="https://github.com/webxed/deps-watch/tree/main/portfolio">portfolio data</a>
+    <a href="https://github.com/webxed/deps-watch/blob/main/portfolio/SUBMISSIONS.md">submissions</a>
+    <a href="https://github.com/webxed/deps-watch/blob/main/CI-RECIPES.md">CI recipes</a>
     <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md">methodology v1</a>
-    <span>·</span>
     <a href="${CORRECTION_URL}">report an error</a>
   </nav>
 </header>

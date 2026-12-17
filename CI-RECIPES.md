@@ -3,9 +3,9 @@
 Copy-paste starting points for common CI systems and the pre-commit hook. Every recipe installs
 the same single binary and runs the same flags; only the glue around it differs.
 
-- Gates, exit codes and report formats: [README · Exit codes](README.md#exit-codes) and
-  [README · CI and pull requests](README.md#ci-and-pull-requests)
-- Binary install options: [README · Install](README.md#install) — `cargo install deps-watch --locked`
+- Gates, exit codes and report formats: [README · Exit codes](README/options.md#exit-codes) and
+  [README · CI and pull requests](README/ci.md)
+- Binary install options: [README · Install](README/install.md) — `cargo install deps-watch --locked`
   is used below; the prebuilt release archive works too.
 
 ## Which gate to start with
@@ -373,5 +373,5 @@ deps-watch . --security --transitive --waivers .deps-watch-waivers.toml --fail-o
 - `--format` accepts `text` (default), `json`, `sarif`, `github`, `markdown`/`md`, `junit`, `html`,
   `cyclonedx`, `openvex`.
 - Templates for a policy file (`.deps-watch.policy.toml`) and project defaults
-  (`.deps-watch.toml`) are in [README · Options](README.md#options) and
-  [README · Policy matrix](README.md#policy-matrix).
+  (`.deps-watch.toml`) are in [README · Options](README/options.md) and
+  [README · Policy matrix](README/options.md#policy-matrix).

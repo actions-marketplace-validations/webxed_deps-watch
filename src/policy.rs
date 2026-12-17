@@ -168,8 +168,6 @@ impl ExitCodes {
 /// One policy rule: a state plus conditions (all conditions must hold).
 #[derive(Debug, Clone)]
 pub struct Rule {
-    /// Stable rule id (`[[rule]] id = "..."`), targetable from waivers.
-    pub id: Option<String>,
     pub state: State,
     pub severity: Option<Severity>,
     pub cvss: Option<f64>,
@@ -220,6 +218,226 @@ pub struct Outcome {
     pub rules: Vec<String>,
 }
 
+/// A parsed policy file that keeps each rule's optional stable id
+/// (`[[rule]] id = "..."`), targetable from waivers.
+///
+/// [`Policy`] stays compatible with earlier 1.x releases; this additive view
+/// is what the CLI uses for named rules and rule-targeted waivers.
+#[derive(Debug, Clone)]
+pub struct NamedPolicy {
+    pub policy: Policy,
+    ids: Vec<Option<String>>,
+}
+
+struct ParsedPolicy {
+    mode: Mode,
+    exit: ExitCodes,
+    rules: Vec<Rule>,
+    ids: Vec<Option<String>>,
+}
+
+fn parse_policy(text: &str, named: bool) -> Result<ParsedPolicy, String> {
+    #[derive(serde::Deserialize)]
+    struct RawExit {
+        info: Option<u8>,
+        warn: Option<u8>,
+        fail: Option<u8>,
+    }
+    #[derive(serde::Deserialize)]
+    struct RawRule {
+        id: Option<String>,
+        state: String,
+        severity: Option<String>,
+        cvss: Option<f64>,
+        ecosystem: Option<String>,
+        package: Option<String>,
+        advisory: Option<String>,
+    }
+    #[derive(serde::Deserialize)]
+    struct Raw {
+        #[serde(default)]
+        mode: Option<String>,
+        #[serde(default)]
+        exit: Option<RawExit>,
+        #[serde(default)]
+        rule: Vec<RawRule>,
+    }
+
+    let raw: Raw = toml::from_str(text).map_err(|e| format!("policy toml: {e}"))?;
+    let mode = match raw.mode.as_deref() {
+        None => Mode::Any,
+        Some("any") => Mode::Any,
+        Some("all") => Mode::All,
+        Some(other) => {
+            return Err(format!("policy mode must be `any` or `all`, got `{other}`"));
+        }
+    };
+    let mut exit = ExitCodes::default();
+    if let Some(e) = raw.exit {
+        exit.info = e.info.unwrap_or(exit.info);
+        exit.warn = e.warn.unwrap_or(exit.warn);
+        exit.fail = e.fail.unwrap_or(exit.fail);
+    }
+    let mut rules: Vec<Rule> = Vec::with_capacity(raw.rule.len());
+    let mut ids: Vec<Option<String>> = Vec::with_capacity(raw.rule.len());
+    for (i, r) in raw.rule.into_iter().enumerate() {
+        let at = i + 1;
+        let id = match (named, r.id.as_deref()) {
+            (true, Some(raw_id)) => {
+                let id = raw_id.trim();
+                if id.is_empty() {
+                    return Err(format!("rule {at}: id must not be empty"));
+                }
+                if ids.iter().any(|existing| existing.as_deref() == Some(id)) {
+                    return Err(format!("rule {at}: duplicate id `{id}`"));
+                }
+                Some(id.to_string())
+            }
+            _ => None,
+        };
+        let state = State::parse(&r.state)
+            .ok_or_else(|| format!("rule {at}: state must be info|warn|fail"))?;
+        let severity = match r.severity.as_deref() {
+            None => None,
+            Some(s) => Some(Severity::parse(s).ok_or_else(|| {
+                format!("rule {at}: severity must be low|moderate|high|critical")
+            })?),
+        };
+        if let Some(c) = r.cvss
+            && !(0.0..=10.0).contains(&c)
+        {
+            return Err(format!("rule {at}: cvss must be 0-10"));
+        }
+        if r.severity.is_none()
+            && r.cvss.is_none()
+            && r.ecosystem.is_none()
+            && r.package.is_none()
+            && r.advisory.is_none()
+        {
+            return Err(format!("rule {at}: needs at least one condition"));
+        }
+        rules.push(Rule {
+            state,
+            severity,
+            cvss: r.cvss,
+            ecosystem: r.ecosystem,
+            package: r.package,
+            advisory: r.advisory,
+        });
+        ids.push(id);
+    }
+    Ok(ParsedPolicy {
+        mode,
+        exit,
+        rules,
+        ids,
+    })
+}
+
+fn evaluate_rules(
+    mode: Mode,
+    rules: &[Rule],
+    ids: Option<&[Option<String>]>,
+    findings: &[Finding],
+) -> Option<Outcome> {
+    if findings.is_empty() || rules.is_empty() {
+        return None;
+    }
+    let id_of = |i: usize| ids.and_then(|v| v.get(i)).and_then(|id| id.as_deref());
+    match mode {
+        Mode::Any => {
+            let mut worst: Option<State> = None;
+            let mut matched = 0usize;
+            let mut named = std::collections::BTreeSet::new();
+            for finding in findings {
+                let mut own: Option<State> = None;
+                for (i, rule) in rules.iter().enumerate() {
+                    if rule.matches(finding) {
+                        own = own.max(Some(rule.state));
+                        if let Some(id) = id_of(i) {
+                            named.insert(id.to_string());
+                        }
+                    }
+                }
+                if own.is_some() {
+                    matched += 1;
+                    worst = worst.max(own);
+                }
+            }
+            worst.map(|state| Outcome {
+                state,
+                matched,
+                rules: named.into_iter().collect(),
+            })
+        }
+        Mode::All => {
+            let mut worst: Option<State> = None;
+            let mut named = std::collections::BTreeSet::new();
+            for (i, rule) in rules.iter().enumerate() {
+                if findings.iter().all(|f| rule.matches(f)) {
+                    worst = worst.max(Some(rule.state));
+                    if let Some(id) = id_of(i) {
+                        named.insert(id.to_string());
+                    }
+                }
+            }
+            worst.map(|state| Outcome {
+                state,
+                matched: findings.len(),
+                rules: named.into_iter().collect(),
+            })
+        }
+    }
+}
+
+impl NamedPolicy {
+    pub fn load(path: &std::path::Path) -> Result<Self, String> {
+        let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        Self::parse(&text)
+    }
+
+    pub fn parse(text: &str) -> Result<Self, String> {
+        let parsed = parse_policy(text, true)?;
+        Ok(NamedPolicy {
+            policy: Policy {
+                mode: parsed.mode,
+                exit: parsed.exit,
+                rules: parsed.rules,
+            },
+            ids: parsed.ids,
+        })
+    }
+
+    /// True when a rule with this id exists in the policy.
+    pub fn has_rule(&self, id: &str) -> bool {
+        self.ids.iter().any(|rule| rule.as_deref() == Some(id))
+    }
+
+    /// Fingerprints of findings matched by the named rule.
+    pub fn matching_fingerprints(&self, id: &str, findings: &[Finding]) -> Vec<String> {
+        let mut out = std::collections::BTreeSet::new();
+        for (rule, rule_id) in self.policy.rules.iter().zip(self.ids.iter()) {
+            if rule_id.as_deref() != Some(id) {
+                continue;
+            }
+            for finding in findings.iter().filter(|finding| rule.matches(finding)) {
+                out.insert(finding.fingerprint.clone());
+            }
+        }
+        out.into_iter().collect()
+    }
+
+    /// Like [`Policy::evaluate`], also returning the ids of matched named rules.
+    pub fn evaluate_detailed(&self, findings: &[Finding]) -> Option<Outcome> {
+        evaluate_rules(
+            self.policy.mode,
+            &self.policy.rules,
+            Some(&self.ids),
+            findings,
+        )
+    }
+}
+
 impl Policy {
     pub fn load(path: &std::path::Path) -> Result<Self, String> {
         let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
@@ -227,115 +445,12 @@ impl Policy {
     }
 
     pub fn parse(text: &str) -> Result<Self, String> {
-        #[derive(serde::Deserialize)]
-        struct RawExit {
-            info: Option<u8>,
-            warn: Option<u8>,
-            fail: Option<u8>,
-        }
-        #[derive(serde::Deserialize)]
-        struct RawRule {
-            id: Option<String>,
-            state: String,
-            severity: Option<String>,
-            cvss: Option<f64>,
-            ecosystem: Option<String>,
-            package: Option<String>,
-            advisory: Option<String>,
-        }
-        #[derive(serde::Deserialize)]
-        struct Raw {
-            #[serde(default)]
-            mode: Option<String>,
-            #[serde(default)]
-            exit: Option<RawExit>,
-            #[serde(default)]
-            rule: Vec<RawRule>,
-        }
-
-        let raw: Raw = toml::from_str(text).map_err(|e| format!("policy toml: {e}"))?;
-        let mode = match raw.mode.as_deref() {
-            None => Mode::Any,
-            Some("any") => Mode::Any,
-            Some("all") => Mode::All,
-            Some(other) => {
-                return Err(format!("policy mode must be `any` or `all`, got `{other}`"));
-            }
-        };
-        let mut exit = ExitCodes::default();
-        if let Some(e) = raw.exit {
-            exit.info = e.info.unwrap_or(exit.info);
-            exit.warn = e.warn.unwrap_or(exit.warn);
-            exit.fail = e.fail.unwrap_or(exit.fail);
-        }
-        let mut rules: Vec<Rule> = Vec::with_capacity(raw.rule.len());
-        for (i, r) in raw.rule.into_iter().enumerate() {
-            let at = i + 1;
-            let id = match r.id.as_deref() {
-                Some(raw_id) => {
-                    let id = raw_id.trim();
-                    if id.is_empty() {
-                        return Err(format!("rule {at}: id must not be empty"));
-                    }
-                    if rules.iter().any(|rule| rule.id.as_deref() == Some(id)) {
-                        return Err(format!("rule {at}: duplicate id `{id}`"));
-                    }
-                    Some(id.to_string())
-                }
-                None => None,
-            };
-            let state = State::parse(&r.state)
-                .ok_or_else(|| format!("rule {at}: state must be info|warn|fail"))?;
-            let severity = match r.severity.as_deref() {
-                None => None,
-                Some(s) => Some(Severity::parse(s).ok_or_else(|| {
-                    format!("rule {at}: severity must be low|moderate|high|critical")
-                })?),
-            };
-            if let Some(c) = r.cvss
-                && !(0.0..=10.0).contains(&c)
-            {
-                return Err(format!("rule {at}: cvss must be 0-10"));
-            }
-            if r.severity.is_none()
-                && r.cvss.is_none()
-                && r.ecosystem.is_none()
-                && r.package.is_none()
-                && r.advisory.is_none()
-            {
-                return Err(format!("rule {at}: needs at least one condition"));
-            }
-            rules.push(Rule {
-                id,
-                state,
-                severity,
-                cvss: r.cvss,
-                ecosystem: r.ecosystem,
-                package: r.package,
-                advisory: r.advisory,
-            });
-        }
-        Ok(Policy { mode, exit, rules })
-    }
-
-    /// True when a rule with this id exists in the policy.
-    pub fn has_rule(&self, id: &str) -> bool {
-        self.rules.iter().any(|rule| rule.id.as_deref() == Some(id))
-    }
-
-    /// Fingerprints of findings matched by the named rule.
-    pub fn matching_fingerprints(&self, id: &str, findings: &[Finding]) -> Vec<String> {
-        let mut out = std::collections::BTreeSet::new();
-        for rule in self
-            .rules
-            .iter()
-            .filter(|rule| rule.id.as_deref() == Some(id))
-        {
-            for finding in findings.iter().filter(|finding| rule.matches(finding)) {
-                out.insert(finding.fingerprint.clone());
-            }
-        }
-        out.into_iter().collect()
+        let parsed = parse_policy(text, false)?;
+        Ok(Policy {
+            mode: parsed.mode,
+            exit: parsed.exit,
+            rules: parsed.rules,
+        })
     }
 
     /// Evaluate the rules over `findings`.
@@ -345,59 +460,8 @@ impl Policy {
     /// finding produced; `All` reports the worst state among rules that match
     /// *every* finding (requires at least one finding).
     pub fn evaluate(&self, findings: &[Finding]) -> Option<(State, usize)> {
-        self.evaluate_detailed(findings)
+        evaluate_rules(self.mode, &self.rules, None, findings)
             .map(|outcome| (outcome.state, outcome.matched))
-    }
-
-    /// Like [`Policy::evaluate`], also returning the ids of matched named rules.
-    pub fn evaluate_detailed(&self, findings: &[Finding]) -> Option<Outcome> {
-        if findings.is_empty() || self.rules.is_empty() {
-            return None;
-        }
-        match self.mode {
-            Mode::Any => {
-                let mut worst: Option<State> = None;
-                let mut matched = 0usize;
-                let mut ids = std::collections::BTreeSet::new();
-                for finding in findings {
-                    let mut own: Option<State> = None;
-                    for rule in &self.rules {
-                        if rule.matches(finding) {
-                            own = own.max(Some(rule.state));
-                            if let Some(id) = &rule.id {
-                                ids.insert(id.clone());
-                            }
-                        }
-                    }
-                    if own.is_some() {
-                        matched += 1;
-                        worst = worst.max(own);
-                    }
-                }
-                worst.map(|state| Outcome {
-                    state,
-                    matched,
-                    rules: ids.into_iter().collect(),
-                })
-            }
-            Mode::All => {
-                let mut worst: Option<State> = None;
-                let mut ids = std::collections::BTreeSet::new();
-                for rule in &self.rules {
-                    if findings.iter().all(|f| rule.matches(f)) {
-                        worst = worst.max(Some(rule.state));
-                        if let Some(id) = &rule.id {
-                            ids.insert(id.clone());
-                        }
-                    }
-                }
-                worst.map(|state| Outcome {
-                    state,
-                    matched: findings.len(),
-                    rules: ids.into_iter().collect(),
-                })
-            }
-        }
     }
 }
 
@@ -621,12 +685,13 @@ mod tests {
 
     #[test]
     fn named_rules_expose_ids_and_reject_duplicates() {
-        let p = policy(
+        let p = NamedPolicy::parse(
             "[[rule]]\nid = \"no-gpl\"\nstate = \"fail\"\npackage = \"openssl*\"\n\n[[rule]]\nstate = \"warn\"\nseverity = \"low\"\n",
-        );
+        )
+        .expect("named policy parses");
         assert!(p.has_rule("no-gpl"));
         assert!(!p.has_rule("missing"));
-        assert_eq!(p.rules[0].id.as_deref(), Some("no-gpl"));
+        assert_eq!(p.policy.rules.len(), 2);
         let findings = [
             policy_finding("openssl-sys", Some("high"), None),
             policy_finding("other", Some("low"), None),
@@ -640,13 +705,39 @@ mod tests {
             vec!["cargo:openssl-sys:GHSA-a".to_string()]
         );
         assert!(
-            Policy::parse(
+            NamedPolicy::parse(
                 "[[rule]]\nid = \"same\"\nstate = \"warn\"\nseverity = \"low\"\n\n[[rule]]\nid = \"same\"\nstate = \"fail\"\nseverity = \"high\"\n"
             )
             .is_err()
         );
         assert!(
-            Policy::parse("[[rule]]\nid = \"  \"\nstate = \"warn\"\nseverity = \"low\"\n").is_err()
+            NamedPolicy::parse("[[rule]]\nid = \"  \"\nstate = \"warn\"\nseverity = \"low\"\n")
+                .is_err()
+        );
+    }
+
+    #[test]
+    fn legacy_struct_literals_stay_source_compatible() {
+        let rule = Rule {
+            state: State::Warn,
+            severity: None,
+            cvss: None,
+            ecosystem: None,
+            package: None,
+            advisory: None,
+        };
+        let policy = Policy {
+            mode: Mode::Any,
+            exit: ExitCodes::default(),
+            rules: vec![rule],
+        };
+        assert_eq!(policy.rules.len(), 1);
+        let legacy =
+            Policy::parse("[[rule]]\nid = \"named\"\nstate = \"fail\"\nseverity = \"high\"\n")
+                .unwrap();
+        assert_eq!(
+            legacy.evaluate(&[policy_finding("a", Some("high"), None)]),
+            Some((State::Fail, 1))
         );
     }
 

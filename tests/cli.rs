@@ -1476,6 +1476,181 @@ fn write_baseline_writes_a_json_report() {
 }
 
 #[test]
+fn write_baseline_keeps_security_findings_for_the_delta() {
+    let dir = cache_dir("write-baseline-findings");
+    std::fs::write(
+        dir.join("Cargo.toml"),
+        "[package]\nname = \"x\"\nversion = \"0.1.0\"\n\n[dependencies]\nserde = \"1.0.0\"\n",
+    )
+    .unwrap();
+    let work = cache_dir("write-baseline-findings-work");
+    let crates = r#"{"crate":{"max_stable_version":"1.0.219","max_version":"1.0.219"}}"#;
+    let query = serde_json::json!({
+        "queries": [{
+            "package": { "name": "serde", "ecosystem": "crates.io" },
+            "version": "1.0.0",
+        }]
+    })
+    .to_string();
+    let batch = serde_json::json!({
+        "results": [{ "vulns": [{ "id": "RUSTSEC-2020-0001" }] }]
+    })
+    .to_string();
+    let vuln = serde_json::json!({
+        "id": "RUSTSEC-2020-0001",
+        "summary": "bad",
+        "database_specific": { "severity": "HIGH" },
+    })
+    .to_string();
+    let mut responses = serde_json::Map::new();
+    responses.insert(
+        deps_watch::replay::get_key("https", "crates.io", 443, "/api/v1/crates/serde"),
+        serde_json::Value::String(crates.to_string()),
+    );
+    responses.insert(
+        deps_watch::replay::post_key(
+            "POST",
+            "https",
+            "api.osv.dev",
+            443,
+            "/v1/querybatch",
+            &query,
+        ),
+        serde_json::Value::String(batch),
+    );
+    responses.insert(
+        deps_watch::replay::get_key("https", "api.osv.dev", 443, "/v1/vulns/RUSTSEC-2020-0001"),
+        serde_json::Value::String(vuln),
+    );
+    let bundle = work.join("recording.json");
+    let recording = serde_json::json!({
+        "format": deps_watch::replay::FORMAT,
+        "version": deps_watch::replay::VERSION,
+        "responses": serde_json::Value::Object(responses),
+    });
+    std::fs::write(&bundle, serde_json::to_string(&recording).unwrap()).unwrap();
+
+    let baseline = dir.join("baseline.json");
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--security",
+        "--replay",
+        bundle.to_str().unwrap(),
+        "--no-cache",
+        "--cache-dir",
+        work.to_str().unwrap(),
+        "--write-baseline",
+        baseline.to_str().unwrap(),
+        "--quiet",
+    ]);
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "{}{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let text = std::fs::read_to_string(&baseline).unwrap();
+    let value: serde_json::Value = serde_json::from_str(&text).unwrap();
+    assert_eq!(value["security"].as_array().unwrap().len(), 1, "{text}");
+    assert_eq!(
+        value["security"][0]["vulns"][0]["id"], "RUSTSEC-2020-0001",
+        "{text}"
+    );
+
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--security",
+        "--replay",
+        bundle.to_str().unwrap(),
+        "--no-cache",
+        "--cache-dir",
+        work.to_str().unwrap(),
+        "--baseline",
+        baseline.to_str().unwrap(),
+        "--fail-on-new",
+        "--json",
+        "--quiet",
+    ]);
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "{}{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let report: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert!(report["delta"].is_object(), "{report}");
+    assert!(
+        report["delta"]["new"].as_array().unwrap().is_empty(),
+        "{report}"
+    );
+    assert_eq!(
+        report["delta"]["still_open"].as_array().unwrap().len(),
+        1,
+        "{report}"
+    );
+}
+
+#[test]
+fn unknown_rule_waiver_is_not_counted_as_active() {
+    let dir = cache_dir("waiver-rule-unknown");
+    std::fs::write(
+        dir.join("Cargo.toml"),
+        "[package]\nname = \"x\"\nversion = \"0.1.0\"\n",
+    )
+    .unwrap();
+    let cache = dir.join("cache");
+    let policy = dir.join("policy.toml");
+    std::fs::write(
+        &policy,
+        "[[rule]]\nid = \"known\"\nstate = \"warn\"\nseverity = \"low\"\n",
+    )
+    .unwrap();
+    let waivers = dir.join("waivers.toml");
+    std::fs::write(&waivers, "[[waiver]]\nrule = \"missing\"\nreason = \"r\"\n").unwrap();
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--security",
+        "--offline",
+        "--no-cache",
+        "--cache-dir",
+        cache.to_str().unwrap(),
+        "--policy",
+        policy.to_str().unwrap(),
+        "--waivers",
+        waivers.to_str().unwrap(),
+    ]);
+    assert_eq!(out.status.code(), Some(0));
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(
+        stderr.contains("waiver rule `missing` is not in the policy"),
+        "{stderr}"
+    );
+    assert!(stdout.contains("waivers: 0 active"), "{stdout}");
+
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--security",
+        "--offline",
+        "--no-cache",
+        "--cache-dir",
+        cache.to_str().unwrap(),
+        "--waivers",
+        waivers.to_str().unwrap(),
+    ]);
+    assert_eq!(out.status.code(), Some(0));
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(
+        stderr.contains("hint: 1 waiver(s) target policy rules"),
+        "{stderr}"
+    );
+    assert!(stdout.contains("waivers: 0 active"), "{stdout}");
+}
+
+#[test]
 fn verify_usage_and_report_errors_exit_two() {
     let out = run(&["verify"]);
     assert_eq!(out.status.code(), Some(2));

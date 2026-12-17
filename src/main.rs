@@ -2903,7 +2903,7 @@ fn main() {
     let policy = match policy_file
         .as_deref()
         .map(std::path::Path::new)
-        .map(deps_watch::policy::Policy::load)
+        .map(deps_watch::policy::NamedPolicy::load)
     {
         None => None,
         Some(Ok(p)) => Some(p),
@@ -3293,7 +3293,7 @@ fn main() {
 
     // Waivers suppress findings from the baseline delta until they expire.
     let waivers_loaded = match waivers_file.as_deref() {
-        Some(path) => match deps_watch::waivers::Waivers::load(std::path::Path::new(path)) {
+        Some(path) => match deps_watch::waivers::WaiverFile::load(std::path::Path::new(path)) {
             Ok(w) => {
                 if !security && !audit {
                     eprintln!("hint: --waivers has no effect without --security or --audit");
@@ -3326,29 +3326,26 @@ fn main() {
         }
         None => Default::default(),
     };
-    let active_rule_waivers = waivers_loaded
+    let rule_waivers = waivers_loaded
         .as_ref()
         .map(|w| w.active_rules(&waiver_today))
         .unwrap_or_default();
+    let mut active_rule_waivers = std::collections::BTreeSet::new();
     let mut rule_waiver_reasons: std::collections::HashMap<String, String> =
         std::collections::HashMap::new();
-    if !active_rule_waivers.is_empty() {
+    if !rule_waivers.is_empty() {
         match &policy {
             Some(policy) => {
                 let findings = deps_watch::delta::findings(&report);
-                for id in &active_rule_waivers {
+                for id in &rule_waivers {
                     if !policy.has_rule(id) {
                         eprintln!("warning: waiver rule `{id}` is not in the policy");
                         continue;
                     }
+                    active_rule_waivers.insert(id.clone());
                     let reason = waivers_loaded
                         .as_ref()
-                        .and_then(|w| {
-                            w.items
-                                .iter()
-                                .find(|item| item.rule.as_deref() == Some(id.as_str()))
-                        })
-                        .map(|item| item.reason.clone())
+                        .map(|w| w.rule_reason(id, &waiver_today))
                         .unwrap_or_default();
                     for fingerprint in policy.matching_fingerprints(id, &findings) {
                         active_waivers.insert(fingerprint.clone());
@@ -3360,7 +3357,7 @@ fn main() {
             }
             None => eprintln!(
                 "hint: {} waiver(s) target policy rules; pass --policy to apply them",
-                active_rule_waivers.len()
+                rule_waivers.len()
             ),
         }
     }
@@ -3718,7 +3715,7 @@ fn main() {
         Some(policy) => {
             let findings = deps_watch::delta::findings(&delta_report);
             policy.evaluate_detailed(&findings).map(|outcome| {
-                let code = policy.exit.for_state(outcome.state);
+                let code = policy.policy.exit.for_state(outcome.state);
                 if outcome.rules.is_empty() {
                     eprintln!(
                         "policy: {} finding(s) matched state `{}` (exit {code})",

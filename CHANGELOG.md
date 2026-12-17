@@ -6,6 +6,11 @@
 - The CLI writes the current scan as a `--json` report to FILE (with
   `--security`/`--audit`; otherwise it prints the usual hint), so a later run
   can pass the same file to `--baseline`. Existing output is unchanged.
+- API compatibility: `policy::Policy`/`Rule` and `waivers::Waivers`/`Waiver`
+  keep their 1.125.0 shape; named rules and rule-targeted waivers live in the
+  additive `NamedPolicy` and `WaiverFile` types.
+- Rule waivers that are not in the policy (or run without `--policy`) are no
+  longer reported as active, and the waiver reason comes from an active entry.
 
 ## 1.127.0 - 2026-12-17
 Named policy rules and waivers that target rule ids.

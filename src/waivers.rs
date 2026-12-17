@@ -17,6 +17,10 @@
 //! Active waivers also keep the matching advisory out of the
 //! `--fail-on-new`/`--fail-on-severity` gates: a waived finding is accepted risk,
 //! so it must neither fail the build nor count as news.
+//!
+//! [`Waivers`] stays fingerprint-only for API compatibility. A waiver file that
+//! can also target named policy rules (`rule = "..."`) is parsed as
+//! [`WaiverFile`].
 
 use crate::delta::vuln_fingerprint;
 use crate::scan::Report;
@@ -24,12 +28,10 @@ use std::collections::BTreeSet;
 use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-/// One waiver entry. Targets either a finding `fingerprint` or a named policy
-/// `rule` id (`[[rule]] id = "..."`).
+/// One waiver entry.
 #[derive(Debug, Clone)]
 pub struct Waiver {
     pub fingerprint: String,
-    pub rule: Option<String>,
     pub reason: String,
     pub owner: Option<String>,
     pub expires: Option<String>,
@@ -49,8 +51,7 @@ struct File {
 
 #[derive(serde::Deserialize)]
 struct Raw {
-    fingerprint: Option<String>,
-    rule: Option<String>,
+    fingerprint: String,
     #[serde(default)]
     reason: String,
     owner: Option<String>,
@@ -65,6 +66,121 @@ impl Waivers {
 
     pub fn parse(text: &str) -> Result<Self, String> {
         let file: File = toml::from_str(text).map_err(|e| format!("waivers toml: {e}"))?;
+        let mut items = Vec::new();
+        for (i, raw) in file.waiver.into_iter().enumerate() {
+            let fingerprint = raw.fingerprint.trim().to_string();
+            if fingerprint.is_empty() {
+                return Err(format!("waiver #{}: empty fingerprint", i + 1));
+            }
+            if let Some(expires) = &raw.expires {
+                parse_date(expires)
+                    .map_err(|e| format!("waiver #{} ({fingerprint}): {e}", i + 1))?;
+            }
+            items.push(Waiver {
+                fingerprint,
+                reason: raw.reason,
+                owner: raw.owner,
+                expires: raw.expires,
+            });
+        }
+        Ok(Waivers { items })
+    }
+
+    /// Today's UTC date as `YYYY-MM-DD`.
+    pub fn today() -> String {
+        date_from_unix(now_unix())
+    }
+
+    /// Split into active fingerprints and expired waivers for `today`.
+    pub fn active(&self, today: &str) -> (BTreeSet<String>, Vec<&Waiver>) {
+        let mut active = BTreeSet::new();
+        let mut expired = Vec::new();
+        for waiver in &self.items {
+            let is_expired = waiver.expires.as_deref().is_some_and(|date| date < today);
+            if is_expired {
+                expired.push(waiver);
+            } else {
+                active.insert(waiver.fingerprint.clone());
+            }
+        }
+        (active, expired)
+    }
+
+    /// JSON summary: active and expired entries plus how many current findings
+    /// the active set suppressed.
+    pub fn report_json(
+        &self,
+        active: &BTreeSet<String>,
+        expired: &[&Waiver],
+        findings: &[crate::delta::Finding],
+    ) -> serde_json::Value {
+        fn entry(waiver: &Waiver) -> serde_json::Value {
+            serde_json::json!({
+                "fingerprint": waiver.fingerprint,
+                "reason": waiver.reason,
+                "owner": waiver.owner,
+                "expires": waiver.expires,
+            })
+        }
+        let active_entries: Vec<_> = self
+            .items
+            .iter()
+            .filter(|waiver| active.contains(&waiver.fingerprint))
+            .map(entry)
+            .collect();
+        let expired_entries: Vec<_> = expired.iter().map(|waiver| entry(waiver)).collect();
+        let suppressed = findings
+            .iter()
+            .filter(|finding| active.contains(&finding.fingerprint))
+            .count();
+        serde_json::json!({
+            "active": active_entries,
+            "expired": expired_entries,
+            "suppressed": suppressed,
+        })
+    }
+}
+
+/// One entry of a [`WaiverFile`]: a finding fingerprint or a named policy rule.
+#[derive(Debug, Clone)]
+pub struct WaiverEntry {
+    pub fingerprint: String,
+    pub rule: Option<String>,
+    pub reason: String,
+    pub owner: Option<String>,
+    pub expires: Option<String>,
+}
+
+/// A waiver file that may target finding fingerprints and named policy rules.
+#[derive(Debug, Default, Clone)]
+pub struct WaiverFile {
+    pub items: Vec<WaiverEntry>,
+}
+
+#[derive(serde::Deserialize)]
+struct WideFile {
+    #[serde(default)]
+    waiver: Vec<WideRaw>,
+}
+
+#[derive(serde::Deserialize)]
+struct WideRaw {
+    fingerprint: Option<String>,
+    rule: Option<String>,
+    #[serde(default)]
+    reason: String,
+    owner: Option<String>,
+    expires: Option<String>,
+}
+
+impl WaiverFile {
+    pub fn load(path: &Path) -> Result<Self, String> {
+        let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        Self::parse(&text)
+    }
+
+    pub fn parse(text: &str) -> Result<Self, String> {
+        let file: WideFile = toml::from_str(text).map_err(|e| format!("waivers toml: {e}"))?;
         let mut items = Vec::new();
         for (i, raw) in file.waiver.into_iter().enumerate() {
             let fingerprint = raw.fingerprint.unwrap_or_default().trim().to_string();
@@ -92,7 +208,7 @@ impl Waivers {
             if let Some(expires) = &raw.expires {
                 parse_date(expires).map_err(|e| format!("waiver #{} ({label}): {e}", i + 1))?;
             }
-            items.push(Waiver {
+            items.push(WaiverEntry {
                 fingerprint,
                 rule,
                 reason: raw.reason,
@@ -100,16 +216,11 @@ impl Waivers {
                 expires: raw.expires,
             });
         }
-        Ok(Waivers { items })
+        Ok(WaiverFile { items })
     }
 
-    /// Today's UTC date as `YYYY-MM-DD`.
-    pub fn today() -> String {
-        date_from_unix(now_unix())
-    }
-
-    /// Split into active fingerprints and expired waivers for `today`.
-    pub fn active(&self, today: &str) -> (BTreeSet<String>, Vec<&Waiver>) {
+    /// Split into active fingerprint waivers and expired entries for `today`.
+    pub fn active(&self, today: &str) -> (BTreeSet<String>, Vec<&WaiverEntry>) {
         let mut active = BTreeSet::new();
         let mut expired = Vec::new();
         for waiver in &self.items {
@@ -135,26 +246,28 @@ impl Waivers {
         active
     }
 
-    /// JSON summary: active and expired entries plus how many current findings
-    /// the active set suppressed.
-    pub fn report_json(
-        &self,
-        active: &BTreeSet<String>,
-        expired: &[&Waiver],
-        findings: &[crate::delta::Finding],
-    ) -> serde_json::Value {
-        self.report_json_with_rules(active, &BTreeSet::new(), expired, findings)
+    /// Reason of the first active waiver targeting `rule`, or an empty string.
+    pub fn rule_reason(&self, rule: &str, today: &str) -> String {
+        self.items
+            .iter()
+            .find(|waiver| {
+                let expired = waiver.expires.as_deref().is_some_and(|date| date < today);
+                !expired && waiver.rule.as_deref() == Some(rule)
+            })
+            .map(|waiver| waiver.reason.clone())
+            .unwrap_or_default()
     }
 
-    /// Like [`Waivers::report_json`], also marking active rule-targeted waivers.
+    /// JSON summary: active and expired entries plus how many current findings
+    /// the active set suppressed. Includes rule-targeted waivers.
     pub fn report_json_with_rules(
         &self,
         active: &BTreeSet<String>,
         active_rules: &BTreeSet<String>,
-        expired: &[&Waiver],
+        expired: &[&WaiverEntry],
         findings: &[crate::delta::Finding],
     ) -> serde_json::Value {
-        fn entry(waiver: &Waiver) -> serde_json::Value {
+        fn entry(waiver: &WaiverEntry) -> serde_json::Value {
             serde_json::json!({
                 "fingerprint": waiver.fingerprint,
                 "rule": waiver.rule,
@@ -309,6 +422,8 @@ mod tests {
             Waivers::parse("[[waiver]]\nfingerprint = \"x\"\nexpires = \"2030-1-1\"\n").is_err()
         );
         assert!(Waivers::parse("[[waiver]]\nfingerprint = \"\"\n").is_err());
+        // Rule-only entries belong to WaiverFile; the legacy type stays fingerprint-only.
+        assert!(Waivers::parse("[[waiver]]\nrule = \"r\"\n").is_err());
     }
 
     #[test]
@@ -367,7 +482,7 @@ mod tests {
 
     #[test]
     fn rule_targets_parse_validate_and_activate() {
-        let w = Waivers::parse(
+        let w = WaiverFile::parse(
             "[[waiver]]\nrule = \"no-gpl\"\nreason = \"accepted\"\n[[waiver]]\nfingerprint = \"x\"\n",
         )
         .unwrap();
@@ -378,18 +493,29 @@ mod tests {
         assert!(!active.contains(""));
         assert!(expired.is_empty());
         assert!(w.active_rules("2026-06-01").contains("no-gpl"));
-        assert!(Waivers::parse("[[waiver]]\nrule = \"\"\n").is_err());
-        assert!(Waivers::parse("[[waiver]]\nrule = \"a\"\nfingerprint = \"b\"\n").is_err());
+        assert!(WaiverFile::parse("[[waiver]]\nrule = \"\"\n").is_err());
+        assert!(WaiverFile::parse("[[waiver]]\nrule = \"a\"\nfingerprint = \"b\"\n").is_err());
 
         let expired_rule =
-            Waivers::parse("[[waiver]]\nrule = \"r\"\nexpires = \"2020-01-01\"\n").unwrap();
+            WaiverFile::parse("[[waiver]]\nrule = \"r\"\nexpires = \"2020-01-01\"\n").unwrap();
         assert!(expired_rule.active_rules("2026-06-01").is_empty());
         assert_eq!(expired_rule.active("2026-06-01").1.len(), 1);
     }
 
     #[test]
+    fn rule_reason_uses_an_active_waiver() {
+        let w = WaiverFile::parse(
+            "[[waiver]]\nrule = \"r\"\nreason = \"old\"\nexpires = \"2020-01-01\"\n[[waiver]]\nrule = \"r\"\nreason = \"new\"\nexpires = \"2030-01-01\"\n",
+        )
+        .unwrap();
+        assert_eq!(w.rule_reason("r", "2026-06-01"), "new");
+        assert_eq!(w.rule_reason("missing", "2026-06-01"), "");
+    }
+
+    #[test]
     fn report_json_lists_active_rule_waiver() {
-        let w = Waivers::parse("[[waiver]]\nrule = \"no-gpl\"\nreason = \"accepted\"\n").unwrap();
+        let w =
+            WaiverFile::parse("[[waiver]]\nrule = \"no-gpl\"\nreason = \"accepted\"\n").unwrap();
         let active = BTreeSet::new();
         let active_rules: BTreeSet<String> = ["no-gpl".to_string()].into_iter().collect();
         let findings = crate::delta::findings(&report());
@@ -397,5 +523,19 @@ mod tests {
         assert_eq!(doc["active"].as_array().unwrap().len(), 1);
         assert_eq!(doc["active"][0]["rule"], "no-gpl");
         assert_eq!(doc["active"][0]["fingerprint"], "");
+    }
+
+    #[test]
+    fn legacy_struct_literals_stay_source_compatible() {
+        let waiver = Waiver {
+            fingerprint: "x".to_string(),
+            reason: "r".to_string(),
+            owner: None,
+            expires: None,
+        };
+        let waivers = Waivers {
+            items: vec![waiver],
+        };
+        assert_eq!(waivers.items.len(), 1);
     }
 }

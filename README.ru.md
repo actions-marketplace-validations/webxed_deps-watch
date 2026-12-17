@@ -41,7 +41,7 @@ git не требуется.
   <a href="portfolio/STATS.md"><img src="assets/portfolio-ecosystems.png" alt="Advisory по экосистемам в просканированном портфолио" width="820"></a>
 </p>
 
-**955 репозиториев · 102 360 зависимостей · 11 424 пакетов с advisory · 1 973 critical и 15 335 high.**
+**955 репозиториев · 102 356 зависимостей · 11 422 пакетов с advisory · 1 973 critical и 15 335 high.**
 Снимок обновляется из CI опубликованным бинарём, и у каждой записи в
 [`portfolio/`](portfolio/README.md) стоит дата скана.
 

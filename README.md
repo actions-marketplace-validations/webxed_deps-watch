@@ -39,7 +39,7 @@ Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a
   <a href="portfolio/STATS.md"><img src="assets/portfolio-ecosystems.png" alt="Advisories by ecosystem across the scanned portfolio" width="820"></a>
 </p>
 
-**955 repositories scanned · 102 360 dependencies · 11 424 packages with advisories · 1 973 critical
+**955 repositories scanned · 102 356 dependencies · 11 422 packages with advisories · 1 973 critical
 and 15 335 high.** The snapshot is refreshed from CI by the published binary, and every entry in
 [`portfolio/`](portfolio/README.md) carries the date it was scanned.
 

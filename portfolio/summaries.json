@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T00:34Z",
+ "updatedAt": "2026-12-17T05:10Z",
  "appVersion": "1.125.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -5030,13 +5030,15 @@
   },
   "longbridge/nsh": {
    "eco": "cargo",
-   "deps": 179,
-   "outdated": 95,
-   "vulnerable": 26,
+   "deps": 175,
+   "outdated": 96,
+   "vulnerable": 24,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-13T09:42Z"
+   "scannedAt": "2026-12-17T05:10Z",
+   "appVersion": "1.125.0",
+   "commit": null
   },
   "lusingander/serie": {
    "eco": "cargo",

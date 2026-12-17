@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **955** · dependencies: **102,360** ·
-packages with advisories: **11424** · critical/high advisories:
+Projects: **955** · dependencies: **102,356** ·
+packages with advisories: **11422** · critical/high advisories:
 **1973/15335**.
 
-Last refresh: 2026-12-17T00:34Z · deps-watch: 1.125.0 ·
+Last refresh: 2026-12-17T05:10Z · deps-watch: 1.125.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -808,7 +808,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [LibrePDF/OpenPDF](https://github.com/LibrePDF/OpenPDF) | maven | 3 | 0 | 0 | 0 | 0 | — |
 | [lobsters/lobsters](https://github.com/lobsters/lobsters) | rubygems | 12 | 11 | 1 | 0 | 0 | — |
 | [lollipopkit/flutter_server_box](https://github.com/lollipopkit/flutter_server_box) | pub | 260 | 113 | 18 | 0 | 0 | — |
-| [longbridge/nsh](https://github.com/longbridge/nsh) | cargo | 179 | 95 | 26 | 0 | 0 | — |
+| [longbridge/nsh](https://github.com/longbridge/nsh) | cargo | 175 | 96 | 24 | 0 | 0 | — |
 | [lusingander/serie](https://github.com/lusingander/serie) | cargo | 22 | 0 | 0 | 0 | 0 | — |
 | [Mahmud0808/Iconify](https://github.com/Mahmud0808/Iconify) | maven | 57 | 36 | 1 | 0 | 0 | — |
 | [Mangi-11/Eta](https://github.com/Mangi-11/Eta) | maven | 41 | 4 | 0 | 0 | 0 | — |

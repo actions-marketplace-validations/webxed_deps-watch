@@ -68,6 +68,16 @@ direct dependency, and prints JSON. Feed the JSON to an agent for a digest.
 human or an agent asks before touching anything: *what is old, what is
 vulnerable, and what should I upgrade first?*
 
+## Demo
+
+![deps-watch MCP demo: an agent scans fastify/fast-json-stringify, proposes fast-uri 4.2.4 and ajv 8.20.0, the user answers y, and the rescan shows 0 vulnerable](assets/demo-mcp.gif)
+
+Scripted terminal demo on real `deps-watch mcp` output from
+[fastify/fast-json-stringify](https://github.com/fastify/fast-json-stringify): the agent calls the
+MCP tool `scan_dependencies`, sees 2 vulnerable direct dependencies out of 16, proposes
+`fast-uri` 4.0.0 → 4.2.4 (11 advisories) and `ajv` 8.12.0 → 8.20.0 (1), the user types `y`, and
+the rescan reports `0 vulnerable`.
+
 ## Small and fast
 
 | Dimension | Fact |

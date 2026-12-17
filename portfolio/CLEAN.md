@@ -9,10 +9,10 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-17T05:10Z · deps-watch 1.125.0 · catalog generated 2026-12-17T05:28Z
-- **179** of 954 scanned repositories have no known advisories
+- Snapshot: 2026-12-17T10:02Z · deps-watch 1.125.0 · catalog generated 2026-12-17T10:02Z
+- **178** of 953 scanned repositories have no known advisories
 - 18 of them are also fully up to date (no outdated dependencies)
-- By ecosystem: npm 68 · maven 39 · pypi 22 · pub 12 · composer 11 · rubygems 9 · go 8 · nuget 6 · cargo 4
+- By ecosystem: npm 67 · maven 39 · pypi 22 · pub 12 · composer 11 · rubygems 9 · go 8 · nuget 6 · cargo 4
 
 Filter, sort and inspect: [the board · clean page](https://webxed.github.io/deps-watch/clean.html).
 The machine-readable form is [clean.json](clean.json). Corrections:
@@ -27,7 +27,6 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [garrytan/gstack](https://github.com/garrytan/gstack) | npm | 23 | 9 | 143,981 | 2026-12-12 |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | pypi | 10 | 5 | 123,452 | 2026-12-17 |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 5 | 122,803 | 2026-12-11 |
-| [mrdoob/three.js](https://github.com/mrdoob/three.js) | npm | 16 | 5 | 121,158 | 2026-12-11 |
 | [macrozheng/mall](https://github.com/macrozheng/mall) | maven | 1 | 1 | 85,110 | 2026-12-11 |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 7 | 67,713 | 2026-12-11 |
 | [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | nuget | 78 | 46 | 60,495 | 2026-12-11 |

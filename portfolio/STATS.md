@@ -1,22 +1,22 @@
 # Portfolio statistics
 
-Last refresh: 2026-12-17T05:10Z · deps-watch: 1.125.0
+Last refresh: 2026-12-17T10:02Z · deps-watch: 1.125.0
 
 | Metric | Value |
 |---|---:|
-| Projects | 955 |
-| Dependencies | 102,356 |
-| Outdated | 56,312 |
-| Packages with advisories | 11,422 |
-| Advisory critical | 1,973 |
-| Advisory high | 15,335 |
+| Projects | 954 |
+| Dependencies | 101,592 |
+| Outdated | 55,828 |
+| Packages with advisories | 11,374 |
+| Advisory critical | 1,984 |
+| Advisory high | 15,301 |
 
 ## By ecosystem
 
 | Ecosystem | Projects | Dependencies | Vulnerable | critical | high |
 |---|---:|---:|---:|---:|---:|
-| npm | 343 | 30611 | 4288 | 751 | 6864 |
-| pypi | 138 | 10634 | 1697 | 475 | 4182 |
+| npm | 342 | 29898 | 4241 | 762 | 6832 |
+| pypi | 138 | 10583 | 1696 | 475 | 4180 |
 | cargo | 143 | 20637 | 2866 | 241 | 1495 |
 | go | 109 | 24369 | 1123 | 142 | 1097 |
 | maven | 99 | 7671 | 667 | 252 | 912 |
@@ -47,7 +47,7 @@ Last refresh: 2026-12-17T05:10Z · deps-watch: 1.125.0
 | [livekit/agents](https://github.com/livekit/agents) | pypi | 11 | 161 |
 | [advplyr/audiobookshelf](https://github.com/advplyr/audiobookshelf) | npm | 13 | 159 |
 | [isomorphic-git/isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) | npm | 27 | 143 |
+| [supabase/supabase](https://github.com/supabase/supabase) | npm | 25 | 126 |
 | [apostrophecms/apostrophe](https://github.com/apostrophecms/apostrophe) | npm | 14 | 134 |
 | [antares-sql/antares](https://github.com/antares-sql/antares) | npm | 9 | 129 |
 | [MemMachine/MemMachine](https://github.com/MemMachine/MemMachine) | pypi | 6 | 132 |
-| [jiangrui1994/CloudSaver](https://github.com/jiangrui1994/CloudSaver) | npm | 6 | 131 |

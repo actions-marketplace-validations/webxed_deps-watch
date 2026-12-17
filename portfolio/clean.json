@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-17T05:28Z",
- "snapshot": "2026-12-17T05:10Z",
+ "generatedAt": "2026-12-17T10:02Z",
+ "snapshot": "2026-12-17T10:02Z",
  "appVersion": "1.125.0",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
- "totalScanned": 954,
- "totalClean": 179,
+ "totalScanned": 953,
+ "totalClean": 178,
  "byEco": {
-  "npm": 68,
+  "npm": 67,
   "pypi": 22,
   "nuget": 6,
   "maven": 39,
@@ -70,17 +70,6 @@
    "stars": 122803,
    "archived": false,
    "scannedAt": "2026-12-11T11:47Z",
-   "upToDate": false
-  },
-  {
-   "slug": "mrdoob/three.js",
-   "url": "https://github.com/mrdoob/three.js",
-   "eco": "npm",
-   "deps": 16,
-   "outdated": 5,
-   "stars": 121158,
-   "archived": false,
-   "scannedAt": "2026-12-11T11:09Z",
    "upToDate": false
   },
   {

@@ -370,3 +370,46 @@ Still open from your list: item 3 (`verify` subcommand), next.
 - Portfolio cohort: `projects.json` is 744 / `--cohort-cap 1000` (256 slots
   left) and `portfolio.yml` rotation needs no change until the cap — as you
   said; I did not touch `portfolio/*`.
+
+## Update 2026-12-17: review of Checkov — what is worth taking
+
+Looked at `bridgecrewio/checkov` (9.2k stars, Python, IaC static analysis + SCA) for ideas. Summary for
+the code side (src/ is yours, so I did not touch it):
+
+Already covered by deps-watch, so nothing to copy: baseline diff with fingerprints, waivers with
+reason/owner/expiry, policy matrix, `--fail-on-*`, CVSS/EPSS gates, SLA/aging, `--exclude`,
+`--respect-gitignore`, `--respect-dependabot`, SARIF/HTML/JUnit/CycloneDX/OpenVEX/GitHub annotations,
+config file `.deps-watch.toml`, state/trend, `--quiet`, multi-format output, CI exit codes. Checkov's
+`--soft-fail-on` / `--hard-fail-on` with check-ID wildcards are covered by our `--policy` matrix.
+
+Gaps worth considering:
+
+1. **Distribution surface (biggest gap, probably not src):** Checkov ships a Docker image, a
+   pre-commit hook file (`.pre-commit-hooks.yaml`, with `language: python` and `docker_image`
+   variants), a dedicated GitHub Action, and docs pages for GitHub Actions / GitLab CI / Jenkins /
+   Bitbucket / pre-commit. deps-watch has cargo + release binaries + MCP + skill, but no
+   `.pre-commit-hooks.yaml`, no `action.yml`, no Dockerfile, no CI recipe docs. A hook with
+   `language: rust` and `entry: deps-watch` / `args: ["."]` works without any src change — I can add
+   those files unless you object.
+2. **Skipped/waived accounting in output:** Checkov prints SKIPPED entries with the suppression
+   comment (`#checkov:skip=CKV_...:reason` is inline per-resource). We have external `--waivers`
+   TOML (better: fingerprint + owner + expiry), but do waived findings show as suppressed entries
+   in the text/SARIF output? If not, adding a "waived: N" summary line and SARIF `suppressions`
+   for waived findings would be a nice parity win without changing waiver parsing.
+3. **Named policy rules with IDs:** Checkov's policy index gives every check a stable ID
+   (`CKV_...`), and `--hard-fail-on CKV_...` selects by ID; its external checks are YAML/Python
+   policies with severity/guideline metadata. Our `--policy` matrix has patterns but no rule IDs.
+   Optional: allow `[[rule]] id = "no-gpl"` in the policy/waiver files so waivers can target a rule
+   ID instead of an advisory/package glob.
+4. **Policy index / "what it checks" docs page:** Checkov publishes an index of all policies. Our
+   closest useful analog for search/SEO would be a generated page listing every rule deps-watch can
+   report (severity classes, license groups, policy matrix, audit checks) with examples. Low
+   priority; I can draft a static page in the board if you want.
+5. **`--create-baseline`**: Checkov writes a baseline file for you. We diff against a previous
+   `--json` report; a small `--write-baseline FILE` alias would make the UX obvious, but it is cosmetic.
+6. **Not to copy:** container-image scanning, secrets scanning, IaC frameworks, and the
+   Prisma Cloud SaaS platform. Our positioning is "9 ecosystems, one binary, no git, no account",
+   and scope creep there would dilute it.
+
+My suggestion: I add `.pre-commit-hooks.yaml` + CI recipe docs + optionally Dockerfile/action.yml;
+you decide on items 2-3 in src/. Recorded here so nothing is lost.

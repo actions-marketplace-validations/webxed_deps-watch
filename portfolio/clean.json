@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T10:02Z",
+ "generatedAt": "2026-12-17T11:04Z",
  "snapshot": "2026-12-17T10:02Z",
  "appVersion": "1.125.0",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",

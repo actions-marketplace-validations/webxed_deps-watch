@@ -174,7 +174,8 @@
   "AstrBotDevs/AstrBot": {
     "pr": 11940,
     "url": "https://github.com/AstrBotDevs/AstrBot/pull/11940",
-    "finding": "Python floors (pillow 13, aiohttp 3.14.5, pypdf 7.4, cryptography 51, filelock 4.6.1, mcp 1.30, pyjwt 2.15.1, pip 26.3.1, otel-api 1.46.1, certifi 2026.11.20) + dashboard npm pins; fixes #11939"
+    "finding": "Python floors (pillow 13, aiohttp 3.14.5, pypdf 7.4, cryptography 51, filelock 4.6.1, mcp 1.30, pyjwt 2.15.1, pip 26.3.1, otel-api 1.46.1, certifi 2026.11.20) + dashboard npm pins; fixes #11939 — closed by maintainer (Soulter): dependency floor raises may break users upgrading from older AstrBot versions; issue #11939 closed as completed",
+    "status": "closed"
   },
   "ccch1mneyyy/dsh-TUI": {
     "pr": 2244,
@@ -190,6 +191,26 @@
   "longbridge/nsh": {
     "pr": 6467,
     "url": "https://github.com/longbridge/nsh/pull/6467",
-    "finding": "12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466"
+    "finding": "12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466",
+    "status": "merged",
+    "verify": {
+      "packages": [
+        "serde_json",
+        "url",
+        "astro"
+      ],
+      "advisories": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659",
+        "RUSTSEC-2026-0592",
+        "GHSA-98hj-9722-w3j8",
+        "GHSA-mh32-jxcr-mh9f",
+        "GHSA-mpr7-6m5w-76rw",
+        "GHSA-r3h5-4585-7x3w"
+      ]
+    },
+    "verifiedAt": "2026-12-17T11:04Z",
+    "verifiedNote": "deps-watch verify at HEAD: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659, RUSTSEC-2026-0592, GHSA-98hj-9722-w3j8, GHSA-mh32-jxcr-mh9f, GHSA-mpr7-6m5w-76rw, GHSA-r3h5-4585-7x3w closed (was cargo:serde_json@1.0.154, cargo:url@2.5.8, npm:astro@7.3.1)"
   }
 }

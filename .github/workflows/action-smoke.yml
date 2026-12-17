@@ -1,7 +1,9 @@
 name: action smoke
 
-# Manual smoke test of the composite action in action.yml: run it against this
-# repository and check that the SARIF report is written and the output is set.
+# Manual smoke test of the composite action in action.yml: run it against a
+# tiny fixture project and check that the SARIF report is written and the
+# output is set. (Scanning this repository itself is not used here because its
+# test fixtures contain fake package names that legitimately fail lookups.)
 
 on:
   workflow_dispatch:
@@ -11,19 +13,26 @@ permissions:
 
 jobs:
   action:
-    name: composite action on deps-watch itself
+    name: composite action on a tiny fixture
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Make a tiny project
+        run: |
+          mkdir -p /tmp/dw-smoke
+          cat > /tmp/dw-smoke/package.json <<'JSON'
+          {"name": "smoke", "version": "1.0.0", "dependencies": {"is-number": "7.0.0"}}
+          JSON
       - name: Run the composite action
         id: dw
         uses: ./
         with:
+          path: /tmp/dw-smoke
           args: "--security --quiet"
           format: sarif
-          output: deps-watch.sarif
+          output: /tmp/dw-smoke.sarif
       - name: The report exists
         run: |
-          test -s deps-watch.sarif
+          test -s /tmp/dw-smoke.sarif
           echo "exit-code=${{ steps.dw.outputs.exit-code }}"
-          head -c 300 deps-watch.sarif
+          head -c 300 /tmp/dw-smoke.sarif

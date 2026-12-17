@@ -25,8 +25,12 @@ const { summaries, updatedAt, appVersion } = read('portfolio/summaries.json');
 const metaPath = join(PORTFOLIO, 'repo-meta.json');
 const repoMeta = existsSync(metaPath) ? JSON.parse(readFileSync(metaPath, 'utf8')).repos ?? {} : {};
 
+// Whitelist rule: a repository enters the catalog only when the scan completed
+// without errors (no scan failure, errors == 0, dependencies > 0) and found no
+// package with a known advisory.
 const isClean = (s) =>
-  Boolean(s) && !s.scanError && s.deps > 0 && (s.vulnerable ?? 0) === 0 && (s.critical ?? 0) === 0 && (s.high ?? 0) === 0;
+  Boolean(s) && !s.scanError && (s.errors ?? 0) === 0 && s.deps > 0 &&
+  (s.vulnerable ?? 0) === 0 && (s.critical ?? 0) === 0 && (s.high ?? 0) === 0;
 
 const entries = projects
   .map((p) => {
@@ -58,8 +62,9 @@ const totalScanned = projects.filter((p) => {
 
 const generated = new Date().toISOString().slice(0, 16) + 'Z';
 const criteria =
-  'scanned successfully at HEAD, dependencies > 0, and zero packages with known advisories ' +
-  '(OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date';
+  'the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero ' +
+  'packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev ' +
+  'dependencies included, at the scan date';
 
 const payload = {
   generatedAt: generated,
@@ -81,13 +86,14 @@ const ecoLine = Object.entries(byEco)
   .map(([e, n]) => `${e} ${n}`)
   .join(' · ');
 
-const md = `# Clean repositories
+const md = `# Clean repositories (whitelist)
 
 Projects from the [deps-watch portfolio](README.md) where the scan found **no package with a known
 advisory** at HEAD.
 
-**What "clean" means here:** ${criteria}. "Clean" is a snapshot statement, not a safety verdict —
-it says no *known* advisory matched the scanned tree on the scan date. Outdated packages are shown
+**Whitelist rule:** a repository is added to the whitelist (this catalog) when its scan is error-free:
+${criteria}. "Clean" is a snapshot statement, not a safety verdict —
+it says the scan completed without errors and no *known* advisory matched the scanned tree on the scan date. Outdated packages are shown
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 

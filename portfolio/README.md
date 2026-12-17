@@ -45,6 +45,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | esp-rs/esp-hal | optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check) | [#7114](https://github.com/esp-rs/esp-hal/pull/7114) | merged · verified |
 | prisma/studio | vitest 4.0.17 -> 4.1.0 (critical UI server file read/exec), happy-dom 20.8.9 -> 21.0.4 (high import alias RCE); pnpm-lock refreshed | [#1668](https://github.com/prisma/studio/pull/1668) | open |
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged · verified |
+| longbridge/nsh | 12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466 | [#6467](https://github.com/longbridge/nsh/pull/6467) | open |
 | xpresstoparadise/coop-cli | 13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advisories at scan; go build + go test pass | [#18](https://github.com/xpresstoparadise/coop-cli/pull/18) | open |
 | chojs23/concord | rustls 0.23.44 -> 0.23.49: clears TLS 1.3 encryption-level boundary (GHSA-2mjx-qc3c-rqvc), session Debug secret leak (GHSA-c8m5-c952-6cm4) and brotli decompression DoS (GHSA-h2v8-394m-p7vv) | [#453](https://github.com/chojs23/concord/pull/453) | open |
 
@@ -808,7 +809,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [LibrePDF/OpenPDF](https://github.com/LibrePDF/OpenPDF) | maven | 3 | 0 | 0 | 0 | 0 | — |
 | [lobsters/lobsters](https://github.com/lobsters/lobsters) | rubygems | 12 | 11 | 1 | 0 | 0 | — |
 | [lollipopkit/flutter_server_box](https://github.com/lollipopkit/flutter_server_box) | pub | 260 | 113 | 18 | 0 | 0 | — |
-| [longbridge/nsh](https://github.com/longbridge/nsh) | cargo | 175 | 96 | 24 | 0 | 0 | — |
+| [longbridge/nsh](https://github.com/longbridge/nsh) | cargo | 175 | 96 | 24 | 0 | 0 | [#6467](https://github.com/longbridge/nsh/pull/6467) |
 | [lusingander/serie](https://github.com/lusingander/serie) | cargo | 22 | 0 | 0 | 0 | 0 | — |
 | [Mahmud0808/Iconify](https://github.com/Mahmud0808/Iconify) | maven | 57 | 36 | 1 | 0 | 0 | — |
 | [Mangi-11/Eta](https://github.com/Mangi-11/Eta) | maven | 41 | 4 | 0 | 0 | 0 | — |

@@ -95,6 +95,11 @@
       "repo": "xpresstoparadise/coop-cli",
       "number": 18,
       "note": "13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advi"
+    },
+    {
+      "repo": "longbridge/nsh",
+      "number": 6467,
+      "note": "12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in "
     }
   ],
   "issues": [
@@ -122,6 +127,11 @@
       "repo": "ccch1mneyyy/dsh-TUI",
       "number": 2243,
       "note": "dependency audit: tar 7.5.22 (13 high) and semver 7.0.0"
+    },
+    {
+      "repo": "longbridge/nsh",
+      "number": 6466,
+      "note": "dependency advisories: 24 packages, 12 fixable (lockfiles + astro); rest unmaintained/major/rsa-blocked"
     }
   ]
 }

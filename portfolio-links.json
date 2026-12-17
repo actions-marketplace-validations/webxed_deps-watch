@@ -186,5 +186,10 @@
     "pr": 18,
     "url": "https://github.com/xpresstoparadise/coop-cli/pull/18",
     "finding": "13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advisories at scan; go build + go test pass"
+  },
+  "longbridge/nsh": {
+    "pr": 6467,
+    "url": "https://github.com/longbridge/nsh/pull/6467",
+    "finding": "12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466"
   }
 }

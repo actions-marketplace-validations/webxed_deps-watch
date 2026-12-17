@@ -39,6 +39,7 @@ const rows = projects
       vulnerable: s.vulnerable ?? 0,
       critical: s.critical ?? 0,
       high: s.high ?? 0,
+      errors: s.errors ?? 0,
       risk: Math.round(risk * 10) / 10,
       scannedAt: s.scannedAt ?? '',
       pr: links[p.slug]?.url ?? null,
@@ -69,10 +70,11 @@ for (const r of rows) {
   e.high += r.high;
 }
 
-// "clean" = no package with a known advisory at scan time (snapshot, not a safety verdict)
+// Whitelist rule ("clean"): the scan completed without errors and found no package
+// with a known advisory at scan time (snapshot, not a safety verdict).
 const clean = rows
-  .filter((r) => r.vulnerable === 0 && r.critical === 0 && r.high === 0)
-  .sort((a, b) => (b.stars ?? -1) - (a.stars ?? -1) || a.slug.localeCompare(b.slug));
+  .filter((r) => r.errors === 0 && r.vulnerable === 0 && r.critical === 0 && r.high === 0)
+  .sort((a, b) => (b.scannedAt ?? '').localeCompare(a.scannedAt ?? '') || (b.stars ?? -1) - (a.stars ?? -1) || a.slug.localeCompare(b.slug));
 const cleanUpToDate = clean.filter((r) => r.outdated === 0).length;
 
 const generated = new Date().toISOString().slice(0, 16) + 'Z';
@@ -370,11 +372,11 @@ for (const [from, to] of [
 writeFileSync(join(OUT, 'index.html'), html, 'utf8');
 writeFileSync(join(OUT, 'data.json'), JSON.stringify(payload, null, 2), 'utf8');
 
-// --- clean.html: static catalog of repositories with no known advisories ---
+// --- clean.html: whitelist catalog — error-free scans with no known advisories ---
 const cleanRowsHtml = clean
   .map(
     (r) =>
-      '<tr>' +
+      '<tr data-slug="' + r.slug + '" data-name="' + r.slug.toLowerCase() + '" data-eco="' + r.eco + '" data-deps="' + r.deps + '" data-outdated="' + r.outdated + '" data-stars="' + (r.stars === null ? -1 : r.stars) + '" data-scan="' + r.scannedAt + '">' +
       '<td><a class="slug" href="' + r.url + '" target="_blank" rel="noopener">' + r.slug + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
       '<td><span class="tag">' + r.eco + '</span></td>' +
       '<td>' + r.deps + '</td>' +
@@ -433,6 +435,10 @@ const cleanHtml = `<!doctype html>
   th, td { text-align:right; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
   th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align:left; }
   th { color:var(--dim); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:.05em; position:sticky; top:0; background:var(--bg); }
+  th[data-k] { cursor:pointer; user-select:none; }
+  th[data-k]:hover { color:var(--fg); }
+  th.sorted-asc::after { content:" ↑"; color:var(--fg); }
+  th.sorted-desc::after { content:" ↓"; color:var(--fg); }
   tbody tr:hover { background:#1b2130; }
   .slug { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
   .tag { font-size:11px; color:var(--dim); border:1px solid var(--line); border-radius:999px; padding:1px 7px; }
@@ -464,10 +470,17 @@ const cleanHtml = `<!doctype html>
   <div class="card" style="margin-left:10px"><b>${cleanUpToDate}</b><small>also fully up to date</small></div>
 </header>
 
-<div class="wrap">
+  <div class="wrap">
   <table>
     <thead>
-      <tr><th>repository</th><th>eco</th><th>deps</th><th>outdated</th><th>stars</th><th>scanned</th></tr>
+      <tr>
+        <th data-k="name">repository</th>
+        <th data-k="eco">eco</th>
+        <th data-k="deps">deps</th>
+        <th data-k="outdated">outdated</th>
+        <th data-k="stars">stars</th>
+        <th data-k="scan" class="sorted-desc">scanned</th>
+      </tr>
     </thead>
     <tbody>
 ${cleanRowsHtml}
@@ -477,7 +490,9 @@ ${cleanRowsHtml}
 
 <div class="panel wrap" style="max-width:1200px">
   <h2>How to read this catalog</h2>
-  <p><b>Clean</b> means the scan at HEAD matched no known advisory (OSV/GHSA/RustSec) for any dependency package, transitive and dev included.
+  <p><b>Whitelist rule:</b> a repository enters this catalog when the scan completes <b>without errors</b>
+  (no scan failure, <code>errors == 0</code>, dependencies &gt; 0) and its scan at HEAD matched no known advisory (OSV/GHSA/RustSec)
+  for any dependency package, transitive and dev included.
   It does not mean the project is safe or well maintained; an advisory published after the scan date will not show up here until the next scan.</p>
   <p><b>Outdated</b> counts dependencies behind the latest release. The <span class="tag">up to date</span> tag marks repositories with none.
   A row can be wrong or stale: <a href="https://github.com/webxed/deps-watch/issues/new?template=data-correction.yml&labels=data-correction">report an error</a>.</p>
@@ -491,6 +506,35 @@ ${cleanRowsHtml}
   <a href="index.html">the board</a> ·
   an empty scan means "no known advisory at scan time", not "safe".
 </footer>
+<script>
+const tbody = document.querySelector('tbody');
+const ths = [...document.querySelectorAll('th[data-k]')];
+let sort = { k: 'scan', dir: -1 };
+function sortVal(tr, k) {
+  const v = tr.dataset[k];
+  if (k === 'name' || k === 'eco' || k === 'scan') return v;
+  return Number(v);
+}
+function renderClean() {
+  const list = [...tbody.querySelectorAll('tr')];
+  list.sort((a, b) => {
+    const ka = sortVal(a, sort.k), kb = sortVal(b, sort.k);
+    const c = typeof ka === 'string' ? ka.localeCompare(kb) : ka - kb;
+    return sort.dir * c;
+  });
+  for (const tr of list) tbody.appendChild(tr);
+  for (const th of ths) {
+    th.classList.toggle('sorted-asc', th.dataset.k === sort.k && sort.dir === 1);
+    th.classList.toggle('sorted-desc', th.dataset.k === sort.k && sort.dir === -1);
+  }
+}
+for (const th of ths) th.addEventListener('click', () => {
+  if (sort.k === th.dataset.k) sort.dir *= -1;
+  else sort = { k: th.dataset.k, dir: (th.dataset.k === 'name' || th.dataset.k === 'eco') ? 1 : -1 };
+  renderClean();
+});
+renderClean();
+</script>
 </body>
 </html>
 `;

@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-17T05:10Z",
+ "generatedAt": "2026-12-17T05:28Z",
  "snapshot": "2026-12-17T05:10Z",
  "appVersion": "1.125.0",
- "criteria": "scanned successfully at HEAD, dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
+ "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
  "totalScanned": 954,
- "totalClean": 183,
+ "totalClean": 179,
  "byEco": {
   "npm": 68,
   "pypi": 22,
   "nuget": 6,
-  "maven": 40,
+  "maven": 39,
   "go": 8,
-  "rubygems": 10,
   "pub": 12,
-  "composer": 13,
+  "rubygems": 9,
+  "composer": 11,
   "cargo": 4
  },
  "entries": [
@@ -150,17 +150,6 @@
    "upToDate": false
   },
   {
-   "slug": "mastodon/mastodon",
-   "url": "https://github.com/mastodon/mastodon",
-   "eco": "rubygems",
-   "deps": 261,
-   "outdated": 55,
-   "stars": 50659,
-   "archived": false,
-   "scannedAt": "2026-12-11T11:40Z",
-   "upToDate": false
-  },
-  {
    "slug": "slidevjs/slidev",
    "url": "https://github.com/slidevjs/slidev",
    "eco": "npm",
@@ -180,17 +169,6 @@
    "stars": 47264,
    "archived": false,
    "scannedAt": "2026-12-11T11:48Z",
-   "upToDate": false
-  },
-  {
-   "slug": "gkd-kit/gkd",
-   "url": "https://github.com/gkd-kit/gkd",
-   "eco": "maven",
-   "deps": 87,
-   "outdated": 42,
-   "stars": 46382,
-   "archived": false,
-   "scannedAt": "2026-12-11T11:47Z",
    "upToDate": false
   },
   {
@@ -279,17 +257,6 @@
    "stars": 35060,
    "archived": false,
    "scannedAt": "2026-12-11T11:56Z",
-   "upToDate": false
-  },
-  {
-   "slug": "filamentphp/filament",
-   "url": "https://github.com/filamentphp/filament",
-   "eco": "composer",
-   "deps": 151,
-   "outdated": 71,
-   "stars": 32720,
-   "archived": false,
-   "scannedAt": "2026-12-11T11:35Z",
    "upToDate": false
   },
   {
@@ -939,17 +906,6 @@
    "stars": 5954,
    "archived": false,
    "scannedAt": "2026-12-14T19:26Z",
-   "upToDate": false
-  },
-  {
-   "slug": "vimeo/psalm",
-   "url": "https://github.com/vimeo/psalm",
-   "eco": "composer",
-   "deps": 28,
-   "outdated": 22,
-   "stars": 5949,
-   "archived": false,
-   "scannedAt": "2026-12-14T19:27Z",
    "upToDate": false
   },
   {

@@ -1,17 +1,18 @@
-# Clean repositories
+# Clean repositories (whitelist)
 
 Projects from the [deps-watch portfolio](README.md) where the scan found **no package with a known
 advisory** at HEAD.
 
-**What "clean" means here:** scanned successfully at HEAD, dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date. "Clean" is a snapshot statement, not a safety verdict —
-it says no *known* advisory matched the scanned tree on the scan date. Outdated packages are shown
+**Whitelist rule:** a repository is added to the whitelist (this catalog) when its scan is error-free:
+the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date. "Clean" is a snapshot statement, not a safety verdict —
+it says the scan completed without errors and no *known* advisory matched the scanned tree on the scan date. Outdated packages are shown
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-17T05:10Z · deps-watch 1.125.0 · catalog generated 2026-12-17T05:10Z
-- **183** of 954 scanned repositories have no known advisories
+- Snapshot: 2026-12-17T05:10Z · deps-watch 1.125.0 · catalog generated 2026-12-17T05:28Z
+- **179** of 954 scanned repositories have no known advisories
 - 18 of them are also fully up to date (no outdated dependencies)
-- By ecosystem: npm 68 · maven 40 · pypi 22 · composer 13 · pub 12 · rubygems 10 · go 8 · nuget 6 · cargo 4
+- By ecosystem: npm 68 · maven 39 · pypi 22 · pub 12 · composer 11 · rubygems 9 · go 8 · nuget 6 · cargo 4
 
 Filter, sort and inspect: [the board · clean page](https://webxed.github.io/deps-watch/clean.html).
 The machine-readable form is [clean.json](clean.json). Corrections:
@@ -33,10 +34,8 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [prettier/prettier](https://github.com/prettier/prettier) | npm | 183 | 16 | 52,808 | 2026-12-14 |
 | [MHSanaei/3x-ui](https://github.com/MHSanaei/3x-ui) | go | 182 | 33 | 51,649 | 2026-12-13 |
 | [justjavac/wechat-miniapp-radar](https://github.com/justjavac/wechat-miniapp-radar) | npm | 25 | 4 | 51,127 | 2026-12-13 |
-| [mastodon/mastodon](https://github.com/mastodon/mastodon) | rubygems | 261 | 55 | 50,659 | 2026-12-11 |
 | [slidevjs/slidev](https://github.com/slidevjs/slidev) | npm | 4 | 1 | 49,847 | 2026-12-13 |
 | [files-community/Files](https://github.com/files-community/Files) | nuget | 47 | 21 | 47,264 | 2026-12-11 |
-| [gkd-kit/gkd](https://github.com/gkd-kit/gkd) | maven | 87 | 42 | 46,382 | 2026-12-11 |
 | [Predidit/Kazumi](https://github.com/Predidit/Kazumi) | pub | 60 | 43 | 46,109 | 2026-12-11 |
 | [fastlane/fastlane](https://github.com/fastlane/fastlane) | rubygems | 23 | 17 | 42,648 | 2026-12-11 |
 | [ShareX/ShareX](https://github.com/ShareX/ShareX) | nuget | 18 | 8 | 42,230 | 2026-12-11 |
@@ -45,7 +44,6 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [gofiber/fiber](https://github.com/gofiber/fiber) | go | 20 | 0 ✓ | 40,494 | 2026-12-13 |
 | [freeCodeCamp/devdocs](https://github.com/freeCodeCamp/devdocs) | rubygems | 5 | 2 | 39,717 | 2026-12-13 |
 | [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | pub | 88 | 60 | 35,060 | 2026-12-11 |
-| [filamentphp/filament](https://github.com/filamentphp/filament) | composer | 151 | 71 | 32,720 | 2026-12-11 |
 | [composer/composer](https://github.com/composer/composer) | composer | 27 | 12 | 29,595 | 2026-12-11 |
 | [postcss/postcss](https://github.com/postcss/postcss) | npm | 20 | 6 | 28,979 | 2026-12-14 |
 | [mihonapp/mihon](https://github.com/mihonapp/mihon) | maven | 121 | 11 | 26,188 | 2026-12-13 |
@@ -105,7 +103,6 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools) | npm | 1 | 1 | 6,460 | 2026-12-15 |
 | [css-doodle/css-doodle](https://github.com/css-doodle/css-doodle) | npm | 4 | 4 | 6,089 | 2026-12-12 |
 | [totec448-spec/chat-on-steroids](https://github.com/totec448-spec/chat-on-steroids) | npm | 26 | 3 | 5,954 | 2026-12-14 |
-| [vimeo/psalm](https://github.com/vimeo/psalm) | composer | 28 | 22 | 5,949 | 2026-12-14 |
 | [VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy](https://github.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy) | pypi | 2 | 1 | 5,870 | 2026-12-12 |
 | [phpseclib/phpseclib](https://github.com/phpseclib/phpseclib) | composer | 8 | 4 | 5,609 | 2026-12-13 |
 | [Docile-Alligator/Infinity-For-Reddit](https://github.com/Docile-Alligator/Infinity-For-Reddit) | maven | 51 | 34 | 5,552 | 2026-12-13 |

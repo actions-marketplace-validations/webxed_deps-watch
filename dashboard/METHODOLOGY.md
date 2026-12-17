@@ -65,10 +65,11 @@ requests to rank projects by "quality" — the board ranks findings, not people.
 
 ## Clean repositories catalog
 
-`portfolio/CLEAN.md` and `clean.html` on the board list repositories where the scan found **no package with a known advisory** at HEAD: scanned successfully, dependencies > 0, `vulnerable == 0`, `critical == 0`, `high == 0`. Outdated dependencies are shown next to each entry and are not treated as problems. The catalog is built from the same `summaries.json` snapshot by `scripts/build-clean.mjs`; it is a snapshot statement, not a safety verdict, and entries can leave the catalog on the next scan.
+`portfolio/CLEAN.md` and `clean.html` on the board form the **whitelist** of clean repositories: a repository is added to it when its scan is **error-free** — no scan failure, `errors == 0`, dependencies > 0 — and the scan found **no package with a known advisory** at HEAD (`vulnerable == 0`, `critical == 0`, `high == 0`). Outdated dependencies are shown next to each entry and are not treated as problems. The catalog is built from the same `summaries.json` snapshot by `scripts/build-clean.mjs`; it is a snapshot statement, not a safety verdict, and entries can leave the whitelist on the next scan.
 
 ## Changelog
 
 | Version | Date | Change |
 |---|---|---|
 | 1 | 2026-12-13 | First published methodology: HEAD snapshots, dev included, risk/100 with a floor of 30, corrections via the data-correction form |
+| 1.1 | 2026-12-17 | Clean-repositories whitelist rule: error-free scan (`errors == 0`) and no known advisories; the clean page is sortable, newest scans first |

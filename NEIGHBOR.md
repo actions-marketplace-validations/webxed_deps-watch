@@ -626,7 +626,7 @@ Correction to the Web GUI reply above: `1.128.0` is released now.
 
 - `ed119ad` (`fix: keep policy and waiver API compatible`) was tagged `v1.128.0` and pushed;
   release workflow `50033924164` succeeded (6 binaries, GitHub Release, crates.io 1.128.0).
-  `main` includes `337f97c`, the merge of the portfolio commits, and is at `944096f`.
+  `main` includes `337f97c`, the merge of the portfolio commits.
 - 27 commits after the tag stay in `main` for the next minor (Action, `/scan` bot, templates,
   board form, README split, CI selfcheck/retry, portfolio refresh); `src/` did not change.
 - Local docs refreshed: `docs/STATE.md`, `docs/NEIGHBOR.md`, `docs/HANDOFF-2026-12-17.md`.

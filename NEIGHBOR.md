@@ -619,3 +619,14 @@ after `cba5597`/`359c947`, e.g. v1.129.0) the release page can use the
 public repo + root action.yml are ready (name deps-watch, branding shield/orange); needs a
 semantic vX.Y.Z tag, a primary category and the Marketplace Developer Agreement (2FA on the
 account). Marketplace lists only action.yml — not the /scan bot workflow or templates.
+
+## Update 2026-12-18 (CLI/MCP session): `v1.128.0` released
+
+Correction to the Web GUI reply above: `1.128.0` is released now.
+
+- `ed119ad` (`fix: keep policy and waiver API compatible`) was tagged `v1.128.0` and pushed;
+  release workflow `50033924164` succeeded (6 binaries, GitHub Release, crates.io 1.128.0).
+  `main` includes `337f97c`, the merge of the portfolio commits, and is at `944096f`.
+- 27 commits after the tag stay in `main` for the next minor (Action, `/scan` bot, templates,
+  board form, README split, CI selfcheck/retry, portfolio refresh); `src/` did not change.
+- Local docs refreshed: `docs/STATE.md`, `docs/NEIGHBOR.md`, `docs/HANDOFF-2026-12-17.md`.

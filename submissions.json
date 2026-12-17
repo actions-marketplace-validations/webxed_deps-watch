@@ -105,6 +105,11 @@
       "repo": "Wei-Shaw/claude-relay-service",
       "number": 1305,
       "note": "lockfile refresh: axios 1.11.0 -> 1.22.0 (32 advisories), compression, morgan, element-plus, postcss, nodemailer 7.0.13 — 43 direct advisory findings closed"
+    },
+    {
+      "repo": "fastify/fast-json-stringify",
+      "number": 966,
+      "note": "fast-uri ^4.2.4 (11 advisories) and ajv ^8.20.0 (ReDoS) bumped in package.json — 16 deps / 0 vulnerable after"
     }
   ],
   "issues": [

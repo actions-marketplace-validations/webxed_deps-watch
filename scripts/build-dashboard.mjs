@@ -424,9 +424,17 @@ const scanForm = document.getElementById('scanForm');
 const scanRepo = document.getElementById('scanRepo');
 const scanTitle = document.getElementById('scanTitle');
 if (scanForm) scanForm.addEventListener('submit', () => {
-  const raw = (scanRepo.value || '').trim();
-  const m = raw.match(/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/) || raw.match(/^([A-Za-z0-9][A-Za-z0-9_.-]*)\/([A-Za-z0-9][A-Za-z0-9_.-]*)$/);
-  if (m) scanTitle.value = 'Scan request: ' + m[1] + '/' + m[2];
+  let raw = (scanRepo.value || '').trim();
+  const marker = 'github.com/';
+  const idx = raw.indexOf(marker);
+  if (idx >= 0) raw = raw.slice(idx + marker.length);
+  raw = raw.split('?')[0].split('#')[0];
+  while (raw.endsWith('/')) raw = raw.slice(0, -1);
+  if (raw.endsWith('.git')) raw = raw.slice(0, -4);
+  const parts = raw.split('/');
+  if (parts.length >= 2 && /^[A-Za-z0-9_.-]+$/.test(parts[0]) && /^[A-Za-z0-9_.-]+$/.test(parts[1])) {
+    scanTitle.value = 'Scan request: ' + parts[0] + '/' + parts[1];
+  }
 });
 onlyFixedBtn.addEventListener('click', () => {
   onlyFixed = !onlyFixed;
@@ -622,4 +630,16 @@ renderClean();
 </html>
 `;
 writeFileSync(join(OUT, 'clean.html'), cleanHtml, 'utf8');
+
+// Catch broken inline scripts at build time (e.g. a regex broken by template escaping).
+for (const [name, page] of [['index.html', html], ['clean.html', cleanHtml]]) {
+  for (const [, script] of page.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+    try {
+      new Function(script);
+    } catch (error) {
+      console.error(`dashboard: inline script in ${name} has a syntax error: ${error.message}`);
+      process.exitCode = 1;
+    }
+  }
+}
 console.log(`dashboard: ${rows.length} repositories, ${totals.deps} deps → ${OUT}`);

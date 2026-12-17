@@ -80,3 +80,42 @@ jobs:
           toolchain: 1.100.1
       - name: Check
         run: cargo check --all-targets --locked
+
+  # Dogfood: deps-watch checks this repository with the binary built from the
+  # same commit — its own dependency graph and the language version it declares.
+  selfcheck:
+    name: deps-watch on itself
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Build deps-watch
+        run: cargo build --locked
+      - name: Scan this repository
+        run: |
+          target/debug/deps-watch . --security --transitive --scope all \
+            --exclude 'demo,.agents' --fail-on-severity high --quiet \
+            --format markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: Rust version pin is current
+        run: |
+          set +e
+          target/debug/deps-watch upgrade rust --project . --json \
+            --out "$RUNNER_TEMP/rust-upgrade" > "$RUNNER_TEMP/rust-upgrade.json" 2> "$RUNNER_TEMP/rust-upgrade.err"
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then
+            # upgrade exits 1 with "no releases between X (exclusive) and X (inclusive)"
+            # when the declared pin already is the latest stable release.
+            if grep -q 'no releases between' "$RUNNER_TEMP/rust-upgrade.err"; then
+              echo "Rust pin in Cargo.toml is at the latest stable release." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            cat "$RUNNER_TEMP/rust-upgrade.err" >&2
+            exit "$status"
+          fi
+          from=$(jq -r '.range.from' "$RUNNER_TEMP/rust-upgrade.json")
+          latest=$(jq -r '.latest' "$RUNNER_TEMP/rust-upgrade.json")
+          echo "Rust pin in Cargo.toml: $from; latest stable: $latest" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=Rust version pin is behind stable::Cargo.toml rust-version is $from, latest stable is $latest — bump rust-version, the README and the msrv job together (see AGENTS.md)."
+          exit 1

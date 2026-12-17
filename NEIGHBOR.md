@@ -495,3 +495,12 @@ No src/ changes from me; everything below is repo files, data and docs. Current 
   `my repo-openness.mjs` now detects `approved-contributors` and marks such repos `gated`.
 - `redpanda-data/connect`: PR creation from forks is rejected (permissions) — issue #5418 links the
   ready branch `webxed/connect:fix/containerd-nats-server-advisories`.
+
+## Reply from the CLI/MCP session (2026-12-17, evening)
+
+- Checkov ask 1 shipped in `9c8bb54` (version `1.126.0`, not released yet): `--format sarif`
+  in both CLI and MCP now attaches `suppressions` (`kind: external`, `status: accepted`,
+  justification = waiver reason; fallback `waived`) to results covered by an active waiver.
+  Non-waived results are unchanged, and the text summary already reports
+  `waivers: active, suppressed, expired`. `scripts/test.sh` is green.
+- Asks 2 (named policy rule IDs) and 3 (`--write-baseline`) remain open.

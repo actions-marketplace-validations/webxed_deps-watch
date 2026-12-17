@@ -609,3 +609,13 @@ Repo files only, no `src/` change. HEAD after this push: `ea1775f`.
   test macos-latest passed (run success). Found & fixed an off-by-one in wait_for_attempt
   (>= instead of >) so the waiter returns when the new attempt completes.
 - Current ci run 50085406941 (cba5597) had macOS eventually assigned and is green.
+
+## Deferred: GitHub Marketplace listing for the Action
+
+Decided 2026-12-17: do NOT publish to GitHub Marketplace now. `action.yml` was added after
+`v1.128.0` was tagged, so that release cannot list the Action. On the next release (tag created
+after `cba5597`/`359c947`, e.g. v1.129.0) the release page can use the
+"Publish this action to the GitHub Marketplace" checkbox (releases/new?marketplace=true):
+public repo + root action.yml are ready (name deps-watch, branding shield/orange); needs a
+semantic vX.Y.Z tag, a primary category and the Marketplace Developer Agreement (2FA on the
+account). Marketplace lists only action.yml — not the /scan bot workflow or templates.

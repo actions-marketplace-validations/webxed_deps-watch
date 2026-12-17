@@ -18,11 +18,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  scan:
-    name: scan the requested repository
+  request:
+    name: parse the scan request
     if: github.event.issue.state == 'open' && (contains(github.event.issue.labels.*.name, 'scan-request') || startsWith(github.event.issue.title, 'Scan request'))
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    outputs:
+      repo: ${{ steps.parse.outputs.repo }}
     steps:
       - name: Check for an existing report or hint
         id: existing
@@ -65,27 +66,13 @@ jobs:
               if repo.endswith(".git"):
                   repo = repo[:-4]
               if re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
-                  print("found=true")
                   print("repo=" + repo)
                   sys.exit(0)
-          print("found=false")
+          print("repo=")
           PY
 
-      - name: Validate the repository
-        if: steps.existing.outputs.report == 'false' && steps.parse.outputs.found == 'true'
-        id: repo
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ steps.parse.outputs.repo }}
-        run: |
-          if gh api "repos/$REPO" --jq '.full_name' >/dev/null 2>&1; then
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Ask for a valid public repository
-        if: steps.existing.outputs.report == 'false' && steps.existing.outputs.hint == 'false' && (steps.parse.outputs.found != 'true' || steps.repo.outputs.ok != 'true')
+      - name: Ask for a valid repository
+        if: steps.existing.outputs.report == 'false' && steps.existing.outputs.hint == 'false' && steps.parse.outputs.repo == ''
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
@@ -96,64 +83,15 @@ jobs:
           `https://github.com/owner/repo` (or `owner/repo`) and the scan will run
           after the next edit.
           MD
-          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file hint.md
+          jq -n --rawfile body hint.md '{body: $body}' > payload.json
+          gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" --input payload.json
 
-      - name: Install Rust
-        if: steps.existing.outputs.report == 'false' && steps.parse.outputs.found == 'true' && steps.repo.outputs.ok == 'true'
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Install deps-watch
-        if: steps.existing.outputs.report == 'false' && steps.parse.outputs.found == 'true' && steps.repo.outputs.ok == 'true'
-        run: cargo install deps-watch --locked
-
-      - name: Download the repository
-        if: steps.existing.outputs.report == 'false' && steps.parse.outputs.found == 'true' && steps.repo.outputs.ok == 'true'
-        env:
-          REPO: ${{ steps.parse.outputs.repo }}
-        run: |
-          set -euo pipefail
-          curl -fsSL --max-time 600 -o repo.tgz "https://codeload.github.com/$REPO/tar.gz/HEAD"
-          mkdir -p repo
-          tar -xzf repo.tgz -C repo --strip-components=1
-          rm -f repo.tgz
-
-      - name: Scan the repository
-        if: steps.existing.outputs.report == 'false' && steps.parse.outputs.found == 'true' && steps.repo.outputs.ok == 'true'
-        id: scan
-        run: |
-          set +e
-          deps-watch ./repo --security --audit --transitive --scope all --timeout 20 --max-time 600 --format markdown > report.md 2> scan.err
-          code=$?
-          set -e
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-          echo "version=$(deps-watch --version | grep -o '[0-9][0-9.]*' | head -n1)" >> "$GITHUB_OUTPUT"
-          tail -n 5 scan.err || true
-
-      - name: Post the report
-        if: steps.existing.outputs.report == 'false' && steps.parse.outputs.found == 'true' && steps.repo.outputs.ok == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE: ${{ github.event.issue.number }}
-          REPO: ${{ steps.parse.outputs.repo }}
-          CODE: ${{ steps.scan.outputs.code }}
-          VERSION: ${{ steps.scan.outputs.version }}
-        run: |
-          set -euo pipefail
-          {
-            printf '<!-- deps-watch scan report -->\n'
-            printf '### deps-watch scan: `%s`\n\n' "$REPO"
-            printf 'Snapshot of `HEAD` (default branch), scanned with `deps-watch %s` (`--security --audit --transitive --scope all`).\n\n' "$VERSION"
-            if [ ! -s report.md ]; then
-              printf '_The scan produced no report (exit code %s)._\n' "$CODE"
-            else
-              head -c 60000 report.md
-              if [ "$(wc -c < report.md)" -gt 60000 ]; then
-                printf '\n\n_(report truncated at 60 KB — run deps-watch locally for the full output)_\n'
-              fi
-            fi
-            if [ "$CODE" != "0" ]; then
-              printf '\n\n_Scan exit code: %s. %s_\n' "$CODE" "Exit 1 = some lookups failed (the report may be incomplete); exit 3 = the scan hit --max-time and was truncated; exit 4 = a policy gate — none were set here."
-            fi
-            printf '\n---\nSnapshot at HEAD, not a security verdict; dev and transitive dependencies are included. Open another scan request for a re-scan.\n'
-          } > comment.md
-          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file comment.md
+  scan:
+    name: scan the requested repository
+    needs: request
+    if: needs.request.outputs.repo != ''
+    uses: ./.github/workflows/scan-repo.yml
+    with:
+      repo: ${{ needs.request.outputs.repo }}
+      issue: ${{ github.event.issue.number }}
+      requester: ${{ github.event.issue.user.login }}

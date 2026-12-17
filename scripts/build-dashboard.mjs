@@ -235,7 +235,7 @@ const html = `<!doctype html>
       <input type="text" name="repository" id="scanRepo" placeholder="https://github.com/owner/repo" aria-label="Repository URL or owner/repo" required autocomplete="off" spellcheck="false">
       <button class="fixed-btn" type="submit">Check it →</button>
     </form>
-    <p class="req-hint">Only public repositories; nothing is executed — only manifests and lockfiles are read. Prefer locally? <code>deps-watch /path/to/repo --security --audit --transitive</code></p>
+    <p class="req-hint">Only public repositories; nothing is executed — only manifests and lockfiles are read. Already have a thread here? Comment <code>/scan owner/repo</code> in any <a href="https://github.com/webxed/deps-watch/issues">deps-watch issue</a>. Prefer locally? <code>deps-watch /path/to/repo --security --audit --transitive</code></p>
   </div>
 </section>
 

@@ -29,7 +29,7 @@ git не требуется.
 
 Живая доска: **<https://webxed.github.io/deps-watch/>** — те же числа в виде фильтруемой таблицы.
 
-**Check your repository:** вставьте публичный GitHub URL в [форму на доске](https://webxed.github.io/deps-watch/#check) — откроется issue `scan-request`, а workflow опубликует отчёт deps-watch в этом issue. Код репозитория не выполняется — читаются только манифесты и локи.
+**Check your repository:** вставьте публичный GitHub URL в [форму на доске](https://webxed.github.io/deps-watch/#check) — откроется issue `scan-request`, а workflow опубликует отчёт deps-watch в этом issue. Или позовите бота в любом issue или pull request этого репозитория, написав комментарий `/scan owner/repo`. Код репозитория не выполняется — читаются только манифесты и локи.
 
 <p align="center">
   <a href="portfolio/STATS.md"><img src="assets/portfolio-overview.png" alt="Портфолио в цифрах: пакеты, уязвимые пакеты и advisory" width="820"></a>

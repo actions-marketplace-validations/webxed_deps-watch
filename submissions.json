@@ -90,6 +90,11 @@
       "repo": "ccch1mneyyy/dsh-TUI",
       "number": 2244,
       "note": "tar 7.5.22 -> 8.1.8 (13 high advisories) and semver ^7.0.0 -> ^7.8.6 (ReDoS); root + stand"
+    },
+    {
+      "repo": "xpresstoparadise/coop-cli",
+      "number": 18,
+      "note": "13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advi"
     }
   ],
   "issues": [

@@ -181,5 +181,10 @@
     "url": "https://github.com/ccch1mneyyy/dsh-TUI/pull/2244",
     "finding": "tar 7.5.22 -> 8.1.8 and semver ^7.0.0 -> ^7.8.6; PR auto-closed: repo accepts PRs only from .github/APPROVED_CONTRIBUTORS (linking an issue does not authorize)",
     "status": "closed-by-policy"
+  },
+  "xpresstoparadise/coop-cli": {
+    "pr": 18,
+    "url": "https://github.com/xpresstoparadise/coop-cli/pull/18",
+    "finding": "13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advisories at scan; go build + go test pass"
   }
 }

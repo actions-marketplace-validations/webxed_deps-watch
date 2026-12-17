@@ -8,7 +8,7 @@ it says no *known* advisory matched the scanned tree on the scan date. Outdated 
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-17T00:34Z · deps-watch 1.125.0 · catalog generated 2026-12-17T00:42Z
+- Snapshot: 2026-12-17T00:34Z · deps-watch 1.125.0 · catalog generated 2026-12-17T00:54Z
 - **183** of 954 scanned repositories have no known advisories
 - 18 of them are also fully up to date (no outdated dependencies)
 - By ecosystem: npm 68 · maven 40 · pypi 22 · composer 13 · pub 12 · rubygems 10 · go 8 · nuget 6 · cargo 4

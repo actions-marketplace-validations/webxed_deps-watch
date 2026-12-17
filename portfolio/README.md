@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **954** · dependencies: **102,336** ·
+Projects: **955** · dependencies: **102,360** ·
 packages with advisories: **11424** · critical/high advisories:
 **1973/15335**.
 
-Last refresh: 2026-12-17T00:24Z · deps-watch: 1.125.0 ·
+Last refresh: 2026-12-17T00:34Z · deps-watch: 1.125.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -1004,6 +1004,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [wild-linker/wild](https://github.com/wild-linker/wild) | cargo | 74 | 13 | 2 | 0 | 0 | — |
 | [zcreativelabs/react-simple-maps](https://github.com/zcreativelabs/react-simple-maps) | npm | 8 | 4 | 0 | 0 | 0 | — |
 | [zotero/zotero](https://github.com/zotero/zotero) | npm | 12 | 9 | 2 | 0 | 0 | — |
+| [xpresstoparadise/coop-cli](https://github.com/xpresstoparadise/coop-cli) | go | 24 | 13 | 0 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes

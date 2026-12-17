@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T00:24Z",
+ "updatedAt": "2026-12-17T00:34Z",
  "appVersion": "1.125.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -10963,6 +10963,18 @@
    "high": 39,
    "errors": 0,
    "scannedAt": "2026-12-17T00:04Z",
+   "appVersion": "1.125.0",
+   "commit": null
+  },
+  "xpresstoparadise/coop-cli": {
+   "eco": "go",
+   "deps": 24,
+   "outdated": 13,
+   "vulnerable": 0,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-17T00:34Z",
    "appVersion": "1.125.0",
    "commit": null
   }

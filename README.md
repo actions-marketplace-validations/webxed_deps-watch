@@ -23,7 +23,7 @@ Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 
 - MCP Registry name: `mcp-name: io.github.webxed/deps-watch`
 
-### What it finds, measured on 700+ public repositories
+### What it finds, measured on 950+ public repositories
 
 Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a filterable table.
 
@@ -39,8 +39,8 @@ Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a
   <a href="portfolio/STATS.md"><img src="assets/portfolio-ecosystems.png" alt="Advisories by ecosystem across the scanned portfolio" width="820"></a>
 </p>
 
-**719 repositories scanned · 80 668 dependencies · 9 106 packages with advisories · 1 614 critical
-and 12 393 high.** The snapshot is refreshed from CI by the published binary, and every entry in
+**955 repositories scanned · 102 360 dependencies · 11 424 packages with advisories · 1 973 critical
+and 15 335 high.** The snapshot is refreshed from CI by the published binary, and every entry in
 [`portfolio/`](portfolio/README.md) carries the date it was scanned.
 
 <p align="center">

@@ -136,7 +136,18 @@
   "esp-rs/esp-hal": {
     "pr": 7114,
     "url": "https://github.com/esp-rs/esp-hal/pull/7114",
-    "finding": "optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check)"
+    "finding": "optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check)",
+    "status": "merged",
+    "verify": {
+      "packages": [
+        "rand_core"
+      ],
+      "advisories": [
+        "GHSA-w7j2-35mf-95p7"
+      ]
+    },
+    "verifiedAt": "2026-12-17T00:37Z",
+    "verifiedNote": "deps-watch verify at HEAD: GHSA-w7j2-35mf-95p7 closed (was cargo:rand_core@0.6)"
   },
   "t8y2/motty": {
     "pr": 3191,

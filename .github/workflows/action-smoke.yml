@@ -1,0 +1,29 @@
+name: action smoke
+
+# Manual smoke test of the composite action in action.yml: run it against this
+# repository and check that the SARIF report is written and the output is set.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  action:
+    name: composite action on deps-watch itself
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run the composite action
+        id: dw
+        uses: ./
+        with:
+          args: "--security --quiet"
+          format: sarif
+          output: deps-watch.sarif
+      - name: The report exists
+        run: |
+          test -s deps-watch.sarif
+          echo "exit-code=${{ steps.dw.outputs.exit-code }}"
+          head -c 300 deps-watch.sarif

@@ -78,9 +78,9 @@ OPTIONS
   --changelogs         fetch changelogs for outdated dependencies (JSON output)
   --security           check OSV.dev advisories for the current versions
   --baseline FILE      diff security findings against a previous --json report
-  --waivers FILE       suppress waived fingerprints from the delta and the
-                       --fail-on-new/--fail-on-severity gates
-                       (TOML: fingerprint, reason, owner, expires)
+  --waivers FILE       suppress waived fingerprints (or named policy rules)
+                       from the delta and the --fail-on-new/--fail-on-severity
+                       gates (TOML: fingerprint or rule, reason, owner, expires)
   --format FMT         output format: text (default), json, sarif, cyclonedx,
                        html, markdown (PR comment / CI step summary), github
                         (Actions annotations), junit (JUnit XML), openvex (VEX)
@@ -98,8 +98,8 @@ OPTIONS
   --min-epss N         exit 4 when a finding's EPSS probability is >= N (0-1)
                        (needs --security or --audit)
   --policy FILE        policy matrix (info/warn/fail rules over severity, cvss,
-                       package/advisory globs); exit code per state
-                       (needs --security or --audit)
+                       package/advisory globs; optional id per rule); exit code
+                       per state (needs --security or --audit)
   --audit              consolidated audit: advisories, yanked/deprecated versions,
                        licenses (implies --security; metadata: cargo, npm, pypi)
                        network-bound: one metadata lookup per dependency
@@ -3298,13 +3298,18 @@ fn main() {
         },
         None => None,
     };
-    let (active_waivers, expired_waivers) = match &waivers_loaded {
+    let waiver_today = deps_watch::waivers::Waivers::today();
+    let (mut active_waivers, expired_waivers) = match &waivers_loaded {
         Some(w) => {
-            let (active, expired) = w.active(&deps_watch::waivers::Waivers::today());
+            let (active, expired) = w.active(&waiver_today);
             for waiver in &expired {
+                let target = if waiver.fingerprint.is_empty() {
+                    waiver.rule.as_deref().unwrap_or("rule")
+                } else {
+                    waiver.fingerprint.as_str()
+                };
                 eprintln!(
-                    "warning: waiver expired: {} (expires {})",
-                    waiver.fingerprint,
+                    "warning: waiver expired: {target} (expires {})",
                     waiver.expires.as_deref().unwrap_or("never")
                 );
             }
@@ -3312,8 +3317,66 @@ fn main() {
         }
         None => Default::default(),
     };
-    if !active_waivers.is_empty() && !quiet {
-        eprintln!("waivers: {} active", active_waivers.len());
+    let active_rule_waivers = waivers_loaded
+        .as_ref()
+        .map(|w| w.active_rules(&waiver_today))
+        .unwrap_or_default();
+    let mut rule_waiver_reasons: std::collections::HashMap<String, String> =
+        std::collections::HashMap::new();
+    if !active_rule_waivers.is_empty() {
+        match &policy {
+            Some(policy) => {
+                let findings = deps_watch::delta::findings(&report);
+                for id in &active_rule_waivers {
+                    if !policy.has_rule(id) {
+                        eprintln!("warning: waiver rule `{id}` is not in the policy");
+                        continue;
+                    }
+                    let reason = waivers_loaded
+                        .as_ref()
+                        .and_then(|w| {
+                            w.items
+                                .iter()
+                                .find(|item| item.rule.as_deref() == Some(id.as_str()))
+                        })
+                        .map(|item| item.reason.clone())
+                        .unwrap_or_default();
+                    for fingerprint in policy.matching_fingerprints(id, &findings) {
+                        active_waivers.insert(fingerprint.clone());
+                        rule_waiver_reasons
+                            .entry(fingerprint)
+                            .or_insert_with(|| reason.clone());
+                    }
+                }
+            }
+            None => eprintln!(
+                "hint: {} waiver(s) target policy rules; pass --policy to apply them",
+                active_rule_waivers.len()
+            ),
+        }
+    }
+    let active_waiver_count = waivers_loaded.as_ref().map_or(0, |w| {
+        w.items
+            .iter()
+            .filter(|waiver| {
+                let expired = waiver
+                    .expires
+                    .as_deref()
+                    .is_some_and(|date| date < waiver_today.as_str());
+                !expired
+                    && if waiver.fingerprint.is_empty() {
+                        waiver
+                            .rule
+                            .as_deref()
+                            .is_some_and(|id| active_rule_waivers.contains(id))
+                    } else {
+                        active_waivers.contains(&waiver.fingerprint)
+                    }
+            })
+            .count()
+    });
+    if active_waiver_count > 0 && !quiet {
+        eprintln!("waivers: {active_waiver_count} active");
     }
     let delta_report = if active_waivers.is_empty() {
         report.clone()
@@ -3489,18 +3552,23 @@ fn main() {
 
     let waivers_report = waivers_loaded.as_ref().map(|w| {
         let findings = deps_watch::delta::findings(&report);
-        w.report_json(&active_waivers, &expired_waivers, &findings)
+        w.report_json_with_rules(
+            &active_waivers,
+            &active_rule_waivers,
+            &expired_waivers,
+            &findings,
+        )
     });
-    let waiver_reasons: std::collections::HashMap<String, String> = waivers_loaded
-        .as_ref()
-        .map(|w| {
-            w.items
-                .iter()
-                .filter(|waiver| active_waivers.contains(&waiver.fingerprint))
-                .map(|waiver| (waiver.fingerprint.clone(), waiver.reason.clone()))
-                .collect()
-        })
-        .unwrap_or_default();
+    let mut waiver_reasons = rule_waiver_reasons;
+    if let Some(w) = waivers_loaded.as_ref() {
+        for waiver in &w.items {
+            if !waiver.fingerprint.is_empty() && active_waivers.contains(&waiver.fingerprint) {
+                waiver_reasons
+                    .entry(waiver.fingerprint.clone())
+                    .or_insert_with(|| waiver.reason.clone());
+            }
+        }
+    }
 
     let sbom_diff = sbom_diff_file.as_deref().and_then(|path| {
         let text = std::fs::read_to_string(path).ok()?;
@@ -3640,12 +3708,22 @@ fn main() {
         }
         Some(policy) => {
             let findings = deps_watch::delta::findings(&delta_report);
-            policy.evaluate(&findings).map(|(state, matched)| {
-                let code = policy.exit.for_state(state);
-                eprintln!(
-                    "policy: {matched} finding(s) matched state `{}` (exit {code})",
-                    state.as_str()
-                );
+            policy.evaluate_detailed(&findings).map(|outcome| {
+                let code = policy.exit.for_state(outcome.state);
+                if outcome.rules.is_empty() {
+                    eprintln!(
+                        "policy: {} finding(s) matched state `{}` (exit {code})",
+                        outcome.matched,
+                        outcome.state.as_str()
+                    );
+                } else {
+                    eprintln!(
+                        "policy: {} finding(s) matched state `{}` (rules: {}) (exit {code})",
+                        outcome.matched,
+                        outcome.state.as_str(),
+                        outcome.rules.join(", ")
+                    );
+                }
                 code
             })
         }

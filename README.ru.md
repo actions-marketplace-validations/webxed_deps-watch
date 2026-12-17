@@ -648,6 +648,10 @@ owner = "platform"
 expires = "2026-12-31"  # дата ISO, UTC; опустите, если срок не нужен
 ```
 
+Waiver может ссылаться на именованное правило политики вместо fingerprint:
+`rule = "no-gpl"` (в `--policy` у правила есть `id = "no-gpl"`). Указывайте либо
+`fingerprint`, либо `rule`, не оба; для `rule` нужен `--policy`.
+
 `.deps-watch.toml` (в корне проекта, в рабочем каталоге или через
 `--config FILE`) задаёт значения по умолчанию; флаги CLI всегда главнее:
 
@@ -685,7 +689,7 @@ npm = 5
 | `--metrics-label NAME` | Значение метки `project` (по умолчанию — basename проекта) |
 | `--metrics-format FMT` | Кодировка метрик для `--metrics-file`/`--metrics-push`: `prometheus` (по умолчанию) или `otel` (OTLP/JSON) |
 | `--baseline FILE` | Дельта находок относительно прошлого `--json` отчёта |
-| `--waivers FILE` | Исключить waiver-находки из дельты и fail-гейтов; показать просроченные |
+| `--waivers FILE` | Исключить waiver-находки (fingerprint или именованные правила политики) из дельты и fail-гейтов; показать просроченные |
 | `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit`, `openvex` |
 | `--badge FILE` | Записать самостоятельный shields-style SVG со сводкой скана (число advisories, находки аудита, цвет по худшей severity; серый, если скан частичный) |
 | `--badge-json FILE` | Записать shields.io endpoint-JSON (`schemaVersion`, `label`, `message`, `color`) для той же сводки |
@@ -702,7 +706,7 @@ npm = 5
 | `--min-cvss N` | Выход 4, если CVSS v3.1 base score находки `>= N` (0–10; нужен `--security`/`--audit`) |
 | `--epss` | Добавить оценки FIRST.org EPSS: `security[].vulns[].epss` с вероятностью эксплуатации за 30 дней и процентилем; нужен `--security`/`--audit` |
 | `--min-epss N` | Выход 4, если вероятность EPSS находки `>= N` (0–1; включает `--epss`) |
-| `--policy FILE` | Матрица policy: правила INFO/WARN/FAIL по severity, CVSS и glob'ам package/advisory, агрегация ANY/ALL и exit-код на состояние (нужен `--security`/`--audit`) |
+| `--policy FILE` | Матрица policy: правила INFO/WARN/FAIL по severity, CVSS и glob'ам package/advisory, необязательные `id` правил, агрегация ANY/ALL и exit-код на состояние (нужен `--security`/`--audit`) |
 | `--max-major N` | Выход 4, если ожидается больше N major-обновлений (по экосистемам — `[ecosystem_max_major]`) |
 | `--config FILE` | Значения по умолчанию из `.deps-watch.toml` |
 | `--host-gap-ms N` | Минимальный интервал между запросами к одному хосту (20; 0 — выкл.) |
@@ -763,6 +767,7 @@ state = "fail"
 cvss = 9.0              # нижний порог CVSS v3.1 base score
 
 [[rule]]
+id = "no-gpl"
 state = "warn"
 package = "openssl*"    # регистронезависимый glob по имени пакета
 
@@ -773,6 +778,8 @@ severity = "moderate"
 
 Внутри правила все условия должны выполняться (`severity`/`cvss` — нижние пороги,
 `ecosystem`/`package`/`advisory` — регистронезависимые glob с `*` и `?`).
+У правила может быть уникальный `id`: на него можно сослаться из waiver
+(`rule = "no-gpl"`), а сводка `policy:` перечисляет совпавшие id правил.
 `mode = "any"` сообщает худшее состояние среди любых совпавших находок; `all` —
 худшее состояние среди правил, которые совпадают с *каждой* находкой. Waived
 находки исключаются, как и в остальных гейтах. Плохой файл или правило — ошибка

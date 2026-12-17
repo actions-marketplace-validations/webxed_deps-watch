@@ -689,6 +689,10 @@ owner = "platform"
 expires = "2026-12-31"  # ISO date, UTC; omit for no expiry
 ```
 
+A waiver can target a named policy rule instead of one fingerprint:
+`rule = "no-gpl"` (the rule carries `id = "no-gpl"` in `--policy`). Set either
+`fingerprint` or `rule`, not both; a rule target needs `--policy`.
+
 `.deps-watch.toml` (in the project root or the working directory, or
 `--config FILE`) supplies defaults; CLI flags always win:
 
@@ -725,7 +729,7 @@ npm = 5
 | `--metrics-push URL` | POST the exposition to a Pushgateway / VictoriaMetrics URL |
 | `--metrics-label NAME` | Value of the `project` metric label (default: project basename) |
 | `--baseline FILE` | Diff findings against a previous `--json` report |
-| `--waivers FILE` | Suppress waived fingerprints from the delta and `--fail-on-*` gates; reports expired entries |
+| `--waivers FILE` | Suppress waived fingerprints or named policy rules from the delta and `--fail-on-*` gates; reports expired entries |
 | `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit`, `openvex` |
 | `--badge FILE` | Write a self-contained shields-style SVG summarising the scan (advisory count, audit findings, colour by worst severity; grey when the scan was partial) |
 | `--badge-json FILE` | Write the shields.io endpoint JSON (`schemaVersion`, `label`, `message`, `color`) for the same summary |
@@ -742,7 +746,7 @@ npm = 5
 | `--min-cvss N` | Exit 4 when a finding's CVSS v3.1 base score is `>= N` (0–10; needs `--security`/`--audit`) |
 | `--epss` | Attach FIRST.org EPSS estimates to advisories: `security[].vulns[].epss` with the 30-day exploitation probability and its percentile; needs `--security`/`--audit` |
 | `--min-epss N` | Exit 4 when a finding's EPSS probability is `>= N` (0–1; implies `--epss`) |
-| `--policy FILE` | Policy matrix: INFO/WARN/FAIL rules over severity, CVSS and package/advisory globs, with ANY/ALL aggregation and a per-state exit code (needs `--security`/`--audit`; see [Policy matrix](#policy-matrix)) |
+| `--policy FILE` | Policy matrix: INFO/WARN/FAIL rules over severity, CVSS and package/advisory globs, optional named rule `id`s, ANY/ALL aggregation and a per-state exit code (needs `--security`/`--audit`; see [Policy matrix](#policy-matrix)) |
 | `--max-major N` | Exit 4 when more than N major updates are pending (per-ecosystem via `[ecosystem_max_major]`) |
 | `--config FILE` | Read defaults from `.deps-watch.toml` |
 | `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |
@@ -807,6 +811,7 @@ state = "fail"
 cvss = 9.0              # CVSS v3.1 base score floor
 
 [[rule]]
+id = "no-gpl"
 state = "warn"
 package = "openssl*"    # case-insensitive glob on the package name
 
@@ -817,10 +822,11 @@ severity = "moderate"
 
 Within a rule every condition must hold (`severity`/`cvss` are floors,
 `ecosystem`/`package`/`advisory` are case-insensitive globs with `*` and `?`).
-`mode = "any"` reports the worst state among any matching finding; `all`
-reports the worst state among rules that match *every* finding. Waived findings
-are excluded, exactly like the other gates. A bad file or rule is a usage error
-(exit 2).
+A rule may carry a unique `id`; waivers can target it (`rule = "no-gpl"`) and
+the `policy:` summary lists the matched rule ids. `mode = "any"` reports the
+worst state among any matching finding; `all` reports the worst state among
+rules that match *every* finding. Waived findings are excluded, exactly like the
+other gates. A bad file or rule is a usage error (exit 2).
 
 ## Exit codes
 

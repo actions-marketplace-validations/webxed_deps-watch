@@ -503,7 +503,8 @@
       "additionalProperties": false,
       "required": ["fingerprint", "reason", "owner", "expires"],
       "properties": {
-        "fingerprint": { "type": "string" },
+        "fingerprint": { "type": "string", "description": "Finding fingerprint; empty when the waiver targets a policy rule id" },
+        "rule": { "type": ["string", "null"], "description": "Policy rule id target ([[rule]] id)" },
         "reason": { "type": "string" },
         "owner": { "type": ["string", "null"] },
         "expires": { "type": ["string", "null"] }

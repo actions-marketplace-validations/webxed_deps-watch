@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.127.0 - 2026-12-17
+Named policy rules and waivers that target rule ids.
+
+- `[[rule]]` in `--policy` accepts an optional unique `id = "no-gpl"`; the
+  `policy:` summary prints the matched rule ids.
+- `[[waiver]]` accepts `rule = "no-gpl"` instead of `fingerprint`, waiving every
+  finding matched by that policy rule (requires `--policy`); the waiver reason is
+  propagated to SARIF suppressions and OpenVEX. JSON waivers include `rule`.
+
 ## 1.126.0 - 2026-12-17
 SARIF output marks waived advisories as suppressed.
 

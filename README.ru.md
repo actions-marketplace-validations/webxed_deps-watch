@@ -689,6 +689,7 @@ npm = 5
 | `--metrics-label NAME` | Значение метки `project` (по умолчанию — basename проекта) |
 | `--metrics-format FMT` | Кодировка метрик для `--metrics-file`/`--metrics-push`: `prometheus` (по умолчанию) или `otel` (OTLP/JSON) |
 | `--baseline FILE` | Дельта находок относительно прошлого `--json` отчёта |
+| `--write-baseline FILE` | Записать текущий отчёт как `--json` baseline для следующего запуска с `--baseline FILE` |
 | `--waivers FILE` | Исключить waiver-находки (fingerprint или именованные правила политики) из дельты и fail-гейтов; показать просроченные |
 | `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit`, `openvex` |
 | `--badge FILE` | Записать самостоятельный shields-style SVG со сводкой скана (число advisories, находки аудита, цвет по худшей severity; серый, если скан частичный) |

@@ -1424,6 +1424,58 @@ fn verify_scans_a_project_and_accepts_stdin() {
 }
 
 #[test]
+fn write_baseline_writes_a_json_report() {
+    let dir = temp_project("write-baseline");
+    std::fs::write(
+        dir.join("Cargo.toml"),
+        "[package]\nname = \"x\"\nversion = \"0.1.0\"\n",
+    )
+    .unwrap();
+    let cache = dir.join("cache");
+    let baseline = dir.join("baseline.json");
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--security",
+        "--offline",
+        "--no-cache",
+        "--cache-dir",
+        cache.to_str().unwrap(),
+        "--write-baseline",
+        baseline.to_str().unwrap(),
+        "--quiet",
+    ]);
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "{}{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let text = std::fs::read_to_string(&baseline).unwrap();
+    let value: serde_json::Value = serde_json::from_str(&text).unwrap();
+    assert!(value["security"].is_array(), "{text}");
+    assert_eq!(value["total"], 0, "{text}");
+
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--security",
+        "--offline",
+        "--no-cache",
+        "--cache-dir",
+        cache.to_str().unwrap(),
+        "--baseline",
+        baseline.to_str().unwrap(),
+        "--quiet",
+    ]);
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+}
+
+#[test]
 fn verify_usage_and_report_errors_exit_two() {
     let out = run(&["verify"]);
     assert_eq!(out.status.code(), Some(2));

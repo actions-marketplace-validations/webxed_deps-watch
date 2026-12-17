@@ -729,6 +729,7 @@ npm = 5
 | `--metrics-push URL` | POST the exposition to a Pushgateway / VictoriaMetrics URL |
 | `--metrics-label NAME` | Value of the `project` metric label (default: project basename) |
 | `--baseline FILE` | Diff findings against a previous `--json` report |
+| `--write-baseline FILE` | Write the current report as a `--json` baseline for a later `--baseline FILE` run |
 | `--waivers FILE` | Suppress waived fingerprints or named policy rules from the delta and `--fail-on-*` gates; reports expired entries |
 | `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit`, `openvex` |
 | `--badge FILE` | Write a self-contained shields-style SVG summarising the scan (advisory count, audit findings, colour by worst severity; grey when the scan was partial) |

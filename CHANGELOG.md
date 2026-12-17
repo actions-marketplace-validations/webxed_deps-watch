@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.128.0 - 2026-12-17
+`--write-baseline FILE` writes a reusable scan baseline.
+
+- The CLI writes the current scan as a `--json` report to FILE (with
+  `--security`/`--audit`; otherwise it prints the usual hint), so a later run
+  can pass the same file to `--baseline`. Existing output is unchanged.
+
 ## 1.127.0 - 2026-12-17
 Named policy rules and waivers that target rule ids.
 

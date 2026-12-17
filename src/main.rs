@@ -78,6 +78,8 @@ OPTIONS
   --changelogs         fetch changelogs for outdated dependencies (JSON output)
   --security           check OSV.dev advisories for the current versions
   --baseline FILE      diff security findings against a previous --json report
+  --write-baseline FILE
+                       write the current report as a --json baseline for later runs
   --waivers FILE       suppress waived fingerprints (or named policy rules)
                        from the delta and the --fail-on-new/--fail-on-severity
                        gates (TOML: fingerprint or rule, reason, owner, expires)
@@ -196,6 +198,7 @@ OPTION DEPENDENCIES
   --fail-on-unknown       needs --security or --audit
   --fail-on-new           needs --baseline
   --baseline FILE         needs --security or --audit
+  --write-baseline FILE   needs --security or --audit
   --waivers FILE          needs --security or --audit
   --max-age-days N        needs --state or --incremental
   --adaptive-aging        needs --state or --incremental
@@ -2342,6 +2345,7 @@ fn main() {
         "--ca-cert",
         "--portfolio",
         "--baseline",
+        "--write-baseline",
         "--waivers",
         "--sbom-diff",
         "--sbom",
@@ -2415,6 +2419,7 @@ fn main() {
     let mut cache_dir: Option<std::path::PathBuf> = None;
     let mut project: Option<String> = None;
     let mut baseline_file: Option<String> = None;
+    let mut write_baseline_file: Option<String> = None;
     let mut waivers_file: Option<String> = None;
     let mut sbom_diff_file: Option<String> = None;
     let mut sbom_file: Option<String> = None;
@@ -2610,6 +2615,10 @@ fn main() {
             "--baseline" => match next_value(&args, &mut i) {
                 Some(v) => baseline_file = Some(v.to_string()),
                 None => eprintln!("hint: --baseline expects a file; ignoring"),
+            },
+            "--write-baseline" => match next_value(&args, &mut i) {
+                Some(v) => write_baseline_file = Some(v.to_string()),
+                None => eprintln!("hint: --write-baseline expects a file; ignoring"),
             },
             "--incremental" => incremental = true,
             "--state-ttl" => match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok()) {
@@ -3729,6 +3738,22 @@ fn main() {
         }
         None => None,
     };
+
+    if let Some(path) = &write_baseline_file {
+        if !security && !audit {
+            eprintln!("hint: --write-baseline has no effect without --security or --audit");
+        } else {
+            let baseline = deps_watch::scan::to_json(&report);
+            let text = format!(
+                "{}\n",
+                serde_json::to_string_pretty(&baseline).unwrap_or_default()
+            );
+            if let Err(e) = std::fs::write(path, text) {
+                eprintln!("error: cannot write baseline to {path}: {e}");
+                std::process::exit(1);
+            }
+        }
+    }
 
     // Badges describe the final report, so write them before printing output.
     if badge_file.is_some() || badge_json_file.is_some() {

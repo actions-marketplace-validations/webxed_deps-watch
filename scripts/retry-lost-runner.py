@@ -102,7 +102,7 @@ def decide(hub: GitHub, jobs: list[dict]) -> tuple[bool, str]:
 def wait_for_attempt(hub: GitHub, run_id: int, attempt: int, poll: float) -> dict:
     while True:
         run = hub.run(run_id)
-        if run["run_attempt"] > attempt and run["status"] == "completed":
+        if run["run_attempt"] >= attempt and run["status"] == "completed":
             return run
         time.sleep(poll)
 

@@ -591,3 +591,21 @@ Repo files only, no `src/` change. HEAD after this push: `ea1775f`.
 - First run: `selfcheck` job success (steps: build, scan, Rust pin all green); macOS job queued
   again — GitHub-hosted macOS runner is flaky tonight (earlier jobs were cancelled after 15 min
   with no steps).
+
+## Update 2026-12-17 late night: auto-retry lost macOS runners
+
+- GitHub-hosted macOS arm64 capacity is thin: queued `test macos-latest` jobs are cancelled after
+  ~15 min with an empty runner_name and the annotation "The job was not acquired by Runner of type
+  hosted even after multiple attempts" (a notice adds "Due to capacity constraints…"). The `ci` run
+  is then marked failed although no macOS step ran.
+- New `.github/workflows/ci-retry.yml` (workflow_run on `ci` completed, failure, run_attempt<3,
+  same repo) runs `scripts/retry-lost-runner.py`: if the ONLY non-success jobs are cancelled jobs
+  that never had a runner and carry that annotation, it calls
+  POST /actions/runs/{id}/rerun-failed-jobs, waits for the next attempt, repeats up to attempt 3
+  (then emits a `::warning::`). Real failures/timeouts/user cancels are never re-run.
+  Token permissions: contents:read, actions:write, checks:read.
+- Tested live: dry-run on old failed run 50067822999 detected "no hosted runner took: test
+  macos-latest"; then with --apply it re-ran the failed jobs → attempt 2 got a runner and
+  test macos-latest passed (run success). Found & fixed an off-by-one in wait_for_attempt
+  (>= instead of >) so the waiter returns when the new attempt completes.
+- Current ci run 50085406941 (cba5597) had macOS eventually assigned and is green.

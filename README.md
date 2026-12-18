@@ -35,19 +35,14 @@ Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a
 **Check your repository:** paste a public GitHub URL into the [form on the board](https://webxed.github.io/deps-watch/#check) — it opens a `scan-request` issue and the workflow posts the deps-watch report in that issue. Alternatively summon the bot in any issue or pull request of this repository by commenting `/scan owner/repo`, or add the same bot to your own repository ([`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml), see [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)). No repository code is executed; only manifests and lockfiles are read.
 
 <p align="center">
-  <a href="portfolio/STATS.md"><img src="assets/portfolio-overview.png" alt="Portfolio at a glance: packages, vulnerable packages and advisory counts" width="820"></a>
+  <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-overview.png" alt="deps-watch board — 8 advisories fixed by our pull requests, 953 repositories ranked, 101 390 dependencies, 11 345 packages with advisories" width="900"></a>
 </p>
 
 <p align="center">
-  <a href="portfolio/README.md"><img src="assets/portfolio-top-projects.png" alt="Top public projects by advisories in their dependencies" width="820"></a>
+  <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-table.png" alt="deps-watch board table — repositories ranked by critical and high advisories, with stars, outdated %, risk and verified PRs" width="900"></a>
 </p>
 
-<p align="center">
-  <a href="portfolio/STATS.md"><img src="assets/portfolio-ecosystems.png" alt="Advisories by ecosystem across the scanned portfolio" width="820"></a>
-</p>
-
-**954 repositories scanned · 101 592 dependencies · 11 374 packages with advisories · 1 984 critical
-and 15 301 high.** The snapshot is refreshed from CI by the published binary, and every entry in
+**953 repositories on the board · 101 390 dependencies · 11 345 packages with advisories · 1 989 critical and 15 262 high · 55% outdated.** The snapshot is refreshed from CI by the published binary, and every entry in
 [`portfolio/`](portfolio/README.md) carries the date it was scanned.
 
 Also a catalog of repositories with no known advisories at scan time: [`portfolio/CLEAN.md`](portfolio/CLEAN.md) · [the clean page on the board](https://webxed.github.io/deps-watch/clean.html).

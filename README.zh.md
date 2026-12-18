@@ -33,18 +33,14 @@
 **检查你的仓库：** 把公开的 GitHub URL 粘贴到[看板上的表单](https://webxed.github.io/deps-watch/#check) — 它会打开一个 `scan-request` issue，workflow 会在该 issue 里发布 deps-watch 报告。也可以在本仓库的任意 issue 或 pull request 下评论 `/scan owner/repo` 召唤机器人，或者把同一个机器人加到自己的仓库（[`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml)，见 [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)）。不会执行仓库里的任何代码；只读取 manifest 和 lockfile。
 
 <p align="center">
-  <a href="portfolio/STATS.md"><img src="assets/portfolio-overview.png" alt="Portfolio at a glance: packages, vulnerable packages and advisory counts" width="820"></a>
+  <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-overview.png" alt="deps-watch 看板 — 我们的 PR 已修复 8 个 advisory，953 个仓库参与排名，101 390 个依赖，11 345 个有安全公告的包" width="900"></a>
 </p>
 
 <p align="center">
-  <a href="portfolio/README.md"><img src="assets/portfolio-top-projects.png" alt="Top public projects by advisories in their dependencies" width="820"></a>
+  <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-table.png" alt="deps-watch 看板表格 — 按 critical 和 high 安全公告排名的仓库，含 stars、过时比例、风险与已验证 PR" width="900"></a>
 </p>
 
-<p align="center">
-  <a href="portfolio/STATS.md"><img src="assets/portfolio-ecosystems.png" alt="Advisories by ecosystem across the scanned portfolio" width="820"></a>
-</p>
-
-**已扫描 954 个仓库 · 101 592 个依赖 · 11 374 个有安全公告的包 · 1 984 个 critical、15 301 个 high。** 快照由已发布的二进制程序在 CI 中刷新，[`portfolio/`](portfolio/README.md) 里的每条记录都带有扫描日期。
+**看板上 953 个仓库 · 101 390 个依赖 · 11 345 个有安全公告的包 · 1 989 个 critical、15 262 个 high · 55% 过时。** 快照由已发布的二进制程序在 CI 中刷新，[`portfolio/`](portfolio/README.md) 里的每条记录都带有扫描日期。
 
 还有一个在扫描时没有已知安全公告的仓库目录：[`portfolio/CLEAN.md`](portfolio/CLEAN.md) · [看板上的 clean 页面](https://webxed.github.io/deps-watch/clean.html)。
 

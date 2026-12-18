@@ -80,17 +80,8 @@ Last refresh: ${generated.updatedAt ?? 'unknown'} · deps-watch: ${generated.app
 per-project \`scannedAt\` is in [\`summaries.json\`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
-<p align="center">
-  <img src="../assets/portfolio-overview.png" alt="Portfolio at a glance: packages, vulnerable packages and advisory counts" width="860">
-</p>
-
-<p align="center">
-  <img src="../assets/portfolio-top-projects.png" alt="Top projects by advisories in their dependencies" width="860">
-</p>
-
-<p align="center">
-  <img src="../assets/portfolio-ecosystems.png" alt="Advisories by ecosystem" width="860">
-</p>
+The live board renders the same rows with filters, stars and verified PRs: <https://webxed.github.io/deps-watch/>.
+Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board-table.png).
 
 ## Pull requests opened from these scans
 

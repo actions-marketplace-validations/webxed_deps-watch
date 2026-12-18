@@ -35,18 +35,14 @@ git не требуется.
 **Check your repository:** вставьте публичный GitHub URL в [форму на доске](https://webxed.github.io/deps-watch/#check) — откроется issue `scan-request`, а workflow опубликует отчёт deps-watch в этом issue. Или позовите бота в любом issue или pull request этого репозитория, написав комментарий `/scan owner/repo`, а можно добавить того же бота в свой репозиторий ([`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml), см. [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)). Код репозитория не выполняется — читаются только манифесты и локи.
 
 <p align="center">
-  <a href="portfolio/STATS.md"><img src="assets/portfolio-overview.png" alt="Портфолио в цифрах: пакеты, уязвимые пакеты и advisory" width="820"></a>
+  <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-overview.png" alt="доска deps-watch — 8 advisory исправлено нашими PR, 953 репозитория в рейтинге, 101 390 зависимостей, 11 345 пакетов с advisory" width="900"></a>
 </p>
 
 <p align="center">
-  <a href="portfolio/README.md"><img src="assets/portfolio-top-projects.png" alt="Топ публичных проектов по advisory в зависимостях" width="820"></a>
+  <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-table.png" alt="таблица доски deps-watch — репозитории по critical/high advisory, со звёздами, % устаревших, риском и verified PR" width="900"></a>
 </p>
 
-<p align="center">
-  <a href="portfolio/STATS.md"><img src="assets/portfolio-ecosystems.png" alt="Advisory по экосистемам в просканированном портфолио" width="820"></a>
-</p>
-
-**954 репозитория · 101 592 зависимости · 11 374 пакета с advisory · 1 984 critical и 15 301 high.**
+**953 репозитория на доске · 101 390 зависимостей · 11 345 пакетов с advisory · 1 989 critical и 15 262 high · 55% устаревших.**
 Снимок обновляется из CI опубликованным бинарём, и у каждой записи в
 [`portfolio/`](portfolio/README.md) стоит дата скана.
 

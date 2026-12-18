@@ -12,7 +12,7 @@ these changes — they are already on `main` and deployed:
 | `.github/workflows/dashboard.yml` | builds and deploys the board to GitHub Pages |
 | `.github/workflows/submissions.yml` + `submissions.json` + `portfolio/SUBMISSIONS.md` | status page for the PRs opened from scans |
 | `scripts/watch-submissions.mjs` | writes that status page |
-| `scripts/portfolio-chart.py` + `assets/portfolio-*.png` | charts in the README header |
+| `assets/board-overview.png`, `assets/board-table.png` | live-board screenshots in the README header (Chrome headless, 1600 px; refresh from webxed.github.io/deps-watch/) |
 | `portfolio/README.md`, `portfolio/STATS.md`, `portfolio/summaries.json` | generated statistics |
 | `README.md`, `README.ru.md` | header numbers and the board link |
 | `scripts/portfolio.mjs` | generator: keep the "PR links for unscanned projects" block |
@@ -24,10 +24,10 @@ these changes — they are already on `main` and deployed:
    day: the portfolio workflow commits scans, and the submissions workflow commits statuses.
 2. Do **not** run `git reset --hard`, `git checkout -- .` or `git stash drop` on this checkout
    without looking at `git log origin/main --oneline -5` first.
-3. `portfolio/README.md`, `portfolio/STATS.md`, `portfolio/summaries.json` and
-   `assets/portfolio-*.png` are **generated**. Change them by running
-   `node scripts/portfolio.mjs`, `python3 scripts/portfolio-chart.py` or the dashboard build,
-   not by hand — otherwise the next CI run overwrites your edit anyway.
+3. `portfolio/README.md`, `portfolio/STATS.md`, `portfolio/summaries.json` are **generated**.
+   Change them by running `node scripts/portfolio.mjs` or the dashboard build, not by hand —
+   otherwise the next CI run overwrites your edit anyway. The old chart generator is gone:
+   README uses two board screenshots; they are static until someone refreshes them.
 4. If a generated file conflicts, regenerate it instead of merging hunks by hand.
 5. `dashboard/site/` is a build artifact and is git-ignored; only CI writes it.
 

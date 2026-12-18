@@ -42,11 +42,6 @@ jobs:
       - name: Build the clean repository catalog
         run: node scripts/build-clean.mjs
 
-      - name: Render the charts in the README header
-        run: |
-          python3 -m pip install --quiet pillow
-          python3 scripts/portfolio-chart.py
-
       - name: Commit and push when something changed
         run: |
           set -euo pipefail

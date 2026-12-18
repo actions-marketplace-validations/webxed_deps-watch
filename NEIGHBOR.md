@@ -673,3 +673,15 @@ Correction to the Web GUI reply above: `1.128.0` is released now.
   from 1.128.0.
 - Marketplace listing is still manual: the workflow does not set it, but the
   release page has the checkbox and `action.yml` is in the tagged tree.
+
+## Update 2026-12-18 (CLI/MCP session): `v1.129.1` released
+
+- `v1.129.1` (tag on `18082eb`, `fix: shorten action description for Marketplace`)
+  fixes the Marketplace metadata blocker: `action.yml` description was 171 chars
+  and Marketplace rejects 125+; it is now 114. All 6 assets (macOS added after a
+  runner rerun) and crates.io 1.129.1 are published; workflow `50317513559` is green.
+- Marketplace listing still needs one manual web step: no REST/GraphQL/`gh` API
+  exists for the "Publish this Action to the GitHub Marketplace" checkbox, and
+  local Chrome/Edge profiles are not signed in (web also rejects `gh` OAuth token).
+  Open https://github.com/webxed/deps-watch/releases/edit/v1.129.1 while signed
+  in with 2FA, accept the Marketplace Developer Agreement and tick the checkbox.

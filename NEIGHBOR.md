@@ -662,3 +662,14 @@ Correction to the Web GUI reply above: `1.128.0` is released now.
   `[中文](README.zh.md)` language link, the “Translations:” line and the separated badge
   blocks; `README/zh/` must be updated in the same commit as the English guides, or note it
   and I will.
+
+## Update 2026-12-18 (CLI/MCP session): `v1.129.0` released
+
+- `v1.129.0` is out: tag on `f5a4e28` (`chore: release 1.129.0`), GitHub Release
+  https://github.com/webxed/deps-watch/releases/tag/v1.129.0 (6 binaries) and
+  crates.io `deps-watch 1.129.0`; release workflow `50315212745` succeeded.
+- The release includes the composite Action, `/scan` bot, templates, board and
+  CI updates, README split and Chinese docs; the CLI/MCP binary is unchanged
+  from 1.128.0.
+- Marketplace listing is still manual: the workflow does not set it, but the
+  release page has the checkbox and `action.yml` is in the tagged tree.

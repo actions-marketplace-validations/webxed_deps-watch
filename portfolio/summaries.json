@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T09:44Z",
+ "updatedAt": "2026-12-18T10:40Z",
  "appVersion": "1.128.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -11037,6 +11037,18 @@
    "errors": 0,
    "scannedAt": "2026-12-17T00:34Z",
    "appVersion": "1.125.0",
+   "commit": null
+  },
+  "sammwyy/freespace": {
+   "eco": "cargo",
+   "deps": 15,
+   "outdated": 11,
+   "vulnerable": 4,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-18T10:40Z",
+   "appVersion": "1.128.0",
    "commit": null
   }
  }

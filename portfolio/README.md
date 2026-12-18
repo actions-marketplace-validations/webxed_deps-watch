@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **953** · dependencies: **101,375** ·
-packages with advisories: **11341** · critical/high advisories:
+Projects: **954** · dependencies: **101,390** ·
+packages with advisories: **11345** · critical/high advisories:
 **1989/15262**.
 
-Last refresh: 2026-12-18T09:44Z · deps-watch: 1.128.0 ·
+Last refresh: 2026-12-18T10:40Z · deps-watch: 1.128.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -1005,6 +1005,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [zcreativelabs/react-simple-maps](https://github.com/zcreativelabs/react-simple-maps) | npm | 8 | 4 | 0 | 0 | 0 | — |
 | [zotero/zotero](https://github.com/zotero/zotero) | npm | 12 | 9 | 2 | 0 | 0 | — |
 | [xpresstoparadise/coop-cli](https://github.com/xpresstoparadise/coop-cli) | go | 24 | 13 | 0 | 0 | 0 | [#18](https://github.com/xpresstoparadise/coop-cli/pull/18) |
+| [sammwyy/freespace](https://github.com/sammwyy/freespace) | cargo | 15 | 11 | 4 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes

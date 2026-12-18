@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-18T09:44Z",
- "snapshot": "2026-12-18T09:44Z",
+ "generatedAt": "2026-12-18T10:40Z",
+ "snapshot": "2026-12-18T10:40Z",
  "appVersion": "1.128.0",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
- "totalScanned": 952,
+ "totalScanned": 953,
  "totalClean": 180,
  "byEco": {
   "npm": 67,

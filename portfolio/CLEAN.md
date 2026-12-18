@@ -9,8 +9,8 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-18T09:44Z · deps-watch 1.128.0 · catalog generated 2026-12-18T09:44Z
-- **180** of 952 scanned repositories have no known advisories
+- Snapshot: 2026-12-18T10:40Z · deps-watch 1.128.0 · catalog generated 2026-12-18T10:40Z
+- **180** of 953 scanned repositories have no known advisories
 - 18 of them are also fully up to date (no outdated dependencies)
 - By ecosystem: npm 67 · maven 39 · pypi 22 · composer 13 · pub 12 · rubygems 9 · go 8 · nuget 6 · cargo 4
 

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T00:33Z",
+ "updatedAt": "2026-12-18T10:38Z",
  "projects": [
   {
    "slug": "0xPlaygrounds/rig",
@@ -3079,6 +3079,10 @@
   },
   {
    "slug": "salvo-rs/salvo",
+   "eco": "cargo"
+  },
+  {
+   "slug": "sammwyy/freespace",
    "eco": "cargo"
   },
   {

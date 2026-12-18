@@ -120,6 +120,11 @@
       "repo": "prometheus-community/postgres_exporter",
       "number": 1505,
       "note": "go.mod/go.sum: klauspost/compress v1.21.0, x/net v0.65.0, x/crypto v0.62.0 (+x/sync, x/sys, x/text) — 3 vulnerable → 0"
+    },
+    {
+      "repo": "sammwyy/freespace",
+      "number": 1,
+      "note": "ratatui 0.29 -> 0.30.2 (lru 0.12.5 -> 0.18.5, drops paste) + serde_json 1.0.154 -> 1.0.157; rust-version 1.85 -> 1.88; vulnerable 4 -> 1 (chrono unmaintained)"
     }
   ],
   "issues": [

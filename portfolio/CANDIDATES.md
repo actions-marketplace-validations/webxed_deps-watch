@@ -385,3 +385,9 @@ but it is the first filter; the reasons column lists the remaining caveats.
 
 See also: [SUBMISSIONS.md](SUBMISSIONS.md) (status page), [submissions.json](../submissions.json)
 (the record of PRs/issues opened), [CI-RECIPES.md](../CI-RECIPES.md), [README.md](../README.md).
+
+## Promotion PRs (directory listings)
+
+| PR | what |
+|---|---|
+| [yzfly/Awesome-MCP-ZH#1730](https://github.com/yzfly/Awesome-MCP-ZH/pull/1730) | listing deps-watch in the Chinese MCP directory (🔒 安全与分析, 7.9k★ repo); links the Chinese docs |

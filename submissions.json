@@ -130,6 +130,11 @@
       "repo": "ClickHouse/clickhouse-go",
       "number": 2371,
       "note": "golang.org/x/net v0.63.0 -> v0.65.0 (also x/crypto 0.62.0, x/sys 0.51.0, x/text 0.45.0); GO-2026-7051/7052; vulnerable 1 -> 0"
+    },
+    {
+      "repo": "yzfly/Awesome-MCP-ZH",
+      "number": 1730,
+      "note": "Chinese MCP directory listing — deps-watch in 🔒 安全与分析 (README row; Chinese docs linked)"
     }
   ],
   "issues": [

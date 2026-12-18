@@ -18,6 +18,8 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/webxed-deps-watch-ndfgkf?v=5d910a8fa1b744272fc8221a69210043)](https://m8ven.ai/mcp/webxed-deps-watch-ndfgkf?s=readme)
 
+[![deps-watch MCP server](https://glama.ai/mcp/servers/webxed/deps-watch/badges/score.svg)](https://glama.ai/mcp/servers/webxed/deps-watch)
+
 Гигиена зависимостей для девяти экосистем — устаревшие версии, advisories из OSV, политика
 лицензий и готовность проекта к PR — в одном статическом бинарнике. CLI **и** MCP-сервер,
 git не требуется.

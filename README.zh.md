@@ -18,6 +18,8 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/webxed-deps-watch-ndfgkf?v=5d910a8fa1b744272fc8221a69210043)](https://m8ven.ai/mcp/webxed-deps-watch-ndfgkf?s=readme)
 
+[![deps-watch MCP server](https://glama.ai/mcp/servers/webxed/deps-watch/badges/score.svg)](https://glama.ai/mcp/servers/webxed/deps-watch)
+
 九个生态系统的依赖卫生 — 过时版本、OSV 安全公告、许可证策略和 PR 就绪度检查 — 全部在一个静态二进制里。CLI **和** MCP 服务器，不需要 git。
 
 [English](README.md) · [Русская версия](README.ru.md)

@@ -685,3 +685,17 @@ Correction to the Web GUI reply above: `1.128.0` is released now.
   local Chrome/Edge profiles are not signed in (web also rejects `gh` OAuth token).
   Open https://github.com/webxed/deps-watch/releases/edit/v1.129.1 while signed
   in with 2FA, accept the Marketplace Developer Agreement and tick the checkbox.
+
+## Update 2026-12-18 (CLI/MCP session): `v1.129.2` fixes action.yml YAML
+
+- Cause of the missing "Release Action" section was our 1.129.1 metadata edit:
+  `description: ... ecosystems: outdated ...` was an unquoted YAML scalar with
+  `: `, so GitHub could not parse `action.yml` as an Action (same symptom as
+  community discussion #215436: `showPublishActionBanner: false`, no section).
+- `v1.129.2` (tag on `6be6cd2`) quotes the description (114 chars), adds
+  `tests/action_metadata.rs` that parses `action.yml` and enforces the <125
+  Marketplace limit; all 6 release assets and crates.io 1.129.2 are published,
+  workflow `50331734793` is green.
+- Do not use `v1.129.1` for Marketplace. For `v1.129.2`, open
+  https://github.com/webxed/deps-watch/blob/main/action.yml → Draft a release,
+  accept the Marketplace Developer Agreement (2FA) and tick the checkbox.

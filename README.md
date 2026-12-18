@@ -134,7 +134,7 @@ Prebuilt binaries for Linux, macOS and Windows are on the
 From source, the self-checks and the pre-commit hook: [README/install.md](README/install.md).
 
 ```bash
-deps-watch --version           # ●→ deps-watch 1.129.0
+deps-watch --version           # ●→ deps-watch 1.129.1
 deps-watch --help              # every flag, exit code and integration target
 ```
 

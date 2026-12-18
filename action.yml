@@ -1,5 +1,5 @@
 name: deps-watch
-description: Dependency hygiene for nine ecosystems — outdated versions, OSV advisories, license policy, PR-readiness checks and upgrade plans, in one static binary (CLI + MCP server).
+description: Dependency hygiene for 9 ecosystems: outdated versions, OSV advisories, license policy, upgrade plans (CLI + MCP).
 author: webxed
 branding:
   icon: shield

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.129.1 - 2026-12-18
+Marketplace metadata fix.
+
+- Shortened the `action.yml` description to 114 characters: GitHub Marketplace
+  rejects action metadata with a description of 125 characters or more. No
+  CLI/MCP changes.
+
 ## 1.129.0 - 2026-12-18
 Composite GitHub Action, `/scan` bot and repository automation. The CLI/MCP
 binary is unchanged from 1.128.0.

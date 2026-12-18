@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-17T11:04Z",
- "snapshot": "2026-12-17T10:02Z",
- "appVersion": "1.125.0",
+ "generatedAt": "2026-12-18T09:44Z",
+ "snapshot": "2026-12-18T09:44Z",
+ "appVersion": "1.128.0",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
- "totalScanned": 953,
- "totalClean": 178,
+ "totalScanned": 952,
+ "totalClean": 180,
  "byEco": {
   "npm": 67,
   "pypi": 22,
   "nuget": 6,
   "maven": 39,
+  "composer": 13,
   "go": 8,
   "pub": 12,
   "rubygems": 9,
-  "composer": 11,
   "cargo": 4
  },
  "entries": [
@@ -80,7 +80,18 @@
    "outdated": 1,
    "stars": 85110,
    "archived": false,
-   "scannedAt": "2026-12-11T11:27Z",
+   "scannedAt": "2026-12-18T09:42Z",
+   "upToDate": false
+  },
+  {
+   "slug": "coollabsio/coolify",
+   "url": "https://github.com/coollabsio/coolify",
+   "eco": "composer",
+   "deps": 57,
+   "outdated": 23,
+   "stars": 68299,
+   "archived": false,
+   "scannedAt": "2026-12-18T09:43Z",
    "upToDate": false
   },
   {
@@ -252,11 +263,11 @@
    "slug": "composer/composer",
    "url": "https://github.com/composer/composer",
    "eco": "composer",
-   "deps": 27,
-   "outdated": 12,
+   "deps": 21,
+   "outdated": 9,
    "stars": 29595,
    "archived": false,
-   "scannedAt": "2026-12-11T11:36Z",
+   "scannedAt": "2026-12-18T09:44Z",
    "upToDate": false
   },
   {
@@ -268,6 +279,17 @@
    "stars": 28979,
    "archived": false,
    "scannedAt": "2026-12-14T14:35Z",
+   "upToDate": false
+  },
+  {
+   "slug": "bagisto/bagisto",
+   "url": "https://github.com/bagisto/bagisto",
+   "eco": "composer",
+   "deps": 49,
+   "outdated": 29,
+   "stars": 28542,
+   "archived": false,
+   "scannedAt": "2026-12-18T09:44Z",
    "upToDate": false
   },
   {

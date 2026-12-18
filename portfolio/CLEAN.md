@@ -9,10 +9,10 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-17T10:02Z · deps-watch 1.125.0 · catalog generated 2026-12-17T11:04Z
-- **178** of 953 scanned repositories have no known advisories
+- Snapshot: 2026-12-18T09:44Z · deps-watch 1.128.0 · catalog generated 2026-12-18T09:44Z
+- **180** of 952 scanned repositories have no known advisories
 - 18 of them are also fully up to date (no outdated dependencies)
-- By ecosystem: npm 67 · maven 39 · pypi 22 · pub 12 · composer 11 · rubygems 9 · go 8 · nuget 6 · cargo 4
+- By ecosystem: npm 67 · maven 39 · pypi 22 · composer 13 · pub 12 · rubygems 9 · go 8 · nuget 6 · cargo 4
 
 Filter, sort and inspect: [the board · clean page](https://webxed.github.io/deps-watch/clean.html).
 The machine-readable form is [clean.json](clean.json). Corrections:
@@ -27,7 +27,8 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [garrytan/gstack](https://github.com/garrytan/gstack) | npm | 23 | 9 | 143,981 | 2026-12-12 |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | pypi | 10 | 5 | 123,452 | 2026-12-17 |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 5 | 122,803 | 2026-12-11 |
-| [macrozheng/mall](https://github.com/macrozheng/mall) | maven | 1 | 1 | 85,110 | 2026-12-11 |
+| [macrozheng/mall](https://github.com/macrozheng/mall) | maven | 1 | 1 | 85,110 | 2026-12-18 |
+| [coollabsio/coolify](https://github.com/coollabsio/coolify) | composer | 57 | 23 | 68,299 | 2026-12-18 |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 7 | 67,713 | 2026-12-11 |
 | [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | nuget | 78 | 46 | 60,495 | 2026-12-11 |
 | [prettier/prettier](https://github.com/prettier/prettier) | npm | 183 | 16 | 52,808 | 2026-12-14 |
@@ -43,8 +44,9 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [gofiber/fiber](https://github.com/gofiber/fiber) | go | 20 | 0 ✓ | 40,494 | 2026-12-13 |
 | [freeCodeCamp/devdocs](https://github.com/freeCodeCamp/devdocs) | rubygems | 5 | 2 | 39,717 | 2026-12-13 |
 | [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | pub | 88 | 60 | 35,060 | 2026-12-11 |
-| [composer/composer](https://github.com/composer/composer) | composer | 27 | 12 | 29,595 | 2026-12-11 |
+| [composer/composer](https://github.com/composer/composer) | composer | 21 | 9 | 29,595 | 2026-12-18 |
 | [postcss/postcss](https://github.com/postcss/postcss) | npm | 20 | 6 | 28,979 | 2026-12-14 |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 49 | 29 | 28,542 | 2026-12-18 |
 | [mihonapp/mihon](https://github.com/mihonapp/mihon) | maven | 121 | 11 | 26,188 | 2026-12-13 |
 | [monicahq/monica](https://github.com/monicahq/monica) | composer | 64 | 8 | 26,034 | 2026-12-13 |
 | [Vonng/ddia](https://github.com/Vonng/ddia) | pypi | 2 | 1 | 24,057 | 2026-12-12 |

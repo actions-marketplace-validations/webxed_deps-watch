@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-17T10:02Z",
- "appVersion": "1.125.0",
+ "updatedAt": "2026-12-18T09:44Z",
+ "appVersion": "1.128.0",
  "summaries": {
   "2dust/v2rayN": {
    "eco": "nuget",
@@ -118,13 +118,15 @@
   },
   "bagisto/bagisto": {
    "eco": "composer",
-   "deps": 70,
-   "outdated": 40,
-   "vulnerable": 3,
+   "deps": 49,
+   "outdated": 29,
+   "vulnerable": 0,
    "critical": 0,
-   "high": 14,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:38Z"
+   "scannedAt": "2026-12-18T09:44Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "bannedbook/fanqiang": {
    "eco": "maven",
@@ -138,13 +140,15 @@
   },
   "blueimp/jQuery-File-Upload": {
    "eco": "composer",
-   "deps": 9,
-   "outdated": 9,
-   "vulnerable": 22,
-   "critical": 3,
-   "high": 25,
+   "deps": 0,
+   "outdated": 0,
+   "vulnerable": 0,
+   "critical": 0,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:36Z"
+   "scannedAt": "2026-12-18T09:44Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "browser-use/browser-use": {
    "eco": "pypi",
@@ -218,13 +222,15 @@
   },
   "composer/composer": {
    "eco": "composer",
-   "deps": 27,
-   "outdated": 12,
+   "deps": 21,
+   "outdated": 9,
    "vulnerable": 0,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:36Z"
+   "scannedAt": "2026-12-18T09:44Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "concord-net/FlClash": {
    "eco": "pub",
@@ -238,13 +244,15 @@
   },
   "coollabsio/coolify": {
    "eco": "composer",
-   "deps": 83,
-   "outdated": 31,
-   "vulnerable": 1,
+   "deps": 57,
+   "outdated": 23,
+   "vulnerable": 0,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:33Z"
+   "scannedAt": "2026-12-18T09:43Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "debpalash/VoiceStudio": {
    "eco": "pypi",
@@ -328,13 +336,15 @@
   },
   "elastic/elasticsearch": {
    "eco": "maven",
-   "deps": 221,
-   "outdated": 170,
-   "vulnerable": 19,
-   "critical": 2,
-   "high": 17,
+   "deps": 259,
+   "outdated": 205,
+   "vulnerable": 23,
+   "critical": 8,
+   "high": 20,
    "errors": 9,
-   "scannedAt": "2026-12-11T11:29Z"
+   "scannedAt": "2026-12-18T09:43Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "excalidraw/excalidraw": {
    "eco": "npm",
@@ -384,13 +394,15 @@
   },
   "filamentphp/filament": {
    "eco": "composer",
-   "deps": 151,
-   "outdated": 71,
+   "deps": 35,
+   "outdated": 8,
    "vulnerable": 0,
    "critical": 0,
    "high": 0,
-   "errors": 2,
-   "scannedAt": "2026-12-11T11:35Z"
+   "errors": 1,
+   "scannedAt": "2026-12-18T09:43Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "files-community/Files": {
    "eco": "nuget",
@@ -594,13 +606,15 @@
   },
   "iluwatar/java-design-patterns": {
    "eco": "maven",
-   "deps": 43,
-   "outdated": 36,
-   "vulnerable": 7,
+   "deps": 38,
+   "outdated": 33,
+   "vulnerable": 8,
    "critical": 2,
-   "high": 8,
+   "high": 11,
    "errors": 1,
-   "scannedAt": "2026-12-11T11:27Z"
+   "scannedAt": "2026-12-18T09:42Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "immich-app/immich": {
    "eco": "npm",
@@ -688,7 +702,9 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:33Z"
+   "scannedAt": "2026-12-18T09:43Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "krahets/hello-algo": {
    "eco": "pypi",
@@ -752,13 +768,15 @@
   },
   "laravel/framework": {
    "eco": "composer",
-   "deps": 96,
-   "outdated": 93,
-   "vulnerable": 14,
+   "deps": 71,
+   "outdated": 69,
+   "vulnerable": 11,
    "critical": 0,
-   "high": 17,
+   "high": 22,
    "errors": 1,
-   "scannedAt": "2026-12-11T11:35Z"
+   "scannedAt": "2026-12-18T09:43Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "Leonxlnx/taste-skill": {
    "eco": "npm",
@@ -800,7 +818,9 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:27Z"
+   "scannedAt": "2026-12-18T09:42Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "mastodon/mastodon": {
    "eco": "rubygems",
@@ -878,7 +898,9 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:33Z"
+   "scannedAt": "2026-12-18T09:43Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "morluto/rea": {
    "eco": "npm",
@@ -929,13 +951,15 @@
   },
   "nextcloud/server": {
    "eco": "composer",
-   "deps": 78,
-   "outdated": 22,
-   "vulnerable": 4,
-   "critical": 0,
+   "deps": 45,
+   "outdated": 14,
+   "vulnerable": 3,
+   "critical": 1,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:34Z"
+   "scannedAt": "2026-12-18T09:43Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "nextlevelbuilder/ui-ux-pro-max-skill": {
    "eco": "pypi",
@@ -1263,13 +1287,15 @@
   },
   "spring-projects/spring-boot": {
    "eco": "maven",
-   "deps": 60,
-   "outdated": 20,
-   "vulnerable": 16,
-   "critical": 5,
-   "high": 21,
-   "errors": 15,
-   "scannedAt": "2026-12-11T11:28Z"
+   "deps": 85,
+   "outdated": 46,
+   "vulnerable": 21,
+   "critical": 6,
+   "high": 25,
+   "errors": 18,
+   "scannedAt": "2026-12-18T09:42Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "stablyai/orca": {
    "eco": "npm",
@@ -1297,13 +1323,15 @@
   },
   "symfony/symfony": {
    "eco": "composer",
-   "deps": 149,
-   "outdated": 141,
-   "vulnerable": 22,
+   "deps": 110,
+   "outdated": 94,
+   "vulnerable": 9,
    "critical": 0,
-   "high": 18,
+   "high": 3,
    "errors": 1,
-   "scannedAt": "2026-12-11T11:36Z"
+   "scannedAt": "2026-12-18T09:44Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "syncthing/syncthing": {
    "eco": "go",
@@ -1359,7 +1387,9 @@
    "critical": 0,
    "high": 2,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:33Z"
+   "scannedAt": "2026-12-18T09:43Z",
+   "appVersion": "1.128.0",
+   "commit": null
   },
   "thedotmack/claude-mem": {
    "eco": "npm",

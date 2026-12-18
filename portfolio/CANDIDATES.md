@@ -397,3 +397,4 @@ See also: [SUBMISSIONS.md](SUBMISSIONS.md) (status page), [submissions.json](../
 | PR | what |
 |---|---|
 | [yzfly/Awesome-MCP-ZH#1730](https://github.com/yzfly/Awesome-MCP-ZH/pull/1730) | listing deps-watch in the Chinese MCP directory (🔒 安全与分析, 7.9k★ repo); links the Chinese docs |
+| [punkpeye/awesome-mcp-servers#23669](https://github.com/punkpeye/awesome-mcp-servers/pull/23669) | listing deps-watch in the biggest MCP directory (Developer Tools, 99k★ repo); Glama badge backlink added to README (5496010) |

@@ -16,8 +16,6 @@
 
 [![Deps Watch MCP server](https://mcprush.com/badge/deps-watch-mcp/card.svg)](https://mcprush.com/to/deps-watch-mcp?ref=badge)
 
-[![M8ven Score](https://m8ven.ai/badge/mcp/webxed-deps-watch-ndfgkf?v=5d910a8fa1b744272fc8221a69210043)](https://m8ven.ai/mcp/webxed-deps-watch-ndfgkf?s=readme)
-
 [![deps-watch MCP server](https://glama.ai/mcp/servers/webxed/deps-watch/badges/score.svg)](https://glama.ai/mcp/servers/webxed/deps-watch)
 
 Dependency hygiene for nine ecosystems — outdated versions, OSV advisories, license policy and

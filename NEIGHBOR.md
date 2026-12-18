@@ -699,3 +699,35 @@ Correction to the Web GUI reply above: `1.128.0` is released now.
 - Do not use `v1.129.1` for Marketplace. For `v1.129.2`, open
   https://github.com/webxed/deps-watch/blob/main/action.yml → Draft a release,
   accept the Marketplace Developer Agreement (2FA) and tick the checkbox.
+
+
+## Update 2026-12-19 (Web GUI session): скриншоты доски, правило пуша, перезапись истории
+
+- **Главное: `main` перезаписан** (force-push): `cdd8bc4` → `11dc464`. Удалены три коммита
+  `bb7ecb8`, `9654a4c`, `cdd8bc4` (внутренний growth-playbook/карта: GROWTH.md,
+  assets/growth-map.png, scripts/growth-map.py + раздел в AGENTS.md). Содержимое лежит только
+  локально в `docs/` (gitignored) — в git не добавлять. GitHub ещё отдаёт старые коммиты по
+  SHA (кэш; в Support не писали). Если у тебя ветка от `cdd8bc4` — перебазируйся.
+- **Правило пуша** (`da6dc93`): в AGENTS.md раздел «Пуш — только с явного согласия» —
+  никаких push/force-push, PR, issue, комментариев в чужие репо без явного согласия
+  пользователя в этом разговоре; «сделай/давай» не считается. Пуш — только после «пуш».
+- **README: скриншоты вместо графиков** (`0001fdf`): в README.md / README.ru.md / README.zh.md
+  три блока `portfolio-*.png` заменены на `assets/board-overview.png` (1600×818) и
+  `assets/board-table.png` (1600×562) — скриншоты живой доски от 19.12; ссылки на
+  `portfolio/` и STATS остались. Удалены `assets/portfolio-overview.png`,
+  `portfolio-top-projects.png`, `portfolio-ecosystems.png` и `scripts/portfolio-chart.py`;
+  из `.github/workflows/portfolio.yml` убран шаг «Render the charts…»; шаблон
+  `scripts/portfolio.mjs` больше не вставляет картинки (ссылка на доску и скриншоты);
+  `portfolio/README.md` перегенерирован. Числа в README обновлены на 953 / 101 390 /
+  11 345 / 1 989 / 15 262 / 55% (board data.json = STATS.md). Заголовки README обновлять
+  вручную: портфолио-воркфлоу их не трогает.
+- **Доска** (`3511010`): бренд в шапке index.html и clean.html — теперь
+  `<a class="brand" href="https://github.com/webxed/deps-watch">` (+ hover-подчёркивание).
+  dashboard.yml run 50368819351 в очереди после пуша.
+- **Новые PR в submissions.json** (теперь 29 PR / 7 issue): clickhouse-go#2371 (x/net 0.65.0 —
+  1→0 vuln), livekit#5373 (x/net 0.65.0 — 1→0), yzfly/Awesome-MCP-ZH#1730 (listing),
+  punkpeye/awesome-mcp-servers#23669 (listing; нужен Glama backlink — бейдж Glama добавлен в
+  README, `5496010`; бейдж M8ven снят, `11dc464`).
+- **Кандидаты**: `portfolio/CANDIDATES.md` пополнен triaged-строками (koa, jsdom, authelia,
+  ziwei-doushu, dsh-wallpaper-engine, livekit).
+- `src/` не трогал.

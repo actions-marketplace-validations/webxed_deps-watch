@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.129.2 - 2026-12-18
+`action.yml` is valid YAML again.
+
+- Quote the description after shortening it in 1.129.1: the unquoted colon
+  made the metadata invalid YAML, so GitHub did not detect the Action or show
+  the Marketplace "Release Action" section. Add a Rust test that parses the
+  metadata and enforces the Marketplace description limit. No CLI/MCP changes.
+
 ## 1.129.1 - 2026-12-18
 Marketplace metadata fix.
 

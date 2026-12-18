@@ -111,7 +111,7 @@ cargo install deps-watch --locked      # crates.io — 需要 Rust 工具链
 预编译的 Linux、macOS 和 Windows 二进制在[发布页](https://github.com/webxed/deps-watch/releases) — 不需要 Rust 工具链。从源码构建、自检和 pre-commit hook 见：[README/zh/install.md](README/zh/install.md)。
 
 ```bash
-deps-watch --version           # ●→ deps-watch 1.129.1
+deps-watch --version           # ●→ deps-watch 1.129.2
 deps-watch --help              # 所有 flag、退出码和集成目标
 ```
 

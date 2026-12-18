@@ -135,6 +135,11 @@
       "repo": "yzfly/Awesome-MCP-ZH",
       "number": 1730,
       "note": "Chinese MCP directory listing — deps-watch in 🔒 安全与分析 (README row; Chinese docs linked)"
+    },
+    {
+      "repo": "livekit/livekit",
+      "number": 5373,
+      "note": "golang.org/x/net v0.63.0 -> v0.65.0 (+x/crypto 0.61, x/sys 0.51, x/text 0.45, x/term 0.49); GO-2026-7051/7052; vulnerable 1 -> 0"
     }
   ],
   "issues": [

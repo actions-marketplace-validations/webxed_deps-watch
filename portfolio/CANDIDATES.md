@@ -349,6 +349,12 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 
 | repository | eco | verdict | why |
 |---|---|---|---|
+| livekit/livekit | go | PR #5373 | golang.org/x/net v0.63.0 → v0.65.0 (GO-2026-7051/7052); 1 → 0 vulnerable; outdated 65 → 61 |
+| koajs/koa | npm | skip | semver 7.7.2 fixable (7.8.6), but glob 7.2.3 via rimraf ^7.1.3 is fixed only in glob 14.0.6 (major) → not a clean lock bump |
+| jsdom/jsdom | npm | skip | glob 13.0.7 via test-exclude ^13.0.6 is fixed only in glob 14.0.6 (major) → not a clean lock bump |
+| authelia/authelia | go | skip | the v0.56.0 x/net finding comes from the nested internal/suites/example/compose/authelia/resources/go.mod (dev tools), which already has `replace golang.org/x/net => v0.65.0`; root go.mod is on v0.65.0 |
+| Renhuai123/ziwei-doushu | npm | skip (for now) | semver 7.8.5 → 7.8.6 fixable; i18next 23.16.8 via iztro ^23.5.1 is fixed only in 26.3.4 (major) → not a clean lock bump |
+| elysia395/dsh-wallpaper-engine | npm | skip | repo-openness: issue-link-required (has package-lock.json, 2 vulnerable) |
 | [ClickHouse/clickhouse-go](https://github.com/ClickHouse/clickhouse-go) | go | PR #2371 | golang.org/x/net v0.63.0 → v0.65.0 (GO-2026-7051/7052); 1 → 0 vulnerable |
 | palxiao/poster-design | npm | skip | noisy: dozens of vulnerable packages (38 at scan) and 621 targets — too broad for a focused PR |
 | trailhq/Trail-Code | npm | skip | after `npm update semver` the remaining tar 7.5.24 (22 advisories) is fixed only in tar 8.x — major |

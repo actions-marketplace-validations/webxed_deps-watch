@@ -112,6 +112,8 @@ const html = `<!doctype html>
   header { padding:40px 24px 12px; max-width:1200px; margin:0 auto; }
   h1 { font-size:30px; margin:0 0 6px; letter-spacing:-.02em; }
   .brand { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+a.brand { color:inherit; text-decoration:none; }
+a.brand:hover h1 span { text-decoration:underline; }
   .brand img { border-radius:10px; background:#161b22; padding:4px; }
   .nav { display:flex; gap:8px; align-items:center; margin-top:10px; font-size:13px; color:var(--dim); }
   .nav { flex-wrap:wrap; }
@@ -185,10 +187,10 @@ const html = `<!doctype html>
 </head>
 <body>
 <header>
-  <div class="brand">
+  <a class="brand" href="https://github.com/webxed/deps-watch" title="deps-watch on GitHub">
     <img src="logo.svg" alt="" width="44" height="44">
     <h1>deps-watch <span>board</span></h1>
-  </div>
+  </a>
   <p class="sub">Dependency scans of public GitHub repositories, taken at each repository's HEAD.
   Ranked by critical + high advisories, with a size-normalised risk column for comparing projects of different scale.
   A snapshot, not a verdict — read the methodology below before quoting a row.</p>
@@ -516,6 +518,8 @@ const cleanHtml = `<!doctype html>
   header { padding:40px 24px 12px; max-width:1200px; margin:0 auto; }
   h1 { font-size:30px; margin:0 0 6px; letter-spacing:-.02em; }
   .brand { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+a.brand { color:inherit; text-decoration:none; }
+a.brand:hover h1 span { text-decoration:underline; }
   .brand img { border-radius:10px; background:#161b22; padding:4px; }
   h1 span { color:var(--green); }
   .sub { color:var(--dim); max-width:820px; }
@@ -543,10 +547,10 @@ const cleanHtml = `<!doctype html>
 </head>
 <body>
 <header>
-  <div class="brand">
+  <a class="brand" href="https://github.com/webxed/deps-watch" title="deps-watch on GitHub">
     <img src="logo.svg" alt="" width="44" height="44">
     <h1>clean <span>repositories</span></h1>
-  </div>
+  </a>
   <p class="sub">Public GitHub repositories in the deps-watch portfolio where the scan found <b>no package with a known advisory</b> at HEAD.
   Outdated dependencies are shown and are not counted as problems. <b>Clean is a snapshot statement, not a safety verdict</b>:
   it says no known advisory matched the scanned tree on the scan date, dev and transitive dependencies included.</p>

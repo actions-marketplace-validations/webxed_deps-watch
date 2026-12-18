@@ -110,6 +110,11 @@
       "repo": "fastify/fast-json-stringify",
       "number": 966,
       "note": "fast-uri ^4.2.4 (11 advisories) and ajv ^8.20.0 (ReDoS) bumped in package.json — 16 deps / 0 vulnerable after"
+    },
+    {
+      "repo": "NomaDamas/k-skill",
+      "number": 837,
+      "note": "lockfile only: fast-uri 3.1.5 -> 3.1.9 (10 advisories) and nested 4.1.2 -> 4.2.4; PR to dev in Korean per CONTRIBUTING"
     }
   ],
   "issues": [

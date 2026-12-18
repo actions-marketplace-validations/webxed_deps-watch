@@ -349,6 +349,7 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 
 | repository | eco | verdict | why |
 |---|---|---|---|
+| [ClickHouse/clickhouse-go](https://github.com/ClickHouse/clickhouse-go) | go | PR #2371 | golang.org/x/net v0.63.0 → v0.65.0 (GO-2026-7051/7052); 1 → 0 vulnerable |
 | palxiao/poster-design | npm | skip | noisy: dozens of vulnerable packages (38 at scan) and 621 targets — too broad for a focused PR |
 | trailhq/Trail-Code | npm | skip | after `npm update semver` the remaining tar 7.5.24 (22 advisories) is fixed only in tar 8.x — major |
 | ollm/OpenComic | npm | skip | glob 7.2.3 + tar 7.5.24 are dev transitive; no non-breaking fix |

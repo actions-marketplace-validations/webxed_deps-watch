@@ -125,6 +125,11 @@
       "repo": "sammwyy/freespace",
       "number": 1,
       "note": "ratatui 0.29 -> 0.30.2 (lru 0.12.5 -> 0.18.5, drops paste) + serde_json 1.0.154 -> 1.0.157; rust-version 1.85 -> 1.88; vulnerable 4 -> 1 (chrono unmaintained)"
+    },
+    {
+      "repo": "ClickHouse/clickhouse-go",
+      "number": 2371,
+      "note": "golang.org/x/net v0.63.0 -> v0.65.0 (also x/crypto 0.62.0, x/sys 0.51.0, x/text 0.45.0); GO-2026-7051/7052; vulnerable 1 -> 0"
     }
   ],
   "issues": [

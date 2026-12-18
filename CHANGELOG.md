@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.129.0 - 2026-12-18
+Composite GitHub Action, `/scan` bot and repository automation. The CLI/MCP
+binary is unchanged from 1.128.0.
+
+- `action.yml` makes this repository a composite GitHub Action: it installs
+  `deps-watch` from crates.io (or uses an existing binary), scans the checkout,
+  forwards arguments, format and output, and exposes `exit-code`.
+- `templates/deps-watch-bot.yml` adds a `/scan` comment bot for issues and pull
+  requests (own repo or `owner/repo`); `templates/deps-watch-ci.yml` adds push,
+  pull-request and weekly scans through the Action.
+- CI dogfoods `deps-watch` on this repository, reports Rust pin drift as a
+  warning, and retries macOS jobs cancelled by a lost runner.
+- The public board has a check-your-repository form, verified-first sorting and
+  a highlight for repositories fixed by campaign PRs.
+
 ## 1.128.0 - 2026-12-17
 `--write-baseline FILE` writes a reusable scan baseline.
 

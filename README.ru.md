@@ -151,7 +151,7 @@ deps-watch . --format sarif > deps-watch.sarif     # отчёты для code sc
 ## Документация
 
 Этот README — точка входа: что это, чем он отличается и первые команды. Справочник лежит в
-каталоге [`README/ru/`](README/ru/); англоязычная версия — в [`README/`](README/) и [README.md](README.md).
+каталоге [`README/ru/`](README/ru/); англоязычная версия — в [`README/`](README/) и [README.md](README.md). Китайская версия — [README.zh.md](README.zh.md) и [`README/zh/`](README/zh/).
 
 | Гайд | На какой вопрос отвечает |
 |---|---|

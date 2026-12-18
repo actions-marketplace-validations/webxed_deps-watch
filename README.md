@@ -21,7 +21,7 @@
 Dependency hygiene for nine ecosystems — outdated versions, OSV advisories, license policy and
 PR readiness — in one static binary. CLI **and** an MCP server, no git required.
 
-[Русская версия](README.ru.md)
+[Русская версия](README.ru.md) · [中文](README.zh.md)
 
 Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 `cargo install deps-watch --locked`.
@@ -158,6 +158,8 @@ deps-watch . --format sarif > deps-watch.sarif     # reports for code scanning; 
 This README is the landing page: what it is, why it differs, and the first commands.
 The reference lives in the [`README/`](README/) directory — every guide answers one question:
 
+Translations: [Русский](README.ru.md) · [中文](README.zh.md) — the Chinese guides live in [`README/zh/`](README/zh/).
+
 | Guide | What it answers |
 |---|---|
 | [Install](README/install.md) | crates.io, prebuilt binary, source build, self-checks, pre-commit hook |
@@ -220,6 +222,7 @@ documents:
   "README/history.md": "1.x changes; demo; advisories snapshot"
   "README/credits.md": "authors; acknowledgements; branding"
   "README/ru/": "русский справочник — те же гайды (install, usage, options, ci, mcp, scanning, operations, upgrade, architecture, history, credits)"
+  "README/zh/": "中文手册 — 与上述相同的指南（install, usage, options, ci, mcp, scanning, operations, upgrade, architecture, history, credits）"
 cli:
   default: "scan [project]"
   commands: [pr-check, cache, config, plan, verify, watch, upgrade, mcp, mcp-config, skill, schema]

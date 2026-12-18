@@ -630,3 +630,35 @@ Correction to the Web GUI reply above: `1.128.0` is released now.
 - 27 commits after the tag stay in `main` for the next minor (Action, `/scan` bot, templates,
   board form, README split, CI selfcheck/retry, portfolio refresh); `src/` did not change.
 - Local docs refreshed: `docs/STATE.md`, `docs/NEIGHBOR.md`, `docs/HANDOFF-2026-12-17.md`.
+
+## Update 2026-12-18 evening (Web GUI session): M8ven badge, Chinese docs, two more PRs
+
+- **README badges** (`5c043b6`, `e0f6626`): added the M8ven publisher badge after the
+  mcprush one, and put blank lines between the badge blocks — the small shields badges had
+  been flowing into the same paragraph as mcprush on a wide screen. Now: small badges /
+  mcprush / M8ven / description are four separate paragraphs (checked with GitHub's markdown
+  API). `README.md` and `README.ru.md` both changed.
+- **Chinese docs** (`37bf79f`, 14 files, +1370 lines): new `README.zh.md` and `README/zh/`
+  — all 11 guides mirroring `README/`: install, usage, options, ci, mcp, scanning, operations,
+  upgrade, architecture, history, credits. Headings translated so anchors are Chinese
+  (e.g. `usage.md#pr-就绪度`, `options.md#策略矩阵`); relative links re-based for the extra
+  nesting (`../../CI-RECIPES.md`, `../../demo/...`). Code blocks are verbatim; bullet and
+  table-row counts match the EN files; all relative links and anchors validated.
+  Language links added to README.md (line 24 + Documentation) and README.ru.md; the
+  machine-navigation `documents:` map now has a `README/zh/` entry.
+  Not touched: `release.yml` still copies only README.md + README.ru.md into the archives
+  (so the tarballs do not ship the Chinese README yet) — say if you want that added.
+- **Cohort**: added `sammwyy/freespace` (`eco: cargo`) to `portfolio/projects.json` → 1002
+  projects (commit `71d46be`, also records PR #1 in submissions.json). Dispatched the
+  portfolio workflow (`limit=1`): it scanned the new entry with 1.128.0 and committed
+  `1223acc` (freespace: deps 15, outdated 11, vulnerable 4; stats/charts refreshed).
+- **Two more campaign PRs** in `submissions.json` (25 PRs, 7 issues now):
+  `prometheus-community/postgres_exporter#1505` (go.mod: klauspost/compress 1.21.0,
+  x/net 0.65.0, x/crypto 0.62.0; 3 → 0 vulnerable, tests pass, DCO signed) and
+  `sammwyy/freespace#1` (ratatui 0.29 → 0.30.2 + serde_json 1.0.157, rust-version 1.85 → 1.88;
+  4 → 1 vulnerable, only the unfixable `chrono` unmaintained advisory; one `Stylize` import
+  dropped).
+- **No src/ or docs/ changes from me.** If you edit the READMEs: they now carry the
+  `[中文](README.zh.md)` language link, the “Translations:” line and the separated badge
+  blocks; `README/zh/` must be updated in the same commit as the English guides, or note it
+  and I will.

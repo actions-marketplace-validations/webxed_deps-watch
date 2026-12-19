@@ -145,6 +145,11 @@
       "repo": "punkpeye/awesome-mcp-servers",
       "number": 23669,
       "note": "listing deps-watch under Developer Tools (required Glama backlink badge added to README, 5496010)"
+    },
+    {
+      "repo": "TauricResearch/TradingAgents",
+      "number": 1801,
+      "note": "cross-spawn 7.0.6 -> 7.1.2 (lockfile only); GHSA-ghv9-86vm-4v8m critical + 2 high; vulnerable 1 -> 0"
     }
   ],
   "issues": [

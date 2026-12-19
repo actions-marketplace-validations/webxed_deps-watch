@@ -93,7 +93,7 @@ a { color: #c9d9bd; }
   z-index: 3;
   border: 1px solid rgba(212, 168, 63, .16);
 }
-#world { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; }
+#world { display: block; width: 100%; height: 100%; touch-action: pan-y; user-select: none; }
 
 .legend {
   position: absolute;
@@ -376,6 +376,57 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   .topmeta { display: none; }
   body.deep .layout { height: auto; }
 }
+
+.tet-touch { display:none; width:100%; grid-template-columns:repeat(3,1fr); gap:6px; margin:2px 0 4px; }
+.tet-touch button { min-height:46px; background:#10253d; border:1px solid #4e7999; color:#cfeaff; font:700 16px Consolas,monospace; touch-action:manipulation; cursor:pointer; }
+.tet-touch button:active { background:#1d4166; }
+@media (hover:none), (pointer:coarse) { .tet-touch { display:grid; } }
+
+
+@media (max-width: 760px) {
+  html, body { max-width:100%; overflow-x:hidden; }
+  body { -webkit-text-size-adjust:100%; }
+  .topbar { height:auto; flex-wrap:wrap; align-items:center; gap:2px 8px; padding:5px 9px 6px; }
+  .brand { gap:7px; min-width:0; }
+  .brand img { width:26px; height:26px; }
+  .brandline { font-size:17px; letter-spacing:.03em; }
+  .braces { font-size:8.5px; line-height:1.25; margin-top:1px; overflow-wrap:anywhere; }
+  .topnav { margin-left:0; width:100%; display:flex; justify-content:flex-end; gap:4px; }
+  .topnav a { margin-left:0; padding:4px 6px; font-size:9px; white-space:nowrap; }
+  .layout { padding:8px 8px 18px; gap:10px; }
+  .stage { height:auto; min-height:0; aspect-ratio:1160 / 900; width:100%; }
+  .legend { display:none; }
+  .worldstats { top:6px; right:8px; font-size:9px; line-height:1.45; }
+  body.deep .worldstats { display:none; }
+  .hintbar, .stamp { display:none; }
+  .camhud { left:6px; right:6px; bottom:6px; flex-wrap:wrap; gap:4px; justify-content:flex-start; padding:3px 5px; font-size:9px; }
+  .camhud button { padding:6px 8px; font-size:11px; min-height:32px; }
+  #camreadout { display:none; }
+  .backbar { top:6px; padding:6px 10px; font-size:11px; letter-spacing:.06em; }
+  .dossier { min-height:0; }
+  .dos-body { max-height:68vh; }
+  .dos-head { font-size:9px; padding:6px 9px; }
+  .dos-foot { font-size:8px; }
+  .unit-head h2, .eco-head h2 { font-size:16px; }
+  .bigcheck { font-size:17px; padding:10px 8px; }
+  .projlist { max-height:220px; }
+  #planets .planet text { font-size:28px; }
+  #planets .planet text + text { font-size:15px; }
+  .tetris-panel { padding:8px 9px 9px; max-height:none; }
+  .tetris-head h2 { font-size:17px; letter-spacing:.04em; }
+  .tet-kicker { font-size:8px; }
+  .tetris-x { position:fixed; top:10px; right:12px; z-index:130; padding:8px 10px; font-size:11px; background:#182113; }
+  .tetris-main { gap:8px; }
+  #tetrisBoard { width:min(72vw,240px); height:auto; aspect-ratio:1/2; }
+  #tetrisNext { width:84px; height:84px; }
+  .tet-stats b { font-size:15px; }
+  .tet-controls button { padding:8px 4px; font-size:12px; min-height:38px; }
+  .tet-keys { font-size:9px; }
+  .tetris-foot { font-size:9px; }
+  .tet-touch { display:grid; }
+  .tetris-modal { padding:6px; align-items:flex-start; }
+}
+
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -492,6 +543,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     <div class="stamp">source: board data.json · 953 projects · GitHub dep graphs + demo SBOM</div>
     <div class="camhud">
       <span id="camreadout">CAM 1.00×</span>
+      <button type="button" id="btn-zoom-out" title="Zoom out" aria-label="Уменьшить масштаб">−</button>
+      <button type="button" id="btn-zoom-in" title="Zoom in" aria-label="Увеличить масштаб">＋</button>
       <button type="button" id="btn-reset" title="Back to the solar system, reset zoom">RESET VIEW</button>
       <button type="button" id="btn-spin" title="Toggle the orbit animation">SPIN: ON</button>
       <button type="button" id="btn-back" style="display:none" title="Back to the solar system">◄ BACK</button>
@@ -516,6 +569,14 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     </div>
     <div class="tetris-main">
       <canvas id="tetrisBoard" width="300" height="600" tabindex="0" aria-label="Игровое поле тетриса"></canvas>
+    <div class="tet-touch" aria-label="Сенсорное управление тетрисом">
+      <button type="button" data-tet="left" aria-label="Влево">◀</button>
+      <button type="button" data-tet="rotate" aria-label="Вращать">⟳</button>
+      <button type="button" data-tet="right" aria-label="Вправо">▶</button>
+      <button type="button" data-tet="down" aria-label="Вниз">▼</button>
+      <button type="button" data-tet="drop" aria-label="Сброс">⤓ СБРОС</button>
+      <button type="button" data-tet="pause" aria-label="Пауза">Ⅱ</button>
+    </div>
       <div class="tetris-side">
         <div class="tet-label">СЛЕДУЮЩАЯ ФИГУРА</div>
         <canvas id="tetrisNext" width="120" height="120"></canvas>
@@ -640,14 +701,17 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     var z = state.zoom;
     var i;
     if (z < 1.22 || !els.length) { for (i = 0; i < els.length; i++) els[i].setAttribute('opacity', '0'); return; }
-    var vx0 = CX - (CX + state.panX) / z, vx1 = CX + (CX - state.panX) / z;
-    var vy0 = CY - CY / z, vy1 = CY + CY / z;
+    var vb = svg.viewBox.baseVal;
+    var rrect = svg.getBoundingClientRect();
+    var sc = Math.min(rrect.width / vb.width, rrect.height / vb.height) || 1;
+    var vx0 = CX + (vb.x - CX - state.panX) / z, vx1 = CX + (vb.x + vb.width - CX - state.panX) / z;
+    var vy0 = CY + (vb.y - CY) / z, vy1 = CY + (vb.y + vb.height - CY) / z;
     var cand = [];
     for (i = 0; i < els.length; i++) {
       var el = els[i];
       var cx = +el.getAttribute('data-cx'), cy = +el.getAttribute('data-cy');
       if (cx < vx0 + 20 || cx > vx1 - 20 || cy < vy0 + 20 || cy > vy1 - 20) continue;
-      el.setAttribute('font-size', (11 / z).toFixed(2));
+      el.setAttribute('font-size', (11 / (z * sc)).toFixed(2));
       cand.push({ el: el, w: +(el.getAttribute('data-w') || 0) });
     }
     cand.sort(function (a, b) { return b.w - a.w; });
@@ -658,10 +722,10 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       var c = cand[i], e = c.el;
       var tx = +e.getAttribute('x'), ty = +e.getAttribute('y');
       var end = e.getAttribute('text-anchor') === 'end';
-      var tw = e.textContent.length * 6.6 / z + 4 / z;
-      var hh = 13 / z;
+      var tw = e.textContent.length * 6.6 / (z * sc) + 4 / (z * sc);
+      var hh = 13 / (z * sc);
       var bx = end ? tx - tw : tx;
-      var by = ty - 6.5 / z;
+      var by = ty - 6.5 / (z * sc);
       if (bx < vx0 || bx + tw > vx1 || by < vy0 || by + hh > vy1) continue;
       var hit = false;
       for (var k = 0; k < boxes.length; k++) {
@@ -721,6 +785,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     g.setAttribute('aria-label', e.key + ' ecosystem: ' + plural(e.count, 'project') + ', ' + e.deps + ' dependencies. Click to open.');
     g.style.cursor = 'pointer';
     g.innerHTML =
+      '<circle r="' + (r + 34) + '" fill="transparent" pointer-events="all"/>' +
       '<circle r="' + (r + 22) + '" fill="url(#nodeGlow)"/>' +
       '<circle r="' + r + '" fill="' + e.color + '" stroke="#f2f5e8" stroke-width="1.1"/>' +
       '<circle r="' + r + '" fill="url(#planetShine)"/>' +
@@ -1138,6 +1203,16 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   }
 
   /* ---------- zoom ---------- */
+  function applyViewBoxForWidth() {
+    if (window.matchMedia('(max-width: 760px)').matches) svg.setAttribute('viewBox', '120 0 1160 900');
+    else svg.setAttribute('viewBox', '0 0 1400 900');
+  }
+  function zoomBy(f) {
+    if (anim) return;
+    state.zoom = Math.max(0.65, Math.min(3.6, state.zoom * f));
+    applyZoom();
+  }
+
   function applyZoom() {
     var tr = focusTransform(state.zoom, CX, CY, state.panX);
     gSolar.setAttribute('transform', tr);
@@ -1258,6 +1333,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
   document.getElementById('btn-back').addEventListener('click', goUp);
   document.getElementById('backbar').addEventListener('click', goUp);
+  document.getElementById('btn-zoom-in').addEventListener('click', function () { zoomBy(1.3); });
+  document.getElementById('btn-zoom-out').addEventListener('click', function () { zoomBy(0.8); });
   document.getElementById('btn-reset').addEventListener('click', function () {
     state.zoom = 1; state.panX = 0; applyZoom();
     if (state.eco) { if (histDepth > 0) history.go(-histDepth); else backToSolar(); }
@@ -1275,6 +1352,9 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     '<span class="numgreen">' + TIERS.green + '</span> green · <span class="numamber">' + TIERS.amber + '</span> amber · <span class="numred">' + TIERS.red + '</span> red<br>' +
     'quality threads = freshness · dep graphs ' + Object.keys(DATA.deps || {}).length + '/' + projects.length;
   document.getElementById('build-date').textContent = (DATA.generated || '').slice(0, 10) || '2026-12-19';
+
+  applyViewBoxForWidth();
+  window.addEventListener('resize', function () { applyViewBoxForWidth(); updateLabels(); });
 
   // browser history: every planet / project is an entry; reload restores the same level
   var restoredFromHistory = false;
@@ -1553,6 +1633,18 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   document.getElementById('tetrisClose').addEventListener('click', tetrisCloseModal);
   document.getElementById('tetrisRestart').addEventListener('click', function () { tetrisReset(); });
   document.getElementById('tetrisPause').addEventListener('click', tetrisTogglePause);
+  document.querySelectorAll('.tet-touch [data-tet]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!state.tetrisOpen || !tetrisGame) return;
+      var a = btn.getAttribute('data-tet');
+      if (a === 'left') tetrisMove(-1);
+      else if (a === 'right') tetrisMove(1);
+      else if (a === 'rotate') tetrisTurn();
+      else if (a === 'down') { tetrisSoft(); tetrisGame.dropIn = 0; }
+      else if (a === 'drop') tetrisHard();
+      else if (a === 'pause') tetrisTogglePause();
+    });
+  });
   document.getElementById('tetrisModal').addEventListener('click', function (ev) { if (ev.target === this) tetrisCloseModal(); });
   document.addEventListener('keydown', function (ev) {
     if (!state.tetrisOpen) return;

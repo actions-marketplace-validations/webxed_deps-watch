@@ -34,6 +34,8 @@ Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a
 
 **deps-watch world:** ten ecosystem planets with all 953 board projects — click a planet to freeze its orbit and see every project on quality threads (green — ≥50% fresh, amber — 25–49%, red — <25%). Zoom in for project labels; click a project to zoom into its first-level dependency star (back goes one level up); left-drag pans the view in any direction; browser Back/Forward walks the levels; the silly top banner opens cosmic TETRIS (blue blocks — fresh packages, red — stale; progress is saved in your browser): **<https://webxed.github.io/deps-watch/world.html>**
 
+All three pages have an **EN / RU / 中文** switcher in the header; the choice is remembered in your browser.
+
 **Check your repository:** paste a public GitHub URL into the [form on the board](https://webxed.github.io/deps-watch/#check) — it opens a `scan-request` issue and the workflow posts the deps-watch report in that issue. Alternatively summon the bot in any issue or pull request of this repository by commenting `/scan owner/repo`, or add the same bot to your own repository ([`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml), see [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)). No repository code is executed; only manifests and lockfiles are read.
 
 <p align="center">

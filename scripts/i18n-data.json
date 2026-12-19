@@ -1,0 +1,754 @@
+{
+ "ru": {
+  "exact": {
+   "deps-watch board — dependency risk in public repositories": "deps-watch board — риск зависимостей в публичных репозиториях",
+   "board": "доска",
+   "Dependency scans of public GitHub repositories, taken at each repository's HEAD. Ranked by critical + high advisories, with a size-normalised risk column for comparing projects of different scale. A snapshot, not a verdict — read the methodology below before quoting a row.": "Сканы зависимостей публичных GitHub-репозиториев, снятые с HEAD каждого репозитория. Сортировка по числу критических и высоких advisories; риск нормирован на размер, чтобы сравнивать проекты разного масштаба. Это снимок, а не приговор — сперва прочитайте методологию ниже, прежде чем ссылаться на строку.",
+   "check a repository": "проверить репозиторий",
+   "clean repositories": "чистые репозитории",
+   "portfolio data": "данные портфолио",
+   "submissions": "заявки",
+   "CI recipes": "рецепты CI",
+   "methodology v1": "методология v1",
+   "report an error": "сообщить об ошибке",
+   "fixed & verified": "исправлено и проверено",
+   "repositories": "репозитории",
+   "dependencies": "зависимости",
+   "packages with advisories": "пакеты с advisories",
+   "critical advisories": "критические advisories",
+   "high advisories": "высокие advisories",
+   "outdated": "устаревшие",
+   "Fixed by our pull requests": "Исправлено нашими pull request'ами",
+   "Repositories where a pull request from": "Репозитории, где pull request от",
+   "closed the advisory and a rescan confirmed it. Click a chip to open the merged PR, or use the button to show only these rows in the table.": "закрыл advisory, и повторный скан это подтвердил. Нажмите на чип, чтобы открыть merged PR, или кнопку, чтобы показать только эти строки в таблице.",
+   "Check your repository": "Проверить свой репозиторий",
+   "Paste a public GitHub URL (or": "Вставьте публичный GitHub URL (или",
+   "). It opens a scan request issue; the": "). Откроется issue с запросом скана;",
+   "scan request": "запрос скана",
+   "workflow downloads HEAD, runs deps-watch and posts the report in that issue.": "workflow скачает HEAD, запустит deps-watch и опубликует отчёт в этом issue.",
+   "Check it →": "Проверить →",
+   "Only public repositories; nothing is executed — only manifests and lockfiles are read. Already have a thread here? Comment": "Только публичные репозитории; ничего не запускается — читаются только манифесты и lock-файлы. Уже есть обсуждение? Напишите",
+   "in any": "в любом",
+   ". Prefer locally?": ". Локально?",
+   "all ecosystems": "все экосистемы",
+   "sort: ★ verified first": "сортировка: ★ сначала проверенные",
+   "sort: critical + high": "сортировка: критические + высокие",
+   "sort: risk per 100 deps (deps ≥ 30)": "сортировка: риск на 100 зависимостей (зав. ≥ 30)",
+   "sort: critical": "сортировка: критические",
+   "sort: high": "сортировка: высокие",
+   "sort: outdated share": "сортировка: доля устаревших",
+   "sort: dependencies": "сортировка: зависимости",
+   "sort: stars": "сортировка: звёзды",
+   "sort: release downloads": "сортировка: загрузки релизов",
+   "sort: name": "сортировка: имя",
+   "only with advisories": "только с advisories",
+   "repository": "репозиторий",
+   "eco": "экосистема",
+   "deps": "зав.",
+   "stars": "звёзды",
+   "downloads": "загрузки",
+   "vulnerable": "уязвимые",
+   "crit": "крит.",
+   "high": "выс.",
+   "risk/100": "риск/100",
+   "scanned": "скан",
+   "How to read this": "Как это читать",
+   "= (critical × 3 + high) ÷ max(dependencies, 30) × 100. The floor keeps a six-dependency project from topping the board; it is not a vulnerability score and it does not say a project is unsafe to use.": "= (critical × 3 + high) ÷ max(зависимости, 30) × 100. Нижний порог не даёт проекту с шестью зависимостями возглавить доску; это не оценка уязвимости и не утверждение, что проект небезопасно использовать.",
+   "counts packages with at least one known advisory, including transitive and dev dependencies. A test runner with an advisory is not a hole in the product.": "число пакетов, у которых есть хотя бы один известный advisory, включая транзитивные и dev-зависимости. Test runner с advisory — ещё не дыра в продукте.",
+   "and": "и",
+   "come from the GitHub API at build time; downloads count release assets only, so a library published to npm or PyPI can honestly show 0 here.": "берутся из GitHub API на момент сборки; downloads считают только release-ассеты, поэтому библиотека, опубликованная в npm или PyPI, честно может показывать здесь 0.",
+   "is the date of the snapshot. Projects fix things daily; a row can be stale the next day.": "дата снимка. Проекты правят каждый день; строка может устареть уже на следующий день.",
+   "What this is not": "Чем это не является",
+   "Not a ranking of project quality: monorepos, examples and vendored trees inflate the counts.": "Это не рейтинг качества проектов: монорепозитории, примеры и vendored-деревья раздувают цифры.",
+   "Not complete: advisories are matched against OSV/GHSA/RustSec at scan time.": "Не полнота: advisories сопоставляются с OSV/GHSA/RustSec на момент скана.",
+   "Not a CVE feed: only findings present in the scanned tree appear here.": "Не CVE-лента: показываются только находки в просканированном дереве.",
+   "Data:": "Данные:",
+   "portfolio": "портфолио",
+   "· methodology and raw numbers in": "· методология и сырые числа в",
+   "Corrections and right of reply": "Исправления и право на ответ",
+   "Every project owner can challenge a row:": "Любой владелец проекта может оспорить строку:",
+   "open a data-correction issue": "открыть issue с исправлением данных",
+   ". We acknowledge within two working days, fix or re-scan when the row is wrong, and add a context note when the number is right but the framing is not. Every correction lands in the public": ". Отвечаем в течение двух рабочих дней, исправляем или пересканируем, если строка неверна, и добавляем примечание с контекстом, если цифра верна, а трактовка — нет. Каждое исправление попадает в публичный",
+   "methodology changelog": "журнал изменений методологии",
+   "We do not remove a project because its numbers are unpleasant, and we do not rank projects by “code quality” — the board ranks findings, not people.": "Мы не удаляем проект за неудобные цифры и не ранжируем проекты по «качеству кода» — доска ранжирует находки, а не людей.",
+   "· an empty scan means \"no known advisory at scan time\", not \"safe\".": "· пустой скан означает «нет известных advisories на момент скана», а не «безопасно».",
+   "source": "источник",
+   "✓ verified": "✓ проверено",
+   "archived": "архив",
+   "fix merged and verified": "исправление принято и проверено",
+   "ecosystem": "экосистема",
+   "release downloads": "загрузки релизов",
+   "critical / high": "критические / высокие",
+   "risk per 100 deps": "риск на 100 зависимостей",
+   "Pull request sent:": "Отправлен pull request:",
+   "Fix confirmed by scan": "Исправление подтверждено сканом",
+   "the advisory is gone at HEAD": "advisory исчез на HEAD",
+   "open repository ↗": "открыть репозиторий ↗",
+   "portfolio data ↗": "данные портфолио ↗",
+   "report an error ↗": "сообщить об ошибке ↗",
+   "Clean repositories — no known advisories · deps-watch board": "Чистые репозитории — нет известных advisories · deps-watch board",
+   "clean": "чистые",
+   "Public GitHub repositories in the deps-watch portfolio where the scan found": "Публичные GitHub-репозитории портфолио deps-watch, где скан не нашёл",
+   "no package with a known advisory": "ни одного пакета с известным advisory",
+   "at HEAD. Outdated dependencies are shown and are not counted as problems.": "на HEAD. Устаревшие зависимости показаны, но не считаются проблемой.",
+   "Clean is a snapshot statement, not a safety verdict": "Clean — это утверждение о снимке, а не вердикт о безопасности",
+   ": it says no known advisory matched the scanned tree on the scan date, dev and transitive dependencies included.": ": он говорит, что в день скана ни одно известное advisory не совпало с просканированным деревом, включая dev- и транзитивные зависимости.",
+   "← the board (risk ranking)": "← доска (рейтинг риска)",
+   "catalog on GitHub": "каталог на GitHub",
+   "also fully up to date": "также полностью актуальны",
+   "How to read this catalog": "Как читать этот каталог",
+   "Whitelist rule:": "Правило белого списка:",
+   "a repository enters this catalog when the scan completes": "репозиторий попадает в каталог, если скан завершился",
+   "without errors": "без ошибок",
+   "(no scan failure,": "(нет сбоя скана,",
+   ", dependencies > 0) and its scan at HEAD matched no known advisory (OSV/GHSA/RustSec) for any dependency package, transitive and dev included. It does not mean the project is safe or well maintained; an advisory published after the scan date will not show up here until the next scan.": ", dependencies > 0), а скан на HEAD не нашёл ни одного известного advisory (OSV/GHSA/RustSec) ни у одного пакета-зависимости, включая транзитивные и dev. Это не значит, что проект безопасен или хорошо поддерживается; advisory, опубликованный после даты скана, не появится здесь до следующего скана.",
+   "Outdated": "Устаревшие",
+   "counts dependencies behind the latest release. The": "считает зависимости, отставшие от последнего релиза.",
+   "up to date": "актуально",
+   "tag marks repositories with none. A row can be wrong or stale:": "отметка — для репозиториев без таких. Строка может быть неверной или устаревшей:",
+   "the board": "доска",
+   "deps-watch world — ecosystem planets": "deps-watch world — планеты экосистем",
+   "TACTICAL DEPENDENCY OVERLAY": "ТАКТИЧЕСКИЙ ОБЗОР ЗАВИСИМОСТЕЙ",
+   "board snapshot ·": "снимок доски ·",
+   "◄ the board": "◄ доска",
+   "← the board": "← доска",
+   "★ WANNA PLAY TETRIS?! ★ BLOCKS FROM PACKAGES ★ CLICK HERE ★ THEY CLEAR THEMSELVES ★ WANNA PLAY TETRIS?! ★": "★ А СЛАБО СЫГРАТЬ В ТЕТРИС?! ★ КОСМИЧЕСКИЕ БЛОКИ ИЗ ПАКЕТОВ ★ ЖМИ СЮДА ★ ОНИ САМИ СГОРЯТ ★ А СЛАБО СЫГРАТЬ В ТЕТРИС?! ★",
+   "SOLAR MAP": "СОЛНЕЧНАЯ КАРТА",
+   "click a planet → orbits freeze · all its projects appear": "клик по планете → орбиты замирают · появляются все её проекты",
+   "planet size = dependencies · colour = ecosystem": "размер планеты = зависимости · цвет = экосистема",
+   "QUALITY THREADS": "НИТИ КАЧЕСТВА",
+   "green — ≥50% fresh": "зелёные — ≥50% свежих",
+   "amber — 25–49% fresh": "янтарные — 25–49% свежих",
+   "red — <25% fresh": "красные — <25% свежих",
+   "line: planet → project · dot size = dependencies · click a dot → dependency star": "нить: планета → проект · размер точки = зависимости · клик по точке → звезда зависимостей",
+   "in a dependency star: slate threads = freshness not reported by GitHub graph": "в звезде зависимостей: сизые нити = свежесть не сообщается графом GitHub",
+   "LEFT-DRAG — pan: left/right · up/down": "ТЯНИ ЛКМ — панорама: влево/вправо · вверх/вниз",
+   "← PLANETS": "← К ПЛАНЕТАМ",
+   "TETRIS": "ТЕТРИС",
+   "CLICK a planet — open · LEFT-DRAG — pan · WHEEL — zoom · ESC — back": "КЛИК по планете — открыть · ТЯНИ ЛКМ — панорама · КОЛЕСО — зум · ESC — назад",
+   "source: board data.json · 953 projects · GitHub dep graphs + demo SBOM": "источник: board data.json · 953 проекта · графы зависимостей GitHub + демо SBOM",
+   "RESET VIEW": "СБРОСИТЬ ВИД",
+   "SPIN: ON": "ВРАЩЕНИЕ: ВКЛ",
+   "SPIN: OFF": "ВРАЩЕНИЕ: ВЫКЛ",
+   "◄ BACK": "◄ НАЗАД",
+   "WORLD DOSSIER": "ДОСЬЕ МИРА",
+   "✕ ESC": "✕ ESC",
+   "TACTICAL FEED // DEPS-WATCH WORLD": "ТАКТИЧЕСКИЙ КАНАЛ // DEPS-WATCH WORLD",
+   "DEPS-WATCH ARCADE /// WELCOME TO TETRIS": "DEPS-WATCH ARCADE /// ДОБРО ПОЖАЛОВАТЬ В ТЕТРИС",
+   "COSMIC TETRIS": "КОСМИЧЕСКИЙ ТЕТРИС",
+   "✕ CLOSE": "✕ ЗАКРЫТЬ",
+   "⤓ DROP": "⤓ СБРОС",
+   "NEXT PIECE": "СЛЕДУЮЩАЯ ФИГУРА",
+   "SCORE": "ОЧКИ",
+   "LINES": "ЛИНИИ",
+   "LEVEL": "УРОВЕНЬ",
+   "fresh — blue": "свежие — голубые",
+   "stale — red": "протухшие — красные",
+   "RESTART": "ЗАНОВО",
+   "PAUSE": "ПАУЗА",
+   "RESUME": "ПРОДОЛЖИТЬ",
+   "PAUSED": "ПАУЗА",
+   "← → — move · ↑ — rotate · ↓ — faster": "← → — двигать · ↑ — вращать · ↓ — быстрее",
+   "SPACE — hard drop · P — pause · ESC — close": "ПРОБЕЛ — сброс · P — пауза · ESC — закрыть",
+   "Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks.": "Блоки — это пакеты из выбранного среза: голубые = свежие, красные = протухшие. Оттенки — чтобы отличать блоки.",
+   "💾 autosave in this browser": "💾 автосохранение в этом браузере",
+   "press RESTART": "нажми ЗАНОВО",
+   "P — resume": "P — продолжить",
+   "GAME OVER": "GAME OVER",
+   "Zoom out": "Уменьшить",
+   "Zoom in": "Увеличить",
+   "Back to the planets": "Вернуться к планетам",
+   "Open cosmic TETRIS": "Открыть космический ТЕТРИС",
+   "Back (Esc)": "Назад (Esc)",
+   "Cosmic TETRIS board": "Игровое поле тетриса",
+   "Touch controls for TETRIS": "Сенсорное управление тетрисом",
+   "subject: ": "основа: ",
+   "fresh: ": "свежих: ",
+   "stale: ": "протухших: ",
+   "each block's colour follows this share": "цвет каждого блока тянется по этой пропорции",
+   "CHECK IT !": "ПРОВЕРИТЬ !",
+   "DIRECT DEPENDENCIES · FIRST LEVEL": "ПРЯМЫЕ ЗАВИСИМОСТИ · ПЕРВЫЙ УРОВЕНЬ",
+   "DEPENDENCIES": "ЗАВИСИМОСТИ",
+   "OUTDATED": "УСТАРЕВШИЕ",
+   "FRESH": "СВЕЖИЕ",
+   "VULNERABLE": "УЯЗВИМЫЕ",
+   "CRITICAL": "КРИТИЧЕСКИЕ",
+   "HIGH": "ВЫСОКИЕ",
+   "RISK": "РИСК",
+   "SCANNED": "СКАН",
+   "FRESH SHARE": "ДОЛЯ СВЕЖИХ",
+   "PROJECTS": "ПРОЕКТОВ",
+   "STARS": "ЗВЁЗДЫ",
+   "ECOSYSTEM PLANET · QUALITY THREADS": "ПЛАНЕТА ЭКОСИСТЕМЫ · НИТИ КАЧЕСТВА",
+   "opens a scan-request issue on GitHub as you · the workflow posts the report in that issue": "откроет issue-запрос на скан в GitHub от вашего имени · workflow опубликует отчёт в нём",
+   "Each thread goes from the planet to one project. Hover a dot to read its name; click a dot or a row to zoom into its dependency star.": "Каждая нить идёт от планеты к одному проекту. Наведите на точку, чтобы прочитать имя; кликните точку или строку, чтобы приблизить звезду зависимостей.",
+   "No GitHub dependency graph is available for this repository (missing, disabled or too large). Press CHECK IT ! to request a fresh scan.": "Для этого репозитория нет графа зависимостей GitHub (отсутствует, отключён или слишком большой). Нажмите ПРОВЕРИТЬ !, чтобы запросить свежий скан.",
+   "NO FIRST-LEVEL DEPENDENCY GRAPH FOR THIS PROJECT": "НЕТ ГРАФА ЗАВИСИМОСТЕЙ ПЕРВОГО УРОВНЯ ДЛЯ ЭТОГО ПРОЕКТА",
+   "[ SELECT A PLANET ]": "[ ВЫБЕРИТЕ ПЛАНЕТУ ]",
+   "click a planet — the orbits freeze and all its projects appear": "клик по планете — орбиты замирают, появляются все её проекты",
+   "read the quality threads: green ≥50% fresh · amber 25–49% · red <25%": "смотрите на нити качества: зелёные ≥50% свежих · янтарные 25–49% · красные <25%",
+   "hover a dot for its name; click it to zoom into its first-level dependency star": "наведите на точку — её имя; кликните — приблизьте звезду зависимостей первого уровня",
+   "Thread = planet → project. Dot size = dependencies.": "Нить = планета → проект. Размер точки = зависимости.",
+   "WHEEL — zoom · LEFT-DRAG — pan: left/right · up/down · ESC — back": "КОЛЕСО — зум · ТЯНИ ЛКМ — панорама: влево/вправо · вверх/вниз · ESC — назад",
+   "HOVER — name · LEFT-DRAG — pan · WHEEL — zoom + labels · ESC — back": "НАВЕДИ — имя · ТЯНИ ЛКМ — панорама · КОЛЕСО — зум + подписи · ESC — назад",
+   "CLICK — star · HOVER — name · LEFT-DRAG — pan · WHEEL — zoom + labels · ESC — back": "КЛИК — звезда · НАВЕДИ — имя · ТЯНИ ЛКМ — панорама · КОЛЕСО — зум + подписи · ESC — назад",
+   "planet ": "планета ",
+   " projects": " проектов",
+   " deps · fresh ": " зав. · свежих ",
+   "deps-watch world: ecosystems as planets. Click a planet to stop the rotation and open its projects; click a project to see its first-level dependencies.": "deps-watch world: экосистемы как планеты. Кликните планету, чтобы остановить вращение и открыть её проекты; кликните проект, чтобы увидеть его зависимости первого уровня.",
+   "Dependency scans of public GitHub repositories: outdated packages, advisories, critical and high findings, normalised per 100 dependencies.": "Сканы зависимостей публичных GitHub-репозиториев: устаревшие пакеты, advisories, критические и высокие находки, нормированные на 100 зависимостей.",
+   "filter 342 projects…": "фильтр: 342 проекта…",
+   "stars ·": "звёзд ·",
+   "✓ verified ↗": "✓ проверено ↗",
+   "Filter by owner/repo or ecosystem…": "Фильтр по owner/repo или экосистеме…",
+   "Repository URL or owner/repo": "URL репозитория или owner/repo",
+   "deps-watch on GitHub": "deps-watch на GitHub"
+  },
+  "rules": [
+   [
+    "^★ fixed by our PRs \\((\\d+)\\)$",
+    "★ исправлено нашими PR ($1)"
+   ],
+   [
+    "^clean repositories \\((\\d+)\\)$",
+    "чистые репозитории ($1)"
+   ],
+   [
+    "^★ Show only these (\\d+)$",
+    "★ Показать только эти $1"
+   ],
+   [
+    "^★ Fixed only — click to show all (\\d+)$",
+    "★ Только исправленные — показать все $1"
+   ],
+   [
+    "^(\\d+) clean of (\\d+) scanned$",
+    "$1 чистых из $2 просканированных"
+   ],
+   [
+    "^Generated (.+) · deps-watch (.+) · snapshot (.+) ·$",
+    "Сформировано $1 · deps-watch $2 · снимок $3 ·"
+   ],
+   [
+    "^ECOSYSTEM DOSSIER // (.+)$",
+    "ДОСЬЕ ЭКОСИСТЕМЫ // $1"
+   ],
+   [
+    "^PROJECT DOSSIER // (.+)$",
+    "ДОСЬЕ ПРОЕКТА // $1"
+   ],
+   [
+    "^(\\d+) projects? · ([\\d,]+) deps · fresh (\\d+)%$",
+    "$1 проектов · $2 зав. · свежих $3%"
+   ],
+   [
+    "^QUALITY THREADS — (\\d+) PROJECTS$",
+    "НИТИ КАЧЕСТВА — $1 ПРОЕКТОВ"
+   ],
+   [
+    "^(\\d+) green$",
+    "$1 зелёных"
+   ],
+   [
+    "^(\\d+) amber$",
+    "$1 янтарных"
+   ],
+   [
+    "^(\\d+) red$",
+    "$1 красных"
+   ],
+   [
+    "^— thread colour = freshness$",
+    "— цвет нити = свежесть"
+   ],
+   [
+    "^filter (\\d+) projects…$",
+    "фильтр: $1 проекта…"
+   ],
+   [
+    "^(\\d+)% fresh$",
+    "$1% свежих"
+   ],
+   [
+    "^(.+) ECOSYSTEM · BOARD PROJECT$",
+    "$1 ЭКОСИСТЕМА · ПРОЕКТ С ДОСКИ"
+   ],
+   [
+    "^★ ([\\d,]+) stars · (.+) planet$",
+    "★ $1 звёзд · планета $2"
+   ],
+   [
+    "^DIRECT DEPENDENCIES · FIRST LEVEL · (\\d+)$",
+    "ПРЯМЫЕ ЗАВИСИМОСТИ · ПЕРВЫЙ УРОВЕНЬ · $1"
+   ],
+   [
+    "^(\\d+) outdated · (\\d+) fresh — unique names from the demo CycloneDX scan \\(may differ from the current board row\\)$",
+    "$1 устаревших · $2 свежих — уникальные имена из демо-скана CycloneDX (могут отличаться от текущей строки доски)"
+   ],
+   [
+    "^GitHub Dependency Graph root edges · (\\d+) first-level packages · freshness per dependency is not reported by this source$",
+    "Исходные рёбра GitHub Dependency Graph · $1 пакетов первого уровня · свежесть по каждой зависимости этот источник не сообщает"
+   ],
+   [
+    "^← ALL (.+) PROJECTS$",
+    "← ВСЕ ПРОЕКТЫ $1"
+   ],
+   [
+    "^PROJECT · FIRST-LEVEL DEPS (\\d+)$",
+    "ПРОЕКТ · ПРЯМЫЕ ЗАВИСИМОСТИ $1"
+   ],
+   [
+    "^(.+) · (\\d+)% fresh · ([\\d,]+) deps$",
+    "$1 · $2% свежих · $3 зав."
+   ],
+   [
+    "^CAM (\\d+\\.\\d+)×$",
+    "КАМ $1×"
+   ],
+   [
+    "^subject: planet (.+) · (\\d+) projects$",
+    "основа: планета $1 · $2 проектов"
+   ],
+   [
+    "^subject: (.+)$",
+    "основа: $1"
+   ],
+   [
+    "^↺ resumed from save · score: (\\d+)$",
+    "↺ продолжаем с сохранения · очков: $1"
+   ],
+   [
+    "^(\\d+) scanned projects from the board, spread over (\\d+) ecosystem planets\\.$",
+    "$1 отсканированных проектов с доски на $2 планетах-экосистемах."
+   ],
+   [
+    "^quality threads = freshness · dep graphs (\\d+)\\/(\\d+)$",
+    "нити качества = свежесть · графов зависимостей $1/$2"
+   ],
+   [
+    "^(\\d+) projects?$",
+    "$1 проектов"
+   ],
+   [
+    "^planets ·$",
+    "планет ·"
+   ],
+   [
+    "^projects$",
+    "проектов"
+   ],
+   [
+    "^green ·$",
+    "зелёных ·"
+   ],
+   [
+    "^amber ·$",
+    "янтарных ·"
+   ],
+   [
+    "^red ·$",
+    "красных ·"
+   ],
+   [
+    "^clean of (\\d+) scanned$",
+    "чистых из $1 просканированных"
+   ],
+   [
+    "^(\\d+) public GitHub repositories where deps-watch found no package with a known advisory at HEAD \\((\\d+) also fully up to date\\)\\. Outdated dependencies are shown; this is a snapshot, not a safety verdict\\.$",
+    "$1 публичных GitHub-репозиториев, где deps-watch не нашёл ни одного пакета с известным advisory на HEAD ($2 также полностью актуальны). Устаревшие зависимости показаны; это снимок, а не вердикт о безопасности."
+   ],
+   [
+    "^(\\d+) projects? · ([\\d,]+) deps$",
+    "$1 проектов · $2 зав."
+   ],
+   [
+    "^← PROJECTS (.+)$",
+    "← К ПРОЕКТАМ $1"
+   ],
+   [
+    "^fresh: ([\\d,]+)$",
+    "свежих: $1"
+   ],
+   [
+    "^stale: ([\\d,]+)$",
+    "протухших: $1"
+   ]
+  ]
+ },
+ "zh": {
+  "exact": {
+   "deps-watch board — dependency risk in public repositories": "deps-watch board — 公开仓库的依赖风险",
+   "board": "看板",
+   "Dependency scans of public GitHub repositories, taken at each repository's HEAD. Ranked by critical + high advisories, with a size-normalised risk column for comparing projects of different scale. A snapshot, not a verdict — read the methodology below before quoting a row.": "对公开 GitHub 仓库的依赖扫描，快照取自各仓库的 HEAD。按 critical + high 公告数量排序，并给出按规模归一化的风险列，便于比较不同体量的项目。这是某一时刻的快照，并非定论——引用前请先阅读下方的方法说明。",
+   "check a repository": "检查仓库",
+   "clean repositories": "干净仓库",
+   "portfolio data": "组合数据",
+   "submissions": "提交记录",
+   "CI recipes": "CI 配方",
+   "methodology v1": "方法说明 v1",
+   "report an error": "报告错误",
+   "fixed & verified": "已修复并验证",
+   "repositories": "仓库",
+   "dependencies": "依赖",
+   "packages with advisories": "有公告的包",
+   "critical advisories": "critical 公告",
+   "high advisories": "high 公告",
+   "outdated": "已过期",
+   "Fixed by our pull requests": "由我们的 pull request 修复",
+   "Repositories where a pull request from": "以下仓库中，由",
+   "closed the advisory and a rescan confirmed it. Click a chip to open the merged PR, or use the button to show only these rows in the table.": "提交的 pull request 关闭了公告，重新扫描已确认。点击标签打开已合并的 PR，或点击按钮仅在表格中显示这些行。",
+   "Check your repository": "检查你的仓库",
+   "Paste a public GitHub URL (or": "粘贴公开的 GitHub URL（或",
+   "). It opens a scan request issue; the": "）。这会打开一个扫描请求 issue；",
+   "scan request": "扫描请求",
+   "workflow downloads HEAD, runs deps-watch and posts the report in that issue.": "工作流会下载 HEAD、运行 deps-watch，并将报告发在这个 issue 中。",
+   "Check it →": "检查 →",
+   "Only public repositories; nothing is executed — only manifests and lockfiles are read. Already have a thread here? Comment": "仅限公开仓库；不执行任何代码——只读取 manifest 和 lockfile。已有讨论串？在任意",
+   "in any": "在任意",
+   ". Prefer locally?": "。更喜欢本地运行？",
+   "all ecosystems": "全部生态系统",
+   "sort: ★ verified first": "排序：★ 已验证优先",
+   "sort: critical + high": "排序：critical + high",
+   "sort: risk per 100 deps (deps ≥ 30)": "排序：每 100 个依赖的风险（依赖数 ≥ 30）",
+   "sort: critical": "排序：critical",
+   "sort: high": "排序：high",
+   "sort: outdated share": "排序：过期占比",
+   "sort: dependencies": "排序：依赖数",
+   "sort: stars": "排序：星标",
+   "sort: release downloads": "排序：发布下载量",
+   "sort: name": "排序：名称",
+   "only with advisories": "仅有公告",
+   "repository": "仓库",
+   "eco": "生态",
+   "deps": "依赖",
+   "stars": "星标",
+   "downloads": "下载",
+   "vulnerable": "有漏洞",
+   "crit": "critical",
+   "high": "high",
+   "risk/100": "风险/100",
+   "scanned": "扫描",
+   "How to read this": "如何阅读",
+   "= (critical × 3 + high) ÷ max(dependencies, 30) × 100. The floor keeps a six-dependency project from topping the board; it is not a vulnerability score and it does not say a project is unsafe to use.": "=（critical × 3 + high）÷ max(依赖数, 30) × 100。这个下限避免只有六个依赖的项目登顶；它不是漏洞评分，也不表示项目不安全。",
+   "counts packages with at least one known advisory, including transitive and dev dependencies. A test runner with an advisory is not a hole in the product.": "至少有一个已知公告的包数，包括传递依赖和 dev 依赖。带公告的测试运行器并不等于产品有漏洞。",
+   "and": "和",
+   "come from the GitHub API at build time; downloads count release assets only, so a library published to npm or PyPI can honestly show 0 here.": "取自构建时的 GitHub API；downloads 只统计 release 资产，所以发布到 npm 或 PyPI 的库这里显示 0 是正常的。",
+   "is the date of the snapshot. Projects fix things daily; a row can be stale the next day.": "快照日期。项目每天都在改，第二天这一行可能就过期了。",
+   "What this is not": "这不是什么",
+   "Not a ranking of project quality: monorepos, examples and vendored trees inflate the counts.": "这不是项目质量排名：monorepo、示例和 vendored 目录会放大计数。",
+   "Not complete: advisories are matched against OSV/GHSA/RustSec at scan time.": "并不完整：公告只在扫描时与 OSV/GHSA/RustSec 匹配。",
+   "Not a CVE feed: only findings present in the scanned tree appear here.": "不是 CVE 源：只显示扫描树中发现的项。",
+   "Data:": "数据：",
+   "portfolio": "组合",
+   "· methodology and raw numbers in": "· 方法说明与原始数字见",
+   "Corrections and right of reply": "更正与回应",
+   "Every project owner can challenge a row:": "任何项目所有者都可以质疑这一行：",
+   "open a data-correction issue": "提交数据更正 issue",
+   ". We acknowledge within two working days, fix or re-scan when the row is wrong, and add a context note when the number is right but the framing is not. Every correction lands in the public": "。我们在两个工作日内回复；如果这一行有误，会更正或重新扫描；如果数字正确但表述不当，会补充背景说明。每次更正都会记入公开的",
+   "methodology changelog": "方法变更日志",
+   "We do not remove a project because its numbers are unpleasant, and we do not rank projects by “code quality” — the board ranks findings, not people.": "我们不会因为数字难看而删除项目，也不按「代码质量」给项目排名——看板排的是发现的问题，不是人。",
+   "· an empty scan means \"no known advisory at scan time\", not \"safe\".": "· 空扫描只表示「扫描时没有已知公告」，不等于「安全」。",
+   "source": "来源",
+   "✓ verified": "✓ 已验证",
+   "archived": "已归档",
+   "fix merged and verified": "修复已合并并验证",
+   "ecosystem": "生态系统",
+   "release downloads": "发布下载量",
+   "critical / high": "critical / high",
+   "risk per 100 deps": "每 100 个依赖的风险",
+   "Pull request sent:": "已发送 pull request：",
+   "Fix confirmed by scan": "扫描确认已修复",
+   "the advisory is gone at HEAD": "该公告在 HEAD 已消失",
+   "open repository ↗": "打开仓库 ↗",
+   "portfolio data ↗": "组合数据 ↗",
+   "report an error ↗": "报告错误 ↗",
+   "Clean repositories — no known advisories · deps-watch board": "干净仓库 — 无已知公告 · deps-watch board",
+   "clean": "干净",
+   "Public GitHub repositories in the deps-watch portfolio where the scan found": "在 deps-watch 组合中，扫描未发现以下情况的公开 GitHub 仓库：",
+   "no package with a known advisory": "没有任何带已知公告的包",
+   "at HEAD. Outdated dependencies are shown and are not counted as problems.": "（HEAD 时）。过期的依赖会显示，但不算作问题。",
+   "Clean is a snapshot statement, not a safety verdict": "Clean 是快照性的陈述，不是安全结论",
+   ": it says no known advisory matched the scanned tree on the scan date, dev and transitive dependencies included.": "：它表示扫描日期时，被扫描依赖树（含 dev 与传递依赖）中没有匹配到已知公告。",
+   "← the board (risk ranking)": "← 看板（风险排行）",
+   "catalog on GitHub": "GitHub 上的目录",
+   "also fully up to date": "也完全是最新的",
+   "How to read this catalog": "如何阅读这个目录",
+   "Whitelist rule:": "白名单规则：",
+   "a repository enters this catalog when the scan completes": "扫描完成且没有错误时，仓库进入此目录",
+   "without errors": "没有错误",
+   "(no scan failure,": "（无扫描失败，",
+   ", dependencies > 0) and its scan at HEAD matched no known advisory (OSV/GHSA/RustSec) for any dependency package, transitive and dev included. It does not mean the project is safe or well maintained; an advisory published after the scan date will not show up here until the next scan.": "，依赖数 > 0）并且在 HEAD 的扫描中，任何依赖包（含传递和 dev 依赖）都没有匹配到已知公告（OSV/GHSA/RustSec）。这并不表示项目安全或维护良好；扫描日期之后发布的公告在下一次扫描前不会出现在这里。",
+   "Outdated": "已过期",
+   "counts dependencies behind the latest release. The": "统计落后于最新版本的依赖数量。",
+   "up to date": "最新",
+   "tag marks repositories with none. A row can be wrong or stale:": "标签用来标出没有任何过期依赖的仓库。某一行可能有误或过时：",
+   "the board": "看板",
+   "deps-watch world — ecosystem planets": "deps-watch world — 生态系统行星",
+   "TACTICAL DEPENDENCY OVERLAY": "依赖战术图",
+   "board snapshot ·": "看板快照 ·",
+   "◄ the board": "◄ 看板",
+   "← the board": "← 看板",
+   "★ WANNA PLAY TETRIS?! ★ BLOCKS FROM PACKAGES ★ CLICK HERE ★ THEY CLEAR THEMSELVES ★ WANNA PLAY TETRIS?! ★": "★ 想玩俄罗斯方块吗?! ★ 来自依赖包的方块 ★ 点这里 ★ 它们会自己消除 ★ 想玩俄罗斯方块吗?! ★",
+   "SOLAR MAP": "太阳系地图",
+   "click a planet → orbits freeze · all its projects appear": "点击行星 → 轨道冻结 · 显示其全部项目",
+   "planet size = dependencies · colour = ecosystem": "行星大小 = 依赖数 · 颜色 = 生态系统",
+   "QUALITY THREADS": "质量线程",
+   "green — ≥50% fresh": "绿色 — ≥50% 新鲜",
+   "amber — 25–49% fresh": "琥珀色 — 25–49% 新鲜",
+   "red — <25% fresh": "红色 — <25% 新鲜",
+   "line: planet → project · dot size = dependencies · click a dot → dependency star": "线：行星 → 项目 · 点的大小 = 依赖数 · 点击点 → 依赖星图",
+   "in a dependency star: slate threads = freshness not reported by GitHub graph": "在依赖星图中：石板色线 = GitHub 图未提供新鲜度",
+   "LEFT-DRAG — pan: left/right · up/down": "按住左键拖动 — 平移：左右 · 上下",
+   "← PLANETS": "← 行星",
+   "TETRIS": "俄罗斯方块",
+   "CLICK a planet — open · LEFT-DRAG — pan · WHEEL — zoom · ESC — back": "点击行星 — 打开 · 左键拖动 — 平移 · 滚轮 — 缩放 · ESC — 返回",
+   "source: board data.json · 953 projects · GitHub dep graphs + demo SBOM": "来源：board data.json · 953 个项目 · GitHub 依赖图 + 演示 SBOM",
+   "RESET VIEW": "重置视图",
+   "SPIN: ON": "自转：开",
+   "SPIN: OFF": "自转：关",
+   "◄ BACK": "◄ 返回",
+   "WORLD DOSSIER": "世界档案",
+   "✕ ESC": "✕ ESC",
+   "TACTICAL FEED // DEPS-WATCH WORLD": "战术频道 // DEPS-WATCH WORLD",
+   "DEPS-WATCH ARCADE /// WELCOME TO TETRIS": "DEPS-WATCH ARCADE /// 欢迎来到俄罗斯方块",
+   "COSMIC TETRIS": "宇宙俄罗斯方块",
+   "✕ CLOSE": "✕ 关闭",
+   "⤓ DROP": "⤓ 速降",
+   "NEXT PIECE": "下一块",
+   "SCORE": "得分",
+   "LINES": "行数",
+   "LEVEL": "等级",
+   "fresh — blue": "新鲜 — 蓝色",
+   "stale — red": "过期 — 红色",
+   "RESTART": "重开",
+   "PAUSE": "暂停",
+   "RESUME": "继续",
+   "PAUSED": "已暂停",
+   "← → — move · ↑ — rotate · ↓ — faster": "← → — 移动 · ↑ — 旋转 · ↓ — 加速",
+   "SPACE — hard drop · P — pause · ESC — close": "空格 — 速降 · P — 暂停 · ESC — 关闭",
+   "Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks.": "方块来自所选切片的包：蓝色 = 新鲜，红色 = 过期。不同深浅用于区分方块。",
+   "💾 autosave in this browser": "💾 浏览器内自动保存",
+   "press RESTART": "按 重开",
+   "P — resume": "P — 继续",
+   "GAME OVER": "游戏结束",
+   "Zoom out": "缩小",
+   "Zoom in": "放大",
+   "Back to the planets": "返回行星",
+   "Open cosmic TETRIS": "打开宇宙俄罗斯方块",
+   "Back (Esc)": "返回 (Esc)",
+   "Cosmic TETRIS board": "宇宙俄罗斯方块棋盘",
+   "Touch controls for TETRIS": "俄罗斯方块触屏操作",
+   "subject: ": "主题：",
+   "fresh: ": "新鲜：",
+   "stale: ": "过期：",
+   "each block's colour follows this share": "每个方块的颜色按此比例分配",
+   "CHECK IT !": "检查！",
+   "DIRECT DEPENDENCIES · FIRST LEVEL": "直接依赖 · 第一层",
+   "DEPENDENCIES": "依赖",
+   "OUTDATED": "已过期",
+   "FRESH": "新鲜",
+   "VULNERABLE": "有漏洞",
+   "CRITICAL": "critical",
+   "HIGH": "high",
+   "RISK": "风险",
+   "SCANNED": "扫描",
+   "FRESH SHARE": "新鲜占比",
+   "PROJECTS": "项目",
+   "STARS": "星标",
+   "ECOSYSTEM PLANET · QUALITY THREADS": "生态系统行星 · 质量线程",
+   "opens a scan-request issue on GitHub as you · the workflow posts the report in that issue": "将以你的身份在 GitHub 打开扫描请求 issue · 工作流会在该 issue 发布报告",
+   "Each thread goes from the planet to one project. Hover a dot to read its name; click a dot or a row to zoom into its dependency star.": "每条线从行星连到一个项目。悬停在点上可读名称；点击点或行可放大其依赖星图。",
+   "No GitHub dependency graph is available for this repository (missing, disabled or too large). Press CHECK IT ! to request a fresh scan.": "此仓库没有 GitHub 依赖图（缺失、已禁用或过大）。按 检查！ 请求重新扫描。",
+   "NO FIRST-LEVEL DEPENDENCY GRAPH FOR THIS PROJECT": "该项目没有第一层依赖图",
+   "[ SELECT A PLANET ]": "[ 选择一颗行星 ]",
+   "click a planet — the orbits freeze and all its projects appear": "点击行星 — 轨道冻结，显示其全部项目",
+   "read the quality threads: green ≥50% fresh · amber 25–49% · red <25%": "看质量线：绿色 ≥50% 新鲜 · 琥珀色 25–49% · 红色 <25%",
+   "hover a dot for its name; click it to zoom into its first-level dependency star": "悬停在点上可看名称；点击可放大其第一层依赖星图",
+   "Thread = planet → project. Dot size = dependencies.": "线 = 行星 → 项目。点的大小 = 依赖数。",
+   "WHEEL — zoom · LEFT-DRAG — pan: left/right · up/down · ESC — back": "滚轮 — 缩放 · 左键拖动 — 左右/上下平移 · ESC — 返回",
+   "HOVER — name · LEFT-DRAG — pan · WHEEL — zoom + labels · ESC — back": "悬停 — 名称 · 按住左键拖动 — 平移 · 滚轮 — 缩放并显示标签 · ESC — 返回",
+   "CLICK — star · HOVER — name · LEFT-DRAG — pan · WHEEL — zoom + labels · ESC — back": "点击 — 星图 · 悬停 — 名称 · 左键拖动 — 平移 · 滚轮 — 缩放 + 标签 · ESC — 返回",
+   "planet ": "行星 ",
+   " projects": " 个项目",
+   " deps · fresh ": " 依赖 · 新鲜 ",
+   "deps-watch world: ecosystems as planets. Click a planet to stop the rotation and open its projects; click a project to see its first-level dependencies.": "deps-watch world：生态系统即行星。点击行星停止自转并打开其项目；点击项目查看其第一层依赖。",
+   "Dependency scans of public GitHub repositories: outdated packages, advisories, critical and high findings, normalised per 100 dependencies.": "公开 GitHub 仓库的依赖扫描：过期包、公告、critical 与 high 发现，按每 100 个依赖归一化。",
+   "filter 342 projects…": "筛选 342 个项目…",
+   "stars ·": "星标 ·",
+   "✓ verified ↗": "✓ 已验证 ↗",
+   "Filter by owner/repo or ecosystem…": "按 owner/repo 或生态系统筛选…",
+   "Repository URL or owner/repo": "仓库 URL 或 owner/repo",
+   "deps-watch on GitHub": "GitHub 上的 deps-watch"
+  },
+  "rules": [
+   [
+    "^★ fixed by our PRs \\((\\d+)\\)$",
+    "★ 由我们的 PR 修复 ($1)"
+   ],
+   [
+    "^clean repositories \\((\\d+)\\)$",
+    "干净仓库 ($1)"
+   ],
+   [
+    "^★ Show only these (\\d+)$",
+    "★ 仅显示这 $1 个"
+   ],
+   [
+    "^★ Fixed only — click to show all (\\d+)$",
+    "★ 仅看已修复 — 点击显示全部 $1 个"
+   ],
+   [
+    "^(\\d+) clean of (\\d+) scanned$",
+    "$1 个干净 / 共 $2 个已扫描"
+   ],
+   [
+    "^Generated (.+) · deps-watch (.+) · snapshot (.+) ·$",
+    "生成于 $1 · deps-watch $2 · 快照 $3 ·"
+   ],
+   [
+    "^ECOSYSTEM DOSSIER // (.+)$",
+    "生态系统档案 // $1"
+   ],
+   [
+    "^PROJECT DOSSIER // (.+)$",
+    "项目档案 // $1"
+   ],
+   [
+    "^(\\d+) projects? · ([\\d,]+) deps · fresh (\\d+)%$",
+    "$1 个项目 · $2 依赖 · 新鲜 $3%"
+   ],
+   [
+    "^QUALITY THREADS — (\\d+) PROJECTS$",
+    "质量线程 — $1 个项目"
+   ],
+   [
+    "^(\\d+) green$",
+    "$1 绿色"
+   ],
+   [
+    "^(\\d+) amber$",
+    "$1 琥珀色"
+   ],
+   [
+    "^(\\d+) red$",
+    "$1 红色"
+   ],
+   [
+    "^— thread colour = freshness$",
+    "— 线的颜色 = 新鲜度"
+   ],
+   [
+    "^filter (\\d+) projects…$",
+    "筛选 $1 个项目…"
+   ],
+   [
+    "^(\\d+)% fresh$",
+    "$1% 新鲜"
+   ],
+   [
+    "^(.+) ECOSYSTEM · BOARD PROJECT$",
+    "$1 生态系统 · 看板项目"
+   ],
+   [
+    "^★ ([\\d,]+) stars · (.+) planet$",
+    "★ $1 星标 · $2 行星"
+   ],
+   [
+    "^DIRECT DEPENDENCIES · FIRST LEVEL · (\\d+)$",
+    "直接依赖 · 第一层 · $1"
+   ],
+   [
+    "^(\\d+) outdated · (\\d+) fresh — unique names from the demo CycloneDX scan \\(may differ from the current board row\\)$",
+    "$1 个过期 · $2 个新鲜 — 来自演示 CycloneDX 扫描的唯一名称（可能与当前看板行不同）"
+   ],
+   [
+    "^GitHub Dependency Graph root edges · (\\d+) first-level packages · freshness per dependency is not reported by this source$",
+    "GitHub Dependency Graph 根边 · $1 个第一层包 · 此来源不报告每个依赖的新鲜度"
+   ],
+   [
+    "^← ALL (.+) PROJECTS$",
+    "← 全部 $1 项目"
+   ],
+   [
+    "^PROJECT · FIRST-LEVEL DEPS (\\d+)$",
+    "项目 · 第一层依赖 $1"
+   ],
+   [
+    "^(.+) · (\\d+)% fresh · ([\\d,]+) deps$",
+    "$1 · $2% 新鲜 · $3 依赖"
+   ],
+   [
+    "^CAM (\\d+\\.\\d+)×$",
+    "视角 $1×"
+   ],
+   [
+    "^subject: planet (.+) · (\\d+) projects$",
+    "主题：行星 $1 · $2 个项目"
+   ],
+   [
+    "^subject: (.+)$",
+    "主题：$1"
+   ],
+   [
+    "^↺ resumed from save · score: (\\d+)$",
+    "↺ 已从存档继续 · 分数：$1"
+   ],
+   [
+    "^(\\d+) scanned projects from the board, spread over (\\d+) ecosystem planets\\.$",
+    "$1 个来自看板的已扫描项目，分布在 $2 颗生态系统行星上。"
+   ],
+   [
+    "^quality threads = freshness · dep graphs (\\d+)\\/(\\d+)$",
+    "质量线 = 新鲜度 · 依赖图 $1/$2"
+   ],
+   [
+    "^(\\d+) projects?$",
+    "$1 个项目"
+   ],
+   [
+    "^planets ·$",
+    "个行星 ·"
+   ],
+   [
+    "^projects$",
+    "个项目"
+   ],
+   [
+    "^green ·$",
+    "绿色 ·"
+   ],
+   [
+    "^amber ·$",
+    "琥珀色 ·"
+   ],
+   [
+    "^red ·$",
+    "红色 ·"
+   ],
+   [
+    "^clean of (\\d+) scanned$",
+    "干净 / 共 $1 个已扫描"
+   ],
+   [
+    "^(\\d+) public GitHub repositories where deps-watch found no package with a known advisory at HEAD \\((\\d+) also fully up to date\\)\\. Outdated dependencies are shown; this is a snapshot, not a safety verdict\\.$",
+    "$1 个公开 GitHub 仓库，deps-watch 在 HEAD 未发现带已知公告的包（其中 $2 个也完全是最新的）。过期依赖会显示；这是快照，不是安全结论。"
+   ],
+   [
+    "^(\\d+) projects? · ([\\d,]+) deps$",
+    "$1 个项目 · $2 依赖"
+   ],
+   [
+    "^← PROJECTS (.+)$",
+    "← 项目 $1"
+   ],
+   [
+    "^fresh: ([\\d,]+)$",
+    "新鲜：$1"
+   ],
+   [
+    "^stale: ([\\d,]+)$",
+    "过期：$1"
+   ]
+  ]
+ }
+}

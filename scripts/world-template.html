@@ -457,6 +457,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   gtag('js', new Date());
 </script>
 <!-- End Google Tag Manager -->
+<script src="i18n.js" defer></script>
 </head>
 <body>
 
@@ -478,9 +479,9 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   </nav>
 </header>
 
-<button type="button" id="tetrisBanner" class="tetris-banner" title="Открыть космический ТЕТРИС">
+<button type="button" id="tetrisBanner" class="tetris-banner" title="Open cosmic TETRIS">
   <span class="tb-ding">▚▚</span>
-  <span class="tb-marquee"><span class="tb-run">★ А СЛАБО СЫГРАТЬ В ТЕТРИС?! ★ КОСМИЧЕСКИЕ БЛОКИ ИЗ ПАКЕТОВ ★ ЖМИ СЮДА ★ ОНИ САМИ СГОРЯТ ★ А СЛАБО СЫГРАТЬ В ТЕТРИС?! ★</span></span>
+  <span class="tb-marquee"><span class="tb-run">★ WANNA PLAY TETRIS?! ★ BLOCKS FROM PACKAGES ★ CLICK HERE ★ THEY CLEAR THEMSELVES ★ WANNA PLAY TETRIS?! ★</span></span>
   <span class="tb-ding">▚▚</span>
 </button>
 
@@ -545,23 +546,23 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     </div>
 
     <div id="tip" class="tip"></div>
-    <button type="button" id="backbar" class="backbar" style="display:none" title="Вернуться к планетам">← К ПЛАНЕТАМ</button>
-<button type="button" id="tetrisBtn" class="tetris-btn" title="Открыть космический ТЕТРИС" aria-label="Открыть космический тетрис">
+    <button type="button" id="backbar" class="backbar" style="display:none" title="Back to the planets">← PLANETS</button>
+<button type="button" id="tetrisBtn" class="tetris-btn" title="Open cosmic TETRIS" aria-label="Open cosmic TETRIS">
   <svg viewBox="0 0 28 28" aria-hidden="true">
     <rect x="1" y="2" width="8" height="8" rx="1.6" fill="#5bd8ff"/>
     <rect x="10" y="2" width="8" height="8" rx="1.6" fill="#ffc75a"/>
     <rect x="19" y="2" width="8" height="8" rx="1.6" fill="#ff5d7a"/>
     <rect x="10" y="11" width="8" height="8" rx="1.6" fill="#a0eaff"/>
   </svg>
-  <span>ТЕТРИС</span>
+  <span>TETRIS</span>
 </button>
     <div class="worldstats" id="worldstats"></div>
     <div class="hintbar" id="hintbar">CLICK a planet — open · LEFT-DRAG — pan · WHEEL — zoom · ESC — back</div>
     <div class="stamp">source: board data.json · 953 projects · GitHub dep graphs + demo SBOM</div>
     <div class="camhud">
       <span id="camreadout">CAM 1.00×</span>
-      <button type="button" id="btn-zoom-out" title="Zoom out" aria-label="Уменьшить масштаб">−</button>
-      <button type="button" id="btn-zoom-in" title="Zoom in" aria-label="Увеличить масштаб">＋</button>
+      <button type="button" id="btn-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+      <button type="button" id="btn-zoom-in" title="Zoom in" aria-label="Zoom in">＋</button>
       <button type="button" id="btn-reset" title="Back to the solar system, reset zoom">RESET VIEW</button>
       <button type="button" id="btn-spin" title="Toggle the orbit animation">SPIN: ON</button>
       <button type="button" id="btn-back" style="display:none" title="Back to the solar system">◄ BACK</button>
@@ -579,43 +580,43 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 </main>
 
 <div id="tetrisModal" class="tetris-modal" aria-hidden="true">
-  <div class="tetris-panel" role="dialog" aria-modal="true" aria-label="Космический тетрис">
+  <div class="tetris-panel" role="dialog" aria-modal="true" aria-label="Cosmic TETRIS">
     <div class="tetris-head">
-      <div><div class="tet-kicker">DEPS-WATCH ARCADE /// ЗАЛЕТЕЛ В ТЕТРИС</div><h2>КОСМИЧЕСКИЙ ТЕТРИС</h2></div>
-      <button type="button" id="tetrisClose" class="tetris-x">✕ ЗАКРЫТЬ</button>
+      <div><div class="tet-kicker">DEPS-WATCH ARCADE /// WELCOME TO TETRIS</div><h2>COSMIC TETRIS</h2></div>
+      <button type="button" id="tetrisClose" class="tetris-x">✕ CLOSE</button>
     </div>
     <div class="tetris-main">
-      <canvas id="tetrisBoard" width="300" height="600" tabindex="0" aria-label="Игровое поле тетриса"></canvas>
-    <div class="tet-touch" aria-label="Сенсорное управление тетрисом">
-      <button type="button" data-tet="left" aria-label="Влево">◀</button>
-      <button type="button" data-tet="rotate" aria-label="Вращать">⟳</button>
-      <button type="button" data-tet="right" aria-label="Вправо">▶</button>
-      <button type="button" data-tet="down" aria-label="Вниз">▼</button>
-      <button type="button" data-tet="drop" aria-label="Сброс">⤓ СБРОС</button>
-      <button type="button" data-tet="pause" aria-label="Пауза">Ⅱ</button>
+      <canvas id="tetrisBoard" width="300" height="600" tabindex="0" aria-label="Cosmic TETRIS board"></canvas>
+    <div class="tet-touch" aria-label="Touch controls for TETRIS">
+      <button type="button" data-tet="left" aria-label="Left">◀</button>
+      <button type="button" data-tet="rotate" aria-label="Rotate">⟳</button>
+      <button type="button" data-tet="right" aria-label="Right">▶</button>
+      <button type="button" data-tet="down" aria-label="Down">▼</button>
+      <button type="button" data-tet="drop" aria-label="Drop">⤓ DROP</button>
+      <button type="button" data-tet="pause" aria-label="Pause">Ⅱ</button>
     </div>
       <div class="tetris-side">
-        <div class="tet-label">СЛЕДУЮЩАЯ ФИГУРА</div>
+        <div class="tet-label">NEXT PIECE</div>
         <canvas id="tetrisNext" width="120" height="120"></canvas>
         <div class="tet-stats">
-          <div><span>ОЧКИ</span><b id="tetScore">0</b></div>
-          <div><span>ЛИНИИ</span><b id="tetLines">0</b></div>
-          <div><span>УРОВЕНЬ</span><b id="tetLevel">1</b></div>
+          <div><span>SCORE</span><b id="tetScore">0</b></div>
+          <div><span>LINES</span><b id="tetLines">0</b></div>
+          <div><span>LEVEL</span><b id="tetLevel">1</b></div>
         </div>
         <div class="tet-theme" id="tetSubject"></div>
         <div class="tet-mix" id="tetMix"></div>
         <div class="tet-legend">
-          <span><i class="sw blue"></i>свежие — голубые</span>
-          <span><i class="sw red"></i>протухшие — красные</span>
+          <span><i class="sw blue"></i>fresh — blue</span>
+          <span><i class="sw red"></i>stale — red</span>
         </div>
         <div class="tet-controls">
-          <button type="button" id="tetrisRestart">ЗАНОВО</button>
-          <button type="button" id="tetrisPause">ПАУЗА</button>
+          <button type="button" id="tetrisRestart">RESTART</button>
+          <button type="button" id="tetrisPause">PAUSE</button>
         </div>
-        <div class="tet-keys">← → — двигать · ↑ — вращать · ↓ — быстрее<br>ПРОБЕЛ — сброс · P — пауза · ESC — закрыть</div>
+        <div class="tet-keys">← → — move · ↑ — rotate · ↓ — faster<br>SPACE — hard drop · P — pause · ESC — close</div>
       </div>
     </div>
-    <div class="tetris-foot">Блоки — это пакеты из выбранного среза: голубые = свежие, красные = протухшие. Оттенки — чтобы отличать блоки.<br><span id="tetSaveNote" style="color:#ffd57a">💾 автосохранение в этом браузере</span></div>
+    <div class="tetris-foot">Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks.<br><span id="tetSaveNote" style="color:#ffd57a">💾 autosave in this browser</span></div>
   </div>
 </div>
 
@@ -701,10 +702,10 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
   function updateChromeForLevel() {
     if (state.project) {
-      backbar.textContent = '← К ПРОЕКТАМ ' + String(state.eco).toUpperCase();
+      backbar.textContent = '← PROJECTS ' + String(state.eco).toUpperCase();
       hintbar.textContent = 'HOVER — name · LEFT-DRAG — pan · WHEEL — zoom + labels · ESC — back';
     } else if (state.eco) {
-      backbar.textContent = '← К ПЛАНЕТАМ';
+      backbar.textContent = '← PLANETS';
       hintbar.textContent = 'CLICK — star · HOVER — name · LEFT-DRAG — pan · WHEEL — zoom + labels · ESC — back';
     } else {
       hintbar.textContent = 'CLICK a planet — open · LEFT-DRAG — pan · WHEEL — zoom · ESC — back';
@@ -1183,7 +1184,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
         '<div class="dep-list">' + chips + '</div>';
     } else {
       directHtml = '<h3>DIRECT DEPENDENCIES · FIRST LEVEL</h3>' +
-        '<p class="dep-meta">No GitHub dependency graph is available for this repository (missing, disabled or too large). Press ПРОВЕРИТЬ ! to request a fresh scan.</p>';
+        '<p class="dep-meta">No GitHub dependency graph is available for this repository (missing, disabled or too large). Press CHECK IT ! to request a fresh scan.</p>';
     }
 
 
@@ -1199,7 +1200,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
         '<div><div class="kicker">' + esc(p.eco) + ' ECOSYSTEM · BOARD PROJECT</div>' +
         '<h2>' + esc(p.slug) + '</h2><div class="stars">★ ' + fmt(p.stars) + ' stars · ' + esc(p.eco) + ' planet</div></div>' +
       '</div>' +
-      '<a class="bigcheck" href="' + esc(checkUrl) + '" target="_blank" rel="noopener" title="Открыть запрос на сканирование в GitHub от своего имени">ПРОВЕРИТЬ !</a>' +
+      '<a class="bigcheck" href="' + esc(checkUrl) + '" target="_blank" rel="noopener" title="Open a GitHub scan request as yourself">CHECK IT !</a>' +
       '<div class="bigcheck-note">opens a scan-request issue on GitHub as you · the workflow posts the report in that issue</div>' +
       '<div class="vitals">' +
         '<div class="vit"><span>DEPENDENCIES</span><b>' + fmt(p.deps) + '</b></div>' +
@@ -1305,7 +1306,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
           '<li><span>03</span> hover a dot for its name; click it to zoom into its first-level dependency star</li>' +
         '</ul>' +
         '<p style="margin-top:12px">Thread = planet → project. Dot size = dependencies.</p>' +
-        '<p>WHEEL — zoom · LEFT-DRAG — панорама: влево/вправо · вверх/вниз · ESC — back</p>' +
+        '<p>WHEEL — zoom · LEFT-DRAG — pan: left/right · up/down · ESC — back</p>' +
       '</div>';
   }
 
@@ -1422,7 +1423,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       bad = Math.max(0, p.outdated);
     } else if (state.eco) {
       var e = ECO[state.eco];
-      label = 'планета ' + e.key + ' · ' + e.count + ' проектов';
+      label = 'planet ' + e.key + ' · ' + e.count + ' projects';
       good = Math.max(0, e.deps - e.outdated);
       bad = Math.max(0, e.outdated);
     }
@@ -1470,7 +1471,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     for (var r = 0; r < TET_ROWS; r++) board.push(new Array(TET_COLS).fill(null));
     tetrisGame = { board: board, cur: null, next: null, score: 0, lines: 0, level: 1, dropEvery: 800, dropIn: 0, paused: false, over: false, theme: tetrisTheme() };
     tetrisSpawn();
-    document.getElementById('tetrisPause').textContent = 'ПАУЗА';
+    document.getElementById('tetrisPause').textContent = 'PAUSE';
     tetrisUpdateHud();
     tetrisSaveNote(false);
     tetrisSave();
@@ -1481,11 +1482,11 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     document.getElementById('tetScore').textContent = tetrisGame.score;
     document.getElementById('tetLines').textContent = tetrisGame.lines;
     document.getElementById('tetLevel').textContent = tetrisGame.level;
-    document.getElementById('tetSubject').textContent = 'основа: ' + tetrisGame.theme.label;
+    document.getElementById('tetSubject').textContent = 'subject: ' + tetrisGame.theme.label;
     document.getElementById('tetMix').innerHTML =
-      '<span style="color:#79d7ff">свежих: ' + fmt(tetrisGame.theme.good) + '</span> · ' +
-      '<span style="color:#ff7a8c">протухших: ' + fmt(tetrisGame.theme.bad) + '</span><br>' +
-      'цвет каждого блока тянется по этой пропорции';
+      '<span style="color:#79d7ff">fresh: ' + fmt(tetrisGame.theme.good) + '</span> · ' +
+      '<span style="color:#ff7a8c">stale: ' + fmt(tetrisGame.theme.bad) + '</span><br>' +
+      'each block\'s colour follows this share';
   }
 
   function tetrisRotateMat(m) {
@@ -1553,7 +1554,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   function tetrisTogglePause() {
     if (!tetrisGame || tetrisGame.over) return;
     tetrisGame.paused = !tetrisGame.paused;
-    document.getElementById('tetrisPause').textContent = tetrisGame.paused ? 'ПРОДОЛЖИТЬ' : 'ПАУЗА';
+    document.getElementById('tetrisPause').textContent = tetrisGame.paused ? 'RESUME' : 'PAUSE';
     tetrisSave();
   }
 
@@ -1590,7 +1591,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       level: +s.level || 1, dropEvery: +s.dropEvery || 800, dropIn: +s.dropIn || 0,
       paused: false, over: false, theme: s.theme || tetrisTheme()
     };
-    document.getElementById('tetrisPause').textContent = 'ПАУЗА';
+    document.getElementById('tetrisPause').textContent = 'PAUSE';
     tetrisUpdateHud();
     tetrisDrawNext();
     return true;
@@ -1598,7 +1599,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
   function tetrisSaveNote(resumed) {
     var el = document.getElementById('tetSaveNote');
-    if (el) el.textContent = resumed ? ('↺ продолжаем с сохранения · очков: ' + tetrisGame.score) : '💾 автосохранение в этом браузере';
+    if (el) el.textContent = resumed ? ('↺ resumed from save · score: ' + tetrisGame.score) : '💾 autosave in this browser';
   }
 
   function tetrisRR(ctx, x, y, w, h, r) {
@@ -1665,9 +1666,9 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     if (tetrisGame.over || tetrisGame.paused) {
       x.fillStyle = 'rgba(2,6,15,.76)'; x.fillRect(0, 0, 300, 600);
       x.textAlign = 'center'; x.fillStyle = '#ffd56a'; x.font = 'bold 26px Consolas, monospace';
-      x.fillText(tetrisGame.over ? 'GAME OVER' : 'ПАУЗА', 150, 275);
+      x.fillText(tetrisGame.over ? 'GAME OVER' : T('PAUSED'), 150, 275);
       x.font = '12px Consolas, monospace'; x.fillStyle = '#c4d6e6';
-      x.fillText(tetrisGame.over ? 'нажми ЗАНОВО' : 'P — продолжить', 150, 305);
+      x.fillText(tetrisGame.over ? T('press RESTART') : T('P — resume'), 150, 305);
     }
   }
 

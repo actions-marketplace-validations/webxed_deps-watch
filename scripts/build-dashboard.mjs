@@ -213,6 +213,7 @@ a.brand:hover h1 span { text-decoration:underline; }
 </style>
 ${YM_COUNTER}
 ${GTM_COUNTER}
+<script src="i18n.js" defer></script>
 </head>
 <body>
 <header>
@@ -576,6 +577,7 @@ a.brand:hover h1 span { text-decoration:underline; }
 </style>
 ${YM_COUNTER}
 ${GTM_COUNTER}
+<script src="i18n.js" defer></script>
 </head>
 <body>
 <header>
@@ -670,6 +672,11 @@ renderClean();
 </html>
 `;
 writeFileSync(join(OUT, 'clean.html'), cleanHtml, 'utf8');
+
+// Three-language layer (EN source + RU/ZH packs) shared by all static pages.
+const i18nData = readFileSync(join(ROOT, 'scripts', 'i18n-data.json'), 'utf8');
+const i18nRunner = readFileSync(join(ROOT, 'scripts', 'i18n-runner.js'), 'utf8');
+writeFileSync(join(OUT, 'i18n.js'), 'window.__DW_I18N = ' + i18nData + ';\n' + i18nRunner, 'utf8');
 
 // Catch broken inline scripts at build time (e.g. a regex broken by template escaping).
 for (const [name, page] of [['index.html', html], ['clean.html', cleanHtml]]) {

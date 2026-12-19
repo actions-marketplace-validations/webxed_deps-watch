@@ -615,7 +615,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
         <div class="tet-keys">← → — двигать · ↑ — вращать · ↓ — быстрее<br>ПРОБЕЛ — сброс · P — пауза · ESC — закрыть</div>
       </div>
     </div>
-    <div class="tetris-foot">Блоки — это пакеты из выбранного среза: голубые = свежие, красные = протухшие. Оттенки — чтобы отличать блоки.</div>
+    <div class="tetris-foot">Блоки — это пакеты из выбранного среза: голубые = свежие, красные = протухшие. Оттенки — чтобы отличать блоки.<br><span id="tetSaveNote" style="color:#ffd57a">💾 автосохранение в этом браузере</span></div>
   </div>
 </div>
 
@@ -1411,6 +1411,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   var TET_RED = ['#ff8b9c', '#ff607a', '#ff4765', '#e24a66', '#ffa08a'];
   var TET_COLS = 10, TET_ROWS = 20, TET_CELL = 30;
   var tetrisGame = null, tetrisLast = 0, tetrisLoopActive = false;
+  var TETRIS_SAVE_KEY = 'depsWatchWorld.tetris.v1';
 
   function tetrisTheme() {
     var label = '', good = 0, bad = 0;
@@ -1461,6 +1462,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     tetrisGame.x = 3; tetrisGame.y = -1; tetrisGame.dropIn = 0;
     if (tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y)) tetrisGame.over = true;
     tetrisDrawNext();
+    tetrisSave();
   }
 
   function tetrisReset() {
@@ -1470,6 +1472,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     tetrisSpawn();
     document.getElementById('tetrisPause').textContent = 'ПАУЗА';
     tetrisUpdateHud();
+    tetrisSaveNote(false);
+    tetrisSave();
   }
 
   function tetrisUpdateHud() {
@@ -1492,7 +1496,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
   function tetrisMove(dx) {
     if (!tetrisGame || tetrisGame.over || tetrisGame.paused) return;
-    if (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x + dx, tetrisGame.y)) tetrisGame.x += dx;
+    if (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x + dx, tetrisGame.y)) { tetrisGame.x += dx; tetrisSave(); }
   }
 
   function tetrisTurn() {
@@ -1501,7 +1505,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     var offs = [0, -1, 1, -2, 2];
     for (var i = 0; i < offs.length; i++) {
       if (!tetrisCollide(r, tetrisGame.x + offs[i], tetrisGame.y)) {
-        tetrisGame.cur.shape = r; tetrisGame.x += offs[i]; return;
+        tetrisGame.cur.shape = r; tetrisGame.x += offs[i]; tetrisSave(); return;
       }
     }
   }
@@ -1533,7 +1537,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
   function tetrisSoft() {
     if (!tetrisGame || tetrisGame.over || tetrisGame.paused) return;
-    if (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y + 1)) tetrisGame.y++;
+    if (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y + 1)) { tetrisGame.y++; tetrisSave(); }
     else tetrisLock();
   }
 
@@ -1543,12 +1547,58 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     while (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y + 1)) { tetrisGame.y++; d++; }
     tetrisGame.score += d * 2;
     tetrisLock();
+    tetrisSave();
   }
 
   function tetrisTogglePause() {
     if (!tetrisGame || tetrisGame.over) return;
     tetrisGame.paused = !tetrisGame.paused;
     document.getElementById('tetrisPause').textContent = tetrisGame.paused ? 'ПРОДОЛЖИТЬ' : 'ПАУЗА';
+    tetrisSave();
+  }
+
+  function tetrisSave() {
+    if (!tetrisGame) return;
+    try {
+      if (tetrisGame.over) { localStorage.removeItem(TETRIS_SAVE_KEY); return; }
+      localStorage.setItem(TETRIS_SAVE_KEY, JSON.stringify({
+        v: 1, board: tetrisGame.board, cur: tetrisGame.cur, next: tetrisGame.next,
+        x: tetrisGame.x, y: tetrisGame.y, score: tetrisGame.score, lines: tetrisGame.lines,
+        level: tetrisGame.level, dropEvery: tetrisGame.dropEvery, dropIn: tetrisGame.dropIn,
+        paused: tetrisGame.paused, theme: tetrisGame.theme
+      }));
+    } catch (e) {}
+  }
+
+  function tetrisLoad() {
+    try {
+      var raw = localStorage.getItem(TETRIS_SAVE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || s.v !== 1 || !Array.isArray(s.board) || s.board.length !== TET_ROWS || !s.cur || !s.next) return null;
+      for (var i = 0; i < TET_ROWS; i++) if (!Array.isArray(s.board[i]) || s.board[i].length !== TET_COLS) return null;
+      if (!Array.isArray(s.cur.shape) || !Array.isArray(s.cur.colors) || !Array.isArray(s.next.shape) || !Array.isArray(s.next.colors)) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+
+  function tetrisRestore() {
+    var s = tetrisLoad();
+    if (!s) return false;
+    tetrisGame = {
+      board: s.board, cur: s.cur, next: s.next, score: +s.score || 0, lines: +s.lines || 0,
+      level: +s.level || 1, dropEvery: +s.dropEvery || 800, dropIn: +s.dropIn || 0,
+      paused: false, over: false, theme: s.theme || tetrisTheme()
+    };
+    document.getElementById('tetrisPause').textContent = 'ПАУЗА';
+    tetrisUpdateHud();
+    tetrisDrawNext();
+    return true;
+  }
+
+  function tetrisSaveNote(resumed) {
+    var el = document.getElementById('tetSaveNote');
+    if (el) el.textContent = resumed ? ('↺ продолжаем с сохранения · очков: ' + tetrisGame.score) : '💾 автосохранение в этом браузере';
   }
 
   function tetrisRR(ctx, x, y, w, h, r) {
@@ -1643,17 +1693,20 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     state.tetrisOpen = true;
     var m = document.getElementById('tetrisModal');
     m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
-    tetrisReset();
+    if (tetrisRestore()) { tetrisSaveNote(true); tetrisDraw(); }
+    else tetrisReset();
     if (!tetrisLoopActive) { tetrisLoopActive = true; tetrisLast = 0; requestAnimationFrame(tetrisLoop); }
     try { document.getElementById('tetrisBoard').focus(); } catch (e) {}
   }
 
   function tetrisCloseModal() {
+    if (state.tetrisOpen) tetrisSave();
     state.tetrisOpen = false;
     var m = document.getElementById('tetrisModal');
     m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
   }
 
+  window.addEventListener('beforeunload', function () { if (state.tetrisOpen && tetrisGame) tetrisSave(); });
   document.getElementById('tetrisBanner').addEventListener('click', tetrisOpenModal);
   document.getElementById('tetrisBtn').addEventListener('click', tetrisOpenModal);
   document.getElementById('tetrisClose').addEventListener('click', tetrisCloseModal);

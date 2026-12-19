@@ -14,6 +14,22 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'dashboard', 'site');
 
+const YM_COUNTER = `
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115211095', 'ym');
+
+    ym(115211095, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115211095" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+`;
+
 const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const projects = read('portfolio/projects.json').projects;
 const { summaries, updatedAt, appVersion } = read('portfolio/summaries.json');
@@ -184,6 +200,7 @@ a.brand:hover h1 span { text-decoration:underline; }
   #detail dd { margin:0; font-variant-numeric:tabular-nums; }
   .close { float:right; cursor:pointer; color:var(--dim); font-size:20px; line-height:1; }
 </style>
+${YM_COUNTER}
 </head>
 <body>
 <header>
@@ -545,6 +562,7 @@ a.brand:hover h1 span { text-decoration:underline; }
   .panel p { color:var(--dim); }
   footer { border-top:1px solid var(--line); padding:18px 24px 40px; color:var(--dim); font-size:13px; max-width:1200px; margin:0 auto; }
 </style>
+${YM_COUNTER}
 </head>
 <body>
 <header>

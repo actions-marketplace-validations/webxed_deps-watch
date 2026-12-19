@@ -1586,11 +1586,18 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   function tetrisRestore() {
     var s = tetrisLoad();
     if (!s) return false;
+    var rx = Number(s.x), ry = Number(s.y);
+    if (s.x === null || s.x === undefined || !isFinite(rx)) rx = 3;
+    if (s.y === null || s.y === undefined || !isFinite(ry)) ry = -1;
     tetrisGame = {
-      board: s.board, cur: s.cur, next: s.next, score: +s.score || 0, lines: +s.lines || 0,
+      board: s.board, cur: s.cur, next: s.next, x: rx, y: ry,
+      score: +s.score || 0, lines: +s.lines || 0,
       level: +s.level || 1, dropEvery: +s.dropEvery || 800, dropIn: +s.dropIn || 0,
       paused: false, over: false, theme: s.theme || tetrisTheme()
     };
+    // Saves written by the earlier restore bug may have x/y missing or y:null.
+    // Start that piece from the normal spawn cell instead of NaN.
+    if (tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y)) tetrisGame.over = true;
     document.getElementById('tetrisPause').textContent = 'PAUSE';
     tetrisUpdateHud();
     tetrisDrawNext();

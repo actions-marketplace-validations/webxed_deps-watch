@@ -696,6 +696,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     });
   }
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  // i18n helper for canvas text (i18n-runner sets window.__dwTr).
+  function T(s) { return typeof window.__dwTr === 'function' ? window.__dwTr(s) : s; }
   function plural(n, s) { return n + ' ' + s + (n === 1 ? '' : 's'); }
   function hideTip() { if (tip) tip.style.display = 'none'; }
 

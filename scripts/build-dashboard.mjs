@@ -125,6 +125,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>deps-watch board — dependency risk in public repositories</title>
 <meta name="description" content="Dependency scans of public GitHub repositories: outdated packages, advisories, critical and high findings, normalised per 100 dependencies.">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:title" content="deps-watch board — dependency risk in public repositories">
@@ -495,6 +496,9 @@ for (const [from, to] of [
 ]) {
   if (existsSync(from)) writeFileSync(join(OUT, to), readFileSync(from, 'utf8'), 'utf8');
 }
+if (existsSync(join(ROOT, 'assets', 'favicon.ico'))) {
+  writeFileSync(join(OUT, 'favicon.ico'), readFileSync(join(ROOT, 'assets', 'favicon.ico')));
+}
 writeFileSync(join(OUT, 'index.html'), html, 'utf8');
 writeFileSync(join(OUT, 'data.json'), JSON.stringify(payload, null, 2), 'utf8');
 
@@ -534,6 +538,7 @@ const cleanHtml = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clean repositories — no known advisories · deps-watch board</title>
 <meta name="description" content="${clean.length} public GitHub repositories where deps-watch found no package with a known advisory at HEAD (${cleanUpToDate} also fully up to date). Outdated dependencies are shown; this is a snapshot, not a safety verdict.">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:title" content="Clean repositories — no known advisories · deps-watch board">

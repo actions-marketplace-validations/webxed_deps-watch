@@ -32,17 +32,23 @@ Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 
 Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a filterable table.
 
+**deps-watch world:** ten ecosystem planets with all 952 board projects — click a planet to freeze its orbit and see every project on quality threads (green — ≥50% fresh, amber — 25–49%, red — <25%). Zoom in for project labels; click a project to zoom into its first-level dependency star (back goes one level up); left-drag pans the view in any direction; browser Back/Forward walks the levels. **<https://webxed.github.io/deps-watch/world.html>**
+
+- **Mobile:** the map scales to the phone screen; `−` / `+` zoom buttons, touch panning and a touch D-pad in TETRIS make it playable without a mouse or keyboard.
+- **TETRIS:** open it from the top banner, or from the **TETRIS** button under the back button after you enter a planet or project. Blue blocks are fresh packages, red — stale; a holey slice (`vulnerable > 0`) makes every block red. Board, active and next piece, score, level and AUTO are autosaved in the browser; **AUTO** lets the machine play — it keeps the stack just above half-full, and clears just enough top rows to never lose. The board header also shows a small real-gameplay preview that links straight into the game — it is a 42 KB animated WebP, so no game JS is loaded on the board or clean pages.
+- **Languages:** all three pages have an **EN / RU / 中文** switcher in the header; the choice is remembered in the browser. The pages also share a multi-size `favicon.ico` and `favicon.svg`.
+
 **Check your repository:** paste a public GitHub URL into the [form on the board](https://webxed.github.io/deps-watch/#check) — it opens a `scan-request` issue and the workflow posts the deps-watch report in that issue. Alternatively summon the bot in any issue or pull request of this repository by commenting `/scan owner/repo`, or add the same bot to your own repository ([`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml), see [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)). No repository code is executed; only manifests and lockfiles are read.
 
 <p align="center">
-  <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-overview.png" alt="deps-watch board — 8 advisories fixed by our pull requests, 953 repositories ranked, 101 390 dependencies, 11 345 packages with advisories" width="900"></a>
+  <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-overview.png" alt="deps-watch board — 8 advisories fixed by our pull requests, 952 repositories ranked, 100 951 dependencies, 11 328 packages with advisories" width="900"></a>
 </p>
 
 <p align="center">
   <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-table.png" alt="deps-watch board table — repositories ranked by critical and high advisories, with stars, outdated %, risk and verified PRs" width="900"></a>
 </p>
 
-**953 repositories on the board · 101 390 dependencies · 11 345 packages with advisories · 1 989 critical and 15 262 high · 55% outdated.** The snapshot is refreshed from CI by the published binary, and every entry in
+**952 repositories on the board · 100 951 dependencies · 11 328 packages with advisories · 1 988 critical and 15 253 high · 55% outdated.** The snapshot is refreshed from CI by the published binary, and every entry in
 [`portfolio/`](portfolio/README.md) carries the date it was scanned.
 
 Also a catalog of repositories with no known advisories at scan time: [`portfolio/CLEAN.md`](portfolio/CLEAN.md) · [the clean page on the board](https://webxed.github.io/deps-watch/clean.html).
@@ -231,4 +237,4 @@ cli:
 
 ## License
 
-MIT.
+MIT · © 2026 markovskiy.pavel.

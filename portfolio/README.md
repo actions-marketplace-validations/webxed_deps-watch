@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **954** · dependencies: **101,390** ·
-packages with advisories: **11345** · critical/high advisories:
-**1989/15262**.
+Projects: **953** · dependencies: **100,951** ·
+packages with advisories: **11328** · critical/high advisories:
+**1988/15253**.
 
-Last refresh: 2026-12-18T10:40Z · deps-watch: 1.128.0 ·
+Last refresh: 2026-12-19T09:20Z · deps-watch: 1.129.2 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -152,7 +152,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [navidrome/navidrome](https://github.com/navidrome/navidrome) | go | 218 | 87 | 32 | 1 | 41 | — |
 | [cordiverse/cordis](https://github.com/cordiverse/cordis) | npm | 67 | 34 | 12 | 1 | 41 | — |
 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | cargo | 111 | 102 | 26 | 13 | 29 | — |
-| [maybe-finance/maybe](https://github.com/maybe-finance/maybe) | rubygems | 14 | 13 | 35 | 6 | 35 | — |
+| [maybe-finance/maybe](https://github.com/maybe-finance/maybe) | rubygems | 13 | 12 | 35 | 6 | 35 | — |
 | [pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat) | pypi | 24 | 18 | 3 | 5 | 36 | — |
 | [Christ9038/Ydisks-Xianyu-Helper](https://github.com/Christ9038/Ydisks-Xianyu-Helper) | go | 81 | 64 | 24 | 7 | 34 | — |
 | [miso-belica/sumy](https://github.com/miso-belica/sumy) | pypi | 6 | 5 | 3 | 4 | 37 | — |
@@ -202,6 +202,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [CodebuffAI/freebuff](https://github.com/CodebuffAI/freebuff) | npm | 80 | 39 | 6 | 1 | 28 | — |
 | [elk-zone/elk](https://github.com/elk-zone/elk) | npm | 101 | 85 | 11 | 3 | 26 | — |
 | [inovector/mixpost](https://github.com/inovector/mixpost) | npm | 36 | 30 | 15 | 1 | 28 | — |
+| [bannedbook/fanqiang](https://github.com/bannedbook/fanqiang) | maven | 140 | 101 | 21 | 10 | 18 | — |
 | [elastic/elasticsearch](https://github.com/elastic/elasticsearch) | maven | 259 | 205 | 23 | 8 | 20 | — |
 | [jekyll/jekyll](https://github.com/jekyll/jekyll) | rubygems | 16 | 15 | 4 | 4 | 24 | — |
 | [BytePioneer-AI/codex-host](https://github.com/BytePioneer-AI/codex-host) | npm | 173 | 78 | 39 | 2 | 26 | — |
@@ -222,7 +223,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [googleapis/python-genai](https://github.com/googleapis/python-genai) | pypi | 48 | 44 | 12 | 2 | 24 | — |
 | [plastic-labs/honcho](https://github.com/plastic-labs/honcho) | pypi | 72 | 67 | 13 | 2 | 24 | — |
 | [TanStack/router](https://github.com/TanStack/router) | npm | 152 | 119 | 16 | 5 | 21 | — |
-| [bannedbook/fanqiang](https://github.com/bannedbook/fanqiang) | maven | 137 | 98 | 19 | 10 | 15 | — |
 | [henrygd/beszel](https://github.com/henrygd/beszel) | go | 130 | 53 | 6 | 1 | 24 | — |
 | [koodo-reader/koodo-reader](https://github.com/koodo-reader/koodo-reader) | npm | 93 | 63 | 14 | 0 | 25 | — |
 | [JasperFx/marten](https://github.com/JasperFx/marten) | nuget | 79 | 61 | 8 | 0 | 25 | — |
@@ -243,7 +243,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [appium/appium](https://github.com/appium/appium) | npm | 93 | 24 | 4 | 0 | 22 | — |
 | [rollup/rollup](https://github.com/rollup/rollup) | npm | 107 | 24 | 4 | 0 | 22 | — |
 | [Openpanel-dev/openpanel](https://github.com/Openpanel-dev/openpanel) | npm | 222 | 162 | 14 | 0 | 22 | — |
-| [rails/rails](https://github.com/rails/rails) | rubygems | 55 | 45 | 23 | 2 | 19 | — |
 | [Javis603/token-monitor](https://github.com/Javis603/token-monitor) | npm | 26 | 6 | 3 | 0 | 21 | — |
 | [jsdoc/jsdoc](https://github.com/jsdoc/jsdoc) | npm | 66 | 1 | 3 | 0 | 21 | — |
 | [Kuddev/pebrel](https://github.com/Kuddev/pebrel) | cargo | 204 | 151 | 47 | 1 | 20 | — |
@@ -258,6 +257,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | npm | 209 | 167 | 11 | 0 | 20 | — |
 | [Dash-Industry-Forum/dash.js](https://github.com/Dash-Industry-Forum/dash.js) | npm | 77 | 42 | 15 | 2 | 18 | — |
 | [holoviz/panel](https://github.com/holoviz/panel) | pypi | 28 | 16 | 1 | 3 | 17 | — |
+| [rails/rails](https://github.com/rails/rails) | rubygems | 40 | 31 | 21 | 2 | 17 | — |
 | [lbjlaq/Antigravity-Manager](https://github.com/lbjlaq/Antigravity-Manager) | cargo | 109 | 94 | 63 | 1 | 18 | — |
 | [floci-io/floci](https://github.com/floci-io/floci) | maven | 96 | 79 | 15 | 5 | 14 | — |
 | [Graylog2/graylog2-server](https://github.com/Graylog2/graylog2-server) | maven | 194 | 108 | 9 | 3 | 16 | — |
@@ -347,7 +347,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [agent-substrate/substrate](https://github.com/agent-substrate/substrate) | go | 841 | 493 | 25 | 1 | 9 | — |
 | [cloudflare/workers-sdk](https://github.com/cloudflare/workers-sdk) | npm | 117 | 94 | 8 | 1 | 9 | — |
 | [OhMyGuus/I-Still-Dont-Care-About-Cookies](https://github.com/OhMyGuus/I-Still-Dont-Care-About-Cookies) | npm | 3 | 2 | 10 | 0 | 10 | — |
-| [JetBrains/kotlin](https://github.com/JetBrains/kotlin) | maven | 286 | 167 | 13 | 1 | 8 | — |
 | [rust-lang/rust](https://github.com/rust-lang/rust) | cargo | 417 | 239 | 42 | 1 | 8 | — |
 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | npm | 121 | 81 | 9 | 3 | 6 | — |
 | [bitwarden/android](https://github.com/bitwarden/android) | maven | 93 | 33 | 5 | 2 | 7 | — |
@@ -470,7 +469,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [plotly/dash](https://github.com/plotly/dash) | pypi | 58 | 35 | 11 | 2 | 2 | — |
 | [usesend/useSend](https://github.com/usesend/useSend) | npm | 112 | 99 | 4 | 0 | 4 | — |
 | [concord-net/FlClash](https://github.com/concord-net/FlClash) | pub | 187 | 71 | 15 | 0 | 3 | — |
-| [discourse/discourse](https://github.com/discourse/discourse) | rubygems | 215 | 69 | 6 | 0 | 3 | — |
+| [discourse/discourse](https://github.com/discourse/discourse) | rubygems | 137 | 52 | 3 | 0 | 3 | — |
 | [symfony/symfony](https://github.com/symfony/symfony) | composer | 110 | 94 | 9 | 0 | 3 | — |
 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | npm | 21 | 7 | 1 | 1 | 2 | — |
 | [wenzhixin/bootstrap-table](https://github.com/wenzhixin/bootstrap-table) | npm | 52 | 8 | 3 | 1 | 2 | — |
@@ -509,7 +508,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [wotakumoe/wotaku](https://github.com/wotakumoe/wotaku) | npm | 43 | 32 | 2 | 0 | 3 | — |
 | [zloirock/core-js](https://github.com/zloirock/core-js) | npm | 15 | 9 | 6 | 0 | 3 | — |
 | [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) | npm | 124 | 18 | 15 | 0 | 2 | — |
-| [huginn/huginn](https://github.com/huginn/huginn) | rubygems | 31 | 5 | 1 | 0 | 2 | — |
 | [NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra) | maven | 91 | 47 | 1 | 0 | 2 | — |
 | [openai/codex](https://github.com/openai/codex) | cargo | 290 | 208 | 36 | 0 | 2 | — |
 | [termux/termux-app](https://github.com/termux/termux-app) | maven | 17 | 12 | 2 | 0 | 2 | — |
@@ -648,25 +646,26 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [sympy/sympy](https://github.com/sympy/sympy) | pypi | 1 | 1 | 1 | 0 | 1 | — |
 | [vectordotdev/vector](https://github.com/vectordotdev/vector) | cargo | 324 | 152 | 19 | 0 | 1 | — |
 | [vega/vega](https://github.com/vega/vega) | npm | 54 | 22 | 2 | 0 | 1 | — |
-| [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 5 | 0 | 0 | 0 | — |
-| [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 7 | 0 | 0 | 0 | — |
+| [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 4 | 0 | 0 | 0 | — |
+| [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 9 | 0 | 0 | 0 | — |
 | [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 49 | 29 | 0 | 0 | 0 | — |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | pypi | 10 | 5 | 0 | 0 | 0 | — |
 | [composer/composer](https://github.com/composer/composer) | composer | 21 | 9 | 0 | 0 | 0 | — |
 | [coollabsio/coolify](https://github.com/coollabsio/coolify) | composer | 57 | 23 | 0 | 0 | 0 | — |
 | [earendil-works/pi](https://github.com/earendil-works/pi) | npm | 92 | 44 | 2 | 0 | 0 | — |
-| [fastlane/fastlane](https://github.com/fastlane/fastlane) | rubygems | 23 | 17 | 0 | 0 | 0 | — |
+| [fastlane/fastlane](https://github.com/fastlane/fastlane) | rubygems | 23 | 18 | 0 | 0 | 0 | — |
 | [filamentphp/filament](https://github.com/filamentphp/filament) | composer | 35 | 8 | 0 | 0 | 0 | — |
 | [files-community/Files](https://github.com/files-community/Files) | nuget | 47 | 21 | 0 | 0 | 0 | — |
 | [garrytan/gstack](https://github.com/garrytan/gstack) | npm | 23 | 9 | 0 | 0 | 0 | — |
 | [gin-gonic/gin](https://github.com/gin-gonic/gin) | go | 32 | 24 | 2 | 0 | 0 | — |
 | [github/spec-kit](https://github.com/github/spec-kit) | pypi | 9 | 8 | 0 | 0 | 0 | — |
-| [gkd-kit/gkd](https://github.com/gkd-kit/gkd) | maven | 87 | 42 | 0 | 0 | 0 | — |
+| [gkd-kit/gkd](https://github.com/gkd-kit/gkd) | maven | 87 | 45 | 0 | 0 | 0 | — |
 | [gohugoio/hugo](https://github.com/gohugoio/hugo) | go | 182 | 92 | 2 | 0 | 0 | — |
 | [golang/go](https://github.com/golang/go) | go | 37 | 27 | 4 | 0 | 0 | — |
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | pypi | 35 | 34 | 1 | 0 | 0 | — |
 | [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | pypi | 37 | 27 | 4 | 0 | 0 | — |
 | [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | pub | 88 | 60 | 0 | 0 | 0 | — |
+| [huginn/huginn](https://github.com/huginn/huginn) | rubygems | 31 | 4 | 0 | 0 | 0 | — |
 | [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | nuget | 78 | 46 | 0 | 0 | 0 | — |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | go | 37 | 24 | 1 | 0 | 0 | — |
 | [junegunn/fzf](https://github.com/junegunn/fzf) | go | 15 | 10 | 2 | 0 | 0 | — |
@@ -674,7 +673,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [localsend/localsend](https://github.com/localsend/localsend) | pub | 122 | 84 | 14 | 0 | 0 | — |
 | [lysine-dev/okhttp](https://github.com/lysine-dev/okhttp) | maven | 91 | 33 | 1 | 0 | 0 | — |
 | [macrozheng/mall](https://github.com/macrozheng/mall) | maven | 1 | 1 | 0 | 0 | 0 | — |
-| [mastodon/mastodon](https://github.com/mastodon/mastodon) | rubygems | 261 | 55 | 0 | 0 | 0 | — |
+| [mastodon/mastodon](https://github.com/mastodon/mastodon) | rubygems | 199 | 27 | 0 | 0 | 0 | — |
 | [microsoft/TypeScript](https://github.com/microsoft/TypeScript) | go | 43 | 20 | 1 | 0 | 0 | — |
 | [morluto/rea](https://github.com/morluto/rea) | npm | 89 | 15 | 2 | 0 | 0 | — |
 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | pypi | 4 | 4 | 1 | 0 | 0 | — |
@@ -682,7 +681,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [ShareX/ShareX](https://github.com/ShareX/ShareX) | nuget | 18 | 8 | 0 | 0 | 0 | — |
 | [Snailclimb/JavaGuide](https://github.com/Snailclimb/JavaGuide) | npm | 13 | 4 | 0 | 0 | 0 | — |
 | [team-spotube/spotube](https://github.com/team-spotube/spotube) | maven | 109 | 28 | 3 | 0 | 0 | — |
-| [topjohnwu/Magisk](https://github.com/topjohnwu/Magisk) | maven | 88 | 43 | 5 | 0 | 0 | — |
+| [topjohnwu/Magisk](https://github.com/topjohnwu/Magisk) | maven | 88 | 46 | 5 | 0 | 0 | — |
 | [ultraworkers/claw-code](https://github.com/ultraworkers/claw-code) | cargo | 40 | 33 | 17 | 0 | 0 | — |
 | [BlockRunAI/ClawRouter](https://github.com/BlockRunAI/ClawRouter) | npm | 49 | 19 | 1 | 0 | 0 | — |
 | [dankogai/js-base64](https://github.com/dankogai/js-base64) | npm | 7 | 0 | 0 | 0 | 0 | — |

@@ -14,6 +14,65 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'dashboard', 'site');
 
+// Lightweight header invitation on the board and clean pages: a real TETRIS
+// gameplay clip is an animated WebP (42 KB) loaded as an image only — no game
+// JS is shipped to these pages and the animation cannot block first paint.
+const TETRIS_INVITE = `
+  <a class="tetris-invite" href="world.html?play=tetris">
+    <span class="ti-copy">
+      <span class="ti-kicker">DEPS-WATCH ARCADE</span>
+      <strong class="ti-title">WANNA PLAY TETRIS?</strong>
+      <span class="ti-sub">Real autoplay preview · blue = fresh, red = stale · progress saves in your browser.</span>
+    </span>
+    <span class="ti-shot" aria-hidden="true"><img src="header-tetris.webp" width="84" height="168" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+    <span class="ti-go">PLAY →</span>
+  </a>`;
+const INVITE_CSS = `
+  .tetris-invite { display:flex; align-items:center; gap:18px; margin-top:16px; padding:12px 18px 12px 20px; border:1px solid #3a2b21; border-radius:12px; background:linear-gradient(100deg,#141b24 0%,#1d1720 100%); color:var(--fg); text-decoration:none; }
+  .tetris-invite:hover, .tetris-invite:focus-visible { border-color:var(--accent); box-shadow:0 0 0 1px rgba(255,138,76,.25), 0 0 28px rgba(255,138,76,.12); outline:none; }
+  .ti-copy { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .ti-kicker { font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.15em; color:var(--gold); }
+  .ti-title { font-size:23px; line-height:1.15; font-weight:800; letter-spacing:.01em; color:#fff0cf; }
+  .ti-sub { font-size:13px; color:var(--dim); }
+  .ti-shot { flex:0 0 auto; display:block; width:84px; height:168px; border:1px solid var(--line); border-radius:5px; overflow:hidden; background:#040a14; box-shadow:0 0 20px rgba(88,166,255,.14); }
+  .ti-shot img { display:block; width:100%; height:100%; }
+  .ti-go { flex:0 0 auto; align-self:center; white-space:nowrap; background:var(--accent); color:#171007; border:1px solid #ffae73; border-radius:7px; padding:9px 14px; font-size:12px; font-weight:800; letter-spacing:.07em; }
+  .tetris-invite:hover .ti-go { background:#ffb07a; }
+  @media (max-width:700px) {
+    .tetris-invite { flex-wrap:wrap; gap:10px 14px; padding:12px 14px; }
+    .ti-copy { flex:1 1 220px; }
+    .ti-shot { width:64px; height:128px; order:2; }
+    .ti-go { order:3; padding:8px 12px; }
+    .ti-title { font-size:20px; }
+  }`;
+
+const YM_COUNTER = `
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115211095', 'ym');
+
+    ym(115211095, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115211095" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+`;
+
+const GTM_COUNTER = `
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K6BJSZ78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+`;
+
 const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const projects = read('portfolio/projects.json').projects;
 const { summaries, updatedAt, appVersion } = read('portfolio/summaries.json');
@@ -98,6 +157,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>deps-watch board — dependency risk in public repositories</title>
 <meta name="description" content="Dependency scans of public GitHub repositories: outdated packages, advisories, critical and high findings, normalised per 100 dependencies.">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:title" content="deps-watch board — dependency risk in public repositories">
@@ -183,7 +243,11 @@ a.brand:hover h1 span { text-decoration:underline; }
   #detail dt { color:var(--dim); }
   #detail dd { margin:0; font-variant-numeric:tabular-nums; }
   .close { float:right; cursor:pointer; color:var(--dim); font-size:20px; line-height:1; }
+${INVITE_CSS}
 </style>
+${YM_COUNTER}
+${GTM_COUNTER}
+<script src="i18n.js" defer></script>
 </head>
 <body>
 <header>
@@ -197,6 +261,7 @@ a.brand:hover h1 span { text-decoration:underline; }
   <nav class="nav">
     <a href="#fixed">★ fixed by our PRs (${fixed.length})</a>
     <a href="#check">check a repository</a>
+    <a href="world.html">deps-watch world</a>
     <a href="clean.html">clean repositories (${clean.length})</a>
     <a href="https://github.com/webxed/deps-watch/tree/main/portfolio">portfolio data</a>
     <a href="https://github.com/webxed/deps-watch/blob/main/portfolio/SUBMISSIONS.md">submissions</a>
@@ -204,6 +269,7 @@ a.brand:hover h1 span { text-decoration:underline; }
     <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md">methodology v1</a>
     <a href="${CORRECTION_URL}">report an error</a>
   </nav>
+${TETRIS_INVITE}
 </header>
 
 <section class="cards">
@@ -316,6 +382,7 @@ a.brand:hover h1 span { text-decoration:underline; }
   <a href="https://github.com/webxed/deps-watch">source</a> ·
   <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md">methodology v1</a> ·
   an empty scan means "no known advisory at scan time", not "safe".
+  · © 2026 markovskiy.pavel · <a href="https://github.com/webxed/deps-watch/blob/main/LICENSE">MIT</a>
 </footer>
 
 <script id="data" type="application/json">${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
@@ -464,6 +531,12 @@ for (const [from, to] of [
 ]) {
   if (existsSync(from)) writeFileSync(join(OUT, to), readFileSync(from, 'utf8'), 'utf8');
 }
+if (existsSync(join(ROOT, 'assets', 'favicon.ico'))) {
+  writeFileSync(join(OUT, 'favicon.ico'), readFileSync(join(ROOT, 'assets', 'favicon.ico')));
+}
+if (existsSync(join(ROOT, 'assets', 'header-tetris.webp'))) {
+  writeFileSync(join(OUT, 'header-tetris.webp'), readFileSync(join(ROOT, 'assets', 'header-tetris.webp')));
+}
 writeFileSync(join(OUT, 'index.html'), html, 'utf8');
 writeFileSync(join(OUT, 'data.json'), JSON.stringify(payload, null, 2), 'utf8');
 
@@ -503,6 +576,7 @@ const cleanHtml = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clean repositories — no known advisories · deps-watch board</title>
 <meta name="description" content="${clean.length} public GitHub repositories where deps-watch found no package with a known advisory at HEAD (${cleanUpToDate} also fully up to date). Outdated dependencies are shown; this is a snapshot, not a safety verdict.">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:title" content="Clean repositories — no known advisories · deps-watch board">
@@ -543,7 +617,11 @@ a.brand:hover h1 span { text-decoration:underline; }
   .panel h2 { margin:0 0 8px; font-size:17px; }
   .panel p { color:var(--dim); }
   footer { border-top:1px solid var(--line); padding:18px 24px 40px; color:var(--dim); font-size:13px; max-width:1200px; margin:0 auto; }
+${INVITE_CSS}
 </style>
+${YM_COUNTER}
+${GTM_COUNTER}
+<script src="i18n.js" defer></script>
 </head>
 <body>
 <header>
@@ -562,7 +640,10 @@ a.brand:hover h1 span { text-decoration:underline; }
     <a href="https://github.com/webxed/deps-watch/blob/main/portfolio/clean.json">clean.json</a>
     <span>·</span>
     <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md">methodology v1</a>
+    <span>·</span>
+    <a href="world.html">deps-watch world</a>
   </nav>
+${TETRIS_INVITE}
   <div class="card"><b>${clean.length}</b><small>clean of ${rows.length} scanned</small></div>
   <div class="card" style="margin-left:10px"><b>${cleanUpToDate}</b><small>also fully up to date</small></div>
 </header>
@@ -602,6 +683,7 @@ ${cleanRowsHtml}
   <a href="https://github.com/webxed/deps-watch">source</a> ·
   <a href="index.html">the board</a> ·
   an empty scan means "no known advisory at scan time", not "safe".
+  · © 2026 markovskiy.pavel · <a href="https://github.com/webxed/deps-watch/blob/main/LICENSE">MIT</a>
 </footer>
 <script>
 const tbody = document.querySelector('tbody');
@@ -636,6 +718,11 @@ renderClean();
 </html>
 `;
 writeFileSync(join(OUT, 'clean.html'), cleanHtml, 'utf8');
+
+// Three-language layer (EN source + RU/ZH packs) shared by all static pages.
+const i18nData = readFileSync(join(ROOT, 'scripts', 'i18n-data.json'), 'utf8');
+const i18nRunner = readFileSync(join(ROOT, 'scripts', 'i18n-runner.js'), 'utf8');
+writeFileSync(join(OUT, 'i18n.js'), 'window.__DW_I18N = ' + i18nData + ';\n' + i18nRunner, 'utf8');
 
 // Catch broken inline scripts at build time (e.g. a regex broken by template escaping).
 for (const [name, page] of [['index.html', html], ['clean.html', cleanHtml]]) {

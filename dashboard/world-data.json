@@ -1,0 +1,9174 @@
+{
+ "generated": "2026-12-19T09:21:26.256Z",
+ "source": "demo/reports + CycloneDX SBOM · demo fleet, Dec 2026",
+ "stats": {
+  "ecosystems": 9,
+  "units": 12,
+  "links": 19,
+  "sharedLibs": 97,
+  "greenUnits": 5,
+  "redUnits": 7
+ },
+ "ecosystems": [
+  {
+   "key": "cargo",
+   "color": "#ff914d",
+   "units": [
+    "rust-codex"
+   ],
+   "unitCount": 1,
+   "deps": 269,
+   "outdated": 202,
+   "freshPct": 25,
+   "stars": 138449,
+   "vuln": 12
+  },
+  {
+   "key": "go",
+   "color": "#2fd8c4",
+   "units": [
+    "go-ollama"
+   ],
+   "unitCount": 1,
+   "deps": 138,
+   "outdated": 80,
+   "freshPct": 42,
+   "stars": 190201,
+   "vuln": 7
+  },
+  {
+   "key": "npm",
+   "color": "#f2e054",
+   "units": [
+    "javascript-omniroute",
+    "javascript-react",
+    "typescript-excalidraw"
+   ],
+   "unitCount": 3,
+   "deps": 654,
+   "outdated": 478,
+   "freshPct": 27,
+   "stars": 484917,
+   "vuln": 39
+  },
+  {
+   "key": "pypi",
+   "color": "#5aa7ff",
+   "units": [
+    "python-yt-dlp"
+   ],
+   "unitCount": 1,
+   "deps": 5,
+   "outdated": 5,
+   "freshPct": 0,
+   "stars": 215457,
+   "vuln": 2
+  },
+  {
+   "key": "maven",
+   "color": "#c084fc",
+   "units": [
+    "java-hello-algo",
+    "kotlin-signal-android"
+   ],
+   "unitCount": 2,
+   "deps": 181,
+   "outdated": 123,
+   "freshPct": 32,
+   "stars": 163081,
+   "vuln": 7
+  },
+  {
+   "key": "nuget",
+   "color": "#8fd0ff",
+   "units": [
+    "csharp-powertoys"
+   ],
+   "unitCount": 1,
+   "deps": 99,
+   "outdated": 84,
+   "freshPct": 15,
+   "stars": 142540,
+   "vuln": 1
+  },
+  {
+   "key": "composer",
+   "color": "#8892bf",
+   "units": [
+    "php-composer"
+   ],
+   "unitCount": 1,
+   "deps": 36,
+   "outdated": 12,
+   "freshPct": 67,
+   "stars": 29595,
+   "vuln": 1
+  },
+  {
+   "key": "pub",
+   "color": "#45caff",
+   "units": [
+    "dart-flutter"
+   ],
+   "unitCount": 1,
+   "deps": 186,
+   "outdated": 45,
+   "freshPct": 76,
+   "stars": 181611,
+   "vuln": 2
+  },
+  {
+   "key": "rubygems",
+   "color": "#ff6b8a",
+   "units": [
+    "ruby-sinatra"
+   ],
+   "unitCount": 1,
+   "deps": 11,
+   "outdated": 10,
+   "freshPct": 9,
+   "stars": 12464,
+   "vuln": 1
+  }
+ ],
+ "units": [
+  {
+   "id": "csharp-powertoys",
+   "slug": "microsoft/PowerToys",
+   "name": "PowerToys",
+   "eco": "C#",
+   "ecoKey": "c-",
+   "stars": 142540,
+   "deps": 99,
+   "outdated": 84,
+   "fresh": 15,
+   "freshPct": 15,
+   "vuln": 1,
+   "critical": 0,
+   "high": 1,
+   "other": 1,
+   "byEco": {
+    "npm": 3,
+    "nuget": 81
+   },
+   "topOld": [
+    {
+     "name": "@docmd/core",
+     "bump": "major",
+     "cur": "0.8.6",
+     "latest": "0.10.2"
+    },
+    {
+     "name": "ControlzEx",
+     "bump": "major",
+     "cur": "6.0.0",
+     "latest": "7.0.4"
+    },
+    {
+     "name": "HelixToolkit",
+     "bump": "major",
+     "cur": "2.24.0",
+     "latest": "2015.1.715"
+    },
+    {
+     "name": "Markdig.Signed",
+     "bump": "major",
+     "cur": "0.34.0",
+     "latest": "1.6.0"
+    },
+    {
+     "name": "MessagePack",
+     "bump": "major",
+     "cur": "3.1.9",
+     "latest": "4.0.0"
+    }
+   ],
+   "direct": [
+    {
+     "n": "@docmd/core",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ControlzEx",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "HelixToolkit",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "Markdig.Signed",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "MessagePack",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "Microsoft.AI.Foundry.Local",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "Microsoft.CommandPalette.Extensions",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "Microsoft.Diagnostics.Tracing.TraceEvent",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "Microsoft.Xaml.Behaviors.WinUI.Managed",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "monaco-editor",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "NLog",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "NLog.Extensions.Logging",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "NLog.Schema",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ReverseMarkdown",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ScreenRecorderLib",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "SharpCompress",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "SkiaSharp.Views.WinUI",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "System.CommandLine",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "System.IO.Abstractions",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "System.IO.Abstractions.TestingHelpers",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "System.Reactive",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "System.Reflection.Metadata",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "WmiLight",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "YamlDotNet",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "CommunityToolkit.WinUI.Animations",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "CommunityToolkit.WinUI.Collections",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "CommunityToolkit.WinUI.Controls.Primitives",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "CommunityToolkit.WinUI.Controls.Segmented",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "CommunityToolkit.WinUI.Controls.SettingsControls",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "CommunityToolkit.WinUI.Controls.Sizers",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "CommunityToolkit.WinUI.Converters",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "CommunityToolkit.WinUI.Extensions",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "dompurify",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "HelixToolkit.Core.Wpf",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "HtmlAgilityPack",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "Microsoft.SemanticKernel",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "Microsoft.SemanticKernel.Connectors.AzureAIInference",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "Microsoft.SemanticKernel.Connectors.Google",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "Microsoft.SemanticKernel.Connectors.MistralAI",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "Microsoft.SemanticKernel.Connectors.Ollama",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "Microsoft.WindowsAppSDK",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "Microsoft.WindowsAppSDK.AI",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "Microsoft.WindowsPackageManager.ComInterop",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "Moq",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "NJsonSchema",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "OpenAI",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "ScipBe.Common.Office.OneNote",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "Shmuelie.WinRTServer",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "StreamJsonRpc",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "System.ClientModel",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "UnitsNet",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "UTF.Unknown",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "WinUIEx",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "CommunityToolkit.Common",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "CommunityToolkit.Mvvm",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "Mages",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "Microsoft.Toolkit.Uwp.Notifications",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "Microsoft.Windows.CsWin32",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "Microsoft.Windows.SDK.BuildTools.MSIX",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "Microsoft.Xaml.Behaviors.Wpf",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "ModernWpfUI",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "Microsoft.Bcl.AsyncInterfaces",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "Microsoft.Data.Sqlite",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "Microsoft.Extensions.AI",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "Microsoft.Extensions.AI.OpenAI",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "Microsoft.Extensions.DependencyInjection",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "Microsoft.Extensions.Hosting",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "Microsoft.Extensions.Hosting.WindowsServices",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "Microsoft.Extensions.Logging",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "Microsoft.Web.WebView2",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "Microsoft.Win32.SystemEvents",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "Microsoft.Windows.SDK.BuildTools",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "MSTest",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "MSTest.TestFramework",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "System.CodeDom",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "System.Configuration.ConfigurationManager",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "System.Data.OleDb",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "System.Diagnostics.EventLog",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "System.Diagnostics.PerformanceCounter",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "System.Drawing.Common",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "System.Management",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "System.Runtime.Caching",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "System.ServiceProcess.ServiceController",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "ToolGood.Words.Pinyin",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "AdaptiveCards.ObjectModel.WinUI3",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "AdaptiveCards.Rendering.WinUI3",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "AdaptiveCards.Templating",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "CommunityToolkit.WinUI.UI.Controls.DataGrid",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "esbuild",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "hyjiacan.pinyin4net",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "Interop.Microsoft.Office.Interop.OneNote",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "LazyCache",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "Microsoft.Bot.AdaptiveExpressions.Core",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "Microsoft.Graphics.Win2D",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "Microsoft.Windows.CsWinRT",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "Newtonsoft.Json",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "WyHash",
+     "old": false,
+     "bump": null
+    }
+   ],
+   "ecoGroup": "nuget",
+   "freshFlag": false,
+   "ecoColor": "#8fd0ff"
+  },
+  {
+   "id": "dart-flutter",
+   "slug": "flutter/flutter",
+   "name": "flutter",
+   "eco": "Dart",
+   "ecoKey": "dart",
+   "stars": 181611,
+   "deps": 186,
+   "outdated": 45,
+   "fresh": 141,
+   "freshPct": 76,
+   "vuln": 2,
+   "critical": 0,
+   "high": 1,
+   "other": 3,
+   "byEco": {
+    "pub": 36,
+    "maven": 9
+   },
+   "topOld": [
+    {
+     "name": "_fe_analyzer_shared",
+     "bump": "major",
+     "cur": "107.0.0",
+     "latest": "111.0.0"
+    },
+    {
+     "name": "animations",
+     "bump": "major",
+     "cur": "2.2.0",
+     "latest": "3.0.0"
+    },
+    {
+     "name": "archive",
+     "bump": "major",
+     "cur": "3.6.1",
+     "latest": "4.7.1"
+    },
+    {
+     "name": "built_collection",
+     "bump": "major",
+     "cur": "5.1.2",
+     "latest": "6.0.0"
+    },
+    {
+     "name": "cli_util",
+     "bump": "major",
+     "cur": "0.4.2",
+     "latest": "0.6.2"
+    }
+   ],
+   "direct": [
+    {
+     "n": "_fe_analyzer_shared",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "animations",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "archive",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "built_collection",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "cli_util",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "com.ibm.icu:icu4j",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "dds",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "devtools_shared",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "gcloud",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "google_fonts",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "google_mobile_ads",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "googleapis",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "hooks_runner",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "native_stack_traces",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "package_config",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "sse",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "xml",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "analyzer",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "coverage",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "googleapis_auth",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "image",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "material_ui",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlin:kotlin-gradle-plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.mockito:mockito-core",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.robolectric:robolectric",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "petitparser",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "video_player_android",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "built_value",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "cupertino_ui",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "flutter_template_images",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "material_color_utilities",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "shelf_packages_handler",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "shelf_static",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "skills_lint",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "sync_http",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "test_api",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "url_launcher_android",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "url_launcher_windows",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "video_player_avfoundation",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "webview_flutter_wkwebview",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "com.google.guava:guava",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "io.mockk:mockk",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "junit:junit",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "_discoveryapis_commons",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.activity:activity-compose",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.annotation:annotation-jvm",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.appcompat:appcompat",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.compose:compose-bom",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.constraintlayout:constraintlayout",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.core:core-ktx",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.lifecycle:lifecycle-runtime-ktx",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.test:core",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.test:rules",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.test:runner",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.test.espresso:espresso-core",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.test.ext:junit",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.test.services:test-services",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "args",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "async",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "boolean_selector",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "browser_launcher",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "characters",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "checked_yaml",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "cli_config",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "clock",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "code_assets",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "code_builder",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "collection",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.android.application:com.android.application.gradle.plugin",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.android.tools.build:gradle",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.google.android.material:material",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.google.android.play:core",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "completion",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "convert",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "crypto",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "csslib",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "cupertino_icons",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "dap",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "dap_adapters",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "dart_style",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "data_assets",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "dds_service_extensions",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "dtd",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "dwds",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "extension_discovery",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "fake_async",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ffi",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ffigen",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "file",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "file_testing",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "fixnum",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "flutter_gallery_assets",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "flutter_lints",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "flutter_localized_locales",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "flutter_staggered_grid_view",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "frontend_server_client",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "glob",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "google_identity_services_web",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "graphs",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "hooks",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "html",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "http",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "http_multi_server",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "http_parser",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "intl",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "io",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "io.flutter.devicelab.hello:flutter_debug",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "io.flutter.devicelab.hello:flutter_profile",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "io.flutter.devicelab.hello:flutter_release",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "json_annotation",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "json_rpc_2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "leak_tracker",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "leak_tracker_flutter_testing",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "leak_tracker_testing",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "lints",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "listen",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "logging",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "matcher",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "meta",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "metrics_center",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "mime",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "multicast_dns",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "mustache_template",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "native_toolchain_c",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "nested",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "node_preamble",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "path",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "path_provider",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "path_provider_android",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "path_provider_foundation",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "path_provider_linux",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "path_provider_platform_interface",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "path_provider_windows",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "platform",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "plugin_platform_interface",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "pool",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "process",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "process_runner",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "provider",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "pub_semver",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "pubspec_parse",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "quiver",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "rally_assets",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "record_use",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "retry",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "scoped_model",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "shelf",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "shelf_proxy",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "shelf_web_socket",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "shrine_images",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "source_map_stack_trace",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "source_maps",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "source_span",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "sprintf",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "stack_trace",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "standard_message_codec",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "stream_channel",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "string_scanner",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "term_glyph",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "test",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "test_core",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "typed_data",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "unified_analytics",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "url_launcher",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "url_launcher_ios",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "url_launcher_linux",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "url_launcher_macos",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "url_launcher_platform_interface",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "url_launcher_web",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "uuid",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "vector_math",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "video_player",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "video_player_platform_interface",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "video_player_web",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "vm_service",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "vm_service_interface",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "vm_snapshot_analysis",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "watcher",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "web",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "web_socket",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "web_socket_channel",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "webdriver",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "webkit_inspection_protocol",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "webview_flutter",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "webview_flutter_android",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "webview_flutter_platform_interface",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "xdg_directories",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "yaml",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "yaml_edit",
+     "old": false,
+     "bump": null
+    }
+   ],
+   "ecoGroup": "pub",
+   "freshFlag": true,
+   "ecoColor": "#45caff"
+  },
+  {
+   "id": "go-ollama",
+   "slug": "ollama/ollama",
+   "name": "ollama",
+   "eco": "Go",
+   "ecoKey": "go",
+   "stars": 190201,
+   "deps": 138,
+   "outdated": 80,
+   "fresh": 58,
+   "freshPct": 42,
+   "vuln": 7,
+   "critical": 5,
+   "high": 7,
+   "other": 12,
+   "byEco": {
+    "npm": 45,
+    "go": 35
+   },
+   "topOld": [
+    {
+     "name": "@chromatic-com/storybook",
+     "bump": "major",
+     "cur": "4.0.1",
+     "latest": "5.6.1"
+    },
+    {
+     "name": "@eslint/js",
+     "bump": "major",
+     "cur": "9.28.0",
+     "latest": "10.0.1"
+    },
+    {
+     "name": "@storybook/addon-a11y",
+     "bump": "major",
+     "cur": "9.0.14",
+     "latest": "11.0.3"
+    },
+    {
+     "name": "@storybook/addon-docs",
+     "bump": "major",
+     "cur": "9.0.14",
+     "latest": "11.0.3"
+    },
+    {
+     "name": "@storybook/addon-onboarding",
+     "bump": "major",
+     "cur": "9.0.14",
+     "latest": "11.0.3"
+    }
+   ],
+   "direct": [
+    {
+     "n": "@chromatic-com/storybook",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@eslint/js",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@storybook/addon-a11y",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@storybook/addon-docs",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@storybook/addon-onboarding",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@storybook/addon-vitest",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@storybook/react-vite",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@types/node",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@vitejs/plugin-react",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@vitest/browser",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@vitest/coverage-v8",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@vitest/ui",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint-plugin-react-hooks",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint-plugin-react-refresh",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint-plugin-storybook",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "framer-motion",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "globals",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "katex",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "postcss-preset-env",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "storybook",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "streamdown",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "typescript",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vite-tsconfig-paths",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vitest",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@tailwindcss/vite",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@tanstack/react-query",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@tanstack/react-router",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@tanstack/react-router-devtools",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@tanstack/router-plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@types/react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@types/react-dom",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@types/react-test-renderer",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "autoprefixer",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "playwright",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "react-dom",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "react-test-renderer",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "tailwindcss",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "typescript-eslint",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@headlessui/react",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@tailwindcss/typography",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "micromark-extension-llm-math",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "ollama",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "rehype-prism-plus",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@heroicons/react",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "clsx",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/agnivade/levenshtein",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/aymanbagabas/go-osc52/v2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/bahlo/generic-list-go",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/buger/jsonparser",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/bytedance/gopkg",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/bytedance/sonic",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/bytedance/sonic/loader",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/charmbracelet/bubbletea",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/charmbracelet/colorprofile",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/charmbracelet/lipgloss",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/charmbracelet/x/ansi",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/charmbracelet/x/cellbuf",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/charmbracelet/x/term",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/cloudwego/base64x",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/containerd/console",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/d4l3k/go-bfloat16",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/emirpasic/gods/v2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/erikgeiser/coninput",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/gabriel-vasile/mimetype",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/gin-contrib/cors",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/gin-contrib/sse",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/gin-gonic/gin",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/go-playground/locales",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/go-playground/universal-translator",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/go-playground/validator/v10",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/goccy/go-json",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/goccy/go-yaml",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/google/go-cmp",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/google/uuid",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/inconshreveable/mousetrap",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/json-iterator/go",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/klauspost/compress",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/klauspost/cpuid/v2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/ledongthuc/pdf",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/leodido/go-urn",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/lucasb-eyer/go-colorful",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/mailru/easyjson",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/mattn/go-isatty",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/mattn/go-localereader",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/mattn/go-pointer",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/mattn/go-runewidth",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/mattn/go-sqlite3",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/modern-go/concurrent",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/modern-go/reflect2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/muesli/ansi",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/muesli/cancelreader",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/muesli/termenv",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/olekukonko/tablewriter",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/pelletier/go-toml/v2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/pkg/browser",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/quic-go/qpack",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/quic-go/quic-go",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/rivo/uniseg",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/spf13/cobra",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/spf13/pflag",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/stretchr/testify",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/TheTitanrain/w32",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/tkrajina/go-reflector",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/tkrajina/typescriptify-golang-structs",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/tree-sitter/go-tree-sitter",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/tree-sitter/tree-sitter-cpp",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/twitchyliquid64/golang-asm",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/ugorji/go/codec",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/wk8/go-ordered-map/v2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/x448/float16",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "github.com/xo/terminfo",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "go.mongodb.org/mongo-driver/v2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "go.yaml.in/yaml/v3",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "golang.org/x/arch",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "golang.org/x/crypto",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "golang.org/x/exp",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "golang.org/x/image",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "golang.org/x/mod",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "golang.org/x/net",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "golang.org/x/sync",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "golang.org/x/sys",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "golang.org/x/term",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "golang.org/x/text",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "google.golang.org/protobuf",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "gopkg.in/yaml.v3",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "react-markdown",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "rehype-katex",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "rehype-raw",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "rehype-sanitize",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "remark",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "remark-gfm",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "remark-math",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "remark-stringify",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "unist-builder",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "unist-util-parents",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "vite",
+     "old": false,
+     "bump": null
+    }
+   ],
+   "ecoGroup": "go",
+   "freshFlag": true,
+   "ecoColor": "#2fd8c4"
+  },
+  {
+   "id": "java-hello-algo",
+   "slug": "krahets/hello-algo",
+   "name": "hello-algo",
+   "eco": "Java",
+   "ecoKey": "java",
+   "stars": 133261,
+   "deps": 7,
+   "outdated": 7,
+   "fresh": 0,
+   "freshPct": 0,
+   "vuln": 1,
+   "critical": 0,
+   "high": 0,
+   "other": 1,
+   "byEco": {
+    "npm": 2,
+    "nuget": 4,
+    "cargo": 1
+   },
+   "topOld": [
+    {
+     "name": "@types/node",
+     "bump": "major",
+     "cur": "24.9.2",
+     "latest": "26.6.11"
+    },
+    {
+     "name": "Microsoft.NET.Test.Sdk",
+     "bump": "major",
+     "cur": "17.8.0",
+     "latest": "18.12.1"
+    },
+    {
+     "name": "NUnit",
+     "bump": "major",
+     "cur": "3.14.0",
+     "latest": "5.0.0"
+    },
+    {
+     "name": "NUnit3TestAdapter",
+     "bump": "major",
+     "cur": "4.5.0",
+     "latest": "6.4.0"
+    },
+    {
+     "name": "coverlet.collector",
+     "bump": "major",
+     "cur": "6.0.0",
+     "latest": "10.1.1"
+    }
+   ],
+   "direct": [
+    {
+     "n": "@types/node",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "coverlet.collector",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "Microsoft.NET.Test.Sdk",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "NUnit",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "NUnit3TestAdapter",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rand",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "typescript",
+     "old": true,
+     "bump": "major"
+    }
+   ],
+   "ecoGroup": "maven",
+   "freshFlag": false,
+   "ecoColor": "#c084fc"
+  },
+  {
+   "id": "javascript-omniroute",
+   "slug": "cheaper-inference/OmniRoute",
+   "name": "OmniRoute",
+   "eco": "JavaScript",
+   "ecoKey": "javascript",
+   "stars": 94925,
+   "deps": 176,
+   "outdated": 109,
+   "fresh": 67,
+   "freshPct": 38,
+   "vuln": 0,
+   "critical": 0,
+   "high": 0,
+   "other": 0,
+   "byEco": {
+    "npm": 108,
+    "pypi": 1
+   },
+   "topOld": [
+    {
+     "name": "@agentclientprotocol/sdk",
+     "bump": "major",
+     "cur": "1.4.0",
+     "latest": "2.14.0"
+    },
+    {
+     "name": "@cyclonedx/cyclonedx-npm",
+     "bump": "major",
+     "cur": "6.0.1",
+     "latest": "7.0.1"
+    },
+    {
+     "name": "@lobehub/icons",
+     "bump": "major",
+     "cur": "5.16.0",
+     "latest": "6.21.0"
+    },
+    {
+     "name": "@testing-library/jest-dom",
+     "bump": "major",
+     "cur": "7.0.1",
+     "latest": "8.0.0"
+    },
+    {
+     "name": "@xyflow/react",
+     "bump": "major",
+     "cur": "12.11.5",
+     "latest": "13.1.0"
+    }
+   ],
+   "direct": [
+    {
+     "n": "@agentclientprotocol/sdk",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@cyclonedx/cyclonedx-npm",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@lobehub/icons",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@testing-library/jest-dom",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@xyflow/react",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ctrf",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "fumadocs-mdx",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "glob",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ink",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ioredis",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jscpd",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jsdom",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "junit-to-ctrf",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "katex",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "lowdb",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "marked-terminal",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "mermaid",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "monaco-editor",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ora",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "playwright-ctrf-json-reporter",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "promptfoo",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "react-reconciler",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "typescript",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@aws-sdk/client-bedrock-runtime",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@ngrok/ngrok",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@radix-ui/react-dialog",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@radix-ui/react-dropdown-menu",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@radix-ui/react-popover",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@radix-ui/react-select",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@radix-ui/react-slot",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@radix-ui/react-tooltip",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@simplewebauthn/browser",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@simplewebauthn/server",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@toon-format/toon",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@types/react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@types/react-dom",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@vitejs/plugin-react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "axios",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "commander",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "concurrently",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "eslint",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "eslint-config-next",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "fast-check",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "fast-copy",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "fontverter",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "fumadocs-core",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "fumadocs-ui",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "intl-messageformat",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "jose",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "js-yaml",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "knip",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "lint-staged",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "lucide-react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "marked",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "next",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "next-intl",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "parse5",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "pino",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "pino-pretty",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "postcss-selector-parser",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "prettier",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "react-dom",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "react-is",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "recharts",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "source-map-js",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "sql.js",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "subset-font",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "tailwind-merge",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "typescript-eslint",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "undici",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "zustand",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@axe-core/playwright",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@fontsource/ibm-plex-mono",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@fontsource/instrument-serif",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@fontsource/inter",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@fontsource/vazirmatn",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@modelcontextprotocol/sdk",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@radix-ui/react-hover-card",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@swc/helpers",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@tailwindcss/postcss",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@testing-library/user-event",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@types/bun",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@types/node",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@types/ws",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "bun",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "cron-parser",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "dompurify",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "eslint-plugin-sonarjs",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "fflate",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "lockfile-lint",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "open",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "opencode-ai",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "react-day-picker",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "sharp",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "smol-toml",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "socks",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tailwindcss",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tsx",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "turndown",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "type-coverage",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "uuid",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "vitest",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "ws",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@atjsh/llmlingua-2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@bcoe/v8-coverage",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@dnd-kit/core",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@dnd-kit/sortable",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@dnd-kit/utilities",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@eslint/compat",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@huggingface/transformers",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@monaco-editor/react",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@msgpack/msgpack",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@playwright/test",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@size-limit/file",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@stryker-mutator/core",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@stryker-mutator/tap-runner",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@testing-library/dom",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@testing-library/react",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@types/better-sqlite3",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@types/mdx",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@types/qrcode",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@types/safe-regex",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ajv",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ajv-formats",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "babel-plugin-react-compiler",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "bcryptjs",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "better-sqlite3",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "bottleneck",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "c8",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "clsx",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "compression",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "csv-stringify",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "dpdm",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "esbuild",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "eslint-plugin-react-hooks",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "espree",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "express",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "harfbuzzjs",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "http-proxy-middleware",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "https-proxy-agent",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "httpyac",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "husky",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ink-spinner",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ink-text-input",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "istanbul-lib-instrument",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "js-tiktoken",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "jsonc-parser",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "keytar",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "license-checker-rseidelsohn",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "markdownlint-cli2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "next-themes",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "node-machine-id",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "omniglyph",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "onnxruntime-node",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "pino-abstract-transport",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "playwright",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "playwright-core",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "proxy-addr",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "qrcode",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "react-markdown",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "remark-gfm",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "safe-regex",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "selfsigned",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "shell-quote",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "size-limit",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "sqlite-vec",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "tiktoken",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "turndown-plugin-gfm",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "update-notifier",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "vite",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "wait-on",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "wreq-js",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "wtfnode",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "xxhash-wasm",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "yazl",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "zod",
+     "old": false,
+     "bump": null
+    }
+   ],
+   "ecoGroup": "npm",
+   "freshFlag": true,
+   "ecoColor": "#f2e054"
+  },
+  {
+   "id": "javascript-react",
+   "slug": "react/react",
+   "name": "react",
+   "eco": "JavaScript",
+   "ecoKey": "javascript",
+   "stars": 252584,
+   "deps": 362,
+   "outdated": 278,
+   "fresh": 84,
+   "freshPct": 23,
+   "vuln": 33,
+   "critical": 7,
+   "high": 49,
+   "other": 62,
+   "byEco": {
+    "npm": 267,
+    "cargo": 11
+   },
+   "topOld": [
+    {
+     "name": "@babel/cli",
+     "bump": "major",
+     "cur": "7.10.5",
+     "latest": "8.1.5"
+    },
+    {
+     "name": "@babel/code-frame",
+     "bump": "major",
+     "cur": "7.10.4",
+     "latest": "8.1.5"
+    },
+    {
+     "name": "@babel/core",
+     "bump": "major",
+     "cur": "7.11.1",
+     "latest": "8.1.5"
+    },
+    {
+     "name": "@babel/eslint-parser",
+     "bump": "major",
+     "cur": "7.11.4",
+     "latest": "8.1.5"
+    },
+    {
+     "name": "@babel/generator",
+     "bump": "major",
+     "cur": "7.19.1",
+     "latest": "8.1.5"
+    }
+   ],
+   "direct": [
+    {
+     "n": "@babel/cli",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/code-frame",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/core",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/eslint-parser",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/generator",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/helper-module-imports",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/node",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/parser",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-external-helpers",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-syntax-jsx",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-syntax-typescript",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-arrow-functions",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-block-scoped-functions",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-block-scoping",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-class-properties",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-classes",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-destructuring",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-flow-strip-types",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-for-of",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-literals",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-modules-commonjs",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-object-super",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-parameters",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-private-methods",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-react-jsx",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-react-jsx-development",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-shorthand-properties",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-spread",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-transform-template-literals",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/preset-env",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/preset-flow",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/preset-react",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/preset-typescript",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/register",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/runtime",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/standalone",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/traverse",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/types",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@eslint/js",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@heroicons/react",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@pmmmwh/react-refresh-webpack-plugin",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@reach/menu-button",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@reach/tooltip",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@rollup/plugin-babel",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@rollup/plugin-commonjs",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@rollup/plugin-node-resolve",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@rollup/plugin-replace",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@svgr/webpack",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@testing-library/jest-dom",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@testing-library/react",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@testing-library/user-event",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@types/glob",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@types/jest",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@types/node",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@typescript-eslint/eslint-plugin",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@typescript-eslint/parser",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@vscode/test-electron",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "archiver",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "autocannon",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "babel-eslint",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "babel-loader",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "babel-plugin-syntax-hermes-parser",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "body-parser",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "browserify",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "brunch",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "camelcase",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "chalk",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "chrome-launcher",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "cli-spinners",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "clsx",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "codemirror",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "command-line-args",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "command-line-usage",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "compare-versions",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "concurrently",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "cross-env",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "cross-spawn",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "crx",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "css-minimizer-webpack-plugin",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "dagre",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "diff",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "dotenv",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "dotenv-expand",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "electron",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "esbuild",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint-config-next",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint-config-prettier",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint-plugin-eslint-plugin",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint-plugin-ft-flow",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint-plugin-jest",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint-plugin-react",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "express",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "file-saver",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "filesize",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "flow-bin",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "folder-hash",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "fs-extra",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "glob",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "glob-stream",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "google-closure-compiler",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "gzip-size",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "hermes-eslint",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "hermes-parser",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "html-to-text",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "http-proxy-middleware",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "http-server",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "immutable",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "inquirer",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "internal-ip",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jest-fetch-mock",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jest-resolve",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jest-snapshot-serializer-raw",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jest-watch-typeahead",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jsdom",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "lighthouse",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "log-update",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "mime",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "minimatch",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "mkdirp",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "mocha",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "monaco-editor",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "next",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "node-fetch",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "nodegit",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "nodemon",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "open",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ora",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "os-name",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "postcss-loader",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "postcss-normalize",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "postcss-preset-env",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "prettier-plugin-hermes-parser",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "progress-estimator",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "puppeteer",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "query-string",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "raw-loader",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "react-draggable",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "react-error-boundary",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "react-markdown",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "react-native-web",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "react-redux",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "react-refresh",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "react-router-dom",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "react-virtualized",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "react-virtualized-auto-sizer",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "react-window",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "redux",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "resolve-url-loader",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rimraf",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rollup",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rxjs",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "sass-loader",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "shelljs",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "source-map-js",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "source-map-loader",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "systemjs-builder",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "tailwindcss",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "through2",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "tmp",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "to-fast-properties",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "tsup",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "typescript",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "undici",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "util",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "victory",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vscode-languageclient",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vscode-languageserver",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "wait-on",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "walkdir",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "web-streams-polyfill",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "web-vitals",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "webpack-cli",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "webpack-dev-middleware",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "webpack-dev-server",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "webpack-manifest-plugin",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ws",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "yargs",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "zod",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "zod-validation-error",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@babel/plugin-proposal-class-properties",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@babel/plugin-proposal-object-rest-spread",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@babel/plugin-transform-react-jsx-source",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@jridgewell/sourcemap-codec",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@modelcontextprotocol/sdk",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@parcel/watcher",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@rollup/plugin-typescript",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@types/babel__code-frame",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@types/react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@types/react-dom",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@types/vscode",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@use-gesture/react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "acorn-jsx",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "acorn-loose",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "algoliasearch",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "autoprefixer",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "babel-jest",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "babel-plugin-syntax-trailing-function-commas",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "babel-preset-react-app",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "browserslist",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "canvas",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "cheerio",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "chrome-devtools-mcp",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "classnames",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "compression",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "core-js",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "create-react-class",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "envify",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "error-stack-parser",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "eslint-plugin-no-function-declare-after-return",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "file-loader",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "flow-remove-types",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "html-webpack-plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "indexmap",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "javascript-brunch",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "jest",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "jest-cli",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "jest-diff",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "jest-environment-jsdom",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "jiti",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "lru-cache",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "mini-css-extract-plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "napi",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "napi-build",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "napi-derive",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "nullthrows",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "postcss",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "prettier",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "pretty-format",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "prop-types",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "pushstate-server",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "re-resizable",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "react-art",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "react-dom",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "resolve",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "rollup-plugin-dts",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "rollup-plugin-prettier",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "rollup-plugin-strip-banner",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "semver",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "serde-transcode",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "shell-quote",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "similar",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "ts-jest",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "typescript-eslint",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "use-sync-external-store",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "web-ext",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "webpack",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "webpack-hot-middleware",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "webpack-sources",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@playwright/test",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@tsconfig/strictest",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@types/estree",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@types/fbt",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@types/invariant",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@types/parcel-env",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@vscode/test-cli",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "art",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "babel-preset-minify",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "cli-table",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "confusing-browser-globals",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "eslint-plugin-babel",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "eslint-plugin-no-for-of-loops",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "fast-glob",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "hmac-sha256",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "http2",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "minimist",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "monaco-editor-webpack-plugin",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "neo-async",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "notistack",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "react-is",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "react-motion",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "requirejs",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "rsc-html-stream",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "rustc-hash",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "serde",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "serde_json",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "vscode-languageserver-textdocument",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@babel/helper-define-map",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@babel/plugin-proposal-private-property-in-object",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@babel/plugin-syntax-dynamic-import",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@babel/plugin-syntax-import-meta",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@monaco-editor/react",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@tsconfig/node18-strictest",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@types/eslint",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@types/estree-jsx",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@types/html-to-text",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@types/mocha",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "animation-timelines",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "babel-core",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "babel-plugin-fbt",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "babel-plugin-fbt-runtime",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "babel-plugin-idx",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "babel-plugin-named-asset-import",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "buffer",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "busboy",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "case-sensitive-paths-webpack-plugin",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "child-process-promise",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "chrome-launch",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "clear",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "clipboard-js",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "coffee-script",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "cpx",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "css-loader",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "devtools-ignore-webpack-plugin",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "eslint-plugin-es",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "eslint-plugin-react-hooks",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "fbjs-scripts",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "fbt",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "find",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "firefox-profile",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "flow-typed",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "glamor",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "identity-obj-proxy",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ignore-styles",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "import-export",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "invariant",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "jest-silent-reporter",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "jsc-safe-url",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "json5",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "local-storage-fallback",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "lz-string",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ncp",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "npm-dts",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "npm-run-all",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "object-assign",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "postcss-flexbugs-fixes",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "process",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "prompt-promise",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "prompts",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "random-seed",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "rbush",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "react-dev-utils",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "react-devtools-core",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "react-lifecycles-compat",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "react-scripts",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "readline",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "regexp.escape",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "scheduler",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "signedsource",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "stats-analysis",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "style-loader",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "targz",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "terser-webpack-plugin",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ts-node",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "update-notifier",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "webpack-stats-plugin",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "workerize-loader",
+     "old": false,
+     "bump": null
+    }
+   ],
+   "ecoGroup": "npm",
+   "freshFlag": false,
+   "ecoColor": "#f2e054"
+  },
+  {
+   "id": "kotlin-signal-android",
+   "slug": "signalapp/Signal-Android",
+   "name": "Signal-Android",
+   "eco": "Kotlin",
+   "ecoKey": "kotlin",
+   "stars": 29820,
+   "deps": 174,
+   "outdated": 116,
+   "fresh": 58,
+   "freshPct": 33,
+   "vuln": 6,
+   "critical": 0,
+   "high": 10,
+   "other": 15,
+   "byEco": {
+    "maven": 116
+   },
+   "topOld": [
+    {
+     "name": "com.android.billingclient:billing-ktx",
+     "bump": "major",
+     "cur": "8.3.0",
+     "latest": "9.2.1"
+    },
+    {
+     "name": "com.google.accompanist:accompanist-permissions",
+     "bump": "major",
+     "cur": "0.28.0",
+     "latest": "0.37.3"
+    },
+    {
+     "name": "com.google.android.gms:play-services-auth",
+     "bump": "major",
+     "cur": "21.5.1",
+     "latest": "22.0.0"
+    },
+    {
+     "name": "com.google.android.gms:play-services-wallet",
+     "bump": "major",
+     "cur": "19.4.0",
+     "latest": "20.0.0"
+    },
+    {
+     "name": "com.google.firebase:firebase-messaging",
+     "bump": "major",
+     "cur": "25.0.1",
+     "latest": "26.0.2"
+    }
+   ],
+   "direct": [
+    {
+     "n": "com.android.billingclient:billing-ktx",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "com.google.accompanist:accompanist-permissions",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "com.google.android.gms:play-services-auth",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "com.google.android.gms:play-services-wallet",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "com.google.firebase:firebase-messaging",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "com.googlecode.ez-vcard:ez-vcard",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "com.squareup.wire:wire-gradle-plugin",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "com.squareup.wire:wire-schema",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "org.jetbrains.kotlinx:kotlinx-collections-immutable",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "org.jlleitschuh.gradle:ktlint-gradle",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "org.jlleitschuh.gradle.ktlint:org.jlleitschuh.gradle.ktlint.gradle.plugin",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "androidx.annotation:annotation",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.appcompat:appcompat",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.benchmark:benchmark-gradle-plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.benchmark:benchmark-junit4",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.benchmark:benchmark-macro-junit4",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.biometric:biometric",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.camera:camera-camera2",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.camera:camera-compose",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.camera:camera-core",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.camera:camera-extensions",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.camera:camera-lifecycle",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.camera:camera-video",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.camera:camera-view",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.compose.runtime:runtime-rxjava3",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.core:core-ktx",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.documentfile:documentfile",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.emoji2:emoji2",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.fragment:fragment-compose",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.fragment:fragment-ktx",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.fragment:fragment-testing",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.lifecycle:lifecycle-common-java8",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.lifecycle:lifecycle-livedata",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.lifecycle:lifecycle-livedata-ktx",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.lifecycle:lifecycle-process",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.lifecycle:lifecycle-reactivestreams-ktx",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.lifecycle:lifecycle-runtime-compose",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.lifecycle:lifecycle-viewmodel-compose",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.lifecycle:lifecycle-viewmodel-ktx",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.lifecycle:lifecycle-viewmodel-navigation3",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.lifecycle:lifecycle-viewmodel-savedstate",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.media:media",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.navigation:navigation-compose",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.navigation:navigation-fragment-ktx",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.navigation:navigation-safe-args-gradle-plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.navigation:navigation-ui-ktx",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.navigation3:navigation3-runtime",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.navigation3:navigation3-ui",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.paging:paging-compose",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.paging:paging-runtime",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.recyclerview:recyclerview",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.sqlite:sqlite",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.sqlite:sqlite-framework",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.test:core",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.test:core-ktx",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.test:orchestrator",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.test:runner",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.test.espresso:espresso-contrib",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.test.ext:junit-ktx",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.test.uiautomator:uiautomator",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.window:window",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.window:window-java",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.android.application:com.android.application.gradle.plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.android.library:com.android.library.gradle.plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.android.tools.external.com-intellij:intellij-core",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.android.tools.external.com-intellij:kotlin-compiler",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.fasterxml.jackson.core:jackson-databind",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.fasterxml.jackson.module:jackson-module-kotlin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.github.jknack:handlebars",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.google.android.gms:play-services-base",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.google.android.gms:play-services-maps",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.google.android.material:material",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.google.guava:guava",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.squareup.okhttp3:mockwebserver",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.squareup.okhttp3:okhttp",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.squareup.okhttp3:okhttp-coroutines",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "com.squareup.okio:okio",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "dnsjava:dnsjava",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "io.github.java-diff-utils:java-diff-utils",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "io.mockk:mockk",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "io.mockk:mockk-android",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "net.zetetic:sqlcipher-android",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.conscrypt:conscrypt-android",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.conscrypt:conscrypt-openjdk-uber",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlin:kotlin-gradle-plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlin:kotlin-reflect",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlin.android:org.jetbrains.kotlin.android.gradle.plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlinx:kotlinx-coroutines-play-services",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlinx:kotlinx-coroutines-rx3",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlinx:kotlinx-coroutines-test",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlinx:kotlinx-serialization-cbor",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "org.robolectric:robolectric",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "androidx.constraintlayout:constraintlayout",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "com.github.bumptech.glide:glide",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "com.github.bumptech.glide:ksp",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "com.google.android.libraries.identity.googleid:googleid",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "com.google.protobuf:protobuf-gradle-plugin",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "com.googlecode.libphonenumber:libphonenumber",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "org.mp4parser:isoparser",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "org.mp4parser:muxer",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "org.mp4parser:streaming",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "androidx.baselineprofile:androidx.baselineprofile.gradle.plugin",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "androidx.compose:compose-bom",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "androidx.core:core-telecom",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "com.android.compose.screenshot:com.android.compose.screenshot.gradle.plugin",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "com.android.tools.screenshot:screenshot-validation-api",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "io.arrow-kt:arrow-core",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "org.xerial:sqlite-jdbc",
+     "old": true,
+     "bump": "?"
+    },
+    {
+     "n": "androguard",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.activity:activity-compose",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.asynclayoutinflater:asynclayoutinflater",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.asynclayoutinflater:asynclayoutinflater-appcompat",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.autofill:autofill",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.compose.material:material-icons-extended",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.concurrent:concurrent-futures",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.credentials:credentials",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.credentials:credentials-play-services-auth",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.exifinterface:exifinterface",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.gridlayout:gridlayout",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.legacy:legacy-preference-v14",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.legacy:legacy-support-v13",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.media3:media3-exoplayer",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.media3:media3-session",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.media3:media3-ui",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.media3:media3-ui-compose",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.preference:preference",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.profileinstaller:profileinstaller",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.sharetarget:sharetarget",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.test.espresso:espresso-core",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.test.ext:junit",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.tracing:tracing-perfetto",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "androidx.tracing:tracing-perfetto-binary",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.airbnb.android:lottie",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.airbnb.android:lottie-compose",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.android.tools:desugar_jdk_libs",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.android.tools.build:gradle",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.android.tools.lint:lint-api",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.android.tools.lint:lint-checks",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.android.tools.lint:lint-tests",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.davemorrissey.labs:subsampling-scale-image-view-androidx",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.google.accompanist:accompanist-drawablepainter",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.google.android.flexbox:flexbox",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.google.android.play:feature-delivery",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.google.code.findbugs:jsr305",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.google.zxing:android-integration",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.google.zxing:core",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.makeramen:roundedimageview",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.mobilecoin:android-sdk",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.pnikosis:materialish-progress",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.squareup.leakcanary:leakcanary-android",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.twitter.compose.rules:ktlint",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.uber.rxdogtag2:rxdogtag",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "com.willowtreeapps.assertk:assertk",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "io.reactivex.rxjava3:rxandroid",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "io.reactivex.rxjava3:rxjava",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "io.reactivex.rxjava3:rxkotlin",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "junit:junit",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "me.leolin:ShortcutBadger",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "org.bouncycastle:bcpkix-jdk15on",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "org.bouncycastle:bcprov-jdk15on",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "org.nanohttpd:nanohttpd-webserver",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "org.nanohttpd:nanohttpd-websocket",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "org.signal:aesgcmprovider",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "org.signal:libsignal-android",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "org.signal:libsignal-client",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "org.signal:ringrtc-android",
+     "old": false,
+     "bump": null
+    }
+   ],
+   "ecoGroup": "maven",
+   "freshFlag": true,
+   "ecoColor": "#c084fc"
+  },
+  {
+   "id": "php-composer",
+   "slug": "composer/composer",
+   "name": "composer",
+   "eco": "PHP",
+   "ecoKey": "php",
+   "stars": 29595,
+   "deps": 36,
+   "outdated": 12,
+   "fresh": 24,
+   "freshPct": 67,
+   "vuln": 1,
+   "critical": 0,
+   "high": 1,
+   "other": 0,
+   "byEco": {
+    "composer": 12
+   },
+   "topOld": [
+    {
+     "name": "composer/pcre",
+     "bump": "major",
+     "cur": "2.3.2",
+     "latest": "3.4.0"
+    },
+    {
+     "name": "phpstan/phpstan",
+     "bump": "major",
+     "cur": "1.12.33",
+     "latest": "2.4.0"
+    },
+    {
+     "name": "phpstan/phpstan-deprecation-rules",
+     "bump": "major",
+     "cur": "1.2.1",
+     "latest": "2.0.7"
+    },
+    {
+     "name": "phpstan/phpstan-phpunit",
+     "bump": "major",
+     "cur": "1.4.2",
+     "latest": "2.1.10"
+    },
+    {
+     "name": "phpstan/phpstan-strict-rules",
+     "bump": "major",
+     "cur": "1.6.2",
+     "latest": "2.1.3"
+    }
+   ],
+   "direct": [
+    {
+     "n": "composer/pcre",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "phpstan/phpstan",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "phpstan/phpstan-deprecation-rules",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "phpstan/phpstan-phpunit",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "phpstan/phpstan-strict-rules",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "phpstan/phpstan-symfony",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "psr/log",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "symfony/console",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "symfony/filesystem",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "symfony/finder",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "symfony/phpunit-bridge",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "symfony/process",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "composer-plugin-api",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "composer/ca-bundle",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "composer/class-map-generator",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "composer/metadata-minifier",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "composer/semver",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "composer/spdx-licenses",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "composer/xdebug-handler",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "justinrainbow/json-schema",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "mirrored/transitive",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "mirrored/transitive2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "phpunit/phpunit",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "react/promise",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "seld/jsonlint",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "seld/phar-utils",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "seld/signal-handler",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "symfony/polyfill-php73",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "symfony/polyfill-php80",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "symfony/polyfill-php81",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "symfony/polyfill-php84",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "symlinked/transitive",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "symlinked/transitive2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "symlinked/transitive3-replaced",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "symlinked/transitive4",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "symlinked/transitive5-replaced",
+     "old": false,
+     "bump": null
+    }
+   ],
+   "ecoGroup": "composer",
+   "freshFlag": true,
+   "ecoColor": "#8892bf"
+  },
+  {
+   "id": "python-yt-dlp",
+   "slug": "yt-dlp/yt-dlp",
+   "name": "yt-dlp",
+   "eco": "Python",
+   "ecoKey": "python",
+   "stars": 215457,
+   "deps": 5,
+   "outdated": 5,
+   "fresh": 0,
+   "freshPct": 0,
+   "vuln": 2,
+   "critical": 0,
+   "high": 7,
+   "other": 5,
+   "byEco": {
+    "pypi": 5
+   },
+   "topOld": [
+    {
+     "name": "websockets",
+     "bump": "major",
+     "cur": "13.0",
+     "latest": "17.4"
+    },
+    {
+     "name": "yt-dlp-ejs",
+     "bump": "major",
+     "cur": "0.8.0",
+     "latest": "0.9.0"
+    },
+    {
+     "name": "certifi",
+     "bump": "minor",
+     "cur": "2026.10.19",
+     "latest": "2026.11.20"
+    },
+    {
+     "name": "requests",
+     "bump": "minor",
+     "cur": "2.32.2",
+     "latest": "2.34.2"
+    },
+    {
+     "name": "urllib3",
+     "bump": "minor",
+     "cur": "2.0.2",
+     "latest": "2.8.0"
+    }
+   ],
+   "direct": [
+    {
+     "n": "websockets",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "yt-dlp-ejs",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "certifi",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "requests",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "urllib3",
+     "old": true,
+     "bump": "minor"
+    }
+   ],
+   "ecoGroup": "pypi",
+   "freshFlag": false,
+   "ecoColor": "#5aa7ff"
+  },
+  {
+   "id": "ruby-sinatra",
+   "slug": "sinatra/sinatra",
+   "name": "sinatra",
+   "eco": "Ruby",
+   "ecoKey": "ruby",
+   "stars": 12464,
+   "deps": 11,
+   "outdated": 10,
+   "fresh": 1,
+   "freshPct": 9,
+   "vuln": 1,
+   "critical": 4,
+   "high": 23,
+   "other": 26,
+   "byEco": {
+    "ruby": 10
+   },
+   "topOld": [
+    {
+     "name": "falcon",
+     "bump": "major",
+     "cur": "0.40",
+     "latest": "0.57.0"
+    },
+    {
+     "name": "hamlit",
+     "bump": "major",
+     "cur": "3",
+     "latest": "4.0.0"
+    },
+    {
+     "name": "minitest",
+     "bump": "major",
+     "cur": "5.0",
+     "latest": "6.1.0"
+    },
+    {
+     "name": "rake",
+     "bump": "major",
+     "cur": "12.3.3",
+     "latest": "13.4.2"
+    },
+    {
+     "name": "childprocess",
+     "bump": "minor",
+     "cur": "5",
+     "latest": "5.1.0"
+    }
+   ],
+   "direct": [
+    {
+     "n": "childprocess",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "falcon",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "hamlit",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "minitest",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "nokogiri",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "pandoc-ruby",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "rake",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "rspec",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "rubocop",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "sass-embedded",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "slim",
+     "old": false,
+     "bump": null
+    }
+   ],
+   "ecoGroup": "rubygems",
+   "freshFlag": false,
+   "ecoColor": "#ff6b8a"
+  },
+  {
+   "id": "rust-codex",
+   "slug": "openai/codex",
+   "name": "codex",
+   "eco": "Rust",
+   "ecoKey": "rust",
+   "stars": 138449,
+   "deps": 269,
+   "outdated": 202,
+   "fresh": 67,
+   "freshPct": 25,
+   "vuln": 12,
+   "critical": 0,
+   "high": 8,
+   "other": 13,
+   "byEco": {
+    "npm": 16,
+    "cargo": 178,
+    "pypi": 8
+   },
+   "topOld": [
+    {
+     "name": "@types/jest",
+     "bump": "major",
+     "cur": "29.5.14",
+     "latest": "30.0.0"
+    },
+    {
+     "name": "@types/node",
+     "bump": "major",
+     "cur": "20.19.18",
+     "latest": "26.6.11"
+    },
+    {
+     "name": "age",
+     "bump": "major",
+     "cur": "0.12.1",
+     "latest": "0.13.0"
+    },
+    {
+     "name": "ansi-to-tui",
+     "bump": "major",
+     "cur": "8.0.1",
+     "latest": "9.0.0"
+    },
+    {
+     "name": "cap-fs-ext",
+     "bump": "major",
+     "cur": "3.4.6",
+     "latest": "4.0.3"
+    }
+   ],
+   "direct": [
+    {
+     "n": "@types/jest",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@types/node",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "age",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ansi-to-tui",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "cap-fs-ext",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "cap-std",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "chardetng",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "diffy",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "dirs",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "dns-lookup",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ed25519-dalek",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint-config-prettier",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "gix",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "gix-url",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jest",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jsonptr",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jsonwebtoken",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "keyring",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "libloading",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "libsqlite3-sys",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "linkify",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "lru",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "moxcms",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "notify",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "openai-codex-cli-bin",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "opentelemetry",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "opentelemetry_sdk",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "opentelemetry-appender-tracing",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "opentelemetry-http",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "opentelemetry-otlp",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "opentelemetry-semantic-conventions",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "p256",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "pulldown-cmark",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "pytest",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "quick-xml",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rama-core",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rama-http",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rama-http-backend",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rama-net",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rama-socks5",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rama-tcp",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rama-tls-rustls",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rand_regex",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rtc",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ruff",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "sentry",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "serial_test",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "shlex",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "signal-hook",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "similar",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "spiffe",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "sse-stream",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "system-configuration",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "tikv-jemallocator",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "tokio-tungstenite",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "toml_edit",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "tracing-opentelemetry",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "tree-sitter",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "ts-rs",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "tsup",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "tungstenite",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "typescript",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "v8",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vt100",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vtparse",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "walkdir",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "webrtc",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "windows",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "windows-sys",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "winreg",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "zod",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "zstandard",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@modelcontextprotocol/sdk",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "arboard",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "assert_cmd",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "aws-config",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "aws-credential-types",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "aws-lc-rs",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "aws-sigv4",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "aws-smithy-runtime-api",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "aws-smithy-types",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "aws-types",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "cc",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "clap",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "clap_complete",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "clatter",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "dylint_linting",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "dylint_testing",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "eslint-plugin-jest",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "eslint-plugin-node-import",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "http",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "http-body",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "hyper",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "icu_decimal",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "icu_locale_core",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "icu_properties",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "icu_provider",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "insta",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "os_info",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "owo-colors",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "packaging",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "prettier",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "protoc-bin-vendored",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "pydantic",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "regex",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "rustls-pki-types",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "serde_with",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "test-case",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "tokio",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "toml",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "ts-jest",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "typescript-eslint",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "uds_windows",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "unicode-segmentation",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "uuid",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "wildmatch",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "zeroize",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "zip",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "zod-to-json-schema",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "anyhow",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "arc-swap",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "axum",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "base64",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "bitflags",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "blake3",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "blake3",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "bytes",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "chrono",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "constant_time_eq",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "crossbeam-channel",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "ctor",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "encoding_rs",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "flate2",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "glob",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "globset",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "h2",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "http-body-util",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "hyper-rustls",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "hyper-util",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "ignore",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "image",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "indexmap",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "inventory",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "landlock",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "lazy_static",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "libc",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "log",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "memchr",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "native-tls",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "pkg-config",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "predicates",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "proc-macro2",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "prost",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "quinn",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "quote",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "rand",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "rcgen",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "ref-cast",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "regex-automata",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "regex-lite",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "regex-syntax",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "reqwest",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "rustix",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "rustls",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "rustls-native-certs",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "schemars",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "semver",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "serde",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "serde_json",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "sha2",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "sqlx",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "sqlx-macros",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "sqlx-sqlite",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "starlark",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "symphonia",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "syn",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tar",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "test-log",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "textwrap",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "thiserror",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tokio-rustls",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tokio-stream",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tokio-test",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tokio-util",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tonic",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tonic-prost",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tonic-prost-build",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tracing-appender",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tracing-subscriber",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tracing-test",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "tree-sitter-powershell",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "ts-jest-mock-import-meta",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "two-face",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "unicode-normalization",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "unicode-width",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "uv",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "webbrowser",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "which",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "whoami",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "wl-clipboard-rs",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "zstd",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@modelcontextprotocol/conformance",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "assert_matches",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "async-channel",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "async-io",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "async-lock",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "async-stream",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "block2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "bm25",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "caseless",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "clipboard-win",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "color-eyre",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "core-foundation",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "cpal",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "crossbeam-queue",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "crossterm",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "crypto_box",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "curl",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "deno_core_icudata",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "derive_more",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "dirs-next",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "divan",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "dotenvy",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "dunce",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "etherparse",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "eventsource-stream",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "file-id",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "filedescriptor",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "futures",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "gethostname",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "gstreamer",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "gstreamer-app",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "gstreamer-audio",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "hex",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "hickory-proto",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "hmac",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "httpdate",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "iana-time-zone",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "include_dir",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "itertools",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "maplit",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "mime_guess",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "multimap",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "nix",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "oai-statsig-rust-client",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "oauth2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "objc2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "objc2-app-kit",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "objc2-foundation",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "objc2-local-authentication",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "once_cell",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "opus",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "pathdiff",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "png",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "portable-pty",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "pretty_assertions",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "rama-dns",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "rama-unix",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ratatui",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ratatui-macros",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "rubato",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "rustls-platform-verifier",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "schannel",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "scopeguard",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "seccompiler",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "secret-service",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "security-framework",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "security-framework-sys",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "serde_ignored",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "serde_path_to_error",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "serde_urlencoded",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "serde_yaml",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "sha1",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "shared_library",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "smoltcp",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "socket2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "socks5-protocol",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "sonora",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "string_cache",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "strum",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "strum_macros",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "supports-color",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "syntect",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "sys-locale",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "tempfile",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "time",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "tiny_http",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "tower",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "tower-service",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "tracelogging",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "tracing",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "tree-sitter-bash",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ts-node",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "unicode-bidi",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "unicode-general-category",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "unicode-linebreak",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "url",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "urlencoding",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "winapi",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "winapi-util",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "winsplit",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "wiremock",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "zbus",
+     "old": false,
+     "bump": null
+    }
+   ],
+   "ecoGroup": "cargo",
+   "freshFlag": false,
+   "ecoColor": "#ff914d"
+  },
+  {
+   "id": "typescript-excalidraw",
+   "slug": "excalidraw/excalidraw",
+   "name": "excalidraw",
+   "eco": "TypeScript",
+   "ecoKey": "typescript",
+   "stars": 137408,
+   "deps": 116,
+   "outdated": 91,
+   "fresh": 25,
+   "freshPct": 22,
+   "vuln": 6,
+   "critical": 5,
+   "high": 17,
+   "other": 30,
+   "byEco": {
+    "npm": 91
+   },
+   "topOld": [
+    {
+     "name": "@babel/preset-env",
+     "bump": "major",
+     "cur": "7.26.9",
+     "latest": "8.1.5"
+    },
+    {
+     "name": "@braintree/sanitize-url",
+     "bump": "major",
+     "cur": "6.0.2",
+     "latest": "7.1.2"
+    },
+    {
+     "name": "@docusaurus/core",
+     "bump": "major",
+     "cur": "2.2.0",
+     "latest": "3.10.2"
+    },
+    {
+     "name": "@docusaurus/module-type-aliases",
+     "bump": "major",
+     "cur": "2.0.0-rc.1",
+     "latest": "3.10.2"
+    },
+    {
+     "name": "@docusaurus/preset-classic",
+     "bump": "major",
+     "cur": "2.2.0",
+     "latest": "3.10.2"
+    }
+   ],
+   "direct": [
+    {
+     "n": "@babel/preset-env",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@braintree/sanitize-url",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@docusaurus/core",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@docusaurus/module-type-aliases",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@docusaurus/preset-classic",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@docusaurus/theme-common",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@docusaurus/theme-live-codeblock",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@mdx-js/react",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@sentry/browser",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@size-limit/preset-big-lib",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@testing-library/jest-dom",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@tsconfig/docusaurus",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@types/chai",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@types/jest",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@types/node",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@types/pako",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@types/pica",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@vitejs/plugin-react",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@vitest/coverage-v8",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@vitest/ui",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "browser-fs-access",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "chai",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "clsx",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "cross-env",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "dotenv",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "esbuild",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "esbuild-sass-plugin",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint-config-prettier",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "eslint-plugin-prettier",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "fake-indexeddb",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "firebase",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "harfbuzzjs",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "husky",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "i18next-browser-languagedetector",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "image-blob-reduce",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jest-diff",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jotai",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jotai-scope",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "jsdom",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "lint-staged",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "nanoid",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "next",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "pako",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "path2d-polyfill",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "pica",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "prettier",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "prism-react-renderer",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "rimraf",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "sass-loader",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "size-limit",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "typescript",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vite-plugin-checker",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vite-plugin-ejs",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vite-plugin-pwa",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vite-plugin-sitemap",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vite-plugin-svgr",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vitest",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "vitest-canvas-mock",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "which",
+     "old": true,
+     "bump": "major"
+    },
+    {
+     "n": "@codemirror/commands",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@codemirror/language",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@codemirror/state",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@codemirror/view",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@excalidraw/random-username",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@lezer/highlight",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@testing-library/react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@types/react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@types/react-dom",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "autoprefixer",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "csstype",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "eslint-plugin-import",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "eslint-plugin-react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "fonteditor-core",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "idb-keyval",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "playwright",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "radix-ui",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "react",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "react-dom",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "sass",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "socket.io-client",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "workbox-window",
+     "old": true,
+     "bump": "minor"
+    },
+    {
+     "n": "@excalidraw/excalidraw",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@testing-library/dom",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@types/lodash.debounce",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@types/lodash.throttle",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@types/resize-observer-browser",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "docusaurus-plugin-sass",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "perfect-freehand",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "roughjs",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "uqr",
+     "old": true,
+     "bump": "patch"
+    },
+    {
+     "n": "@excalidraw/eslint-config",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@excalidraw/mermaid-to-excalidraw",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@excalidraw/prettier-config",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@types/socket.io-client",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "@types/tinycolor2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "ansicolor",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "callsites",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "canvas-roundrect-polyfill",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "docusaurus2-dotenv",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "es6-promise-pool",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "eslint-config-react-app",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "fuzzy",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "http-server",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "lodash.debounce",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "lodash.throttle",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "pepjs",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "png-chunk-text",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "png-chunks-encode",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "png-chunks-extract",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "pwacompat",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "tinycolor2",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "tunnel-rat",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "vite",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "vite-plugin-html",
+     "old": false,
+     "bump": null
+    },
+    {
+     "n": "wawoff2",
+     "old": false,
+     "bump": null
+    }
+   ],
+   "ecoGroup": "npm",
+   "freshFlag": false,
+   "ecoColor": "#f2e054"
+  }
+ ],
+ "links": [
+  {
+   "a": "javascript-omniroute",
+   "b": "javascript-react",
+   "shared": 39,
+   "fresh": 3,
+   "stale": 36,
+   "libs": [
+    "npm:@testing-library/jest-dom",
+    "npm:glob",
+    "npm:jsdom",
+    "npm:monaco-editor",
+    "npm:ora",
+    "npm:typescript",
+    "npm:@types/react",
+    "npm:@types/react-dom",
+    "npm:concurrently",
+    "npm:eslint",
+    "npm:eslint-config-next",
+    "npm:next"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "javascript-react",
+   "b": "typescript-excalidraw",
+   "shared": 25,
+   "fresh": 0,
+   "stale": 25,
+   "libs": [
+    "npm:@babel/preset-env",
+    "npm:@testing-library/jest-dom",
+    "npm:@testing-library/react",
+    "npm:@types/jest",
+    "npm:@types/node",
+    "npm:clsx",
+    "npm:cross-env",
+    "npm:dotenv",
+    "npm:esbuild",
+    "npm:eslint",
+    "npm:eslint-config-prettier",
+    "npm:eslint-plugin-react"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "javascript-omniroute",
+   "b": "typescript-excalidraw",
+   "shared": 23,
+   "fresh": 1,
+   "stale": 22,
+   "libs": [
+    "npm:@testing-library/jest-dom",
+    "npm:jsdom",
+    "npm:typescript",
+    "npm:@types/react",
+    "npm:@types/react-dom",
+    "npm:@vitejs/plugin-react",
+    "npm:eslint",
+    "npm:lint-staged",
+    "npm:next",
+    "npm:prettier",
+    "npm:react",
+    "npm:react-dom"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "dart-flutter",
+   "b": "kotlin-signal-android",
+   "shared": 19,
+   "fresh": 4,
+   "stale": 15,
+   "libs": [
+    "maven:org.jetbrains.kotlin:kotlin-gradle-plugin",
+    "maven:org.jetbrains.kotlinx:kotlinx-serialization-json",
+    "maven:org.robolectric:robolectric",
+    "maven:com.google.guava:guava",
+    "maven:io.mockk:mockk",
+    "maven:junit:junit",
+    "maven:androidx.activity:activity-compose",
+    "maven:androidx.appcompat:appcompat",
+    "maven:androidx.compose:compose-bom",
+    "maven:androidx.constraintlayout:constraintlayout",
+    "maven:androidx.core:core-ktx",
+    "maven:androidx.test:core"
+   ],
+   "cls": "green"
+  },
+  {
+   "a": "javascript-react",
+   "b": "rust-codex",
+   "shared": 19,
+   "fresh": 1,
+   "stale": 18,
+   "libs": [
+    "npm:@types/jest",
+    "npm:@types/node",
+    "npm:eslint",
+    "npm:eslint-config-prettier",
+    "npm:eslint-plugin-jest",
+    "npm:tsup",
+    "npm:typescript",
+    "cargo:walkdir",
+    "npm:zod",
+    "npm:@modelcontextprotocol/sdk",
+    "cargo:indexmap",
+    "npm:jest"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "go-ollama",
+   "b": "javascript-omniroute",
+   "shared": 18,
+   "fresh": 4,
+   "stale": 14,
+   "libs": [
+    "npm:@types/node",
+    "npm:@vitejs/plugin-react",
+    "npm:eslint",
+    "npm:eslint-plugin-react-hooks",
+    "npm:katex",
+    "npm:typescript",
+    "npm:vitest",
+    "npm:@types/react",
+    "npm:@types/react-dom",
+    "npm:playwright",
+    "npm:react",
+    "npm:react-dom"
+   ],
+   "cls": "green"
+  },
+  {
+   "a": "go-ollama",
+   "b": "javascript-react",
+   "shared": 16,
+   "fresh": 0,
+   "stale": 16,
+   "libs": [
+    "npm:@eslint/js",
+    "npm:@types/node",
+    "npm:eslint",
+    "npm:eslint-plugin-react-hooks",
+    "npm:postcss-preset-env",
+    "npm:typescript",
+    "npm:@types/react",
+    "npm:@types/react-dom",
+    "npm:autoprefixer",
+    "npm:react",
+    "npm:react-dom",
+    "npm:tailwindcss"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "go-ollama",
+   "b": "typescript-excalidraw",
+   "shared": 15,
+   "fresh": 1,
+   "stale": 14,
+   "libs": [
+    "npm:@types/node",
+    "npm:@vitejs/plugin-react",
+    "npm:@vitest/coverage-v8",
+    "npm:@vitest/ui",
+    "npm:eslint",
+    "npm:typescript",
+    "npm:vitest",
+    "npm:@types/react",
+    "npm:@types/react-dom",
+    "npm:autoprefixer",
+    "npm:playwright",
+    "npm:react"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "javascript-omniroute",
+   "b": "rust-codex",
+   "shared": 7,
+   "fresh": 0,
+   "stale": 7,
+   "libs": [
+    "npm:typescript",
+    "npm:eslint",
+    "npm:prettier",
+    "npm:typescript-eslint",
+    "npm:@modelcontextprotocol/sdk",
+    "npm:@types/node",
+    "npm:zod"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "rust-codex",
+   "b": "typescript-excalidraw",
+   "shared": 6,
+   "fresh": 0,
+   "stale": 6,
+   "libs": [
+    "npm:@types/jest",
+    "npm:@types/node",
+    "npm:eslint",
+    "npm:eslint-config-prettier",
+    "npm:typescript",
+    "npm:prettier"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "go-ollama",
+   "b": "rust-codex",
+   "shared": 4,
+   "fresh": 0,
+   "stale": 4,
+   "libs": [
+    "npm:@types/node",
+    "npm:eslint",
+    "npm:typescript",
+    "npm:typescript-eslint"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "csharp-powertoys",
+   "b": "javascript-omniroute",
+   "shared": 3,
+   "fresh": 1,
+   "stale": 2,
+   "libs": [
+    "npm:monaco-editor",
+    "npm:dompurify",
+    "npm:esbuild"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "java-hello-algo",
+   "b": "rust-codex",
+   "shared": 3,
+   "fresh": 0,
+   "stale": 3,
+   "libs": [
+    "npm:@types/node",
+    "cargo:rand",
+    "npm:typescript"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "csharp-powertoys",
+   "b": "javascript-react",
+   "shared": 2,
+   "fresh": 0,
+   "stale": 2,
+   "libs": [
+    "npm:monaco-editor",
+    "npm:esbuild"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "go-ollama",
+   "b": "java-hello-algo",
+   "shared": 2,
+   "fresh": 0,
+   "stale": 2,
+   "libs": [
+    "npm:@types/node",
+    "npm:typescript"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "java-hello-algo",
+   "b": "javascript-omniroute",
+   "shared": 2,
+   "fresh": 0,
+   "stale": 2,
+   "libs": [
+    "npm:@types/node",
+    "npm:typescript"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "java-hello-algo",
+   "b": "javascript-react",
+   "shared": 2,
+   "fresh": 0,
+   "stale": 2,
+   "libs": [
+    "npm:@types/node",
+    "npm:typescript"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "java-hello-algo",
+   "b": "typescript-excalidraw",
+   "shared": 2,
+   "fresh": 0,
+   "stale": 2,
+   "libs": [
+    "npm:@types/node",
+    "npm:typescript"
+   ],
+   "cls": "red"
+  },
+  {
+   "a": "csharp-powertoys",
+   "b": "typescript-excalidraw",
+   "shared": 1,
+   "fresh": 0,
+   "stale": 1,
+   "libs": [
+    "npm:esbuild"
+   ],
+   "cls": "red"
+  }
+ ]
+}

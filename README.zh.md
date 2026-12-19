@@ -30,17 +30,23 @@
 
 实时看板：**<https://webxed.github.io/deps-watch/>** — 同样的数字，可筛选的表格。
 
+**deps-watch world：** 十颗生态系统行星与看板全部 952 个项目 — 点击行星冻结轨道，以「质量线」显示其所有项目（绿色 ≥50% 新鲜，琥珀色 25–49%，红色 <25%）。放大后出现项目标签；点击项目拉近显示其第一层依赖星图（返回上一级）；按住左键拖动可上下左右平移视图；浏览器后退/前进按层级导航。**<https://webxed.github.io/deps-watch/world.html>**
+
+- **手机：** 地图会自适应手机屏幕；可用 `−` / `+` 缩放按钮、触摸平移和俄罗斯方块的触屏方向键，无需鼠标和键盘。
+- **俄罗斯方块：** 可从顶部滚动横幅或进入行星/项目后「返回」按钮下方的 **俄罗斯方块** 按钮打开。蓝色方块为新鲜包，红色为过期包；有漏洞（`vulnerable > 0`）的切片会让所有方块变红。棋盘、当前与下一块、分数、等级和 AUTO 都会自动保存在浏览器中；**自动** 按钮让电脑代玩 —— 它把堆叠维持在略高于一半的位置，并在即将溢出时清理顶部几行，所以永不失败。看板和 clean 页面的页眉还有一幅真实游戏画面的小预览，点击直接进入俄罗斯方块——它只是 42 KB 的动画 WebP，所以这些页面不会加载游戏 JS。
+- **语言：** 三个页面页眉都有 **EN / RU / 中文** 切换器，选择会被记住。页面还共用多尺寸 `favicon.ico` 和 `favicon.svg`。
+
 **检查你的仓库：** 把公开的 GitHub URL 粘贴到[看板上的表单](https://webxed.github.io/deps-watch/#check) — 它会打开一个 `scan-request` issue，workflow 会在该 issue 里发布 deps-watch 报告。也可以在本仓库的任意 issue 或 pull request 下评论 `/scan owner/repo` 召唤机器人，或者把同一个机器人加到自己的仓库（[`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml)，见 [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)）。不会执行仓库里的任何代码；只读取 manifest 和 lockfile。
 
 <p align="center">
-  <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-overview.png" alt="deps-watch 看板 — 我们的 PR 已修复 8 个 advisory，953 个仓库参与排名，101 390 个依赖，11 345 个有安全公告的包" width="900"></a>
+  <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-overview.png" alt="deps-watch 看板 — 我们的 PR 已修复 8 个 advisory，952 个仓库参与排名，100 951 个依赖，11 328 个有安全公告的包" width="900"></a>
 </p>
 
 <p align="center">
   <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-table.png" alt="deps-watch 看板表格 — 按 critical 和 high 安全公告排名的仓库，含 stars、过时比例、风险与已验证 PR" width="900"></a>
 </p>
 
-**看板上 953 个仓库 · 101 390 个依赖 · 11 345 个有安全公告的包 · 1 989 个 critical、15 262 个 high · 55% 过时。** 快照由已发布的二进制程序在 CI 中刷新，[`portfolio/`](portfolio/README.md) 里的每条记录都带有扫描日期。
+**看板上 952 个仓库 · 100 951 个依赖 · 11 328 个有安全公告的包 · 1 988 个 critical、15 253 个 high · 55% 过时。** 快照由已发布的二进制程序在 CI 中刷新，[`portfolio/`](portfolio/README.md) 里的每条记录都带有扫描日期。
 
 还有一个在扫描时没有已知安全公告的仓库目录：[`portfolio/CLEAN.md`](portfolio/CLEAN.md) · [看板上的 clean 页面](https://webxed.github.io/deps-watch/clean.html)。
 
@@ -165,4 +171,4 @@ MCP 客户端可以从 `tools/list`、`resources/list` 和 `prompts/list` 拿到
 
 ## 许可证
 
-MIT。
+MIT · © 2026 markovskiy.pavel。

@@ -349,6 +349,10 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 
 | repository | eco | verdict | why |
 |---|---|---|---|
+| TauricResearch/TradingAgents | npm | PR #1801 | cross-spawn 7.0.6 → 7.1.2 via `npm update` (3 lockfile lines); GHSA-ghv9-86vm-4v8m critical + 2 high; 1 → 0 vulnerable |
+| huginn/huginn | rubygems | skip | re-scan by deps-watch 1.123.1: 0 vulnerable (summary in summaries.json is stale) |
+| coreui/coreui-free-react-admin-template | npm | skip | re-scan by deps-watch 1.123.1: 0 vulnerable (summary is stale) |
+| 99designs/gqlgen | go+npm | skip | re-scan: 6 vulnerable — @apollo/gateway critical, @apollo/server, @apollo/composition, minimatch, yaml, edwards25519; several direct npm deps → not a clean single bump |
 | livekit/livekit | go | PR #5373 | golang.org/x/net v0.63.0 → v0.65.0 (GO-2026-7051/7052); 1 → 0 vulnerable; outdated 65 → 61 |
 | koajs/koa | npm | skip | semver 7.7.2 fixable (7.8.6), but glob 7.2.3 via rimraf ^7.1.3 is fixed only in glob 14.0.6 (major) → not a clean lock bump |
 | jsdom/jsdom | npm | skip | glob 13.0.7 via test-exclude ^13.0.6 is fixed only in glob 14.0.6 (major) → not a clean lock bump |

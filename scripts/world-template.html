@@ -1,0 +1,1928 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deps-watch world — ecosystem planets</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="deps-watch world: ecosystems as planets. Click a planet to stop the rotation and open its projects; click a project to see its first-level dependencies.">
+<style>
+:root {
+  --bg: #04070a;
+  --ink: #d9e5cc;
+  --dim: #80967c;
+  --gold: #d4a83f;
+  --green: #57e38a;
+  --red: #ff5d55;
+  --orange: #ffa23f;
+  --panel: #09110c;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(1400px 800px at 45% 20%, #0c1820 0%, #04070a 70%);
+  color: var(--ink);
+  font-family: Consolas, "Lucida Console", "Courier New", monospace;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(to bottom, rgba(190, 255, 190, .028) 0 1px, transparent 1px 3px);
+  box-shadow: inset 0 0 180px 40px rgba(0, 0, 0, .72);
+}
+a { color: #c9d9bd; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 20px;
+  border-bottom: 1px solid #2b3d24;
+  background: linear-gradient(180deg, #0d1510, #060b08);
+  position: relative;
+  z-index: 5;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+.brand img { width: 38px; height: 38px; filter: drop-shadow(0 0 10px rgba(120, 220, 110, .35)); }
+.brandline { display: block; font-size: 21px; font-weight: 700; letter-spacing: .07em; color: #f0ecd2; line-height: 1.1; }
+.brandline em { font-style: normal; color: #ffb24a; }
+.braces { display: block; font-size: 11px; color: #859c7e; letter-spacing: .02em; margin-top: 3px; }
+.topmeta { margin-left: auto; text-align: right; font-size: 10.5px; line-height: 1.7; letter-spacing: .08em; }
+.topmeta .tag { color: var(--gold); }
+.topmeta .dim { color: #6e856a; display: block; }
+.topnav a {
+  display: inline-block;
+  color: #b7c9a9;
+  text-decoration: none;
+  border: 1px solid #33452c;
+  padding: 5px 9px;
+  margin-left: 6px;
+  font-size: 10.5px;
+  letter-spacing: .05em;
+}
+.topnav a:hover { border-color: var(--gold); color: #fff8d6; }
+
+/* ---------- layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 430px;
+  gap: 14px;
+  height: calc(100vh - 72px);
+  padding: 14px 16px 14px;
+}
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #2a4230;
+  background: #03060a;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .8), 0 0 0 3px #060b08;
+  overflow: hidden;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border: 1px solid rgba(212, 168, 63, .16);
+}
+#world { display: block; width: 100%; height: 100%; touch-action: pan-y; user-select: none; }
+
+.legend {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 4;
+  padding: 9px 13px 10px;
+  background: rgba(3, 8, 6, .84);
+  border: 1px solid #31432b;
+  font-size: 10.5px;
+  line-height: 1.7;
+  max-width: 330px;
+  pointer-events: none;
+}
+.legend h4 { margin: 0 0 3px; color: var(--gold); font-size: 10px; letter-spacing: .16em; font-weight: 600; }
+.legend .sw { display: inline-block; width: 24px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 7px; }
+.legend .sw.green { border-color: var(--green); }
+.legend .sw.red { border-color: var(--red); }
+.legend .tiny { color: #6d8468; margin-top: 5px; font-size: 10px; }
+.legend .gap { height: 5px; }
+
+.backbar { position:absolute; left:50%; top:14px; transform:translateX(-50%); z-index:6; padding:8px 16px; font:inherit; font-size:12.5px; font-weight:800; letter-spacing:.12em; color:#110b02; background:linear-gradient(180deg,#ffd15c,#e0a52e 60%,#a77516); border:2px solid #ffe29a; box-shadow:0 0 0 1px #4a340e, 0 2px 0 #5b4010, 0 0 20px rgba(255,187,63,.25); cursor:pointer; }
+.backbar:hover { background:linear-gradient(180deg,#ffe589,#f0b53c 60%,#c08b1b); box-shadow:0 0 0 1px #4a340e, 0 2px 0 #5b4010, 0 0 28px rgba(255,210,100,.55); }
+.backbar:active { transform:translateX(-50%) translateY(1px); }
+.tetris-btn { display:none; position:absolute; left:50%; top:52px; transform:translateX(-50%); z-index:6; align-items:center; gap:7px; padding:5px 13px 5px 9px; font:inherit; font-size:11px; font-weight:800; letter-spacing:.13em; color:#d6efff; background:linear-gradient(180deg,#142b4a,#081526); border:2px solid #7ddcff; box-shadow:0 0 0 1px #0b2235, 0 0 18px rgba(85,190,255,.3); cursor:pointer; animation:tbglow 2.6s ease-in-out infinite alternate; }
+body.deep .tetris-btn { display:flex; }
+.tetris-btn:hover { border-color:#ffe29a; color:#fff7cc; }
+.tetris-btn:active { transform:translateX(-50%) translateY(1px); }
+.tetris-btn svg { width:24px; height:24px; display:block; }
+@keyframes tbglow { 0% { box-shadow:0 0 0 1px #0b2235, 0 0 12px rgba(85,190,255,.22); } 100% { box-shadow:0 0 0 1px #0b2235, 0 0 24px rgba(120,220,255,.55); } }
+.worldstats {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 4;
+  text-align: right;
+  font-size: 10.5px;
+  color: #789073;
+  line-height: 1.7;
+  letter-spacing: .06em;
+  pointer-events: none;
+  text-shadow: 0 0 6px #000;
+}
+.worldstats b { color: #d4a83f; font-weight: 600; }
+.worldstats .numgreen { color: var(--green); }
+.worldstats .numred { color: var(--red); }
+
+.camhud {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #95ab8d;
+  background: rgba(3, 8, 6, .78);
+  padding: 4px 9px;
+  border: 1px solid #2b3d27;
+}
+.camhud button {
+  background: #101a12;
+  border: 1px solid #405436;
+  color: #b8cba9;
+  font: inherit;
+  font-size: 10px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.camhud button:hover { border-color: var(--gold); color: #fff2c2; }
+.hintbar {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 4;
+  font-size: 10px;
+  color: #61785d;
+  letter-spacing: .05em;
+  text-align: right;
+  text-shadow: 0 0 5px #000;
+  pointer-events: none;
+}
+.stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 32px;
+  z-index: 4;
+  font-size: 9.5px;
+  color: #4d6050;
+  letter-spacing: .06em;
+  text-align: right;
+  pointer-events: none;
+}
+
+/* ---------- dossier ---------- */
+.dossier {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #6f6030;
+  background: linear-gradient(180deg, #0b130c, #050908);
+  box-shadow: 0 0 0 1px #101b12, inset 0 0 40px rgba(0, 0, 0, .65), 0 0 30px rgba(0, 0, 0, .6);
+  position: relative;
+}
+.dossier::before, .dossier::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--gold);
+  z-index: 2;
+  pointer-events: none;
+}
+.dossier::before { left: -2px; top: -2px; border-right: 0; border-bottom: 0; }
+.dossier::after { right: -2px; bottom: -2px; border-left: 0; border-top: 0; }
+.dos-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #3e3012, #241c0c 70%, #13170d);
+  border-bottom: 1px solid #6a5a2a;
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  color: #e3c871;
+}
+.dos-head button {
+  background: #182113;
+  border: 1px solid #5c4c27;
+  color: #bfc7a0;
+  font: inherit;
+  font-size: 10px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+.dos-head button:hover { color: #ffe6a0; border-color: var(--gold); }
+.dos-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 16px 18px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.dos-foot { padding: 6px 12px; border-top: 1px solid #2a3b28; color: #5e7a5c; font-size: 9.5px; letter-spacing: .08em; }
+.standby { color: #8fa588; padding-top: 22px; }
+.standby .big { color: var(--gold); font-size: 15px; letter-spacing: .14em; }
+.standby p { font-size: 12px; line-height: 1.6; }
+.standby .steps { list-style: none; padding: 8px 0 0; margin: 0; font-size: 12px; line-height: 1.9; color: #b8cba9; }
+.standby .steps li span { color: var(--gold); margin-right: 7px; }
+
+.kicker { color: #84a37a; font-size: 9.5px; letter-spacing: .18em; }
+.unit-head { display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #304228; padding-bottom: 12px; margin-bottom: 12px; }
+.sigil {
+  width: 58px; height: 58px; flex: none;
+  border: 2px solid var(--ec, #d4a83f);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ec, #d4a83f);
+  font-weight: 700; font-size: 19px;
+  background: radial-gradient(circle at 35% 30%, #1b2a18, #050a07);
+  box-shadow: 0 0 18px -4px var(--ec, #d4a83f);
+}
+.unit-head h2 { margin: 2px 0 3px; font-size: 18px; letter-spacing: .01em; color: #f4f0d6; word-break: break-word; line-height: 1.2; }
+.stars { color: #d5b34b; font-size: 10.5px; }
+
+.vitals { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin-bottom: 8px; }
+.vit { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted #293b26; padding: 3px 0; font-size: 12px; }
+.vit span { color: #89a182; font-size: 10px; letter-spacing: .05em; }
+.vit b { color: #f1efd4; font-weight: 600; }
+.vit b.bad { color: #ff857a; }
+.vit b.warn { color: #f1b255; }
+
+.barhead { display: flex; justify-content: space-between; font-size: 10px; color: #89a182; margin: 10px 0 3px; letter-spacing: .05em; }
+.bar { height: 7px; border: 1px solid #2a3d2b; background: #0a120c; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #2f9a52, #77f09e); }
+.bar.warn i { background: linear-gradient(90deg, #a5611c, #ffb04a); }
+.bar.bad i { background: linear-gradient(90deg, #8c2622, #ff6c61); }
+
+.dos-body h3 {
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: #9bb78e;
+  margin: 15px 0 5px;
+  border-bottom: 1px solid #2a3b28;
+  padding-bottom: 4px;
+  font-weight: 600;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { font-size: 10px; padding: 1px 5px; border: 1px solid #33452b; background: #0b140d; color: #b9c9a7; white-space: nowrap; }
+.chip.major { color: #ff857a; border-color: #5b2c28; background: #170d0b; }
+.chip.minor { color: #f1b255; border-color: #4a3920; background: #151006; }
+.chip.patch { color: #b8cba9; }
+.chip.fresh { color: #8fd0a0; border-color: #2d4a33; }
+.chip.unk { color: #9bb7c9; border-color: #2c4050; }
+.dnode .ddot { pointer-events: all; }
+
+.bigcheck { display:block; width:100%; text-align:center; text-decoration:none; font-weight:800; font-size:19px; letter-spacing:.12em; padding:11px 10px; margin:12px 0 4px; color:#110b02; background:linear-gradient(180deg,#ffd15c,#e0a52e 60%,#a77516); border:2px solid #ffe29a; box-shadow:0 0 0 1px #4a340e, 0 2px 0 #5b4010, 0 0 22px rgba(255,187,63,.28); text-shadow:0 1px 0 #ffe7a0; cursor:pointer; }
+.bigcheck:hover { background:linear-gradient(180deg,#ffe589,#f0b53c 60%,#c08b1b); box-shadow:0 0 0 1px #4a340e, 0 2px 0 #5b4010, 0 0 28px rgba(255,210,100,.55); }
+.bigcheck:active { transform:translateY(1px); }
+.bigcheck-note { font-size:9.5px; color:#89a182; text-align:center; margin-bottom:10px; letter-spacing:.03em; }
+.dep-meta { font-size: 10px; color: #7f957b; margin: -1px 0 5px; }
+.dep-list { max-height: 250px; overflow: auto; border: 1px solid #223324; background: #070e09; padding: 6px 7px; display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
+
+.rels { display: flex; flex-direction: column; gap: 3px; }
+button.rel {
+  display: flex; justify-content: space-between; gap: 8px; align-items: center;
+  width: 100%; text-align: left;
+  background: #0b150f; border: 1px solid #2a3d2c; color: #cdd9c1;
+  padding: 4px 8px; font: inherit; font-size: 11px; cursor: pointer;
+}
+button.rel:hover { border-color: var(--gold); color: #fff; background: #132016; }
+button.rel .cnt { color: var(--gold); white-space: nowrap; font-size: 10px; }
+button.rel .tag { font-size: 9px; padding: 0 3px; border: 1px solid currentColor; }
+button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(--red); }
+
+.eco-head { display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #304228; padding-bottom: 12px; margin-bottom: 12px; }
+.eco-sigil { width: 58px; height: 58px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; border: 2px solid var(--ec); color: var(--ec); background: radial-gradient(circle at 35% 30%, #16251b, #060b08); }
+.eco-head h2 { margin: 2px 0 3px; font-size: 20px; color: #f4f0d6; }
+.eco-head .sub { font-size: 11px; color: #d5b34b; }
+
+.legend .sw.orange { border-color: var(--orange); }
+.legend .sw.slate { border-color: #7f9bb5; }
+.numamber { color: #ffb24a; }
+#world { cursor: grab; }
+#world.panning { cursor: grabbing; }
+.pnode { cursor: pointer; }
+.pnode .pdot { transition: stroke .12s, stroke-width .12s; }
+.pnode:hover .pdot { stroke: #ffe7a0; stroke-width: 1.6; }
+.projlist { max-height: 270px; overflow: auto; border: 1px solid #223324; background: #070e09; padding: 4px; display: flex; flex-direction: column; gap: 2px; }
+.projlist .rel { font-size: 10px; padding: 3px 6px; }
+.pfilter { width: 100%; margin: 3px 0 5px; background: #07100b; border: 1px solid #334a35; color: #d9e5cc; font: inherit; font-size: 11px; padding: 5px 7px; }
+.tip { position: fixed; z-index: 70; pointer-events: none; display: none; padding: 4px 7px; background: rgba(4,10,7,.95); border: 1px solid #d4a83f; color: #e7e1b9; font: 11px Consolas, monospace; white-space: nowrap; box-shadow: 0 0 14px #000; }
+.eco-sigil { font-size: 10px !important; }
+
+
+/* ---------- silly TETRIS banner (levels 2 & 3 only) ---------- */
+.tetris-banner { display:none; width:100%; height:44px; align-items:center; gap:8px; padding:0 10px; border:0; border-bottom:1px solid #6a5a2a; background:linear-gradient(90deg,#3b1763,#0d3a58,#541a3a,#143a63,#3b1763); background-size:400% 100%; animation:tb-bg 6s linear infinite; color:#ffe76e; font:800 14px Consolas,monospace; letter-spacing:.11em; cursor:pointer; overflow:hidden; position:relative; z-index:5; text-shadow:0 0 10px #ffcc44; }
+.tetris-banner:hover { filter:brightness(1.25); }
+.tb-ding { display:inline-block; animation:tb-ding .7s ease-in-out infinite alternate; font-size:16px; color:#8be9ff; }
+.tb-marquee { flex:1; overflow:hidden; white-space:nowrap; height:100%; position:relative; }
+.tb-run { display:inline-block; padding-left:100%; animation:tb-run 16s linear infinite; line-height:42px; }
+body.deep .tetris-banner { display:flex; }
+body.deep .layout { height:calc(100vh - 72px - 44px); }
+@keyframes tb-bg { 0% { background-position:0 0; } 100% { background-position:400% 0; } }
+@keyframes tb-run { 0% { transform:translateX(0); } 100% { transform:translateX(-100%); } }
+@keyframes tb-ding { 0% { transform:translateY(-2px) rotate(-9deg); } 100% { transform:translateY(2px) rotate(9deg); } }
+
+/* ---------- cosmic TETRIS modal ---------- */
+.tetris-modal { display:none; position:fixed; inset:0; z-index:100; align-items:center; justify-content:center; padding:16px; overflow:auto; background:radial-gradient(circle at 50% 20%, rgba(24,44,74,.94), rgba(2,5,10,.97) 70%); }
+.tetris-modal.open { display:flex; }
+.tetris-panel { width:720px; max-width:96vw; max-height:96vh; overflow:auto; border:2px solid #c9a44a; background:linear-gradient(180deg,#0a1420,#050a12); box-shadow:0 0 0 3px #111c22, 0 0 60px rgba(70,150,255,.25); padding:14px 16px 12px; }
+.tetris-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:1px solid #31465c; margin-bottom:10px; padding-bottom:8px; }
+.tet-kicker { color:#84a3b7; font-size:10px; letter-spacing:.16em; }
+.tetris-head h2 { margin:2px 0 0; font-size:22px; letter-spacing:.08em; color:#ffdb7e; text-shadow:0 0 16px rgba(255,190,60,.4); }
+.tetris-x { background:#182113; border:1px solid #5c4c27; color:#bfc7a0; font:inherit; font-size:10px; padding:4px 7px; cursor:pointer; }
+.tetris-x:hover { border-color:var(--gold); color:#ffe6a0; }
+.tetris-main { display:flex; gap:16px; align-items:flex-start; }
+#tetrisBoard { border:1px solid #4a6d88; box-shadow:0 0 30px rgba(70,140,220,.25); background:#030812; width:300px; height:600px; flex:none; outline:none; }
+.tetris-side { flex:1; min-width:180px; display:flex; flex-direction:column; gap:8px; }
+.tet-label { font-size:10px; letter-spacing:.14em; color:#8aa9bd; }
+#tetrisNext { border:1px solid #334b60; background:#040a14; width:120px; height:120px; }
+.tet-stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
+.tet-stats div { border:1px solid #2a4054; background:#07101c; padding:4px 6px; display:flex; flex-direction:column; }
+.tet-stats span { font-size:9px; color:#7f9bae; letter-spacing:.1em; }
+.tet-stats b { font-size:18px; color:#e9f4f0; }
+.tet-theme { font-size:11px; color:#ffe6a0; line-height:1.5; word-break:break-word; }
+.tet-mix { font-size:10.5px; color:#9bb7c9; line-height:1.6; }
+.tet-legend { display:flex; flex-direction:column; gap:4px; font-size:10.5px; color:#a9bfd0; }
+.tet-legend .sw { display:inline-block; width:12px; height:12px; margin-right:5px; vertical-align:middle; }
+.tet-legend .sw.blue { background:#45c3ff; box-shadow:0 0 8px #45c3ff; }
+.tet-legend .sw.red { background:#ff4d62; box-shadow:0 0 8px #ff4d62; }
+.tet-controls { display:flex; gap:6px; margin-top:2px; }
+.tet-controls button { flex:1; background:#10253d; border:1px solid #4e7999; color:#cfeaff; font:inherit; font-size:11px; padding:6px 4px; cursor:pointer; letter-spacing:.05em; }
+.tet-controls button:hover { border-color:#ffcf7a; color:#fff; }
+.tet-controls button.on { border-color:#8bd7ff; color:#fff; background:#16405a; box-shadow:0 0 0 1px #4e7999, 0 0 14px rgba(120,210,255,.35); }
+.tet-keys { font-size:10px; color:#6f899b; line-height:1.7; }
+.tetris-foot { font-size:10px; color:#608197; border-top:1px solid #273b4d; margin-top:10px; padding-top:6px; }
+@media (max-width: 760px) { .tetris-main { flex-direction:column; align-items:center; } #tetrisBoard { width:240px; height:480px; } .tetris-side { width:100%; } }
+
+@media (max-width: 1100px) {
+  body { overflow: auto; }
+  .layout { display: flex; flex-direction: column; height: auto; }
+  .stage { height: 72vh; min-height: 420px; }
+  .dossier { height: auto; min-height: 300px; }
+  .topmeta { display: none; }
+  body.deep .layout { height: auto; }
+}
+
+.tet-touch { display:none; width:100%; grid-template-columns:repeat(3,1fr); gap:6px; margin:2px 0 4px; }
+.tet-touch button { min-height:46px; background:#10253d; border:1px solid #4e7999; color:#cfeaff; font:700 16px Consolas,monospace; touch-action:manipulation; cursor:pointer; }
+.tet-touch button:active { background:#1d4166; }
+@media (hover:none), (pointer:coarse) { .tet-touch { display:grid; } }
+
+
+@media (max-width: 760px) {
+  html, body { max-width:100%; overflow-x:hidden; }
+  body { -webkit-text-size-adjust:100%; }
+  .topbar { height:auto; flex-wrap:wrap; align-items:center; gap:2px 8px; padding:5px 9px 6px; }
+  .brand { gap:7px; min-width:0; }
+  .brand img { width:26px; height:26px; }
+  .brandline { font-size:17px; letter-spacing:.03em; }
+  .braces { font-size:8.5px; line-height:1.25; margin-top:1px; overflow-wrap:anywhere; }
+  .topnav { margin-left:0; width:100%; display:flex; justify-content:flex-end; gap:4px; }
+  .topnav a { margin-left:0; padding:4px 6px; font-size:9px; white-space:nowrap; }
+  .layout { padding:8px 8px 18px; gap:10px; }
+  .stage { height:auto; min-height:0; aspect-ratio:1160 / 900; width:100%; }
+  .legend { display:none; }
+  .worldstats { top:6px; right:8px; font-size:9px; line-height:1.45; }
+  body.deep .worldstats { display:none; }
+  .hintbar, .stamp { display:none; }
+  .camhud { left:6px; right:6px; bottom:6px; flex-wrap:wrap; gap:4px; justify-content:flex-start; padding:3px 5px; font-size:9px; }
+  .camhud button { padding:6px 8px; font-size:11px; min-height:32px; }
+  #camreadout { display:none; }
+  .backbar { top:6px; padding:6px 10px; font-size:11px; letter-spacing:.06em; }
+  .tetris-btn { top:39px; padding:4px 10px 4px 8px; font-size:10px; }
+  .tetris-btn svg { width:20px; height:20px; }
+  .dossier { min-height:0; }
+  .dos-body { max-height:68vh; }
+  .dos-head { font-size:9px; padding:6px 9px; }
+  .dos-foot { font-size:8px; }
+  .unit-head h2, .eco-head h2 { font-size:16px; }
+  .bigcheck { font-size:17px; padding:10px 8px; }
+  .projlist { max-height:220px; }
+  #planets .planet text { font-size:28px; }
+  #planets .planet text + text { font-size:15px; }
+  .tetris-panel { padding:8px 9px 9px; max-height:none; }
+  .tetris-head h2 { font-size:17px; letter-spacing:.04em; }
+  .tet-kicker { font-size:8px; }
+  .tetris-x { position:fixed; top:10px; right:12px; z-index:130; padding:8px 10px; font-size:11px; background:#182113; }
+  .tetris-main { gap:8px; }
+  #tetrisBoard { width:min(72vw,240px); height:auto; aspect-ratio:1/2; }
+  #tetrisNext { width:84px; height:84px; }
+  .tet-stats b { font-size:15px; }
+  .tet-controls button { padding:8px 4px; font-size:12px; min-height:38px; }
+  .tet-keys { font-size:9px; }
+  .tetris-foot { font-size:9px; }
+  .tet-touch { display:grid; }
+  .tetris-modal { padding:6px; align-items:flex-start; }
+}
+
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115211095', 'ym');
+
+    ym(115211095, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115211095" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K6BJSZ78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<script src="i18n.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html" title="deps-watch board">
+    <img src="logo.svg" alt="" width="38" height="38">
+    <span class="brandtxt">
+      <span class="brandline">deps-watch <em>world</em></span>
+      <span class="braces">{cargo, go, npm, pypi, maven, nuget, composer, pub, rubygems, cpp}</span>
+    </span>
+  </a>
+  <div class="topmeta">
+    <span class="tag">TACTICAL DEPENDENCY OVERLAY</span>
+    <span class="dim">board snapshot · <span id="build-date"></span></span>
+  </div>
+  <nav class="topnav">
+    <a href="index.html">◄ the board</a>
+    <a href="clean.html">clean repositories</a>
+  </nav>
+</header>
+
+<button type="button" id="tetrisBanner" class="tetris-banner" title="Open cosmic TETRIS">
+  <span class="tb-ding">▚▚</span>
+  <span class="tb-marquee"><span class="tb-run">★ WANNA PLAY TETRIS?! ★ BLOCKS FROM PACKAGES ★ CLICK HERE ★ THEY CLEAR THEMSELVES ★ WANNA PLAY TETRIS?! ★</span></span>
+  <span class="tb-ding">▚▚</span>
+</button>
+
+<main class="layout">
+  <section class="stage" id="stage">
+    <svg id="world" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid meet" role="img"
+         aria-label="deps-watch world: ten ecosystem planets with all 953 projects. Click a planet to stop the orbits and see its projects connected by quality threads: green is at least 50 percent fresh, amber 25 to 49 percent, red below 25 percent.">
+      <defs>
+        <radialGradient id="space" cx="48%" cy="44%" r="72%">
+          <stop offset="0%" stop-color="#10202b"/>
+          <stop offset="46%" stop-color="#07111a"/>
+          <stop offset="100%" stop-color="#02050a"/>
+        </radialGradient>
+        <radialGradient id="sunCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff6d2"/>
+          <stop offset="35%" stop-color="#ffd269"/>
+          <stop offset="100%" stop-color="#ff8c3d"/>
+        </radialGradient>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffb44a" stop-opacity=".42"/>
+          <stop offset="55%" stop-color="#ff8a3d" stop-opacity=".12"/>
+          <stop offset="100%" stop-color="#ff8a3d" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".45"/>
+          <stop offset="60%" stop-color="#ffffff" stop-opacity=".07"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="planetShine" cx="34%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".5"/>
+          <stop offset="32%" stop-color="#ffffff" stop-opacity=".1"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity=".42"/>
+        </radialGradient>
+      </defs>
+      <rect id="bg" width="1400" height="900" fill="url(#space)"/>
+      <g id="stars"></g>
+      <g id="solar">
+        <g id="orbits"></g>
+        <g id="sun">
+          <circle cx="700" cy="450" r="130" fill="url(#sunGlow)"/>
+          <circle cx="700" cy="450" r="30" fill="url(#sunCore)"/>
+          <circle cx="700" cy="450" r="46" fill="none" stroke="#ffcf7a" stroke-opacity=".22" stroke-dasharray="2 5"/>
+          <text x="700" y="502" text-anchor="middle" font-size="11" letter-spacing=".14em" fill="#c69c55">DEPS-WATCH</text>
+        </g>
+        <g id="planets"></g>
+      </g>
+      <g id="eco" style="display:none"></g>
+      <g id="dep" style="display:none"></g>
+    </svg>
+
+    <div class="legend">
+      <h4>SOLAR MAP</h4>
+      <div>click a planet → orbits freeze · all its projects appear</div>
+      <div>planet size = dependencies · colour = ecosystem</div>
+      <h4 style="margin-top:6px">QUALITY THREADS</h4>
+      <div><span class="sw green"></span>green — ≥50% fresh</div>
+      <div><span class="sw orange"></span>amber — 25–49% fresh</div>
+      <div><span class="sw red"></span>red — &lt;25% fresh</div>
+      <div class="tiny">line: planet → project · dot size = dependencies · click a dot → dependency star</div>
+      <div class="tiny">in a dependency star: slate threads = freshness not reported by GitHub graph</div>
+      <div class="tiny">LEFT-DRAG — pan: left/right · up/down</div>
+    </div>
+
+    <div id="tip" class="tip"></div>
+    <button type="button" id="backbar" class="backbar" style="display:none" title="Back to the planets">← PLANETS</button>
+<button type="button" id="tetrisBtn" class="tetris-btn" title="Open cosmic TETRIS" aria-label="Open cosmic TETRIS">
+  <svg viewBox="0 0 28 28" aria-hidden="true">
+    <rect x="1" y="2" width="8" height="8" rx="1.6" fill="#5bd8ff"/>
+    <rect x="10" y="2" width="8" height="8" rx="1.6" fill="#ffc75a"/>
+    <rect x="19" y="2" width="8" height="8" rx="1.6" fill="#ff5d7a"/>
+    <rect x="10" y="11" width="8" height="8" rx="1.6" fill="#a0eaff"/>
+  </svg>
+  <span>TETRIS</span>
+</button>
+    <div class="worldstats" id="worldstats"></div>
+    <div class="hintbar" id="hintbar">CLICK a planet — open · LEFT-DRAG — pan · WHEEL — zoom · ESC — back</div>
+    <div class="stamp">source: board data.json · 953 projects · GitHub dep graphs + demo SBOM</div>
+    <div class="camhud">
+      <span id="camreadout">CAM 1.00×</span>
+      <button type="button" id="btn-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+      <button type="button" id="btn-zoom-in" title="Zoom in" aria-label="Zoom in">＋</button>
+      <button type="button" id="btn-reset" title="Back to the solar system, reset zoom">RESET VIEW</button>
+      <button type="button" id="btn-spin" title="Toggle the orbit animation">SPIN: ON</button>
+      <button type="button" id="btn-back" style="display:none" title="Back to the solar system">◄ BACK</button>
+    </div>
+  </section>
+
+  <aside class="dossier" id="dossier" aria-live="polite">
+    <div class="dos-head">
+      <span id="dos-kicker">WORLD DOSSIER</span>
+      <button type="button" id="dos-close" title="Back (Esc)">✕ ESC</button>
+    </div>
+    <div class="dos-body" id="dos-body"></div>
+    <div class="dos-foot">TACTICAL FEED // DEPS-WATCH WORLD · <span>© 2026 markovskiy.pavel</span></div>
+  </aside>
+</main>
+
+<div id="tetrisModal" class="tetris-modal" aria-hidden="true">
+  <div class="tetris-panel" role="dialog" aria-modal="true" aria-label="Cosmic TETRIS">
+    <div class="tetris-head">
+      <div><div class="tet-kicker">DEPS-WATCH ARCADE /// WELCOME TO TETRIS</div><h2>COSMIC TETRIS</h2></div>
+      <button type="button" id="tetrisClose" class="tetris-x">✕ CLOSE</button>
+    </div>
+    <div class="tetris-main">
+      <canvas id="tetrisBoard" width="300" height="600" tabindex="0" aria-label="Cosmic TETRIS board"></canvas>
+    <div class="tet-touch" aria-label="Touch controls for TETRIS">
+      <button type="button" data-tet="left" aria-label="Left">◀</button>
+      <button type="button" data-tet="rotate" aria-label="Rotate">⟳</button>
+      <button type="button" data-tet="right" aria-label="Right">▶</button>
+      <button type="button" data-tet="down" aria-label="Down">▼</button>
+      <button type="button" data-tet="drop" aria-label="Drop">⤓ DROP</button>
+      <button type="button" data-tet="pause" aria-label="Pause">Ⅱ</button>
+    </div>
+      <div class="tetris-side">
+        <div class="tet-label">NEXT PIECE</div>
+        <canvas id="tetrisNext" width="120" height="120"></canvas>
+        <div class="tet-stats">
+          <div><span>SCORE</span><b id="tetScore">0</b></div>
+          <div><span>LINES</span><b id="tetLines">0</b></div>
+          <div><span>LEVEL</span><b id="tetLevel">1</b></div>
+        </div>
+        <div class="tet-theme" id="tetSubject"></div>
+        <div class="tet-mix" id="tetMix"></div>
+        <div class="tet-legend">
+          <span><i class="sw blue"></i>fresh — blue</span>
+          <span><i class="sw red"></i>stale — red</span>
+        </div>
+        <div class="tet-controls">
+          <button type="button" id="tetrisRestart">RESTART</button>
+          <button type="button" id="tetrisPause">PAUSE</button>
+          <button type="button" id="tetrisAuto" aria-pressed="false">AUTO</button>
+        </div>
+        <div class="tet-keys">← → — move · ↑ — rotate · ↓ — faster<br>SPACE — hard drop · P — pause · ESC — close</div>
+      </div>
+    </div>
+    <div class="tetris-foot">Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks. A holey slice (vulnerable &gt; 0) → all blocks are red.<br><span id="tetSaveNote" style="color:#ffd57a">💾 autosave in this browser</span></div>
+  </div>
+</div>
+
+<script id="world-data" type="application/json">__WORLD_DATA__</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('world-data').textContent);
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.getElementById('world');
+  var gStars = document.getElementById('stars');
+  var gSolar = document.getElementById('solar');
+  var gOrbits = document.getElementById('orbits');
+  var gPlanets = document.getElementById('planets');
+  var gEco = document.getElementById('eco');
+  var gDep = document.getElementById('dep');
+  var dosBody = document.getElementById('dos-body');
+  var dosKicker = document.getElementById('dos-kicker');
+  var camreadout = document.getElementById('camreadout');
+  var btnSpin = document.getElementById('btn-spin');
+  var btnBack = document.getElementById('btn-back');
+  var hintbar = document.getElementById('hintbar');
+  var backbar = document.getElementById('backbar');
+  var tip = document.getElementById('tip');
+  var CX = 700, CY = 450;
+
+  /* full board list: [slug, eco, deps, outdated, vulnerable, critical, high, risk, stars, scannedAt] */
+  var F = DATA.projects || [];
+  var projects = F.map(function (a) {
+    var p = {
+      slug: a[0], eco: a[1], deps: +a[2], outdated: +a[3], vulnerable: +a[4],
+      critical: +a[5], high: +a[6], risk: +a[7], stars: +a[8], scannedAt: a[9]
+    };
+    p.q = p.deps > 0 ? Math.max(0, Math.round(100 * (p.deps - p.outdated) / p.deps)) : 0;
+    p.tier = p.q >= 50 ? 'green' : p.q >= 25 ? 'amber' : 'red';
+    return p;
+  });
+  var TCOLOR = { green: '#57e38a', amber: '#ffb24a', red: '#ff5d55' };
+  var ECOCOLOR = {
+    cargo: '#ff914d', go: '#2fd8c4', npm: '#f2e054', pypi: '#5aa7ff', maven: '#c084fc',
+    nuget: '#8fd0ff', composer: '#8892bf', pub: '#45caff', rubygems: '#ff6b8a', cpp: '#9dd49a'
+  };
+  var ECOORDER = ['cargo', 'go', 'npm', 'pypi', 'maven', 'nuget', 'composer', 'pub', 'rubygems', 'cpp'];
+
+  var ECOS = ECOORDER.map(function (k) {
+    var rs = projects.filter(function (p) { return p.eco === k; });
+    var deps = 0, outdated = 0, stars = 0, vulnerable = 0;
+    var tiers = { green: 0, amber: 0, red: 0 };
+    rs.forEach(function (p) {
+      deps += p.deps; outdated += p.outdated; stars += p.stars; vulnerable += p.vulnerable;
+      tiers[p.tier]++;
+    });
+    return {
+      key: k, color: ECOCOLOR[k] || '#d4a83f', count: rs.length, deps: deps, outdated: outdated,
+      stars: stars, vulnerable: vulnerable, tiers: tiers,
+      freshPct: deps ? Math.round(100 * (deps - outdated) / deps) : 0
+    };
+  }).filter(function (e) { return e.count > 0; });
+  var ECO = {};
+  ECOS.forEach(function (e) { ECO[e.key] = e; });
+  var TIERS = { green: 0, amber: 0, red: 0 };
+  projects.forEach(function (p) { TIERS[p.tier]++; });
+  var DEMO = {};
+  (DATA.units || []).forEach(function (u) { DEMO[u.slug] = u; });
+
+  var state = { auto: true, t: 0, zoom: 1, eco: null, list: null, unit: null, project: null, ecoZoom: 1, coords: null, panX: 0, panY: 0, ecoPanX: 0, ecoPanY: 0, suppressClickUntil: 0, tetrisOpen: false };
+  var anim = null;
+  var histDepth = 0;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c];
+    });
+  }
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function plural(n, s) { return n + ' ' + s + (n === 1 ? '' : 's'); }
+  function hideTip() { if (tip) tip.style.display = 'none'; }
+
+  function focusTransform(s, px, py, panX, panY) {
+    return 'translate(' + (CX + (panX || 0)).toFixed(1) + ' ' + (CY + (panY || 0)).toFixed(1) + ') scale(' + s.toFixed(4) + ') translate(-' + px.toFixed(1) + ' -' + py.toFixed(1) + ')';
+  }
+  function startAnim(dur, step, done) { anim = { t0: performance.now(), dur: dur, step: step, done: done || null }; }
+
+  function updateChromeForLevel() {
+    if (state.project) {
+      backbar.textContent = '← PROJECTS ' + String(state.eco).toUpperCase();
+      hintbar.textContent = 'HOVER — name · LEFT-DRAG — pan · WHEEL — zoom + labels · ESC — back';
+    } else if (state.eco) {
+      backbar.textContent = '← PLANETS';
+      hintbar.textContent = 'CLICK — star · HOVER — name · LEFT-DRAG — pan · WHEEL — zoom + labels · ESC — back';
+    } else {
+      hintbar.textContent = 'CLICK a planet — open · LEFT-DRAG — pan · WHEEL — zoom · ESC — back';
+    }
+  }
+
+  function updateLabels() {
+    var root = state.project !== null ? gDep : gEco;
+    if (!root) return;
+    var els = root.querySelectorAll('.pnlabel');
+    var z = state.zoom;
+    var i;
+    if (z < 1.22 || !els.length) { for (i = 0; i < els.length; i++) els[i].setAttribute('opacity', '0'); return; }
+    var vb = svg.viewBox.baseVal;
+    var rrect = svg.getBoundingClientRect();
+    var sc = Math.min(rrect.width / vb.width, rrect.height / vb.height) || 1;
+    var vx0 = CX + (vb.x - CX - state.panX) / z, vx1 = CX + (vb.x + vb.width - CX - state.panX) / z;
+    var vy0 = CY + (vb.y - CY - state.panY) / z, vy1 = CY + (vb.y + vb.height - CY - state.panY) / z;
+    var cand = [];
+    for (i = 0; i < els.length; i++) {
+      var el = els[i];
+      var cx = +el.getAttribute('data-cx'), cy = +el.getAttribute('data-cy');
+      if (cx < vx0 + 20 || cx > vx1 - 20 || cy < vy0 + 20 || cy > vy1 - 20) continue;
+      el.setAttribute('font-size', (11 / (z * sc)).toFixed(2));
+      cand.push({ el: el, w: +(el.getAttribute('data-w') || 0) });
+    }
+    cand.sort(function (a, b) { return b.w - a.w; });
+    for (i = 0; i < els.length; i++) els[i].setAttribute('opacity', '0');
+    var boxes = [], shown = 0;
+    var maxN = z >= 3.0 ? 120 : z >= 2.3 ? 64 : z >= 1.7 ? 30 : 12;
+    for (i = 0; i < cand.length; i++) {
+      var c = cand[i], e = c.el;
+      var tx = +e.getAttribute('x'), ty = +e.getAttribute('y');
+      var end = e.getAttribute('text-anchor') === 'end';
+      var tw = e.textContent.length * 6.6 / (z * sc) + 4 / (z * sc);
+      var hh = 13 / (z * sc);
+      var bx = end ? tx - tw : tx;
+      var by = ty - 6.5 / (z * sc);
+      if (bx < vx0 || bx + tw > vx1 || by < vy0 || by + hh > vy1) continue;
+      var hit = false;
+      for (var k = 0; k < boxes.length; k++) {
+        var o = boxes[k];
+        if (bx < o[2] && bx + tw > o[0] && by < o[3] && by + hh > o[1]) { hit = true; break; }
+      }
+      if (hit) continue;
+      boxes.push([bx, by, bx + tw, by + hh]);
+      e.setAttribute('opacity', '1');
+      shown++;
+      if (shown >= maxN) break;
+    }
+  }
+
+  /* ---------- starfield ---------- */
+  (function () {
+    var seed = 20261219;
+    function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 240; i++) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', (rnd() * 1400).toFixed(1));
+      c.setAttribute('cy', (rnd() * 900).toFixed(1));
+      c.setAttribute('r', (rnd() * 1.25 + .25).toFixed(2));
+      c.setAttribute('fill', rnd() > .82 ? '#e8cf8b' : '#a9c5d6');
+      c.setAttribute('opacity', (rnd() * .45 + .12).toFixed(2));
+      frag.appendChild(c);
+    }
+    gStars.appendChild(frag);
+  })();
+
+  /* ---------- solar system: one planet per ecosystem ---------- */
+  var orbits = ECOS.map(function (e, i) {
+    var rx = 115 + i * 50.5;
+    return { e: e, rx: rx, ry: rx * 0.36, base: i * 0.73 + 0.25, speed: 0.38 / Math.pow(rx / 115, 1.1), g: null };
+  });
+
+  orbits.forEach(function (o) {
+    var el = document.createElementNS(NS, 'ellipse');
+    el.setAttribute('cx', CX); el.setAttribute('cy', CY);
+    el.setAttribute('rx', o.rx); el.setAttribute('ry', o.ry);
+    el.setAttribute('fill', 'none');
+    el.setAttribute('stroke', o.e.color);
+    el.setAttribute('stroke-opacity', '.16');
+    el.setAttribute('stroke-width', '1');
+    gOrbits.appendChild(el);
+  });
+
+  orbits.forEach(function (o) {
+    var e = o.e;
+    var r = 10 + Math.sqrt(e.deps) * 0.17;
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'planet');
+    g.setAttribute('data-eco', e.key);
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', e.key + ' ecosystem: ' + plural(e.count, 'project') + ', ' + e.deps + ' dependencies. Click to open.');
+    g.style.cursor = 'pointer';
+    g.innerHTML =
+      '<circle r="' + (r + 34) + '" fill="transparent" pointer-events="all"/>' +
+      '<circle r="' + (r + 22) + '" fill="url(#nodeGlow)"/>' +
+      '<circle r="' + r + '" fill="' + e.color + '" stroke="#f2f5e8" stroke-width="1.1"/>' +
+      '<circle r="' + r + '" fill="url(#planetShine)"/>' +
+      '<circle r="' + (r + 6) + '" fill="none" stroke="' + e.color + '" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 4"/>' +
+      '<text y="' + (r + 22) + '" text-anchor="middle" font-size="15" font-weight="600" fill="' + e.color + '" ' +
+        'style="paint-order:stroke;stroke:#030805;stroke-width:3px;font-family:Consolas,monospace">' + esc(e.key) + '</text>' +
+      '<text y="' + (r + 37) + '" text-anchor="middle" font-size="10" fill="#8fa588" ' +
+        'style="paint-order:stroke;stroke:#030805;stroke-width:3px;font-family:Consolas,monospace">' +
+        plural(e.count, 'project') + ' · ' + fmt(e.deps) + ' deps</text>';
+    g.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      enterEco(e.key);
+    });
+    g.addEventListener('click', function (ev) { ev.stopPropagation(); enterEco(e.key); });
+    g.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); enterEco(e.key); }
+    });
+    gPlanets.appendChild(g);
+    o.g = g;
+  });
+
+  function drawSolar() {
+    // Never re-append / re-order the planet groups here: moving a node in the
+    // DOM between mousedown and mouseup cancels the click for a real held press.
+    orbits.forEach(function (o) {
+      var a = o.base + state.t * o.speed;
+      var x = CX + o.rx * Math.cos(a);
+      var y = CY + o.ry * Math.sin(a);
+      var z = Math.sin(a);
+      var sc = 0.8 + 0.22 * ((z + 1) / 2);
+      o.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + sc.toFixed(3) + ')');
+      o.g.style.opacity = (0.6 + 0.4 * ((z + 1) / 2)).toFixed(2);
+    });
+  }
+
+  /* ---------- ecosystem view: ALL projects on quality threads ---------- */
+  function enterEco(key, fromHistory) {
+    var e = ECO[key];
+    if (!e) return;
+    document.body.classList.add('deep');
+    state.auto = false; btnSpin.textContent = 'SPIN: OFF'; btnSpin.style.display = 'none';
+    state.eco = key; state.unit = null; state.project = null; state.zoom = 1; state.ecoZoom = 1; state.panX = 0; state.panY = 0; state.ecoPanX = 0; state.ecoPanY = 0;
+    backbar.style.display = '';
+    gSolar.style.display = 'none';
+    gEco.style.display = ''; gEco.style.opacity = '1';
+    gDep.style.display = 'none'; gDep.style.opacity = '1';
+    btnBack.style.display = '';
+    buildEco(key);
+    applyZoom();
+    showEco(key);
+    updateChromeForLevel();
+    if (!fromHistory) {
+      history.pushState({ dw: 1, depth: 1, eco: key }, '', location.pathname + location.search);
+      histDepth = 1;
+    }
+  }
+
+  function backToSolar() {
+    if (state.tetrisOpen) tetrisCloseModal();
+    document.body.classList.remove('deep');
+    state.eco = null; state.list = null; state.unit = null; state.project = null; state.zoom = 1; state.ecoZoom = 1; state.panX = 0; state.panY = 0; state.ecoPanX = 0; state.ecoPanY = 0; state.auto = true;
+    histDepth = 0;
+    backbar.style.display = 'none';
+    btnSpin.style.display = '';
+    btnSpin.textContent = 'SPIN: ON';
+    gEco.style.display = 'none'; gEco.innerHTML = ''; gEco.style.opacity = '1';
+    gDep.style.display = 'none'; gDep.innerHTML = ''; gDep.style.opacity = '1';
+    btnBack.style.display = 'none';
+    gSolar.style.display = '';
+    hideTip();
+    applyZoom();
+    updateChromeForLevel();
+    showStandby();
+  }
+
+  function buildEco(key) {
+    var e = ECO[key];
+    var cx = 700, cy = 450, pr = 62;
+    var list = projects.filter(function (p) { return p.eco === key; });
+    // sort by quality so the threads form a fresh→stale gradient, green inside, red outside
+    list.sort(function (a, b) { return b.q - a.q || b.deps - a.deps; });
+    state.list = list;
+    var n = list.length;
+    var parts = [];
+    var coords = [];
+    parts.push(
+      '<g id="eco-home" style="cursor:pointer" role="button" tabindex="0" aria-label="Back to the planets">' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="112" fill="' + e.color + '" opacity=".06"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + pr + '" fill="#0a141c" stroke="' + e.color + '" stroke-width="2.5"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + pr + '" fill="url(#planetShine)" opacity=".9"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (pr + 14) + '" fill="none" stroke="' + e.color + '" stroke-opacity=".3" stroke-dasharray="3 5"/>' +
+      '<text x="' + cx + '" y="' + (cy + 2) + '" text-anchor="middle" font-size="27" font-weight="700" fill="' + e.color + '">' + esc(e.key) + '</text>' +
+      '<text x="' + cx + '" y="' + (cy + 21) + '" text-anchor="middle" font-size="11" fill="#a9bfa1">' +
+        plural(e.count, 'project') + ' · ' + fmt(e.deps) + ' deps</text>' +
+      '<text x="' + cx + '" y="' + (cy + 38) + '" text-anchor="middle" font-size="10" fill="#7e9579">fresh ' + e.freshPct + '%</text>' +
+      '</g>'
+    );
+
+    for (var i = 0; i < n; i++) {
+      var p = list[i];
+      var rr = 96 + (430 - 96) * Math.sqrt((i + 0.5) / n);
+      var ang = i * 2.399963229728653;
+      var x = cx + rr * Math.cos(ang);
+      var y = cy + rr * Math.sin(ang) * 0.82;
+      var col = TCOLOR[p.tier];
+      var nr = 2.8 + Math.min(7.5, Math.sqrt(p.deps) * 0.22);
+      var lw = 0.8 + Math.min(1.2, Math.sqrt(p.deps) * 0.08);
+      coords[i] = [x, y, nr];
+      parts.push('<line class="qthread" x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" ' +
+        'stroke="' + col + '" stroke-width="' + lw.toFixed(2) + '" stroke-opacity=".38" stroke-linecap="round" pointer-events="none"/>');
+      parts.push('<g class="pnode" data-i="' + i + '" role="button" aria-label="' + esc(p.slug) + ' — ' + p.q + '% fresh, ' + p.deps + ' dependencies">' +
+        '<circle class="psel" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (nr + 4).toFixed(1) + '" fill="none" stroke="#ffe7a0" stroke-width="1.5" opacity="0"/>' +
+        '<circle class="pdot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + nr.toFixed(1) + '" fill="' + col + '" fill-opacity=".88" stroke="#04100c" stroke-width=".8"/>' +
+        '</g>');
+      var short = p.slug.split('/')[1] || p.slug;
+      var toRight = x < 1000;
+      var tx = toRight ? x + nr + 4 : x - nr - 4;
+      parts.push('<text class="pnlabel" data-cx="' + x.toFixed(1) + '" data-cy="' + y.toFixed(1) + '" data-w="' + p.deps + '" x="' + tx.toFixed(1) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="' + (toRight ? 'start' : 'end') + '" font-size="10.5" opacity="0" fill="#d9e5cc" ' +
+        'style="paint-order:stroke;stroke:#030805;stroke-width:3px;stroke-linejoin:round;font-family:Consolas,monospace;pointer-events:none">' + esc(short) + '</text>');
+    }
+    gEco.innerHTML = parts.join('');
+    state.coords = coords;
+    hideTip();
+    updateLabels();
+  }
+
+  function showEco(key) {
+    var e = ECO[key];
+    if (!e) return;
+    state.unit = null;
+    var sels = gEco.querySelectorAll('.psel');
+    for (var z = 0; z < sels.length; z++) sels[z].setAttribute('opacity', '0');
+    var list = state.list || [];
+    var rows = list.map(function (p, i) {
+      return '<button type="button" class="rel projrow" data-proj="' + i + '">' +
+        '<span>' + esc(p.slug) + '</span>' +
+        '<span class="cnt" style="color:' + TCOLOR[p.tier] + '">' + p.q + '% fresh</span></button>';
+    }).join('');
+
+    dosKicker.textContent = 'ECOSYSTEM DOSSIER // ' + key.toUpperCase();
+    dosBody.innerHTML =
+      '<div class="eco-head">' +
+        '<div class="eco-sigil" style="--ec:' + e.color + '">' + esc(key.toUpperCase()) + '</div>' +
+        '<div><div class="kicker">ECOSYSTEM PLANET · QUALITY THREADS</div><h2>' + esc(key) + '</h2>' +
+        '<div class="sub">' + plural(e.count, 'project') + ' · ' + fmt(e.deps) + ' deps · fresh ' + e.freshPct + '%</div></div>' +
+      '</div>' +
+      '<div class="vitals">' +
+        '<div class="vit"><span>PROJECTS</span><b>' + e.count + '</b></div>' +
+        '<div class="vit"><span>DEPENDENCIES</span><b>' + fmt(e.deps) + '</b></div>' +
+        '<div class="vit"><span>OUTDATED</span><b class="warn">' + fmt(e.outdated) + '</b></div>' +
+        '<div class="vit"><span>VULNERABLE</span><b>' + fmt(e.vulnerable) + '</b></div>' +
+        '<div class="vit"><span>STARS</span><b>' + fmt(e.stars) + '</b></div>' +
+        '<div class="vit"><span>FRESH SHARE</span><b>' + e.freshPct + '%</b></div>' +
+      '</div>' +
+      '<div class="barhead"><span>FRESH SHARE</span><span>' + e.freshPct + '%</span></div>' +
+      '<div class="bar' + (e.freshPct >= 50 ? '' : e.freshPct >= 25 ? ' warn' : ' bad') + '"><i style="width:' + e.freshPct + '%"></i></div>' +
+      '<h3>QUALITY THREADS — ' + e.count + ' PROJECTS</h3>' +
+      '<div class="dep-meta"><span style="color:#57e38a">' + e.tiers.green + ' green</span> · ' +
+        '<span style="color:#ffb24a">' + e.tiers.amber + ' amber</span> · ' +
+        '<span style="color:#ff5d55">' + e.tiers.red + ' red</span> — thread colour = freshness</div>' +
+      '<input type="search" id="projfilter" class="pfilter" placeholder="filter ' + e.count + ' projects…" autocomplete="off" spellcheck="false">' +
+      '<div class="projlist" id="projlist">' + rows + '</div>' +
+      '<div class="dep-meta" style="margin-top:6px">Each thread goes from the planet to one project. Hover a dot to read its name; click a dot or a row to zoom into its dependency star.</div>';
+
+    var f = document.getElementById('projfilter');
+    if (f) {
+      f.addEventListener('input', function () {
+        var v = this.value.trim().toLowerCase();
+        var btns = document.querySelectorAll('#projlist .projrow');
+        for (var j = 0; j < btns.length; j++) {
+          var p = state.list[+btns[j].getAttribute('data-proj')];
+          btns[j].style.display = (!v || p.slug.toLowerCase().indexOf(v) >= 0) ? '' : 'none';
+        }
+      });
+    }
+    dosBody.scrollTop = 0;
+  }
+
+
+  /* ---------- level 3: first-level dependency star ---------- */
+  function depsOf(p) {
+    var demo = DEMO[p.slug];
+    if (demo && demo.direct && demo.direct.length) {
+      return { source: 'demo', items: demo.direct.map(function (d) {
+        return { n: d.n, tier: d.old ? (d.bump === 'major' ? 'red' : 'amber') : 'green', bump: d.bump || null, old: !!d.old };
+      }) };
+    }
+    var arr = (DATA.deps && DATA.deps[p.slug]) || [];
+    if (arr.length) return { source: 'github', items: arr.map(function (n) { return { n: n, tier: 'slate', bump: null, old: null }; }) };
+    return { source: 'none', items: [] };
+  }
+
+  function buildDep(p) {
+    var e = ECO[p.eco] || { color: '#d4a83f' };
+    var dd = depsOf(p);
+    var items = dd.items;
+    var n = items.length;
+    var cx = 700, cy = 450, pr = 52;
+    var short = p.slug.split('/')[1] || p.slug;
+    if (short.length > 16) short = short.slice(0, 15) + '…';
+    var fsz = Math.max(12, Math.min(22, 190 / Math.max(5, short.length)));
+    var parts = [];
+    parts.push(
+      '<g id="dep-home" style="cursor:pointer" role="button" tabindex="0" aria-label="Back to ' + esc(p.eco) + ' projects">' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="108" fill="' + e.color + '" opacity=".06"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + pr + '" fill="#0a141c" stroke="' + e.color + '" stroke-width="2.5"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + pr + '" fill="url(#planetShine)" opacity=".9"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (pr + 13) + '" fill="none" stroke="' + e.color + '" stroke-opacity=".3" stroke-dasharray="3 5"/>' +
+      '<text x="700" y="' + (cy + 3) + '" text-anchor="middle" font-size="' + fsz.toFixed(0) + '" font-weight="700" fill="' + e.color + '">' + esc(short) + '</text>' +
+      '<text x="700" y="' + (cy + 23) + '" text-anchor="middle" font-size="9.5" fill="#a9bfa1">PROJECT · FIRST-LEVEL DEPS ' + n + '</text>' +
+      '<text x="700" y="' + (cy + 38) + '" text-anchor="middle" font-size="9.5" fill="#7e9579">' + esc(p.slug) + '</text>' +
+      '</g>'
+    );
+    if (!n) {
+      parts.push('<text x="700" y="560" text-anchor="middle" font-size="13" fill="#c4a46b">NO FIRST-LEVEL DEPENDENCY GRAPH FOR THIS PROJECT</text>');
+      gDep.innerHTML = parts.join('');
+      return;
+    }
+    for (var i = 0; i < n; i++) {
+      var d = items[i];
+      var rr = 92 + (430 - 92) * Math.sqrt((i + 0.5) / n);
+      var ang = i * 2.399963229728653;
+      var x = cx + rr * Math.cos(ang);
+      var y = cy + rr * Math.sin(ang) * 0.82;
+      var col = d.tier === 'slate' ? '#7f9bb5' : (TCOLOR[d.tier] || '#7f9bb5');
+      var nr = n > 900 ? 1.9 : n > 400 ? 2.5 : 3.4;
+      var lw = n > 900 ? 0.55 : n > 400 ? 0.7 : 0.9;
+      parts.push('<line class="qthread" x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" ' +
+        'stroke="' + col + '" stroke-width="' + lw + '" stroke-opacity=".32" stroke-linecap="round" pointer-events="none"/>');
+      parts.push('<g class="dnode" data-j="' + i + '" aria-label="' + esc(d.n) + ' — first-level dependency">' +
+        '<circle class="ddot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + nr + '" fill="' + col + '" fill-opacity=".9" stroke="#04100c" stroke-width=".7"/></g>');
+      var shortn = d.n.length > 30 ? d.n.slice(0, 29) + '…' : d.n;
+      var toRight = x < 1000;
+      var tx = toRight ? x + nr + 4 : x - nr - 4;
+      parts.push('<text class="pnlabel" data-cx="' + x.toFixed(1) + '" data-cy="' + y.toFixed(1) + '" data-w="0" x="' + tx.toFixed(1) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="' + (toRight ? 'start' : 'end') + '" font-size="10" opacity="0" fill="' + (d.tier === 'slate' ? '#a9c0d0' : '#d9e5cc') + '" ' +
+        'style="paint-order:stroke;stroke:#030805;stroke-width:3px;stroke-linejoin:round;font-family:Consolas,monospace;pointer-events:none">' + esc(shortn) + '</text>');
+    }
+    gDep.innerHTML = parts.join('');
+    hideTip();
+  }
+
+  function openDepStar(i, fromHistory) {
+    if (anim) return;
+    var p = state.list && state.list[i];
+    var c = state.coords && state.coords[i];
+    if (!p || !c || state.project === p.slug) return;
+    if (!fromHistory) {
+      history.pushState({ dw: 1, depth: 2, eco: p.eco, slug: p.slug }, '', location.pathname + location.search);
+      histDepth = 2;
+    }
+    state.ecoZoom = state.zoom || 1;
+    state.ecoPanX = state.panX || 0;
+    state.ecoPanY = state.panY || 0;
+    var s0 = state.zoom || 1;
+    hideTip();
+    gDep.style.display = 'none';
+    buildDep(p);
+    var x = c[0], y = c[1];
+    startAnim(360, function (er) {
+      var s = s0 + (s0 * 4.2 - s0) * er;
+      var px = CX + (x - CX) * er;
+      var py = CY + (y - CY) * er;
+      gEco.setAttribute('transform', focusTransform(s, px, py, state.ecoPanX * (1 - er), state.ecoPanY * (1 - er)));
+      gEco.style.opacity = String(1 - 0.85 * er);
+    }, function () {
+      gEco.style.display = 'none'; gEco.style.opacity = '1';
+      state.project = p.slug;
+      state.zoom = 1; state.panX = 0; state.panY = 0;
+      gDep.style.display = '';
+      gDep.style.opacity = '0';
+      gDep.setAttribute('transform', focusTransform(0.82, CX, CY));
+      startAnim(260, function (er) {
+        gDep.setAttribute('transform', focusTransform(0.82 + 0.18 * er, CX, CY));
+        gDep.style.opacity = String(er);
+      }, function () {
+        gDep.style.opacity = '1';
+        applyZoom();
+        updateChromeForLevel();
+      });
+      updateChromeForLevel();
+    });
+  }
+
+  function backToEcoAnimated() {
+    if (!state.project || anim) return;
+    var i = state.unit;
+    var c = state.coords && state.coords[i];
+    var s0 = state.ecoZoom || 1;
+    var p0 = state.ecoPanX || 0;
+    var p0y = state.ecoPanY || 0;
+    hideTip();
+    if (!c) {
+      state.project = null; state.zoom = s0; state.panX = p0; state.panY = p0y;
+      gDep.style.display = 'none'; gEco.style.display = ''; gEco.style.opacity = '1';
+      applyZoom(); showEco(state.eco); updateChromeForLevel();
+      return;
+    }
+    var x = c[0], y = c[1];
+    gEco.style.display = ''; gEco.style.opacity = '0';
+    gEco.setAttribute('transform', focusTransform(s0 * 4.2, x, y));
+    startAnim(400, function (er) {
+      var s = s0 * 4.2 + (s0 - s0 * 4.2) * er;
+      var px = x + (CX - x) * er;
+      var py = y + (CY - y) * er;
+      gEco.setAttribute('transform', focusTransform(s, px, py, p0 * er, p0y * er));
+      gEco.style.opacity = String(er);
+      gDep.style.opacity = String(1 - er);
+    }, function () {
+      gDep.style.display = 'none'; gDep.style.opacity = '1';
+      state.project = null; state.zoom = s0; state.panX = p0; state.panY = p0y;
+      applyZoom();
+      showEco(state.eco);
+      state.unit = i;
+      var el = gEco.querySelector('.pnode[data-i="' + i + '"] .psel');
+      if (el) el.setAttribute('opacity', '1');
+      updateChromeForLevel();
+    });
+  }
+
+  function goUp() {
+    if (anim) return;
+    if (histDepth > 0) { history.back(); return; }
+    if (state.project) { backToEcoAnimated(); return; }
+    if (state.eco) backToSolar();
+  }
+
+  window.addEventListener('popstate', function (ev) {
+    var hs = ev.state;
+    anim = null;
+    if (state.tetrisOpen) tetrisCloseModal();
+    if (!hs || !hs.dw) { histDepth = 0; if (state.eco !== null) backToSolar(); return; }
+    histDepth = hs.depth || 0;
+    if (histDepth === 0) { backToSolar(); return; }
+    if (histDepth === 1) {
+      if (state.eco === hs.eco && state.project) backToEcoAnimated();
+      else enterEco(hs.eco, true);
+      return;
+    }
+    if (histDepth === 2) {
+      if (state.eco !== hs.eco || state.project) enterEco(hs.eco, true);
+      var idx = state.list ? state.list.findIndex(function (x) { return x.slug === hs.slug; }) : -1;
+      if (idx >= 0) showProject(idx, true);
+      else if (state.eco === hs.eco) showEco(hs.eco);
+    }
+  });
+
+  function showProject(i, fromHistory) {
+    var p = state.list && state.list[i];
+    if (!p) return;
+    state.unit = i;
+    var sels = gEco.querySelectorAll('.psel');
+    for (var z = 0; z < sels.length; z++) sels[z].setAttribute('opacity', '0');
+    var my = gEco.querySelector('.pnode[data-i="' + i + '"] .psel');
+    if (my) my.setAttribute('opacity', '1');
+    hideTip();
+
+    var e = ECO[p.eco] || { color: '#d4a83f' };
+    var demo = DEMO[p.slug];
+    var checkUrl = 'https://github.com/webxed/deps-watch/issues/new?template=scan-request.yml' +
+      '&title=' + encodeURIComponent('Scan request: ' + p.slug) +
+      '&repository=' + encodeURIComponent(p.slug);
+
+    var dd = depsOf(p);
+    var directHtml;
+    if (dd.source !== 'none') {
+      var oldCount = 0, freshCount = 0;
+      var chips = dd.items.map(function (d) {
+        if (d.tier === 'slate') return '<span class="chip unk">' + esc(d.n) + '</span>';
+        if (d.tier === 'green') { freshCount++; return '<span class="chip fresh">' + esc(d.n) + '</span>'; }
+        oldCount++;
+        return '<span class="chip ' + (d.tier === 'red' ? 'major' : 'minor') + '">' + esc(d.n) + '</span>';
+      }).join('');
+      var dmeta;
+      if (dd.source === 'demo') dmeta = oldCount + ' outdated · ' + freshCount + ' fresh — unique names from the demo CycloneDX scan (may differ from the current board row)';
+      else dmeta = 'GitHub Dependency Graph root edges · ' + dd.items.length + ' first-level packages · freshness per dependency is not reported by this source';
+      directHtml = '<h3>DIRECT DEPENDENCIES · FIRST LEVEL · ' + dd.items.length + '</h3>' +
+        '<div class="dep-meta">' + dmeta + '</div>' +
+        '<div class="dep-list">' + chips + '</div>';
+    } else {
+      directHtml = '<h3>DIRECT DEPENDENCIES · FIRST LEVEL</h3>' +
+        '<p class="dep-meta">No GitHub dependency graph is available for this repository (missing, disabled or too large). Press CHECK IT ! to request a fresh scan.</p>';
+    }
+
+
+    var freshN = p.deps - p.outdated;
+    var pct = p.q;
+    var barCls = pct >= 50 ? '' : pct >= 25 ? ' warn' : ' bad';
+    var scanned = p.scannedAt ? String(p.scannedAt).slice(0, 10) : '—';
+
+    dosKicker.textContent = 'PROJECT DOSSIER // ' + String(p.eco).toUpperCase();
+    dosBody.innerHTML =
+      '<div class="unit-head">' +
+        '<div class="sigil" style="--ec:' + e.color + '">' + esc(String(p.eco).slice(0, 2).toUpperCase()) + '</div>' +
+        '<div><div class="kicker">' + esc(p.eco) + ' ECOSYSTEM · BOARD PROJECT</div>' +
+        '<h2>' + esc(p.slug) + '</h2><div class="stars">★ ' + fmt(p.stars) + ' stars · ' + esc(p.eco) + ' planet</div></div>' +
+      '</div>' +
+      '<a class="bigcheck" href="' + esc(checkUrl) + '" target="_blank" rel="noopener" title="Open a GitHub scan request as yourself">CHECK IT !</a>' +
+      '<div class="bigcheck-note">opens a scan-request issue on GitHub as you · the workflow posts the report in that issue</div>' +
+      '<div class="vitals">' +
+        '<div class="vit"><span>DEPENDENCIES</span><b>' + fmt(p.deps) + '</b></div>' +
+        '<div class="vit"><span>OUTDATED</span><b class="' + (pct < 25 ? 'bad' : pct < 50 ? 'warn' : '') + '">' + fmt(p.outdated) + '</b></div>' +
+        '<div class="vit"><span>FRESH</span><b>' + fmt(freshN) + '</b></div>' +
+        '<div class="vit"><span>VULNERABLE</span><b class="' + (p.vulnerable ? 'warn' : '') + '">' + fmt(p.vulnerable) + '</b></div>' +
+        '<div class="vit"><span>CRITICAL</span><b class="' + (p.critical ? 'bad' : '') + '">' + fmt(p.critical) + '</b></div>' +
+        '<div class="vit"><span>HIGH</span><b class="' + (p.high ? 'warn' : '') + '">' + fmt(p.high) + '</b></div>' +
+      '</div>' +
+      '<div class="barhead"><span>FRESH SHARE</span><span>' + pct + '%</span></div>' +
+      '<div class="bar' + barCls + '"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="vitals" style="margin-top:8px">' +
+        '<div class="vit"><span>RISK</span><b>' + p.risk + '</b></div>' +
+        '<div class="vit"><span>SCANNED</span><b>' + esc(scanned) + '</b></div>' +
+      '</div>' +
+      directHtml +
+      '<button type="button" class="rel" style="margin-top:12px" data-eco-back="' + esc(p.eco) + '">← ALL ' + esc(String(p.eco).toUpperCase()) + ' PROJECTS</button>';
+    dosBody.scrollTop = 0;
+    if (state.project !== p.slug) openDepStar(i, fromHistory);
+  }
+
+  /* ---------- zoom ---------- */
+  function applyViewBoxForWidth() {
+    if (window.matchMedia('(max-width: 760px)').matches) svg.setAttribute('viewBox', '120 0 1160 900');
+    else svg.setAttribute('viewBox', '0 0 1400 900');
+  }
+  function zoomBy(f) {
+    if (anim) return;
+    state.zoom = Math.max(0.65, Math.min(3.6, state.zoom * f));
+    applyZoom();
+  }
+
+  function applyZoom() {
+    var tr = focusTransform(state.zoom, CX, CY, state.panX, state.panY);
+    gSolar.setAttribute('transform', tr);
+    if (state.project !== null) gDep.setAttribute('transform', tr); else gEco.setAttribute('transform', tr);
+    camreadout.textContent = 'CAM ' + state.zoom.toFixed(2) + '×';
+    // touch: at 1× a vertical swipe scrolls the page; once zoomed in, both axes pan
+    svg.style.touchAction = state.zoom > 1.01 ? 'none' : 'pan-y';
+    updateLabels();
+  }
+
+  svg.addEventListener('wheel', function (ev) {
+    ev.preventDefault();
+    if (anim) return;
+    var f = Math.exp(-ev.deltaY * 0.0014);
+    state.zoom = Math.max(0.65, Math.min(3.6, state.zoom * f));
+    applyZoom();
+  }, { passive: false });
+
+  /* ---------- left-button drag: pan the camera left / right ---------- */
+  var panDrag = null;
+  function panScale() {
+    var r = svg.getBoundingClientRect();
+    return Math.min(r.width / 1400, r.height / 900) || 1;
+  }
+  svg.addEventListener('pointerdown', function (ev) {
+    if (ev.button !== 0 || anim) return;
+    if (ev.target.closest && ev.target.closest('.planet')) return; // planet click selects the ecosystem
+    panDrag = { x: ev.clientX, y: ev.clientY, sx: ev.clientX, sy: ev.clientY, moved: false, id: ev.pointerId };
+  });
+  svg.addEventListener('pointermove', function (ev) {
+    if (!panDrag) return;
+    if (!panDrag.moved) {
+      if (Math.abs(ev.clientX - panDrag.sx) < 4 && Math.abs(ev.clientY - panDrag.sy) < 4) return;
+      panDrag.moved = true;
+      try { svg.setPointerCapture(ev.pointerId); } catch (e) {}
+      svg.classList.add('panning');
+    }
+    var dscale = panScale();
+    var dx = (ev.clientX - panDrag.x) / dscale;
+    var dy = (ev.clientY - panDrag.y) / dscale;
+    state.panX = Math.max(-1600, Math.min(1600, state.panX + dx));
+    state.panY = Math.max(-1200, Math.min(1200, state.panY + dy));
+    panDrag.x = ev.clientX;
+    panDrag.y = ev.clientY;
+    hideTip();
+    applyZoom();
+  });
+  function endPan(ev) {
+    if (!panDrag) return;
+    var moved = panDrag.moved, id = panDrag.id;
+    panDrag = null;
+    svg.classList.remove('panning');
+    try { svg.releasePointerCapture(id); } catch (e) {}
+    if (moved) state.suppressClickUntil = Date.now() + 350;
+  }
+  svg.addEventListener('pointerup', endPan);
+  svg.addEventListener('pointercancel', endPan);
+  window.addEventListener('pointerup', endPan);
+  window.addEventListener('pointercancel', endPan);
+
+  /* ---------- dossier standby ---------- */
+  function showStandby() {
+    dosKicker.textContent = 'WORLD DOSSIER';
+    dosBody.innerHTML =
+      '<div class="standby">' +
+        '<div class="big">[ SELECT A PLANET ]</div>' +
+        '<p>' + projects.length + ' scanned projects from the board, spread over ' + ECOS.length + ' ecosystem planets.</p>' +
+        '<ul class="steps">' +
+          '<li><span>01</span> click a planet — the orbits freeze and all its projects appear</li>' +
+          '<li><span>02</span> read the quality threads: green ≥50% fresh · amber 25–49% · red &lt;25%</li>' +
+          '<li><span>03</span> hover a dot for its name; click it to zoom into its first-level dependency star</li>' +
+        '</ul>' +
+        '<p style="margin-top:12px">Thread = planet → project. Dot size = dependencies.</p>' +
+        '<p>WHEEL — zoom · LEFT-DRAG — pan: left/right · up/down · ESC — back</p>' +
+      '</div>';
+  }
+
+  /* ---------- delegation: ring dots, central planet, dossier rows ---------- */
+  gEco.addEventListener('click', function (ev) {
+    if (anim || Date.now() < state.suppressClickUntil || !ev.target.closest) return;
+    if (ev.target.closest('#eco-home')) { goUp(); return; }
+    var n = ev.target.closest('.pnode');
+    if (n) showProject(+n.getAttribute('data-i'));
+  });
+  gEco.addEventListener('pointermove', function (ev) {
+    var n = ev.target.closest ? ev.target.closest('.pnode') : null;
+    if (!n) { hideTip(); return; }
+    var p = state.list && state.list[+n.getAttribute('data-i')];
+    if (!p) { hideTip(); return; }
+    tip.textContent = p.slug + ' · ' + p.q + '% fresh · ' + p.deps + ' deps';
+    tip.style.left = (ev.clientX + 14) + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.display = 'block';
+  });
+  gEco.addEventListener('pointerleave', hideTip);
+  gDep.addEventListener('pointermove', function (ev) {
+    var n = ev.target.closest ? ev.target.closest('.dnode') : null;
+    if (!n) { hideTip(); return; }
+    tip.textContent = n.getAttribute('aria-label');
+    tip.style.left = (ev.clientX + 14) + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.display = 'block';
+  });
+  gDep.addEventListener('pointerleave', hideTip);
+  gDep.addEventListener('click', function (ev) {
+    if (Date.now() < state.suppressClickUntil) return;
+    if (ev.target.closest && ev.target.closest('#dep-home')) goUp();
+  });
+
+  dosBody.addEventListener('click', function (ev) {
+    if (!ev.target.closest) return;
+    var b = ev.target.closest('[data-proj]');
+    if (b) { showProject(+b.getAttribute('data-proj')); return; }
+    var a = ev.target.closest('[data-eco-back]');
+    if (a) { goUp(); }
+  });
+
+  document.getElementById('dos-close').addEventListener('click', goUp);
+  document.getElementById('bg').addEventListener('click', function () {
+    if (Date.now() < state.suppressClickUntil) return;
+    if (state.eco === null) showStandby();
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !state.tetrisOpen) goUp(); });
+
+  document.getElementById('btn-back').addEventListener('click', goUp);
+  document.getElementById('backbar').addEventListener('click', goUp);
+  document.getElementById('btn-zoom-in').addEventListener('click', function () { zoomBy(1.3); });
+  document.getElementById('btn-zoom-out').addEventListener('click', function () { zoomBy(0.8); });
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    state.zoom = 1; state.panX = 0; state.panY = 0; applyZoom();
+    if (state.eco) { if (histDepth > 0) history.go(-histDepth); else backToSolar(); }
+    else state.t = 0;
+  });
+  btnSpin.addEventListener('click', function () {
+    if (state.eco) { backToSolar(); return; }
+    state.auto = !state.auto;
+    btnSpin.textContent = 'SPIN: ' + (state.auto ? 'ON' : 'OFF');
+  });
+
+  /* ---------- header stats ---------- */
+  document.getElementById('worldstats').innerHTML =
+    '<b>' + ECOS.length + '</b> planets · <b>' + projects.length + '</b> projects<br>' +
+    '<span class="numgreen">' + TIERS.green + '</span> green · <span class="numamber">' + TIERS.amber + '</span> amber · <span class="numred">' + TIERS.red + '</span> red<br>' +
+    'quality threads = freshness · dep graphs ' + Object.keys(DATA.deps || {}).length + '/' + projects.length;
+  document.getElementById('build-date').textContent = (DATA.generated || '').slice(0, 10) || '2026-12-19';
+
+  applyViewBoxForWidth();
+  window.addEventListener('resize', function () { applyViewBoxForWidth(); updateLabels(); });
+
+  // browser history: every planet / project is an entry; reload restores the same level
+  var restoredFromHistory = false;
+  if (history.state && history.state.dw) {
+    histDepth = history.state.depth || 0;
+    if (histDepth === 1) { enterEco(history.state.eco, true); restoredFromHistory = true; }
+    else if (histDepth === 2) {
+      enterEco(history.state.eco, true);
+      var hi = state.list ? state.list.findIndex(function (x) { return x.slug === history.state.slug; }) : -1;
+      if (hi >= 0) showProject(hi, true);
+      restoredFromHistory = true;
+    }
+  } else {
+    histDepth = 0;
+    history.replaceState({ dw: 1, depth: 0 }, '', location.pathname + location.search);
+  }
+
+  /* ---------- cosmic TETRIS ---------- */
+  var TET_SHAPES = [
+    [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], // I
+    [[0,1,0,0],[1,1,1,0],[0,0,0,0],[0,0,0,0]], // T
+    [[0,1,1,0],[1,1,0,0],[0,0,0,0],[0,0,0,0]], // S
+    [[1,1,0,0],[0,1,1,0],[0,0,0,0],[0,0,0,0]], // Z
+    [[1,0,0,0],[1,1,1,0],[0,0,0,0],[0,0,0,0]], // J
+    [[0,0,1,0],[1,1,1,0],[0,0,0,0],[0,0,0,0]], // L
+    [[0,1,1,0],[0,1,1,0],[0,0,0,0],[0,0,0,0]]  // O
+  ];
+  var TET_BLUE = ['#8eeaff', '#62d4ff', '#4bb7ff', '#6aa5ff', '#a6d8ff'];
+  var TET_RED = ['#ff8b9c', '#ff607a', '#ff4765', '#e24a66', '#ffa08a'];
+  var TET_COLS = 10, TET_ROWS = 20, TET_CELL = 30;
+  var tetrisGame = null, tetrisLast = 0, tetrisLoopActive = false;
+  var tetrisAuto = false, tetrisAutoIn = 0;
+  var TETRIS_SAVE_KEY = 'depsWatchWorld.tetris.v1';
+
+  function tetrisTheme() {
+    var label = '', good = 0, bad = 0, holey = false;
+    if (state.project && state.unit !== null && state.list && state.list[state.unit]) {
+      var p = state.list[state.unit];
+      label = p.slug;
+      good = Math.max(0, p.deps - p.outdated);
+      bad = Math.max(0, p.outdated);
+      holey = (p.vulnerable || 0) > 0;
+    } else if (state.eco) {
+      var e = ECO[state.eco];
+      label = 'planet ' + e.key + ' · ' + e.count + ' projects';
+      good = Math.max(0, e.deps - e.outdated);
+      bad = Math.max(0, e.outdated);
+      holey = (e.vulnerable || 0) > 0;
+    }
+    if (!label) { label = 'deps-watch world'; good = 381; bad = 266; }
+    return { label: label, good: good, bad: bad, holey: holey };
+  }
+
+  function tetrisColor() {
+    // A holey slice (anything with a known advisory) paints every block red.
+    if (tetrisGame.theme.holey) return TET_RED[Math.floor(Math.random() * TET_RED.length)];
+    var g = tetrisGame.theme.good, b = tetrisGame.theme.bad, total = g + b;
+    var blue = total <= 0 ? Math.random() < .5 : Math.random() * total < g;
+    var arr = blue ? TET_BLUE : TET_RED;
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function tetrisMakePiece() {
+    var src = TET_SHAPES[Math.floor(Math.random() * TET_SHAPES.length)];
+    var shape = src.map(function (row) { return row.slice(); });
+    var colors = [];
+    for (var i = 0; i < 4; i++) colors.push(tetrisColor());
+    return { shape: shape, colors: colors };
+  }
+
+  function tetrisAutoFeatures(b) {
+    var holes = 0, rowT = 0, colT = 0, wells = 0, agg = 0;
+    for (var x = 0; x < TET_COLS; x++) {
+      var top = TET_ROWS;
+      for (var y = 0; y < TET_ROWS; y++) if (b[y][x]) { top = y; break; }
+      var h = TET_ROWS - top; agg += h;
+      for (var yy = top + 1; yy < TET_ROWS; yy++) if (!b[yy][x]) holes++;
+    }
+    for (var ry = 0; ry < TET_ROWS; ry++) {
+      var prev = 1;
+      for (var rx = 0; rx < TET_COLS; rx++) { var cur = b[ry][rx] ? 1 : 0; if (cur !== prev) rowT++; prev = cur; }
+      if (prev !== 1) rowT++;
+    }
+    for (var cx = 0; cx < TET_COLS; cx++) {
+      var prev2 = 0;
+      for (var cy = 0; cy < TET_ROWS; cy++) { var cur2 = b[cy][cx] ? 1 : 0; if (cur2 !== prev2) colT++; prev2 = cur2; }
+      if (prev2 !== 1) colT++;
+    }
+    for (var wx = 0; wx < TET_COLS; wx++) for (var wy = 0; wy < TET_ROWS; wy++) {
+      if (b[wy][wx]) continue;
+      var left = wx === 0 || b[wy][wx - 1];
+      var right = wx === TET_COLS - 1 || b[wy][wx + 1];
+      if (left && right) {
+        var d = 0;
+        for (var dyy = wy; dyy < TET_ROWS; dyy++) { if (b[dyy][wx]) break; d++; }
+        wells += d;
+      }
+    }
+    return { holes: holes, rowT: rowT, colT: colT, wells: wells, agg: agg };
+  }
+
+  // One-piece lookahead by enumeration: every rotation x column, dropped to the floor.
+  // Score: El-Tetris features plus a pull toward ~90 aggregate height (a bit above half).
+  // The target keeps the stack visibly full instead of letting a perfect bot play low.
+  function tetrisAutoMoves() {
+    var s = tetrisGame.cur.shape.map(function (row) { return row.slice(); });
+    var seen = {}, moves = [];
+    for (var rot = 0; rot < 4; rot++) {
+      var key = s.map(function (row) { return row.join(''); }).join('|');
+      if (!seen[key]) {
+        seen[key] = true;
+        for (var x = -2; x < TET_COLS; x++) {
+          if (tetrisCollide(s, x, -1)) continue;
+          var py = -1;
+          while (!tetrisCollide(s, x, py + 1)) py++;
+          var bb = tetrisGame.board.map(function (row) { return row.slice(); });
+          for (var ry = 0; ry < 4; ry++) for (var rx = 0; rx < 4; rx++) {
+            if (!s[ry][rx]) continue;
+            if (py + ry >= 0) bb[py + ry][x + rx] = 1;
+          }
+          var cleared = 0;
+          for (var cy = TET_ROWS - 1; cy >= 0; cy--) {
+            var full = true;
+            for (var cx = 0; cx < TET_COLS; cx++) if (!bb[cy][cx]) { full = false; break; }
+            if (full) { bb.splice(cy, 1); bb.unshift(new Array(TET_COLS).fill(0)); cleared++; cy++; }
+          }
+          var f = tetrisAutoFeatures(bb);
+          var score = -4.5 * (TET_ROWS - py) + 3.42 * cleared - 3.22 * f.rowT - 9.35 * f.colT
+            - 7.9 * f.holes - 3.39 * f.wells - 2 * Math.abs(f.agg - 90);
+          moves.push({ shape: s, x: x, score: score });
+        }
+      }
+      s = tetrisRotateMat(s);
+    }
+    return moves;
+  }
+
+  function tetrisAutoStep() {
+    if (!tetrisAuto || !tetrisGame || tetrisGame.paused || tetrisGame.over) return;
+    var moves = tetrisAutoMoves();
+    if (!moves.length) { tetrisGame.over = true; tetrisAutoRescue(); return; }
+    var best = moves[0];
+    for (var i = 1; i < moves.length; i++) if (moves[i].score > best.score) best = moves[i];
+    tetrisGame.cur.shape = best.shape;
+    tetrisGame.x = best.x;
+    tetrisGame.y = -1;
+    tetrisHard();
+    if (tetrisGame.over) tetrisAutoRescue();
+  }
+
+  // The autopilot is a shameless winner: if the stack is about to top out,
+  // remove the top rows until the current piece fits again and keep going.
+  function tetrisAutoRescue() {
+    if (!tetrisGame) return;
+    var clearedRow = 0;
+    while (tetrisGame.over && clearedRow < TET_ROWS) {
+      for (var c = 0; c < TET_COLS; c++) tetrisGame.board[clearedRow][c] = null;
+      clearedRow++;
+      if (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y)) tetrisGame.over = false;
+    }
+    if (tetrisGame.over) {
+      for (var y = 0; y < TET_ROWS; y++) for (var c2 = 0; c2 < TET_COLS; c2++) tetrisGame.board[y][c2] = null;
+      tetrisGame.over = false;
+    }
+    tetrisGame.dropIn = 0;
+    tetrisSave();
+    tetrisUpdateHud();
+  }
+
+  function tetrisSyncAutoUi() {
+    var b = document.getElementById('tetrisAuto');
+    if (!b) return;
+    b.classList.toggle('on', tetrisAuto);
+    b.setAttribute('aria-pressed', String(tetrisAuto));
+  }
+
+  function tetrisToggleAuto() {
+    tetrisAuto = !tetrisAuto;
+    tetrisAutoIn = 0;
+    tetrisSyncAutoUi();
+    if (tetrisAuto) {
+      if (!tetrisGame || tetrisGame.over) tetrisReset();
+      if (tetrisGame.paused) tetrisTogglePause();
+    }
+    tetrisSave();
+  }
+
+  function tetrisCollide(shape, px, py) {
+    for (var y = 0; y < 4; y++) for (var x = 0; x < 4; x++) {
+      if (!shape[y][x]) continue;
+      var bx = px + x, by = py + y;
+      if (bx < 0 || bx >= TET_COLS || by >= TET_ROWS) return true;
+      if (by >= 0 && tetrisGame.board[by][bx]) return true;
+    }
+    return false;
+  }
+
+  function tetrisSpawn() {
+    if (!tetrisGame.next) tetrisGame.next = tetrisMakePiece();
+    tetrisGame.cur = tetrisGame.next;
+    tetrisGame.next = tetrisMakePiece();
+    tetrisGame.x = 3; tetrisGame.y = -1; tetrisGame.dropIn = 0;
+    if (tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y)) tetrisGame.over = true;
+    tetrisDrawNext();
+    tetrisSave();
+  }
+
+  function tetrisReset() {
+    var board = [];
+    for (var r = 0; r < TET_ROWS; r++) board.push(new Array(TET_COLS).fill(null));
+    tetrisGame = { board: board, cur: null, next: null, score: 0, lines: 0, level: 1, dropEvery: 800, dropIn: 0, paused: false, over: false, theme: tetrisTheme() };
+    tetrisSpawn();
+    document.getElementById('tetrisPause').textContent = 'PAUSE';
+    tetrisUpdateHud();
+    tetrisSaveNote(false);
+    tetrisAutoIn = 0;
+    tetrisSave();
+  }
+
+  function tetrisUpdateHud() {
+    if (!tetrisGame) return;
+    document.getElementById('tetScore').textContent = tetrisGame.score;
+    document.getElementById('tetLines').textContent = tetrisGame.lines;
+    document.getElementById('tetLevel').textContent = tetrisGame.level;
+    document.getElementById('tetSubject').textContent = 'subject: ' + tetrisGame.theme.label;
+    document.getElementById('tetMix').innerHTML =
+      '<span style="color:#79d7ff">fresh: ' + fmt(tetrisGame.theme.good) + '</span> · ' +
+      '<span style="color:#ff7a8c">stale: ' + fmt(tetrisGame.theme.bad) + '</span><br>' +
+      (tetrisGame.theme.holey
+        ? '<span style="color:#ff8b9c">HOLEY — all blocks are red</span>'
+        : 'each block\'s colour follows this share');
+  }
+
+  function tetrisRotateMat(m) {
+    var n = 4, r = [];
+    for (var i = 0; i < n; i++) { r.push([]); for (var j = 0; j < n; j++) r[i][j] = m[n - 1 - j][i]; }
+    return r;
+  }
+
+  function tetrisMove(dx) {
+    if (!tetrisGame || tetrisGame.over || tetrisGame.paused) return;
+    if (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x + dx, tetrisGame.y)) { tetrisGame.x += dx; tetrisSave(); }
+  }
+
+  function tetrisTurn() {
+    if (!tetrisGame || tetrisGame.over || tetrisGame.paused) return;
+    var r = tetrisRotateMat(tetrisGame.cur.shape);
+    var offs = [0, -1, 1, -2, 2];
+    for (var i = 0; i < offs.length; i++) {
+      if (!tetrisCollide(r, tetrisGame.x + offs[i], tetrisGame.y)) {
+        tetrisGame.cur.shape = r; tetrisGame.x += offs[i]; tetrisSave(); return;
+      }
+    }
+  }
+
+  function tetrisLock() {
+    var k = 0;
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) {
+      if (!tetrisGame.cur.shape[r][c]) continue;
+      var by = tetrisGame.y + r, bx = tetrisGame.x + c;
+      if (by >= 0) tetrisGame.board[by][bx] = tetrisGame.cur.colors[k] || '#79c8ff';
+      k++;
+    }
+    var cleared = 0;
+    for (var y = TET_ROWS - 1; y >= 0; y--) {
+      var full = true;
+      for (var x = 0; x < TET_COLS; x++) if (!tetrisGame.board[y][x]) { full = false; break; }
+      if (full) { tetrisGame.board.splice(y, 1); tetrisGame.board.unshift(new Array(TET_COLS).fill(null)); cleared++; y++; }
+    }
+    if (cleared) {
+      var pts = [0, 100, 300, 500, 800][cleared] || 800;
+      tetrisGame.score += pts * tetrisGame.level;
+      tetrisGame.lines += cleared;
+      tetrisGame.level = 1 + Math.floor(tetrisGame.lines / 10);
+      tetrisGame.dropEvery = Math.max(120, 800 - (tetrisGame.level - 1) * 70);
+    }
+    tetrisUpdateHud();
+    tetrisSpawn();
+  }
+
+  function tetrisSoft() {
+    if (!tetrisGame || tetrisGame.over || tetrisGame.paused) return;
+    if (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y + 1)) { tetrisGame.y++; tetrisSave(); }
+    else tetrisLock();
+  }
+
+  function tetrisHard() {
+    if (!tetrisGame || tetrisGame.over || tetrisGame.paused) return;
+    var d = 0;
+    while (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y + 1)) { tetrisGame.y++; d++; }
+    tetrisGame.score += d * 2;
+    tetrisLock();
+    tetrisSave();
+  }
+
+  function tetrisTogglePause() {
+    if (!tetrisGame || tetrisGame.over) return;
+    tetrisGame.paused = !tetrisGame.paused;
+    document.getElementById('tetrisPause').textContent = tetrisGame.paused ? 'RESUME' : 'PAUSE';
+    tetrisSave();
+  }
+
+  function tetrisSave() {
+    if (!tetrisGame) return;
+    try {
+      if (tetrisGame.over) { localStorage.removeItem(TETRIS_SAVE_KEY); return; }
+      localStorage.setItem(TETRIS_SAVE_KEY, JSON.stringify({
+        v: 1, board: tetrisGame.board, cur: tetrisGame.cur, next: tetrisGame.next,
+        x: tetrisGame.x, y: tetrisGame.y, score: tetrisGame.score, lines: tetrisGame.lines,
+        level: tetrisGame.level, dropEvery: tetrisGame.dropEvery, dropIn: tetrisGame.dropIn,
+        paused: tetrisGame.paused, auto: tetrisAuto, theme: tetrisGame.theme
+      }));
+    } catch (e) {}
+  }
+
+  function tetrisLoad() {
+    try {
+      var raw = localStorage.getItem(TETRIS_SAVE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || s.v !== 1 || !Array.isArray(s.board) || s.board.length !== TET_ROWS || !s.cur || !s.next) return null;
+      for (var i = 0; i < TET_ROWS; i++) if (!Array.isArray(s.board[i]) || s.board[i].length !== TET_COLS) return null;
+      if (!Array.isArray(s.cur.shape) || !Array.isArray(s.cur.colors) || !Array.isArray(s.next.shape) || !Array.isArray(s.next.colors)) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+
+  function tetrisRestore() {
+    var s = tetrisLoad();
+    if (!s) return false;
+    var rx = Number(s.x), ry = Number(s.y);
+    if (s.x === null || s.x === undefined || !isFinite(rx)) rx = 3;
+    if (s.y === null || s.y === undefined || !isFinite(ry)) ry = -1;
+    if (s.theme && s.theme.holey === undefined) {
+      var freshTheme = tetrisTheme();
+      if (freshTheme.label === s.theme.label) s.theme.holey = freshTheme.holey;
+    }
+    tetrisGame = {
+      board: s.board, cur: s.cur, next: s.next, x: rx, y: ry,
+      score: +s.score || 0, lines: +s.lines || 0,
+      level: +s.level || 1, dropEvery: +s.dropEvery || 800, dropIn: +s.dropIn || 0,
+      paused: false, over: false, theme: s.theme || tetrisTheme()
+    };
+    // Saves written by the earlier restore bug may have x/y missing or y:null.
+    // Start that piece from the normal spawn cell instead of NaN.
+    if (tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y)) tetrisGame.over = true;
+    document.getElementById('tetrisPause').textContent = 'PAUSE';
+    tetrisAuto = !!s.auto;
+    tetrisAutoIn = 0;
+    tetrisSyncAutoUi();
+    tetrisUpdateHud();
+    tetrisDrawNext();
+    return true;
+  }
+
+  function tetrisSaveNote(resumed) {
+    var el = document.getElementById('tetSaveNote');
+    if (el) el.textContent = resumed ? ('↺ resumed from save · score: ' + tetrisGame.score) : '💾 autosave in this browser';
+  }
+
+  function tetrisRR(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+
+  function tetrisBlock(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.shadowColor = color; ctx.shadowBlur = 9;
+    ctx.fillStyle = color; tetrisRR(ctx, x, y, s, s, s * .2); ctx.fill();
+    ctx.shadowBlur = 0;
+    var g = ctx.createLinearGradient(x, y, x + s, y + s);
+    g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(.35, 'rgba(255,255,255,.06)'); g.addColorStop(1, 'rgba(0,0,0,.28)');
+    ctx.fillStyle = g; tetrisRR(ctx, x, y, s, s, s * .2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; tetrisRR(ctx, x + .5, y + .5, s - 1, s - 1, s * .2); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(x + s * .27, y + s * .27, Math.max(1, s * .06), 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function tetrisDrawNext() {
+    if (!tetrisGame || !tetrisGame.next) return;
+    var c = document.getElementById('tetrisNext'), x = c.getContext('2d');
+    x.clearRect(0, 0, 120, 120);
+    x.fillStyle = '#040a14'; x.fillRect(0, 0, 120, 120);
+    var sh = tetrisGame.next.shape, k = 0, cell = 24, ox = 12, oy = 12;
+    for (var r = 0; r < 4; r++) for (var cc = 0; cc < 4; cc++) {
+      if (!sh[r][cc]) continue;
+      tetrisBlock(x, ox + cc * cell + 1, oy + r * cell + 1, cell - 2, tetrisGame.next.colors[k] || '#79c8ff');
+      k++;
+    }
+  }
+
+  function tetrisDraw() {
+    var c = document.getElementById('tetrisBoard'), x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, 600);
+    g.addColorStop(0, '#071223'); g.addColorStop(1, '#02050c');
+    x.fillStyle = g; x.fillRect(0, 0, 300, 600);
+    for (var s = 0; s < 70; s++) {
+      x.fillStyle = s % 5 === 0 ? '#ffe9ab' : '#7ea8cd';
+      x.globalAlpha = .25 + (s % 4) * .12;
+      x.beginPath(); x.arc((s * 83.7 + 13) % 298, (s * 127.3 + 7) % 598, .7 + (s % 3) * .5, 0, Math.PI * 2); x.fill();
+    }
+    x.globalAlpha = 1;
+    x.strokeStyle = 'rgba(100,150,190,.12)'; x.lineWidth = 1;
+    for (var i = 0; i <= TET_COLS; i++) { x.beginPath(); x.moveTo(i * 30 + .5, 0); x.lineTo(i * 30 + .5, 600); x.stroke(); }
+    for (var j = 0; j <= TET_ROWS; j++) { x.beginPath(); x.moveTo(0, j * 30 + .5); x.lineTo(300, j * 30 + .5); x.stroke(); }
+    if (!tetrisGame) return;
+    for (var r = 0; r < TET_ROWS; r++) for (var cc = 0; cc < TET_COLS; cc++) {
+      if (tetrisGame.board[r][cc]) tetrisBlock(x, cc * 30 + 2, r * 30 + 2, 26, tetrisGame.board[r][cc]);
+    }
+    if (tetrisGame.cur) {
+      var k = 0;
+      for (var r2 = 0; r2 < 4; r2++) for (var c2 = 0; c2 < 4; c2++) {
+        if (!tetrisGame.cur.shape[r2][c2]) continue;
+        var y2 = tetrisGame.y + r2;
+        if (y2 >= 0) tetrisBlock(x, (tetrisGame.x + c2) * 30 + 2, y2 * 30 + 2, 26, tetrisGame.cur.colors[k] || '#79c8ff');
+        k++;
+      }
+    }
+    if (tetrisGame.over || tetrisGame.paused) {
+      x.fillStyle = 'rgba(2,6,15,.76)'; x.fillRect(0, 0, 300, 600);
+      x.textAlign = 'center'; x.fillStyle = '#ffd56a'; x.font = 'bold 26px Consolas, monospace';
+      x.fillText(tetrisGame.over ? 'GAME OVER' : T('PAUSED'), 150, 275);
+      x.font = '12px Consolas, monospace'; x.fillStyle = '#c4d6e6';
+      x.fillText(tetrisGame.over ? T('press RESTART') : T('P — resume'), 150, 305);
+    }
+  }
+
+  function tetrisLoop(t) {
+    if (!state.tetrisOpen) { tetrisLoopActive = false; return; }
+    if (!tetrisLast) tetrisLast = t;
+    var dt = t - tetrisLast; tetrisLast = t;
+    if (dt < 0) dt = 0;
+    if (dt > 250) dt = 250;
+    if (tetrisAuto && tetrisGame && tetrisGame.over) tetrisAutoRescue();
+    if (tetrisGame && !tetrisGame.paused && !tetrisGame.over) {
+      if (tetrisAuto) {
+        tetrisAutoIn += dt;
+        if (tetrisAutoIn >= 420) { tetrisAutoIn = 0; tetrisAutoStep(); }
+      } else {
+        tetrisGame.dropIn += dt;
+        if (tetrisGame.dropIn >= tetrisGame.dropEvery) {
+          tetrisGame.dropIn = 0;
+          tetrisSoft();
+        }
+      }
+    }
+    tetrisDraw();
+    requestAnimationFrame(tetrisLoop);
+  }
+
+  function tetrisOpenModal() {
+    if (state.eco === null) return;
+    state.tetrisOpen = true;
+    var m = document.getElementById('tetrisModal');
+    m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+    if (tetrisRestore()) { tetrisSaveNote(true); tetrisDraw(); }
+    else tetrisReset();
+    tetrisAutoIn = 0;
+    tetrisSyncAutoUi();
+    if (!tetrisLoopActive) { tetrisLoopActive = true; tetrisLast = 0; requestAnimationFrame(tetrisLoop); }
+    try { document.getElementById('tetrisBoard').focus(); } catch (e) {}
+  }
+
+  function tetrisCloseModal() {
+    if (state.tetrisOpen) tetrisSave();
+    state.tetrisOpen = false;
+    var m = document.getElementById('tetrisModal');
+    m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+  }
+
+  window.addEventListener('beforeunload', function () { if (state.tetrisOpen && tetrisGame) tetrisSave(); });
+  document.getElementById('tetrisBanner').addEventListener('click', tetrisOpenModal);
+  document.getElementById('tetrisBtn').addEventListener('click', tetrisOpenModal);
+  document.getElementById('tetrisClose').addEventListener('click', tetrisCloseModal);
+  document.getElementById('tetrisRestart').addEventListener('click', function () { tetrisReset(); });
+  document.getElementById('tetrisPause').addEventListener('click', tetrisTogglePause);
+  document.getElementById('tetrisAuto').addEventListener('click', tetrisToggleAuto);
+  document.querySelectorAll('.tet-touch [data-tet]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!state.tetrisOpen || !tetrisGame) return;
+      var a = btn.getAttribute('data-tet');
+      if (a === 'left') tetrisMove(-1);
+      else if (a === 'right') tetrisMove(1);
+      else if (a === 'rotate') tetrisTurn();
+      else if (a === 'down') { tetrisSoft(); tetrisGame.dropIn = 0; }
+      else if (a === 'drop') tetrisHard();
+      else if (a === 'pause') tetrisTogglePause();
+    });
+  });
+  document.getElementById('tetrisModal').addEventListener('click', function (ev) { if (ev.target === this) tetrisCloseModal(); });
+  document.addEventListener('keydown', function (ev) {
+    if (!state.tetrisOpen) return;
+    var k = ev.key;
+    if (k === 'Escape') { ev.preventDefault(); tetrisCloseModal(); return; }
+    if (!tetrisGame) return;
+    if (k === 'ArrowLeft') { ev.preventDefault(); tetrisMove(-1); }
+    else if (k === 'ArrowRight') { ev.preventDefault(); tetrisMove(1); }
+    else if (k === 'ArrowDown') { ev.preventDefault(); tetrisSoft(); tetrisGame.dropIn = 0; }
+    else if (k === 'ArrowUp' || k === 'x' || k === 'X') { ev.preventDefault(); tetrisTurn(); }
+    else if (k === ' ') { ev.preventDefault(); tetrisHard(); }
+    else if (k === 'p' || k === 'P') { ev.preventDefault(); tetrisTogglePause(); }
+    else if (k === 'r' || k === 'R') { ev.preventDefault(); tetrisReset(); }
+  });
+
+
+  if (!restoredFromHistory) showStandby();
+
+  // Header invitation on the board: world.html?play=tetris opens the game
+  // straight away (picking the biggest planet if no level was restored).
+  var playRequested = false;
+  try { playRequested = new URLSearchParams(location.search).get('play') === 'tetris'; } catch (e) {}
+  if (playRequested) {
+    if (state.eco === null) enterEco('npm');
+    tetrisOpenModal();
+  }
+
+  /* ---------- animation ---------- */
+  var lastT = 0;
+  function tick(t) {
+    if (anim) {
+      var p = (t - anim.t0) / anim.dur;
+      if (p < 0) p = 0;
+      if (p > 1) p = 1;
+      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      anim.step(e);
+      if (p >= 1) { var a = anim; anim = null; if (a.done) a.done(); }
+    }
+    if (state.auto && state.eco === null) state.t += 0.001 * (t - (lastT || t));
+    lastT = t;
+    if (state.eco === null) drawSolar();
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+
+</body>
+</html>

@@ -281,6 +281,10 @@ a { color: #c9d9bd; }
 .chip.patch { color: #b8cba9; }
 .chip.fresh { color: #8fd0a0; border-color: #2d4a33; }
 
+.bigcheck { display:block; width:100%; text-align:center; text-decoration:none; font-weight:800; font-size:19px; letter-spacing:.12em; padding:11px 10px; margin:12px 0 4px; color:#110b02; background:linear-gradient(180deg,#ffd15c,#e0a52e 60%,#a77516); border:2px solid #ffe29a; box-shadow:0 0 0 1px #4a340e, 0 2px 0 #5b4010, 0 0 22px rgba(255,187,63,.28); text-shadow:0 1px 0 #ffe7a0; cursor:pointer; }
+.bigcheck:hover { background:linear-gradient(180deg,#ffe589,#f0b53c 60%,#c08b1b); box-shadow:0 0 0 1px #4a340e, 0 2px 0 #5b4010, 0 0 28px rgba(255,210,100,.55); }
+.bigcheck:active { transform:translateY(1px); }
+.bigcheck-note { font-size:9.5px; color:#89a182; text-align:center; margin-bottom:10px; letter-spacing:.03em; }
 .dep-meta { font-size: 10px; color: #7f957b; margin: -1px 0 5px; }
 .dep-list { max-height: 250px; overflow: auto; border: 1px solid #223324; background: #070e09; padding: 6px 7px; display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
 
@@ -698,6 +702,9 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     }).join('');
     var pct = u.freshPct;
     var barCls = pct >= 50 ? '' : pct >= 30 ? ' warn' : ' bad';
+    var checkUrl = 'https://github.com/webxed/deps-watch/issues/new?template=scan-request.yml' +
+      '&title=' + encodeURIComponent('Scan request: ' + u.slug) +
+      '&repository=' + encodeURIComponent(u.slug);
 
     dosKicker.textContent = 'UNIT DOSSIER // ' + String(u.ecoGroup).toUpperCase();
     dosBody.innerHTML =
@@ -706,6 +713,8 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
         '<div><div class="kicker">' + esc(u.eco) + ' FACTION · SCANNED UNIT</div>' +
         '<h2>' + esc(u.slug) + '</h2><div class="stars">★ ' + fmt(u.stars) + ' stars · ' + esc(u.ecoGroup) + ' planet</div></div>' +
       '</div>' +
+      '<a class="bigcheck" href="' + esc(checkUrl) + '" target="_blank" rel="noopener" title="Открыть запрос на сканирование в GitHub от своего имени">ПРОВЕРИТЬ !</a>' +
+      '<div class="bigcheck-note">opens a scan-request issue on GitHub as you · the workflow posts the report in that issue</div>' +
       '<div class="vitals">' +
         '<div class="vit"><span>DEPENDENCIES</span><b>' + fmt(u.deps) + '</b></div>' +
         '<div class="vit"><span>OUTDATED</span><b class="' + (pct < 30 ? 'bad' : pct < 50 ? 'warn' : '') + '">' + fmt(u.outdated) + '</b></div>' +

@@ -370,6 +370,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 .tet-controls { display:flex; gap:6px; margin-top:2px; }
 .tet-controls button { flex:1; background:#10253d; border:1px solid #4e7999; color:#cfeaff; font:inherit; font-size:11px; padding:6px 4px; cursor:pointer; letter-spacing:.05em; }
 .tet-controls button:hover { border-color:#ffcf7a; color:#fff; }
+.tet-controls button.on { border-color:#8bd7ff; color:#fff; background:#16405a; box-shadow:0 0 0 1px #4e7999, 0 0 14px rgba(120,210,255,.35); }
 .tet-keys { font-size:10px; color:#6f899b; line-height:1.7; }
 .tetris-foot { font-size:10px; color:#608197; border-top:1px solid #273b4d; margin-top:10px; padding-top:6px; }
 @media (max-width: 760px) { .tetris-main { flex-direction:column; align-items:center; } #tetrisBoard { width:240px; height:480px; } .tetris-side { width:100%; } }
@@ -612,11 +613,12 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
         <div class="tet-controls">
           <button type="button" id="tetrisRestart">RESTART</button>
           <button type="button" id="tetrisPause">PAUSE</button>
+          <button type="button" id="tetrisAuto" aria-pressed="false">AUTO</button>
         </div>
         <div class="tet-keys">← → — move · ↑ — rotate · ↓ — faster<br>SPACE — hard drop · P — pause · ESC — close</div>
       </div>
     </div>
-    <div class="tetris-foot">Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks.<br><span id="tetSaveNote" style="color:#ffd57a">💾 autosave in this browser</span></div>
+    <div class="tetris-foot">Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks. A holey slice (vulnerable &gt; 0) → all blocks are red.<br><span id="tetSaveNote" style="color:#ffd57a">💾 autosave in this browser</span></div>
   </div>
 </div>
 
@@ -1412,26 +1414,31 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   var TET_RED = ['#ff8b9c', '#ff607a', '#ff4765', '#e24a66', '#ffa08a'];
   var TET_COLS = 10, TET_ROWS = 20, TET_CELL = 30;
   var tetrisGame = null, tetrisLast = 0, tetrisLoopActive = false;
+  var tetrisAuto = false, tetrisAutoIn = 0;
   var TETRIS_SAVE_KEY = 'depsWatchWorld.tetris.v1';
 
   function tetrisTheme() {
-    var label = '', good = 0, bad = 0;
+    var label = '', good = 0, bad = 0, holey = false;
     if (state.project && state.unit !== null && state.list && state.list[state.unit]) {
       var p = state.list[state.unit];
       label = p.slug;
       good = Math.max(0, p.deps - p.outdated);
       bad = Math.max(0, p.outdated);
+      holey = (p.vulnerable || 0) > 0;
     } else if (state.eco) {
       var e = ECO[state.eco];
       label = 'planet ' + e.key + ' · ' + e.count + ' projects';
       good = Math.max(0, e.deps - e.outdated);
       bad = Math.max(0, e.outdated);
+      holey = (e.vulnerable || 0) > 0;
     }
     if (!label) { label = 'deps-watch world'; good = 381; bad = 266; }
-    return { label: label, good: good, bad: bad };
+    return { label: label, good: good, bad: bad, holey: holey };
   }
 
   function tetrisColor() {
+    // A holey slice (anything with a known advisory) paints every block red.
+    if (tetrisGame.theme.holey) return TET_RED[Math.floor(Math.random() * TET_RED.length)];
     var g = tetrisGame.theme.good, b = tetrisGame.theme.bad, total = g + b;
     var blue = total <= 0 ? Math.random() < .5 : Math.random() * total < g;
     var arr = blue ? TET_BLUE : TET_RED;
@@ -1444,6 +1451,123 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     var colors = [];
     for (var i = 0; i < 4; i++) colors.push(tetrisColor());
     return { shape: shape, colors: colors };
+  }
+
+  function tetrisAutoFeatures(b) {
+    var holes = 0, rowT = 0, colT = 0, wells = 0, agg = 0;
+    for (var x = 0; x < TET_COLS; x++) {
+      var top = TET_ROWS;
+      for (var y = 0; y < TET_ROWS; y++) if (b[y][x]) { top = y; break; }
+      var h = TET_ROWS - top; agg += h;
+      for (var yy = top + 1; yy < TET_ROWS; yy++) if (!b[yy][x]) holes++;
+    }
+    for (var ry = 0; ry < TET_ROWS; ry++) {
+      var prev = 1;
+      for (var rx = 0; rx < TET_COLS; rx++) { var cur = b[ry][rx] ? 1 : 0; if (cur !== prev) rowT++; prev = cur; }
+      if (prev !== 1) rowT++;
+    }
+    for (var cx = 0; cx < TET_COLS; cx++) {
+      var prev2 = 0;
+      for (var cy = 0; cy < TET_ROWS; cy++) { var cur2 = b[cy][cx] ? 1 : 0; if (cur2 !== prev2) colT++; prev2 = cur2; }
+      if (prev2 !== 1) colT++;
+    }
+    for (var wx = 0; wx < TET_COLS; wx++) for (var wy = 0; wy < TET_ROWS; wy++) {
+      if (b[wy][wx]) continue;
+      var left = wx === 0 || b[wy][wx - 1];
+      var right = wx === TET_COLS - 1 || b[wy][wx + 1];
+      if (left && right) {
+        var d = 0;
+        for (var dyy = wy; dyy < TET_ROWS; dyy++) { if (b[dyy][wx]) break; d++; }
+        wells += d;
+      }
+    }
+    return { holes: holes, rowT: rowT, colT: colT, wells: wells, agg: agg };
+  }
+
+  // One-piece lookahead by enumeration: every rotation x column, dropped to the floor.
+  // Score: El-Tetris features plus a pull toward ~90 aggregate height (a bit above half).
+  // The target keeps the stack visibly full instead of letting a perfect bot play low.
+  function tetrisAutoMoves() {
+    var s = tetrisGame.cur.shape.map(function (row) { return row.slice(); });
+    var seen = {}, moves = [];
+    for (var rot = 0; rot < 4; rot++) {
+      var key = s.map(function (row) { return row.join(''); }).join('|');
+      if (!seen[key]) {
+        seen[key] = true;
+        for (var x = -2; x < TET_COLS; x++) {
+          if (tetrisCollide(s, x, -1)) continue;
+          var py = -1;
+          while (!tetrisCollide(s, x, py + 1)) py++;
+          var bb = tetrisGame.board.map(function (row) { return row.slice(); });
+          for (var ry = 0; ry < 4; ry++) for (var rx = 0; rx < 4; rx++) {
+            if (!s[ry][rx]) continue;
+            if (py + ry >= 0) bb[py + ry][x + rx] = 1;
+          }
+          var cleared = 0;
+          for (var cy = TET_ROWS - 1; cy >= 0; cy--) {
+            var full = true;
+            for (var cx = 0; cx < TET_COLS; cx++) if (!bb[cy][cx]) { full = false; break; }
+            if (full) { bb.splice(cy, 1); bb.unshift(new Array(TET_COLS).fill(0)); cleared++; cy++; }
+          }
+          var f = tetrisAutoFeatures(bb);
+          var score = -4.5 * (TET_ROWS - py) + 3.42 * cleared - 3.22 * f.rowT - 9.35 * f.colT
+            - 7.9 * f.holes - 3.39 * f.wells - 2 * Math.abs(f.agg - 90);
+          moves.push({ shape: s, x: x, score: score });
+        }
+      }
+      s = tetrisRotateMat(s);
+    }
+    return moves;
+  }
+
+  function tetrisAutoStep() {
+    if (!tetrisAuto || !tetrisGame || tetrisGame.paused || tetrisGame.over) return;
+    var moves = tetrisAutoMoves();
+    if (!moves.length) { tetrisGame.over = true; tetrisAutoRescue(); return; }
+    var best = moves[0];
+    for (var i = 1; i < moves.length; i++) if (moves[i].score > best.score) best = moves[i];
+    tetrisGame.cur.shape = best.shape;
+    tetrisGame.x = best.x;
+    tetrisGame.y = -1;
+    tetrisHard();
+    if (tetrisGame.over) tetrisAutoRescue();
+  }
+
+  // The autopilot is a shameless winner: if the stack is about to top out,
+  // remove the top rows until the current piece fits again and keep going.
+  function tetrisAutoRescue() {
+    if (!tetrisGame) return;
+    var clearedRow = 0;
+    while (tetrisGame.over && clearedRow < TET_ROWS) {
+      for (var c = 0; c < TET_COLS; c++) tetrisGame.board[clearedRow][c] = null;
+      clearedRow++;
+      if (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y)) tetrisGame.over = false;
+    }
+    if (tetrisGame.over) {
+      for (var y = 0; y < TET_ROWS; y++) for (var c2 = 0; c2 < TET_COLS; c2++) tetrisGame.board[y][c2] = null;
+      tetrisGame.over = false;
+    }
+    tetrisGame.dropIn = 0;
+    tetrisSave();
+    tetrisUpdateHud();
+  }
+
+  function tetrisSyncAutoUi() {
+    var b = document.getElementById('tetrisAuto');
+    if (!b) return;
+    b.classList.toggle('on', tetrisAuto);
+    b.setAttribute('aria-pressed', String(tetrisAuto));
+  }
+
+  function tetrisToggleAuto() {
+    tetrisAuto = !tetrisAuto;
+    tetrisAutoIn = 0;
+    tetrisSyncAutoUi();
+    if (tetrisAuto) {
+      if (!tetrisGame || tetrisGame.over) tetrisReset();
+      if (tetrisGame.paused) tetrisTogglePause();
+    }
+    tetrisSave();
   }
 
   function tetrisCollide(shape, px, py) {
@@ -1474,6 +1598,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     document.getElementById('tetrisPause').textContent = 'PAUSE';
     tetrisUpdateHud();
     tetrisSaveNote(false);
+    tetrisAutoIn = 0;
     tetrisSave();
   }
 
@@ -1486,7 +1611,9 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     document.getElementById('tetMix').innerHTML =
       '<span style="color:#79d7ff">fresh: ' + fmt(tetrisGame.theme.good) + '</span> · ' +
       '<span style="color:#ff7a8c">stale: ' + fmt(tetrisGame.theme.bad) + '</span><br>' +
-      'each block\'s colour follows this share';
+      (tetrisGame.theme.holey
+        ? '<span style="color:#ff8b9c">HOLEY — all blocks are red</span>'
+        : 'each block\'s colour follows this share');
   }
 
   function tetrisRotateMat(m) {
@@ -1566,7 +1693,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
         v: 1, board: tetrisGame.board, cur: tetrisGame.cur, next: tetrisGame.next,
         x: tetrisGame.x, y: tetrisGame.y, score: tetrisGame.score, lines: tetrisGame.lines,
         level: tetrisGame.level, dropEvery: tetrisGame.dropEvery, dropIn: tetrisGame.dropIn,
-        paused: tetrisGame.paused, theme: tetrisGame.theme
+        paused: tetrisGame.paused, auto: tetrisAuto, theme: tetrisGame.theme
       }));
     } catch (e) {}
   }
@@ -1589,6 +1716,10 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     var rx = Number(s.x), ry = Number(s.y);
     if (s.x === null || s.x === undefined || !isFinite(rx)) rx = 3;
     if (s.y === null || s.y === undefined || !isFinite(ry)) ry = -1;
+    if (s.theme && s.theme.holey === undefined) {
+      var freshTheme = tetrisTheme();
+      if (freshTheme.label === s.theme.label) s.theme.holey = freshTheme.holey;
+    }
     tetrisGame = {
       board: s.board, cur: s.cur, next: s.next, x: rx, y: ry,
       score: +s.score || 0, lines: +s.lines || 0,
@@ -1599,6 +1730,9 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     // Start that piece from the normal spawn cell instead of NaN.
     if (tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y)) tetrisGame.over = true;
     document.getElementById('tetrisPause').textContent = 'PAUSE';
+    tetrisAuto = !!s.auto;
+    tetrisAutoIn = 0;
+    tetrisSyncAutoUi();
     tetrisUpdateHud();
     tetrisDrawNext();
     return true;
@@ -1685,11 +1819,17 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     var dt = t - tetrisLast; tetrisLast = t;
     if (dt < 0) dt = 0;
     if (dt > 250) dt = 250;
+    if (tetrisAuto && tetrisGame && tetrisGame.over) tetrisAutoRescue();
     if (tetrisGame && !tetrisGame.paused && !tetrisGame.over) {
-      tetrisGame.dropIn += dt;
-      if (tetrisGame.dropIn >= tetrisGame.dropEvery) {
-        tetrisGame.dropIn = 0;
-        tetrisSoft();
+      if (tetrisAuto) {
+        tetrisAutoIn += dt;
+        if (tetrisAutoIn >= 420) { tetrisAutoIn = 0; tetrisAutoStep(); }
+      } else {
+        tetrisGame.dropIn += dt;
+        if (tetrisGame.dropIn >= tetrisGame.dropEvery) {
+          tetrisGame.dropIn = 0;
+          tetrisSoft();
+        }
       }
     }
     tetrisDraw();
@@ -1703,6 +1843,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
     if (tetrisRestore()) { tetrisSaveNote(true); tetrisDraw(); }
     else tetrisReset();
+    tetrisAutoIn = 0;
+    tetrisSyncAutoUi();
     if (!tetrisLoopActive) { tetrisLoopActive = true; tetrisLast = 0; requestAnimationFrame(tetrisLoop); }
     try { document.getElementById('tetrisBoard').focus(); } catch (e) {}
   }
@@ -1720,6 +1862,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   document.getElementById('tetrisClose').addEventListener('click', tetrisCloseModal);
   document.getElementById('tetrisRestart').addEventListener('click', function () { tetrisReset(); });
   document.getElementById('tetrisPause').addEventListener('click', tetrisTogglePause);
+  document.getElementById('tetrisAuto').addEventListener('click', tetrisToggleAuto);
   document.querySelectorAll('.tet-touch [data-tet]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       if (!state.tetrisOpen || !tetrisGame) return;

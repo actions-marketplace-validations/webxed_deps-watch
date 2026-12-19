@@ -203,7 +203,10 @@
    "Filter by owner/repo or ecosystem…": "Фильтр по owner/repo или экосистеме…",
    "Repository URL or owner/repo": "URL репозитория или owner/repo",
    "deps-watch on GitHub": "deps-watch на GitHub",
-   "Cosmic TETRIS": "Космический тетрис"
+   "Cosmic TETRIS": "Космический тетрис",
+   "AUTO": "АВТО",
+   "HOLEY — all blocks are red": "ДЫРЯВЫЙ — все кубики красные",
+   "Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks. A holey slice (vulnerable > 0) → all blocks are red.": "Блоки — это пакеты из выбранного среза: голубые = свежие, красные = протухшие. Оттенки — чтобы отличать блоки. Дырявый срез (уязвимые > 0) → все кубики красные."
   },
   "rules": [
    [
@@ -580,7 +583,10 @@
    "Filter by owner/repo or ecosystem…": "按 owner/repo 或生态系统筛选…",
    "Repository URL or owner/repo": "仓库 URL 或 owner/repo",
    "deps-watch on GitHub": "GitHub 上的 deps-watch",
-   "Cosmic TETRIS": "宇宙俄罗斯方块"
+   "Cosmic TETRIS": "宇宙俄罗斯方块",
+   "AUTO": "自动",
+   "HOLEY — all blocks are red": "有漏洞 — 所有方块都是红色",
+   "Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks. A holey slice (vulnerable > 0) → all blocks are red.": "方块来自所选切片的包：蓝色 = 新鲜，红色 = 过期。不同深浅用于区分方块。有漏洞的切片（vulnerable > 0）→ 所有方块都是红色。"
   },
   "rules": [
    [

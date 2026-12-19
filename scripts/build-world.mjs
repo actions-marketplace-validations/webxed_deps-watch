@@ -21,7 +21,10 @@ const template = readFileSync(join(HERE, 'world-template.html'), 'utf8');
 const site = JSON.parse(readFileSync(join(OUT, 'data.json'), 'utf8'));
 const FIELDS = ['slug', 'eco', 'deps', 'outdated', 'vulnerable', 'critical', 'high', 'risk', 'stars', 'scannedAt'];
 const projects = site.rows.map((r) => FIELDS.map((k) => (r[k] === null || r[k] === undefined ? '' : r[k])));
-const payload = Object.assign({}, world, { generated: site.generated || new Date().toISOString(), projects });
+// first-level dependency names harvested once from GitHub Dependency Graph SBOMs
+let depMap = {};
+try { depMap = JSON.parse(readFileSync(join(ROOT, 'dashboard', 'world-deps.json'), 'utf8')).deps || {}; } catch (e) { console.warn('world-deps.json not present: dependency stars will be empty'); }
+const payload = Object.assign({}, world, { generated: site.generated || new Date().toISOString(), projects, deps: depMap });
 
 const json = JSON.stringify(payload).replace(/</g, '\\u003c');
 if (!template.includes('__WORLD_DATA__')) {

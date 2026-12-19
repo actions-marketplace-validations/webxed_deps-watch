@@ -283,6 +283,8 @@ a { color: #c9d9bd; }
 .chip.minor { color: #f1b255; border-color: #4a3920; background: #151006; }
 .chip.patch { color: #b8cba9; }
 .chip.fresh { color: #8fd0a0; border-color: #2d4a33; }
+.chip.unk { color: #9bb7c9; border-color: #2c4050; }
+.dnode .ddot { pointer-events: all; }
 
 .bigcheck { display:block; width:100%; text-align:center; text-decoration:none; font-weight:800; font-size:19px; letter-spacing:.12em; padding:11px 10px; margin:12px 0 4px; color:#110b02; background:linear-gradient(180deg,#ffd15c,#e0a52e 60%,#a77516); border:2px solid #ffe29a; box-shadow:0 0 0 1px #4a340e, 0 2px 0 #5b4010, 0 0 22px rgba(255,187,63,.28); text-shadow:0 1px 0 #ffe7a0; cursor:pointer; }
 .bigcheck:hover { background:linear-gradient(180deg,#ffe589,#f0b53c 60%,#c08b1b); box-shadow:0 0 0 1px #4a340e, 0 2px 0 #5b4010, 0 0 28px rgba(255,210,100,.55); }
@@ -309,6 +311,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
 .eco-head .sub { font-size: 11px; color: #d5b34b; }
 
 .legend .sw.orange { border-color: var(--orange); }
+.legend .sw.slate { border-color: #7f9bb5; }
 .numamber { color: #ffb24a; }
 .pnode { cursor: pointer; }
 .pnode .pdot { transition: stroke .12s, stroke-width .12s; }
@@ -392,6 +395,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
         <g id="planets"></g>
       </g>
       <g id="eco" style="display:none"></g>
+      <g id="dep" style="display:none"></g>
     </svg>
 
     <div class="legend">
@@ -402,14 +406,15 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       <div><span class="sw green"></span>green — ≥50% fresh</div>
       <div><span class="sw orange"></span>amber — 25–49% fresh</div>
       <div><span class="sw red"></span>red — &lt;25% fresh</div>
-      <div class="tiny">line: planet → project · dot size = dependencies · click a dot → dossier</div>
+      <div class="tiny">line: planet → project · dot size = dependencies · click a dot → dependency star</div>
+      <div class="tiny">in a dependency star: slate threads = freshness not reported by GitHub graph</div>
     </div>
 
     <div id="tip" class="tip"></div>
     <button type="button" id="backbar" class="backbar" style="display:none" title="Вернуться к планетам">← К ПЛАНЕТАМ</button>
     <div class="worldstats" id="worldstats"></div>
     <div class="hintbar" id="hintbar">WHEEL — zoom · CLICK a planet — open ecosystem · ESC — back</div>
-    <div class="stamp">source: board data.json · 953 projects · demo SBOM for first-level names</div>
+    <div class="stamp">source: board data.json · 953 projects · GitHub dep graphs + demo SBOM</div>
     <div class="camhud">
       <span id="camreadout">CAM 1.00×</span>
       <button type="button" id="btn-reset" title="Back to the solar system, reset zoom">RESET VIEW</button>
@@ -440,6 +445,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   var gOrbits = document.getElementById('orbits');
   var gPlanets = document.getElementById('planets');
   var gEco = document.getElementById('eco');
+  var gDep = document.getElementById('dep');
   var dosBody = document.getElementById('dos-body');
   var dosKicker = document.getElementById('dos-kicker');
   var camreadout = document.getElementById('camreadout');
@@ -489,7 +495,8 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   var DEMO = {};
   (DATA.units || []).forEach(function (u) { DEMO[u.slug] = u; });
 
-  var state = { auto: true, t: 0, zoom: 1, eco: null, list: null, unit: null };
+  var state = { auto: true, t: 0, zoom: 1, eco: null, list: null, unit: null, project: null, ecoZoom: 1, coords: null };
+  var anim = null;
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -499,6 +506,66 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
   function plural(n, s) { return n + ' ' + s + (n === 1 ? '' : 's'); }
   function hideTip() { if (tip) tip.style.display = 'none'; }
+
+  function focusTransform(s, px, py) {
+    return 'translate(' + CX + ' ' + CY + ') scale(' + s.toFixed(4) + ') translate(-' + px.toFixed(1) + ' -' + py.toFixed(1) + ')';
+  }
+  function startAnim(dur, step, done) { anim = { t0: performance.now(), dur: dur, step: step, done: done || null }; }
+
+  function updateChromeForLevel() {
+    if (state.project) {
+      backbar.textContent = '← К ПРОЕКТАМ ' + String(state.eco).toUpperCase();
+      hintbar.textContent = 'HOVER a dependency — name · WHEEL — zoom + labels · ESC — back';
+    } else if (state.eco) {
+      backbar.textContent = '← К ПЛАНЕТАМ';
+      hintbar.textContent = 'HOVER a dot — name · CLICK — dependency star · WHEEL — zoom + labels · ESC — back';
+    } else {
+      hintbar.textContent = 'WHEEL — zoom · CLICK a planet — open its projects · ESC — back';
+    }
+  }
+
+  function updateLabels() {
+    var root = state.project !== null ? gDep : gEco;
+    if (!root) return;
+    var els = root.querySelectorAll('.pnlabel');
+    var z = state.zoom;
+    var i;
+    if (z < 1.22 || !els.length) { for (i = 0; i < els.length; i++) els[i].setAttribute('opacity', '0'); return; }
+    var vx0 = CX - CX / z, vx1 = CX + CX / z;
+    var vy0 = CY - CY / z, vy1 = CY + CY / z;
+    var cand = [];
+    for (i = 0; i < els.length; i++) {
+      var el = els[i];
+      var cx = +el.getAttribute('data-cx'), cy = +el.getAttribute('data-cy');
+      if (cx < vx0 + 20 || cx > vx1 - 20 || cy < vy0 + 20 || cy > vy1 - 20) continue;
+      el.setAttribute('font-size', (11 / z).toFixed(2));
+      cand.push({ el: el, w: +(el.getAttribute('data-w') || 0) });
+    }
+    cand.sort(function (a, b) { return b.w - a.w; });
+    for (i = 0; i < els.length; i++) els[i].setAttribute('opacity', '0');
+    var boxes = [], shown = 0;
+    var maxN = z >= 3.0 ? 120 : z >= 2.3 ? 64 : z >= 1.7 ? 30 : 12;
+    for (i = 0; i < cand.length; i++) {
+      var c = cand[i], e = c.el;
+      var tx = +e.getAttribute('x'), ty = +e.getAttribute('y');
+      var end = e.getAttribute('text-anchor') === 'end';
+      var tw = e.textContent.length * 6.6 / z + 4 / z;
+      var hh = 13 / z;
+      var bx = end ? tx - tw : tx;
+      var by = ty - 6.5 / z;
+      if (bx < vx0 || bx + tw > vx1 || by < vy0 || by + hh > vy1) continue;
+      var hit = false;
+      for (var k = 0; k < boxes.length; k++) {
+        var o = boxes[k];
+        if (bx < o[2] && bx + tw > o[0] && by < o[3] && by + hh > o[1]) { hit = true; break; }
+      }
+      if (hit) continue;
+      boxes.push([bx, by, bx + tw, by + hh]);
+      e.setAttribute('opacity', '1');
+      shown++;
+      if (shown >= maxN) break;
+    }
+  }
 
   /* ---------- starfield ---------- */
   (function () {
@@ -585,28 +652,30 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     var e = ECO[key];
     if (!e) return;
     state.auto = false; btnSpin.textContent = 'SPIN: OFF'; btnSpin.style.display = 'none';
-    state.eco = key; state.unit = null; state.zoom = 1;
+    state.eco = key; state.unit = null; state.project = null; state.zoom = 1; state.ecoZoom = 1;
     backbar.style.display = '';
-    hintbar.textContent = 'HOVER a dot — name · CLICK — dossier · WHEEL — zoom · ESC — back';
     gSolar.style.display = 'none';
-    gEco.style.display = '';
+    gEco.style.display = ''; gEco.style.opacity = '1';
+    gDep.style.display = 'none'; gDep.style.opacity = '1';
     btnBack.style.display = '';
-    applyZoom();
     buildEco(key);
+    applyZoom();
     showEco(key);
+    updateChromeForLevel();
   }
 
   function backToSolar() {
-    state.eco = null; state.list = null; state.unit = null; state.zoom = 1; state.auto = true;
+    state.eco = null; state.list = null; state.unit = null; state.project = null; state.zoom = 1; state.ecoZoom = 1; state.auto = true;
     backbar.style.display = 'none';
     btnSpin.style.display = '';
     btnSpin.textContent = 'SPIN: ON';
-    hintbar.textContent = 'WHEEL — zoom · CLICK a planet — open its projects · ESC — back';
-    gEco.style.display = 'none'; gEco.innerHTML = '';
+    gEco.style.display = 'none'; gEco.innerHTML = ''; gEco.style.opacity = '1';
+    gDep.style.display = 'none'; gDep.innerHTML = ''; gDep.style.opacity = '1';
     btnBack.style.display = 'none';
     gSolar.style.display = '';
     hideTip();
     applyZoom();
+    updateChromeForLevel();
     showStandby();
   }
 
@@ -618,10 +687,8 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     list.sort(function (a, b) { return b.q - a.q || b.deps - a.deps; });
     state.list = list;
     var n = list.length;
-    var topSet = {};
-    list.slice().sort(function (a, b) { return b.deps - a.deps; }).slice(0, 7).forEach(function (p) { topSet[p.slug] = true; });
-
     var parts = [];
+    var coords = [];
     parts.push(
       '<g id="eco-home" style="cursor:pointer" role="button" tabindex="0" aria-label="Back to the planets">' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="112" fill="' + e.color + '" opacity=".06"/>' +
@@ -644,22 +711,23 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       var col = TCOLOR[p.tier];
       var nr = 2.8 + Math.min(7.5, Math.sqrt(p.deps) * 0.22);
       var lw = 0.8 + Math.min(1.2, Math.sqrt(p.deps) * 0.08);
+      coords[i] = [x, y, nr];
       parts.push('<line class="qthread" x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" ' +
         'stroke="' + col + '" stroke-width="' + lw.toFixed(2) + '" stroke-opacity=".38" stroke-linecap="round" pointer-events="none"/>');
       parts.push('<g class="pnode" data-i="' + i + '" role="button" aria-label="' + esc(p.slug) + ' — ' + p.q + '% fresh, ' + p.deps + ' dependencies">' +
         '<circle class="psel" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (nr + 4).toFixed(1) + '" fill="none" stroke="#ffe7a0" stroke-width="1.5" opacity="0"/>' +
         '<circle class="pdot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + nr.toFixed(1) + '" fill="' + col + '" fill-opacity=".88" stroke="#04100c" stroke-width=".8"/>' +
         '</g>');
-      if (topSet[p.slug]) {
-        var short = p.slug.split('/')[1] || p.slug;
-        var toRight = x < 1000;
-        var tx = toRight ? x + nr + 4 : x - nr - 4;
-        parts.push('<text class="pnlabel" x="' + tx.toFixed(1) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="' + (toRight ? 'start' : 'end') + '" font-size="10.5" fill="#d9e5cc" ' +
-          'style="paint-order:stroke;stroke:#030805;stroke-width:3px;stroke-linejoin:round;font-family:Consolas,monospace;pointer-events:none">' + esc(short) + '</text>');
-      }
+      var short = p.slug.split('/')[1] || p.slug;
+      var toRight = x < 1000;
+      var tx = toRight ? x + nr + 4 : x - nr - 4;
+      parts.push('<text class="pnlabel" data-cx="' + x.toFixed(1) + '" data-cy="' + y.toFixed(1) + '" data-w="' + p.deps + '" x="' + tx.toFixed(1) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="' + (toRight ? 'start' : 'end') + '" font-size="10.5" opacity="0" fill="#d9e5cc" ' +
+        'style="paint-order:stroke;stroke:#030805;stroke-width:3px;stroke-linejoin:round;font-family:Consolas,monospace;pointer-events:none">' + esc(short) + '</text>');
     }
     gEco.innerHTML = parts.join('');
+    state.coords = coords;
     hideTip();
+    updateLabels();
   }
 
   function showEco(key) {
@@ -698,7 +766,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
         '<span style="color:#ff5d55">' + e.tiers.red + ' red</span> — thread colour = freshness</div>' +
       '<input type="search" id="projfilter" class="pfilter" placeholder="filter ' + e.count + ' projects…" autocomplete="off" spellcheck="false">' +
       '<div class="projlist" id="projlist">' + rows + '</div>' +
-      '<div class="dep-meta" style="margin-top:6px">Each thread goes from the planet to one project. Hover a dot to read its name; click a dot or a row to open its dossier.</div>';
+      '<div class="dep-meta" style="margin-top:6px">Each thread goes from the planet to one project. Hover a dot to read its name; click a dot or a row to zoom into its dependency star.</div>';
 
     var f = document.getElementById('projfilter');
     if (f) {
@@ -712,6 +780,145 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       });
     }
     dosBody.scrollTop = 0;
+  }
+
+
+  /* ---------- level 3: first-level dependency star ---------- */
+  function depsOf(p) {
+    var demo = DEMO[p.slug];
+    if (demo && demo.direct && demo.direct.length) {
+      return { source: 'demo', items: demo.direct.map(function (d) {
+        return { n: d.n, tier: d.old ? (d.bump === 'major' ? 'red' : 'amber') : 'green', bump: d.bump || null, old: !!d.old };
+      }) };
+    }
+    var arr = (DATA.deps && DATA.deps[p.slug]) || [];
+    if (arr.length) return { source: 'github', items: arr.map(function (n) { return { n: n, tier: 'slate', bump: null, old: null }; }) };
+    return { source: 'none', items: [] };
+  }
+
+  function buildDep(p) {
+    var e = ECO[p.eco] || { color: '#d4a83f' };
+    var dd = depsOf(p);
+    var items = dd.items;
+    var n = items.length;
+    var cx = 700, cy = 450, pr = 52;
+    var short = p.slug.split('/')[1] || p.slug;
+    if (short.length > 16) short = short.slice(0, 15) + '…';
+    var fsz = Math.max(12, Math.min(22, 190 / Math.max(5, short.length)));
+    var parts = [];
+    parts.push(
+      '<g id="dep-home" style="cursor:pointer" role="button" tabindex="0" aria-label="Back to ' + esc(p.eco) + ' projects">' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="108" fill="' + e.color + '" opacity=".06"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + pr + '" fill="#0a141c" stroke="' + e.color + '" stroke-width="2.5"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + pr + '" fill="url(#planetShine)" opacity=".9"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (pr + 13) + '" fill="none" stroke="' + e.color + '" stroke-opacity=".3" stroke-dasharray="3 5"/>' +
+      '<text x="700" y="' + (cy + 3) + '" text-anchor="middle" font-size="' + fsz.toFixed(0) + '" font-weight="700" fill="' + e.color + '">' + esc(short) + '</text>' +
+      '<text x="700" y="' + (cy + 23) + '" text-anchor="middle" font-size="9.5" fill="#a9bfa1">PROJECT · FIRST-LEVEL DEPS ' + n + '</text>' +
+      '<text x="700" y="' + (cy + 38) + '" text-anchor="middle" font-size="9.5" fill="#7e9579">' + esc(p.slug) + '</text>' +
+      '</g>'
+    );
+    if (!n) {
+      parts.push('<text x="700" y="560" text-anchor="middle" font-size="13" fill="#c4a46b">NO FIRST-LEVEL DEPENDENCY GRAPH FOR THIS PROJECT</text>');
+      gDep.innerHTML = parts.join('');
+      return;
+    }
+    for (var i = 0; i < n; i++) {
+      var d = items[i];
+      var rr = 92 + (430 - 92) * Math.sqrt((i + 0.5) / n);
+      var ang = i * 2.399963229728653;
+      var x = cx + rr * Math.cos(ang);
+      var y = cy + rr * Math.sin(ang) * 0.82;
+      var col = d.tier === 'slate' ? '#7f9bb5' : (TCOLOR[d.tier] || '#7f9bb5');
+      var nr = n > 900 ? 1.9 : n > 400 ? 2.5 : 3.4;
+      var lw = n > 900 ? 0.55 : n > 400 ? 0.7 : 0.9;
+      parts.push('<line class="qthread" x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" ' +
+        'stroke="' + col + '" stroke-width="' + lw + '" stroke-opacity=".32" stroke-linecap="round" pointer-events="none"/>');
+      parts.push('<g class="dnode" data-j="' + i + '" aria-label="' + esc(d.n) + ' — first-level dependency">' +
+        '<circle class="ddot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + nr + '" fill="' + col + '" fill-opacity=".9" stroke="#04100c" stroke-width=".7"/></g>');
+      var shortn = d.n.length > 30 ? d.n.slice(0, 29) + '…' : d.n;
+      var toRight = x < 1000;
+      var tx = toRight ? x + nr + 4 : x - nr - 4;
+      parts.push('<text class="pnlabel" data-cx="' + x.toFixed(1) + '" data-cy="' + y.toFixed(1) + '" data-w="0" x="' + tx.toFixed(1) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="' + (toRight ? 'start' : 'end') + '" font-size="10" opacity="0" fill="' + (d.tier === 'slate' ? '#a9c0d0' : '#d9e5cc') + '" ' +
+        'style="paint-order:stroke;stroke:#030805;stroke-width:3px;stroke-linejoin:round;font-family:Consolas,monospace;pointer-events:none">' + esc(shortn) + '</text>');
+    }
+    gDep.innerHTML = parts.join('');
+    hideTip();
+  }
+
+  function openDepStar(i) {
+    if (anim) return;
+    var p = state.list && state.list[i];
+    var c = state.coords && state.coords[i];
+    if (!p || !c || state.project === p.slug) return;
+    state.ecoZoom = state.zoom || 1;
+    var s0 = state.zoom || 1;
+    hideTip();
+    gDep.style.display = 'none';
+    buildDep(p);
+    var x = c[0], y = c[1];
+    startAnim(360, function (er) {
+      var s = s0 + (s0 * 4.2 - s0) * er;
+      var px = CX + (x - CX) * er;
+      var py = CY + (y - CY) * er;
+      gEco.setAttribute('transform', focusTransform(s, px, py));
+      gEco.style.opacity = String(1 - 0.85 * er);
+    }, function () {
+      gEco.style.display = 'none'; gEco.style.opacity = '1';
+      state.project = p.slug;
+      state.zoom = 1;
+      gDep.style.display = '';
+      gDep.style.opacity = '0';
+      gDep.setAttribute('transform', focusTransform(0.82, CX, CY));
+      startAnim(260, function (er) {
+        gDep.setAttribute('transform', focusTransform(0.82 + 0.18 * er, CX, CY));
+        gDep.style.opacity = String(er);
+      }, function () {
+        gDep.style.opacity = '1';
+        applyZoom();
+        updateChromeForLevel();
+      });
+      updateChromeForLevel();
+    });
+  }
+
+  function backToEcoAnimated() {
+    if (!state.project || anim) return;
+    var i = state.unit;
+    var c = state.coords && state.coords[i];
+    var s0 = state.ecoZoom || 1;
+    hideTip();
+    if (!c) {
+      state.project = null; state.zoom = s0;
+      gDep.style.display = 'none'; gEco.style.display = ''; gEco.style.opacity = '1';
+      applyZoom(); showEco(state.eco); updateChromeForLevel();
+      return;
+    }
+    var x = c[0], y = c[1];
+    gEco.style.display = ''; gEco.style.opacity = '0';
+    gEco.setAttribute('transform', focusTransform(s0 * 4.2, x, y));
+    startAnim(400, function (er) {
+      var s = s0 * 4.2 + (s0 - s0 * 4.2) * er;
+      var px = x + (CX - x) * er;
+      var py = y + (CY - y) * er;
+      gEco.setAttribute('transform', focusTransform(s, px, py));
+      gEco.style.opacity = String(er);
+      gDep.style.opacity = String(1 - er);
+    }, function () {
+      gDep.style.display = 'none'; gDep.style.opacity = '1';
+      state.project = null; state.zoom = s0;
+      applyZoom();
+      showEco(state.eco);
+      state.unit = i;
+      var el = gEco.querySelector('.pnode[data-i="' + i + '"] .psel');
+      if (el) el.setAttribute('opacity', '1');
+      updateChromeForLevel();
+    });
+  }
+
+  function goUp() {
+    if (anim) return;
+    if (state.project) { backToEcoAnimated(); return; }
+    if (state.eco) backToSolar();
   }
 
   function showProject(i) {
@@ -730,20 +937,27 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       '&title=' + encodeURIComponent('Scan request: ' + p.slug) +
       '&repository=' + encodeURIComponent(p.slug);
 
+    var dd = depsOf(p);
     var directHtml;
-    if (demo && demo.direct && demo.direct.length) {
+    if (dd.source !== 'none') {
       var oldCount = 0, freshCount = 0;
-      var chips = demo.direct.map(function (d) {
-        if (d.old) { oldCount++; return '<span class="chip ' + esc(d.bump || 'patch') + '">' + esc(d.n) + '</span>'; }
-        freshCount++; return '<span class="chip fresh">' + esc(d.n) + '</span>';
+      var chips = dd.items.map(function (d) {
+        if (d.tier === 'slate') return '<span class="chip unk">' + esc(d.n) + '</span>';
+        if (d.tier === 'green') { freshCount++; return '<span class="chip fresh">' + esc(d.n) + '</span>'; }
+        oldCount++;
+        return '<span class="chip ' + (d.tier === 'red' ? 'major' : 'minor') + '">' + esc(d.n) + '</span>';
       }).join('');
-      directHtml = '<h3>DIRECT DEPENDENCIES · FIRST LEVEL · ' + demo.direct.length + '</h3>' +
-        '<div class="dep-meta">' + oldCount + ' outdated · ' + freshCount + ' fresh — unique names from the demo CycloneDX scan (may differ from the current board row)</div>' +
+      var dmeta;
+      if (dd.source === 'demo') dmeta = oldCount + ' outdated · ' + freshCount + ' fresh — unique names from the demo CycloneDX scan (may differ from the current board row)';
+      else dmeta = 'GitHub Dependency Graph root edges · ' + dd.items.length + ' first-level packages · freshness per dependency is not reported by this source';
+      directHtml = '<h3>DIRECT DEPENDENCIES · FIRST LEVEL · ' + dd.items.length + '</h3>' +
+        '<div class="dep-meta">' + dmeta + '</div>' +
         '<div class="dep-list">' + chips + '</div>';
     } else {
       directHtml = '<h3>DIRECT DEPENDENCIES · FIRST LEVEL</h3>' +
-        '<p class="dep-meta">The board snapshot keeps aggregate counts. First-level dependency names are included only for the demo-scanned projects — press ПРОВЕРИТЬ ! to request a fresh report.</p>';
+        '<p class="dep-meta">No GitHub dependency graph is available for this repository (missing, disabled or too large). Press ПРОВЕРИТЬ ! to request a fresh scan.</p>';
     }
+
 
     var freshN = p.deps - p.outdated;
     var pct = p.q;
@@ -776,18 +990,21 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       directHtml +
       '<button type="button" class="rel" style="margin-top:12px" data-eco-back="' + esc(p.eco) + '">← ALL ' + esc(String(p.eco).toUpperCase()) + ' PROJECTS</button>';
     dosBody.scrollTop = 0;
+    if (state.project !== p.slug) openDepStar(i);
   }
 
   /* ---------- zoom ---------- */
   function applyZoom() {
     var tr = 'translate(' + CX + ' ' + CY + ') scale(' + state.zoom.toFixed(3) + ') translate(-' + CX + ' -' + CY + ')';
     gSolar.setAttribute('transform', tr);
-    gEco.setAttribute('transform', tr);
+    if (state.project !== null) gDep.setAttribute('transform', tr); else gEco.setAttribute('transform', tr);
     camreadout.textContent = 'CAM ' + state.zoom.toFixed(2) + '×';
+    updateLabels();
   }
 
   svg.addEventListener('wheel', function (ev) {
     ev.preventDefault();
+    if (anim) return;
     var f = Math.exp(-ev.deltaY * 0.0014);
     state.zoom = Math.max(0.65, Math.min(3.6, state.zoom * f));
     applyZoom();
@@ -803,7 +1020,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
         '<ul class="steps">' +
           '<li><span>01</span> click a planet — the orbits freeze and all its projects appear</li>' +
           '<li><span>02</span> read the quality threads: green ≥50% fresh · amber 25–49% · red &lt;25%</li>' +
-          '<li><span>03</span> hover a dot for its name; click it for the project dossier</li>' +
+          '<li><span>03</span> hover a dot for its name; click it to zoom into its first-level dependency star</li>' +
         '</ul>' +
         '<p style="margin-top:12px">Thread = planet → project. Dot size = dependencies.</p>' +
         '<p>WHEEL — zoom · ESC — back to the solar system</p>' +
@@ -812,8 +1029,8 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
 
   /* ---------- delegation: ring dots, central planet, dossier rows ---------- */
   gEco.addEventListener('click', function (ev) {
-    if (!ev.target.closest) return;
-    if (ev.target.closest('#eco-home')) { backToSolar(); return; }
+    if (anim || !ev.target.closest) return;
+    if (ev.target.closest('#eco-home')) { goUp(); return; }
     var n = ev.target.closest('.pnode');
     if (n) showProject(+n.getAttribute('data-i'));
   });
@@ -828,21 +1045,33 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     tip.style.display = 'block';
   });
   gEco.addEventListener('pointerleave', hideTip);
+  gDep.addEventListener('pointermove', function (ev) {
+    var n = ev.target.closest ? ev.target.closest('.dnode') : null;
+    if (!n) { hideTip(); return; }
+    tip.textContent = n.getAttribute('aria-label');
+    tip.style.left = (ev.clientX + 14) + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.display = 'block';
+  });
+  gDep.addEventListener('pointerleave', hideTip);
+  gDep.addEventListener('click', function (ev) {
+    if (ev.target.closest && ev.target.closest('#dep-home')) goUp();
+  });
 
   dosBody.addEventListener('click', function (ev) {
     if (!ev.target.closest) return;
     var b = ev.target.closest('[data-proj]');
     if (b) { showProject(+b.getAttribute('data-proj')); return; }
     var a = ev.target.closest('[data-eco-back]');
-    if (a) { showEco(a.getAttribute('data-eco-back')); }
+    if (a) { goUp(); }
   });
 
-  document.getElementById('dos-close').addEventListener('click', backToSolar);
+  document.getElementById('dos-close').addEventListener('click', goUp);
   document.getElementById('bg').addEventListener('click', function () { if (state.eco === null) showStandby(); });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') backToSolar(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') goUp(); });
 
-  document.getElementById('btn-back').addEventListener('click', backToSolar);
-  document.getElementById('backbar').addEventListener('click', backToSolar);
+  document.getElementById('btn-back').addEventListener('click', goUp);
+  document.getElementById('backbar').addEventListener('click', goUp);
   document.getElementById('btn-reset').addEventListener('click', function () {
     state.zoom = 1; applyZoom();
     if (state.eco) backToSolar(); else state.t = 0;
@@ -857,7 +1086,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   document.getElementById('worldstats').innerHTML =
     '<b>' + ECOS.length + '</b> planets · <b>' + projects.length + '</b> projects<br>' +
     '<span class="numgreen">' + TIERS.green + '</span> green · <span class="numamber">' + TIERS.amber + '</span> amber · <span class="numred">' + TIERS.red + '</span> red<br>' +
-    'quality threads = freshness';
+    'quality threads = freshness · dep graphs ' + Object.keys(DATA.deps || {}).length + '/' + projects.length;
   document.getElementById('build-date').textContent = (DATA.generated || '').slice(0, 10) || '2026-12-19';
 
   showStandby();
@@ -865,6 +1094,14 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   /* ---------- animation ---------- */
   var lastT = 0;
   function tick(t) {
+    if (anim) {
+      var p = (t - anim.t0) / anim.dur;
+      if (p < 0) p = 0;
+      if (p > 1) p = 1;
+      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      anim.step(e);
+      if (p >= 1) { var a = anim; anim = null; if (a.done) a.done(); }
+    }
     if (state.auto && state.eco === null) state.t += 0.001 * (t - (lastT || t));
     lastT = t;
     if (state.eco === null) drawSolar();

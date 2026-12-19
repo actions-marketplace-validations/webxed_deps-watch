@@ -118,6 +118,12 @@ a { color: #c9d9bd; }
 .backbar { position:absolute; left:50%; top:14px; transform:translateX(-50%); z-index:6; padding:8px 16px; font:inherit; font-size:12.5px; font-weight:800; letter-spacing:.12em; color:#110b02; background:linear-gradient(180deg,#ffd15c,#e0a52e 60%,#a77516); border:2px solid #ffe29a; box-shadow:0 0 0 1px #4a340e, 0 2px 0 #5b4010, 0 0 20px rgba(255,187,63,.25); cursor:pointer; }
 .backbar:hover { background:linear-gradient(180deg,#ffe589,#f0b53c 60%,#c08b1b); box-shadow:0 0 0 1px #4a340e, 0 2px 0 #5b4010, 0 0 28px rgba(255,210,100,.55); }
 .backbar:active { transform:translateX(-50%) translateY(1px); }
+.tetris-btn { display:none; position:absolute; left:50%; top:52px; transform:translateX(-50%); z-index:6; align-items:center; gap:7px; padding:5px 13px 5px 9px; font:inherit; font-size:11px; font-weight:800; letter-spacing:.13em; color:#d6efff; background:linear-gradient(180deg,#142b4a,#081526); border:2px solid #7ddcff; box-shadow:0 0 0 1px #0b2235, 0 0 18px rgba(85,190,255,.3); cursor:pointer; animation:tbglow 2.6s ease-in-out infinite alternate; }
+body.deep .tetris-btn { display:flex; }
+.tetris-btn:hover { border-color:#ffe29a; color:#fff7cc; }
+.tetris-btn:active { transform:translateX(-50%) translateY(1px); }
+.tetris-btn svg { width:24px; height:24px; display:block; }
+@keyframes tbglow { 0% { box-shadow:0 0 0 1px #0b2235, 0 0 12px rgba(85,190,255,.22); } 100% { box-shadow:0 0 0 1px #0b2235, 0 0 24px rgba(120,220,255,.55); } }
 .worldstats {
   position: absolute;
   right: 14px;
@@ -403,6 +409,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   .camhud button { padding:6px 8px; font-size:11px; min-height:32px; }
   #camreadout { display:none; }
   .backbar { top:6px; padding:6px 10px; font-size:11px; letter-spacing:.06em; }
+  .tetris-btn { top:39px; padding:4px 10px 4px 8px; font-size:10px; }
+  .tetris-btn svg { width:20px; height:20px; }
   .dossier { min-height:0; }
   .dos-body { max-height:68vh; }
   .dos-head { font-size:9px; padding:6px 9px; }
@@ -538,6 +546,15 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
     <div id="tip" class="tip"></div>
     <button type="button" id="backbar" class="backbar" style="display:none" title="Вернуться к планетам">← К ПЛАНЕТАМ</button>
+<button type="button" id="tetrisBtn" class="tetris-btn" title="Открыть космический ТЕТРИС" aria-label="Открыть космический тетрис">
+  <svg viewBox="0 0 28 28" aria-hidden="true">
+    <rect x="1" y="2" width="8" height="8" rx="1.6" fill="#5bd8ff"/>
+    <rect x="10" y="2" width="8" height="8" rx="1.6" fill="#ffc75a"/>
+    <rect x="19" y="2" width="8" height="8" rx="1.6" fill="#ff5d7a"/>
+    <rect x="10" y="11" width="8" height="8" rx="1.6" fill="#a0eaff"/>
+  </svg>
+  <span>ТЕТРИС</span>
+</button>
     <div class="worldstats" id="worldstats"></div>
     <div class="hintbar" id="hintbar">CLICK a planet — open · LEFT-DRAG — pan · WHEEL — zoom · ESC — back</div>
     <div class="stamp">source: board data.json · 953 projects · GitHub dep graphs + demo SBOM</div>
@@ -1630,6 +1647,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   }
 
   document.getElementById('tetrisBanner').addEventListener('click', tetrisOpenModal);
+  document.getElementById('tetrisBtn').addEventListener('click', tetrisOpenModal);
   document.getElementById('tetrisClose').addEventListener('click', tetrisCloseModal);
   document.getElementById('tetrisRestart').addEventListener('click', function () { tetrisReset(); });
   document.getElementById('tetrisPause').addEventListener('click', tetrisTogglePause);

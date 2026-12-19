@@ -324,12 +324,57 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
 .tip { position: fixed; z-index: 70; pointer-events: none; display: none; padding: 4px 7px; background: rgba(4,10,7,.95); border: 1px solid #d4a83f; color: #e7e1b9; font: 11px Consolas, monospace; white-space: nowrap; box-shadow: 0 0 14px #000; }
 .eco-sigil { font-size: 10px !important; }
 
+
+/* ---------- silly TETRIS banner (levels 2 & 3 only) ---------- */
+.tetris-banner { display:none; width:100%; height:44px; align-items:center; gap:8px; padding:0 10px; border:0; border-bottom:1px solid #6a5a2a; background:linear-gradient(90deg,#3b1763,#0d3a58,#541a3a,#143a63,#3b1763); background-size:400% 100%; animation:tb-bg 6s linear infinite; color:#ffe76e; font:800 14px Consolas,monospace; letter-spacing:.11em; cursor:pointer; overflow:hidden; position:relative; z-index:5; text-shadow:0 0 10px #ffcc44; }
+.tetris-banner:hover { filter:brightness(1.25); }
+.tb-ding { display:inline-block; animation:tb-ding .7s ease-in-out infinite alternate; font-size:16px; color:#8be9ff; }
+.tb-marquee { flex:1; overflow:hidden; white-space:nowrap; height:100%; position:relative; }
+.tb-run { display:inline-block; padding-left:100%; animation:tb-run 16s linear infinite; line-height:42px; }
+body.deep .tetris-banner { display:flex; }
+body.deep .layout { height:calc(100vh - 72px - 44px); }
+@keyframes tb-bg { 0% { background-position:0 0; } 100% { background-position:400% 0; } }
+@keyframes tb-run { 0% { transform:translateX(0); } 100% { transform:translateX(-100%); } }
+@keyframes tb-ding { 0% { transform:translateY(-2px) rotate(-9deg); } 100% { transform:translateY(2px) rotate(9deg); } }
+
+/* ---------- cosmic TETRIS modal ---------- */
+.tetris-modal { display:none; position:fixed; inset:0; z-index:100; align-items:center; justify-content:center; padding:16px; overflow:auto; background:radial-gradient(circle at 50% 20%, rgba(24,44,74,.94), rgba(2,5,10,.97) 70%); }
+.tetris-modal.open { display:flex; }
+.tetris-panel { width:720px; max-width:96vw; max-height:96vh; overflow:auto; border:2px solid #c9a44a; background:linear-gradient(180deg,#0a1420,#050a12); box-shadow:0 0 0 3px #111c22, 0 0 60px rgba(70,150,255,.25); padding:14px 16px 12px; }
+.tetris-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:1px solid #31465c; margin-bottom:10px; padding-bottom:8px; }
+.tet-kicker { color:#84a3b7; font-size:10px; letter-spacing:.16em; }
+.tetris-head h2 { margin:2px 0 0; font-size:22px; letter-spacing:.08em; color:#ffdb7e; text-shadow:0 0 16px rgba(255,190,60,.4); }
+.tetris-x { background:#182113; border:1px solid #5c4c27; color:#bfc7a0; font:inherit; font-size:10px; padding:4px 7px; cursor:pointer; }
+.tetris-x:hover { border-color:var(--gold); color:#ffe6a0; }
+.tetris-main { display:flex; gap:16px; align-items:flex-start; }
+#tetrisBoard { border:1px solid #4a6d88; box-shadow:0 0 30px rgba(70,140,220,.25); background:#030812; width:300px; height:600px; flex:none; outline:none; }
+.tetris-side { flex:1; min-width:180px; display:flex; flex-direction:column; gap:8px; }
+.tet-label { font-size:10px; letter-spacing:.14em; color:#8aa9bd; }
+#tetrisNext { border:1px solid #334b60; background:#040a14; width:120px; height:120px; }
+.tet-stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
+.tet-stats div { border:1px solid #2a4054; background:#07101c; padding:4px 6px; display:flex; flex-direction:column; }
+.tet-stats span { font-size:9px; color:#7f9bae; letter-spacing:.1em; }
+.tet-stats b { font-size:18px; color:#e9f4f0; }
+.tet-theme { font-size:11px; color:#ffe6a0; line-height:1.5; word-break:break-word; }
+.tet-mix { font-size:10.5px; color:#9bb7c9; line-height:1.6; }
+.tet-legend { display:flex; flex-direction:column; gap:4px; font-size:10.5px; color:#a9bfd0; }
+.tet-legend .sw { display:inline-block; width:12px; height:12px; margin-right:5px; vertical-align:middle; }
+.tet-legend .sw.blue { background:#45c3ff; box-shadow:0 0 8px #45c3ff; }
+.tet-legend .sw.red { background:#ff4d62; box-shadow:0 0 8px #ff4d62; }
+.tet-controls { display:flex; gap:6px; margin-top:2px; }
+.tet-controls button { flex:1; background:#10253d; border:1px solid #4e7999; color:#cfeaff; font:inherit; font-size:11px; padding:6px 4px; cursor:pointer; letter-spacing:.05em; }
+.tet-controls button:hover { border-color:#ffcf7a; color:#fff; }
+.tet-keys { font-size:10px; color:#6f899b; line-height:1.7; }
+.tetris-foot { font-size:10px; color:#608197; border-top:1px solid #273b4d; margin-top:10px; padding-top:6px; }
+@media (max-width: 760px) { .tetris-main { flex-direction:column; align-items:center; } #tetrisBoard { width:240px; height:480px; } .tetris-side { width:100%; } }
+
 @media (max-width: 1100px) {
   body { overflow: auto; }
   .layout { display: flex; flex-direction: column; height: auto; }
   .stage { height: 72vh; min-height: 420px; }
   .dossier { height: auto; min-height: 300px; }
   .topmeta { display: none; }
+  body.deep .layout { height: auto; }
 }
 </style>
 </head>
@@ -352,6 +397,12 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     <a href="clean.html">clean repositories</a>
   </nav>
 </header>
+
+<button type="button" id="tetrisBanner" class="tetris-banner" title="Открыть космический ТЕТРИС">
+  <span class="tb-ding">▚▚</span>
+  <span class="tb-marquee"><span class="tb-run">★ А СЛАБО СЫГРАТЬ В ТЕТРИС?! ★ КОСМИЧЕСКИЕ БЛОКИ ИЗ ПАКЕТОВ ★ ЖМИ СЮДА ★ ОНИ САМИ СГОРЯТ ★ А СЛАБО СЫГРАТЬ В ТЕТРИС?! ★</span></span>
+  <span class="tb-ding">▚▚</span>
+</button>
 
 <main class="layout">
   <section class="stage" id="stage">
@@ -436,6 +487,39 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   </aside>
 </main>
 
+<div id="tetrisModal" class="tetris-modal" aria-hidden="true">
+  <div class="tetris-panel" role="dialog" aria-modal="true" aria-label="Космический тетрис">
+    <div class="tetris-head">
+      <div><div class="tet-kicker">DEPS-WATCH ARCADE /// ЗАЛЕТЕЛ В ТЕТРИС</div><h2>КОСМИЧЕСКИЙ ТЕТРИС</h2></div>
+      <button type="button" id="tetrisClose" class="tetris-x">✕ ЗАКРЫТЬ</button>
+    </div>
+    <div class="tetris-main">
+      <canvas id="tetrisBoard" width="300" height="600" tabindex="0" aria-label="Игровое поле тетриса"></canvas>
+      <div class="tetris-side">
+        <div class="tet-label">СЛЕДУЮЩАЯ ФИГУРА</div>
+        <canvas id="tetrisNext" width="120" height="120"></canvas>
+        <div class="tet-stats">
+          <div><span>ОЧКИ</span><b id="tetScore">0</b></div>
+          <div><span>ЛИНИИ</span><b id="tetLines">0</b></div>
+          <div><span>УРОВЕНЬ</span><b id="tetLevel">1</b></div>
+        </div>
+        <div class="tet-theme" id="tetSubject"></div>
+        <div class="tet-mix" id="tetMix"></div>
+        <div class="tet-legend">
+          <span><i class="sw blue"></i>свежие — голубые</span>
+          <span><i class="sw red"></i>протухшие — красные</span>
+        </div>
+        <div class="tet-controls">
+          <button type="button" id="tetrisRestart">ЗАНОВО</button>
+          <button type="button" id="tetrisPause">ПАУЗА</button>
+        </div>
+        <div class="tet-keys">← → — двигать · ↑ — вращать · ↓ — быстрее<br>ПРОБЕЛ — сброс · P — пауза · ESC — закрыть</div>
+      </div>
+    </div>
+    <div class="tetris-foot">Блоки — это пакеты из выбранного среза: голубые = свежие, красные = протухшие. Оттенки — чтобы отличать блоки.</div>
+  </div>
+</div>
+
 <script id="world-data" type="application/json">__WORLD_DATA__</script>
 <script>
 (function () {
@@ -498,8 +582,9 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   var DEMO = {};
   (DATA.units || []).forEach(function (u) { DEMO[u.slug] = u; });
 
-  var state = { auto: true, t: 0, zoom: 1, eco: null, list: null, unit: null, project: null, ecoZoom: 1, coords: null, panX: 0, ecoPanX: 0, suppressClickUntil: 0 };
+  var state = { auto: true, t: 0, zoom: 1, eco: null, list: null, unit: null, project: null, ecoZoom: 1, coords: null, panX: 0, ecoPanX: 0, suppressClickUntil: 0, tetrisOpen: false };
   var anim = null;
+  var histDepth = 0;
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -651,9 +736,10 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   }
 
   /* ---------- ecosystem view: ALL projects on quality threads ---------- */
-  function enterEco(key) {
+  function enterEco(key, fromHistory) {
     var e = ECO[key];
     if (!e) return;
+    document.body.classList.add('deep');
     state.auto = false; btnSpin.textContent = 'SPIN: OFF'; btnSpin.style.display = 'none';
     state.eco = key; state.unit = null; state.project = null; state.zoom = 1; state.ecoZoom = 1; state.panX = 0; state.ecoPanX = 0;
     backbar.style.display = '';
@@ -665,10 +751,17 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     applyZoom();
     showEco(key);
     updateChromeForLevel();
+    if (!fromHistory) {
+      history.pushState({ dw: 1, depth: 1, eco: key }, '', location.pathname + location.search);
+      histDepth = 1;
+    }
   }
 
   function backToSolar() {
+    if (state.tetrisOpen) tetrisCloseModal();
+    document.body.classList.remove('deep');
     state.eco = null; state.list = null; state.unit = null; state.project = null; state.zoom = 1; state.ecoZoom = 1; state.panX = 0; state.ecoPanX = 0; state.auto = true;
+    histDepth = 0;
     backbar.style.display = 'none';
     btnSpin.style.display = '';
     btnSpin.textContent = 'SPIN: ON';
@@ -848,11 +941,15 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     hideTip();
   }
 
-  function openDepStar(i) {
+  function openDepStar(i, fromHistory) {
     if (anim) return;
     var p = state.list && state.list[i];
     var c = state.coords && state.coords[i];
     if (!p || !c || state.project === p.slug) return;
+    if (!fromHistory) {
+      history.pushState({ dw: 1, depth: 2, eco: p.eco, slug: p.slug }, '', location.pathname + location.search);
+      histDepth = 2;
+    }
     state.ecoZoom = state.zoom || 1;
     state.ecoPanX = state.panX || 0;
     var s0 = state.zoom || 1;
@@ -922,11 +1019,32 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
 
   function goUp() {
     if (anim) return;
+    if (histDepth > 0) { history.back(); return; }
     if (state.project) { backToEcoAnimated(); return; }
     if (state.eco) backToSolar();
   }
 
-  function showProject(i) {
+  window.addEventListener('popstate', function (ev) {
+    var hs = ev.state;
+    anim = null;
+    if (state.tetrisOpen) tetrisCloseModal();
+    if (!hs || !hs.dw) { histDepth = 0; if (state.eco !== null) backToSolar(); return; }
+    histDepth = hs.depth || 0;
+    if (histDepth === 0) { backToSolar(); return; }
+    if (histDepth === 1) {
+      if (state.eco === hs.eco && state.project) backToEcoAnimated();
+      else enterEco(hs.eco, true);
+      return;
+    }
+    if (histDepth === 2) {
+      if (state.eco !== hs.eco || state.project) enterEco(hs.eco, true);
+      var idx = state.list ? state.list.findIndex(function (x) { return x.slug === hs.slug; }) : -1;
+      if (idx >= 0) showProject(idx, true);
+      else if (state.eco === hs.eco) showEco(hs.eco);
+    }
+  });
+
+  function showProject(i, fromHistory) {
     var p = state.list && state.list[i];
     if (!p) return;
     state.unit = i;
@@ -995,7 +1113,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       directHtml +
       '<button type="button" class="rel" style="margin-top:12px" data-eco-back="' + esc(p.eco) + '">← ALL ' + esc(String(p.eco).toUpperCase()) + ' PROJECTS</button>';
     dosBody.scrollTop = 0;
-    if (state.project !== p.slug) openDepStar(i);
+    if (state.project !== p.slug) openDepStar(i, fromHistory);
   }
 
   /* ---------- zoom ---------- */
@@ -1115,13 +1233,14 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     if (Date.now() < state.suppressClickUntil) return;
     if (state.eco === null) showStandby();
   });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') goUp(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !state.tetrisOpen) goUp(); });
 
   document.getElementById('btn-back').addEventListener('click', goUp);
   document.getElementById('backbar').addEventListener('click', goUp);
   document.getElementById('btn-reset').addEventListener('click', function () {
     state.zoom = 1; state.panX = 0; applyZoom();
-    if (state.eco) backToSolar(); else state.t = 0;
+    if (state.eco) { if (histDepth > 0) history.go(-histDepth); else backToSolar(); }
+    else state.t = 0;
   });
   btnSpin.addEventListener('click', function () {
     if (state.eco) { backToSolar(); return; }
@@ -1136,7 +1255,300 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     'quality threads = freshness · dep graphs ' + Object.keys(DATA.deps || {}).length + '/' + projects.length;
   document.getElementById('build-date').textContent = (DATA.generated || '').slice(0, 10) || '2026-12-19';
 
-  showStandby();
+  // browser history: every planet / project is an entry; reload restores the same level
+  var restoredFromHistory = false;
+  if (history.state && history.state.dw) {
+    histDepth = history.state.depth || 0;
+    if (histDepth === 1) { enterEco(history.state.eco, true); restoredFromHistory = true; }
+    else if (histDepth === 2) {
+      enterEco(history.state.eco, true);
+      var hi = state.list ? state.list.findIndex(function (x) { return x.slug === history.state.slug; }) : -1;
+      if (hi >= 0) showProject(hi, true);
+      restoredFromHistory = true;
+    }
+  } else {
+    histDepth = 0;
+    history.replaceState({ dw: 1, depth: 0 }, '', location.pathname + location.search);
+  }
+
+  /* ---------- cosmic TETRIS ---------- */
+  var TET_SHAPES = [
+    [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], // I
+    [[0,1,0,0],[1,1,1,0],[0,0,0,0],[0,0,0,0]], // T
+    [[0,1,1,0],[1,1,0,0],[0,0,0,0],[0,0,0,0]], // S
+    [[1,1,0,0],[0,1,1,0],[0,0,0,0],[0,0,0,0]], // Z
+    [[1,0,0,0],[1,1,1,0],[0,0,0,0],[0,0,0,0]], // J
+    [[0,0,1,0],[1,1,1,0],[0,0,0,0],[0,0,0,0]], // L
+    [[0,1,1,0],[0,1,1,0],[0,0,0,0],[0,0,0,0]]  // O
+  ];
+  var TET_BLUE = ['#8eeaff', '#62d4ff', '#4bb7ff', '#6aa5ff', '#a6d8ff'];
+  var TET_RED = ['#ff8b9c', '#ff607a', '#ff4765', '#e24a66', '#ffa08a'];
+  var TET_COLS = 10, TET_ROWS = 20, TET_CELL = 30;
+  var tetrisGame = null, tetrisLast = 0, tetrisLoopActive = false;
+
+  function tetrisTheme() {
+    var label = '', good = 0, bad = 0;
+    if (state.project && state.unit !== null && state.list && state.list[state.unit]) {
+      var p = state.list[state.unit];
+      label = p.slug;
+      good = Math.max(0, p.deps - p.outdated);
+      bad = Math.max(0, p.outdated);
+    } else if (state.eco) {
+      var e = ECO[state.eco];
+      label = 'планета ' + e.key + ' · ' + e.count + ' проектов';
+      good = Math.max(0, e.deps - e.outdated);
+      bad = Math.max(0, e.outdated);
+    }
+    if (!label) { label = 'deps-watch world'; good = 381; bad = 266; }
+    return { label: label, good: good, bad: bad };
+  }
+
+  function tetrisColor() {
+    var g = tetrisGame.theme.good, b = tetrisGame.theme.bad, total = g + b;
+    var blue = total <= 0 ? Math.random() < .5 : Math.random() * total < g;
+    var arr = blue ? TET_BLUE : TET_RED;
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function tetrisMakePiece() {
+    var src = TET_SHAPES[Math.floor(Math.random() * TET_SHAPES.length)];
+    var shape = src.map(function (row) { return row.slice(); });
+    var colors = [];
+    for (var i = 0; i < 4; i++) colors.push(tetrisColor());
+    return { shape: shape, colors: colors };
+  }
+
+  function tetrisCollide(shape, px, py) {
+    for (var y = 0; y < 4; y++) for (var x = 0; x < 4; x++) {
+      if (!shape[y][x]) continue;
+      var bx = px + x, by = py + y;
+      if (bx < 0 || bx >= TET_COLS || by >= TET_ROWS) return true;
+      if (by >= 0 && tetrisGame.board[by][bx]) return true;
+    }
+    return false;
+  }
+
+  function tetrisSpawn() {
+    if (!tetrisGame.next) tetrisGame.next = tetrisMakePiece();
+    tetrisGame.cur = tetrisGame.next;
+    tetrisGame.next = tetrisMakePiece();
+    tetrisGame.x = 3; tetrisGame.y = -1; tetrisGame.dropIn = 0;
+    if (tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y)) tetrisGame.over = true;
+    tetrisDrawNext();
+  }
+
+  function tetrisReset() {
+    var board = [];
+    for (var r = 0; r < TET_ROWS; r++) board.push(new Array(TET_COLS).fill(null));
+    tetrisGame = { board: board, cur: null, next: null, score: 0, lines: 0, level: 1, dropEvery: 800, dropIn: 0, paused: false, over: false, theme: tetrisTheme() };
+    tetrisSpawn();
+    document.getElementById('tetrisPause').textContent = 'ПАУЗА';
+    tetrisUpdateHud();
+  }
+
+  function tetrisUpdateHud() {
+    if (!tetrisGame) return;
+    document.getElementById('tetScore').textContent = tetrisGame.score;
+    document.getElementById('tetLines').textContent = tetrisGame.lines;
+    document.getElementById('tetLevel').textContent = tetrisGame.level;
+    document.getElementById('tetSubject').textContent = 'основа: ' + tetrisGame.theme.label;
+    document.getElementById('tetMix').innerHTML =
+      '<span style="color:#79d7ff">свежих: ' + fmt(tetrisGame.theme.good) + '</span> · ' +
+      '<span style="color:#ff7a8c">протухших: ' + fmt(tetrisGame.theme.bad) + '</span><br>' +
+      'цвет каждого блока тянется по этой пропорции';
+  }
+
+  function tetrisRotateMat(m) {
+    var n = 4, r = [];
+    for (var i = 0; i < n; i++) { r.push([]); for (var j = 0; j < n; j++) r[i][j] = m[n - 1 - j][i]; }
+    return r;
+  }
+
+  function tetrisMove(dx) {
+    if (!tetrisGame || tetrisGame.over || tetrisGame.paused) return;
+    if (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x + dx, tetrisGame.y)) tetrisGame.x += dx;
+  }
+
+  function tetrisTurn() {
+    if (!tetrisGame || tetrisGame.over || tetrisGame.paused) return;
+    var r = tetrisRotateMat(tetrisGame.cur.shape);
+    var offs = [0, -1, 1, -2, 2];
+    for (var i = 0; i < offs.length; i++) {
+      if (!tetrisCollide(r, tetrisGame.x + offs[i], tetrisGame.y)) {
+        tetrisGame.cur.shape = r; tetrisGame.x += offs[i]; return;
+      }
+    }
+  }
+
+  function tetrisLock() {
+    var k = 0;
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) {
+      if (!tetrisGame.cur.shape[r][c]) continue;
+      var by = tetrisGame.y + r, bx = tetrisGame.x + c;
+      if (by >= 0) tetrisGame.board[by][bx] = tetrisGame.cur.colors[k] || '#79c8ff';
+      k++;
+    }
+    var cleared = 0;
+    for (var y = TET_ROWS - 1; y >= 0; y--) {
+      var full = true;
+      for (var x = 0; x < TET_COLS; x++) if (!tetrisGame.board[y][x]) { full = false; break; }
+      if (full) { tetrisGame.board.splice(y, 1); tetrisGame.board.unshift(new Array(TET_COLS).fill(null)); cleared++; y++; }
+    }
+    if (cleared) {
+      var pts = [0, 100, 300, 500, 800][cleared] || 800;
+      tetrisGame.score += pts * tetrisGame.level;
+      tetrisGame.lines += cleared;
+      tetrisGame.level = 1 + Math.floor(tetrisGame.lines / 10);
+      tetrisGame.dropEvery = Math.max(120, 800 - (tetrisGame.level - 1) * 70);
+    }
+    tetrisUpdateHud();
+    tetrisSpawn();
+  }
+
+  function tetrisSoft() {
+    if (!tetrisGame || tetrisGame.over || tetrisGame.paused) return;
+    if (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y + 1)) tetrisGame.y++;
+    else tetrisLock();
+  }
+
+  function tetrisHard() {
+    if (!tetrisGame || tetrisGame.over || tetrisGame.paused) return;
+    var d = 0;
+    while (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y + 1)) { tetrisGame.y++; d++; }
+    tetrisGame.score += d * 2;
+    tetrisLock();
+  }
+
+  function tetrisTogglePause() {
+    if (!tetrisGame || tetrisGame.over) return;
+    tetrisGame.paused = !tetrisGame.paused;
+    document.getElementById('tetrisPause').textContent = tetrisGame.paused ? 'ПРОДОЛЖИТЬ' : 'ПАУЗА';
+  }
+
+  function tetrisRR(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+
+  function tetrisBlock(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.shadowColor = color; ctx.shadowBlur = 9;
+    ctx.fillStyle = color; tetrisRR(ctx, x, y, s, s, s * .2); ctx.fill();
+    ctx.shadowBlur = 0;
+    var g = ctx.createLinearGradient(x, y, x + s, y + s);
+    g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(.35, 'rgba(255,255,255,.06)'); g.addColorStop(1, 'rgba(0,0,0,.28)');
+    ctx.fillStyle = g; tetrisRR(ctx, x, y, s, s, s * .2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; tetrisRR(ctx, x + .5, y + .5, s - 1, s - 1, s * .2); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(x + s * .27, y + s * .27, Math.max(1, s * .06), 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function tetrisDrawNext() {
+    if (!tetrisGame || !tetrisGame.next) return;
+    var c = document.getElementById('tetrisNext'), x = c.getContext('2d');
+    x.clearRect(0, 0, 120, 120);
+    x.fillStyle = '#040a14'; x.fillRect(0, 0, 120, 120);
+    var sh = tetrisGame.next.shape, k = 0, cell = 24, ox = 12, oy = 12;
+    for (var r = 0; r < 4; r++) for (var cc = 0; cc < 4; cc++) {
+      if (!sh[r][cc]) continue;
+      tetrisBlock(x, ox + cc * cell + 1, oy + r * cell + 1, cell - 2, tetrisGame.next.colors[k] || '#79c8ff');
+      k++;
+    }
+  }
+
+  function tetrisDraw() {
+    var c = document.getElementById('tetrisBoard'), x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, 600);
+    g.addColorStop(0, '#071223'); g.addColorStop(1, '#02050c');
+    x.fillStyle = g; x.fillRect(0, 0, 300, 600);
+    for (var s = 0; s < 70; s++) {
+      x.fillStyle = s % 5 === 0 ? '#ffe9ab' : '#7ea8cd';
+      x.globalAlpha = .25 + (s % 4) * .12;
+      x.beginPath(); x.arc((s * 83.7 + 13) % 298, (s * 127.3 + 7) % 598, .7 + (s % 3) * .5, 0, Math.PI * 2); x.fill();
+    }
+    x.globalAlpha = 1;
+    x.strokeStyle = 'rgba(100,150,190,.12)'; x.lineWidth = 1;
+    for (var i = 0; i <= TET_COLS; i++) { x.beginPath(); x.moveTo(i * 30 + .5, 0); x.lineTo(i * 30 + .5, 600); x.stroke(); }
+    for (var j = 0; j <= TET_ROWS; j++) { x.beginPath(); x.moveTo(0, j * 30 + .5); x.lineTo(300, j * 30 + .5); x.stroke(); }
+    if (!tetrisGame) return;
+    for (var r = 0; r < TET_ROWS; r++) for (var cc = 0; cc < TET_COLS; cc++) {
+      if (tetrisGame.board[r][cc]) tetrisBlock(x, cc * 30 + 2, r * 30 + 2, 26, tetrisGame.board[r][cc]);
+    }
+    if (tetrisGame.cur) {
+      var k = 0;
+      for (var r2 = 0; r2 < 4; r2++) for (var c2 = 0; c2 < 4; c2++) {
+        if (!tetrisGame.cur.shape[r2][c2]) continue;
+        var y2 = tetrisGame.y + r2;
+        if (y2 >= 0) tetrisBlock(x, (tetrisGame.x + c2) * 30 + 2, y2 * 30 + 2, 26, tetrisGame.cur.colors[k] || '#79c8ff');
+        k++;
+      }
+    }
+    if (tetrisGame.over || tetrisGame.paused) {
+      x.fillStyle = 'rgba(2,6,15,.76)'; x.fillRect(0, 0, 300, 600);
+      x.textAlign = 'center'; x.fillStyle = '#ffd56a'; x.font = 'bold 26px Consolas, monospace';
+      x.fillText(tetrisGame.over ? 'GAME OVER' : 'ПАУЗА', 150, 275);
+      x.font = '12px Consolas, monospace'; x.fillStyle = '#c4d6e6';
+      x.fillText(tetrisGame.over ? 'нажми ЗАНОВО' : 'P — продолжить', 150, 305);
+    }
+  }
+
+  function tetrisLoop(t) {
+    if (!state.tetrisOpen) { tetrisLoopActive = false; return; }
+    if (!tetrisLast) tetrisLast = t;
+    var dt = t - tetrisLast; tetrisLast = t;
+    if (dt < 0) dt = 0;
+    if (dt > 250) dt = 250;
+    if (tetrisGame && !tetrisGame.paused && !tetrisGame.over) {
+      tetrisGame.dropIn += dt;
+      if (tetrisGame.dropIn >= tetrisGame.dropEvery) {
+        tetrisGame.dropIn = 0;
+        tetrisSoft();
+      }
+    }
+    tetrisDraw();
+    requestAnimationFrame(tetrisLoop);
+  }
+
+  function tetrisOpenModal() {
+    if (state.eco === null) return;
+    state.tetrisOpen = true;
+    var m = document.getElementById('tetrisModal');
+    m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+    tetrisReset();
+    if (!tetrisLoopActive) { tetrisLoopActive = true; tetrisLast = 0; requestAnimationFrame(tetrisLoop); }
+    try { document.getElementById('tetrisBoard').focus(); } catch (e) {}
+  }
+
+  function tetrisCloseModal() {
+    state.tetrisOpen = false;
+    var m = document.getElementById('tetrisModal');
+    m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+  }
+
+  document.getElementById('tetrisBanner').addEventListener('click', tetrisOpenModal);
+  document.getElementById('tetrisClose').addEventListener('click', tetrisCloseModal);
+  document.getElementById('tetrisRestart').addEventListener('click', function () { tetrisReset(); });
+  document.getElementById('tetrisPause').addEventListener('click', tetrisTogglePause);
+  document.getElementById('tetrisModal').addEventListener('click', function (ev) { if (ev.target === this) tetrisCloseModal(); });
+  document.addEventListener('keydown', function (ev) {
+    if (!state.tetrisOpen) return;
+    var k = ev.key;
+    if (k === 'Escape') { ev.preventDefault(); tetrisCloseModal(); return; }
+    if (!tetrisGame) return;
+    if (k === 'ArrowLeft') { ev.preventDefault(); tetrisMove(-1); }
+    else if (k === 'ArrowRight') { ev.preventDefault(); tetrisMove(1); }
+    else if (k === 'ArrowDown') { ev.preventDefault(); tetrisSoft(); tetrisGame.dropIn = 0; }
+    else if (k === 'ArrowUp' || k === 'x' || k === 'X') { ev.preventDefault(); tetrisTurn(); }
+    else if (k === ' ') { ev.preventDefault(); tetrisHard(); }
+    else if (k === 'p' || k === 'P') { ev.preventDefault(); tetrisTogglePause(); }
+    else if (k === 'r' || k === 'R') { ev.preventDefault(); tetrisReset(); }
+  });
+
+
+  if (!restoredFromHistory) showStandby();
 
   /* ---------- animation ---------- */
   var lastT = 0;

@@ -14,6 +14,38 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'dashboard', 'site');
 
+// Lightweight header invitation on the board and clean pages: a real TETRIS
+// gameplay clip is an animated WebP (42 KB) loaded as an image only — no game
+// JS is shipped to these pages and the animation cannot block first paint.
+const TETRIS_INVITE = `
+  <a class="tetris-invite" href="world.html?play=tetris">
+    <span class="ti-copy">
+      <span class="ti-kicker">DEPS-WATCH ARCADE</span>
+      <strong class="ti-title">WANNA PLAY TETRIS?</strong>
+      <span class="ti-sub">Real autoplay preview · blue = fresh, red = stale · progress saves in your browser.</span>
+    </span>
+    <span class="ti-shot" aria-hidden="true"><img src="header-tetris.webp" width="84" height="168" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+    <span class="ti-go">PLAY →</span>
+  </a>`;
+const INVITE_CSS = `
+  .tetris-invite { display:flex; align-items:center; gap:18px; margin-top:16px; padding:12px 18px 12px 20px; border:1px solid #3a2b21; border-radius:12px; background:linear-gradient(100deg,#141b24 0%,#1d1720 100%); color:var(--fg); text-decoration:none; }
+  .tetris-invite:hover, .tetris-invite:focus-visible { border-color:var(--accent); box-shadow:0 0 0 1px rgba(255,138,76,.25), 0 0 28px rgba(255,138,76,.12); outline:none; }
+  .ti-copy { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .ti-kicker { font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.15em; color:var(--gold); }
+  .ti-title { font-size:23px; line-height:1.15; font-weight:800; letter-spacing:.01em; color:#fff0cf; }
+  .ti-sub { font-size:13px; color:var(--dim); }
+  .ti-shot { flex:0 0 auto; display:block; width:84px; height:168px; border:1px solid var(--line); border-radius:5px; overflow:hidden; background:#040a14; box-shadow:0 0 20px rgba(88,166,255,.14); }
+  .ti-shot img { display:block; width:100%; height:100%; }
+  .ti-go { flex:0 0 auto; align-self:center; white-space:nowrap; background:var(--accent); color:#171007; border:1px solid #ffae73; border-radius:7px; padding:9px 14px; font-size:12px; font-weight:800; letter-spacing:.07em; }
+  .tetris-invite:hover .ti-go { background:#ffb07a; }
+  @media (max-width:700px) {
+    .tetris-invite { flex-wrap:wrap; gap:10px 14px; padding:12px 14px; }
+    .ti-copy { flex:1 1 220px; }
+    .ti-shot { width:64px; height:128px; order:2; }
+    .ti-go { order:3; padding:8px 12px; }
+    .ti-title { font-size:20px; }
+  }`;
+
 const YM_COUNTER = `
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -211,6 +243,7 @@ a.brand:hover h1 span { text-decoration:underline; }
   #detail dt { color:var(--dim); }
   #detail dd { margin:0; font-variant-numeric:tabular-nums; }
   .close { float:right; cursor:pointer; color:var(--dim); font-size:20px; line-height:1; }
+${INVITE_CSS}
 </style>
 ${YM_COUNTER}
 ${GTM_COUNTER}
@@ -236,6 +269,7 @@ ${GTM_COUNTER}
     <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md">methodology v1</a>
     <a href="${CORRECTION_URL}">report an error</a>
   </nav>
+${TETRIS_INVITE}
 </header>
 
 <section class="cards">
@@ -499,6 +533,9 @@ for (const [from, to] of [
 if (existsSync(join(ROOT, 'assets', 'favicon.ico'))) {
   writeFileSync(join(OUT, 'favicon.ico'), readFileSync(join(ROOT, 'assets', 'favicon.ico')));
 }
+if (existsSync(join(ROOT, 'assets', 'header-tetris.webp'))) {
+  writeFileSync(join(OUT, 'header-tetris.webp'), readFileSync(join(ROOT, 'assets', 'header-tetris.webp')));
+}
 writeFileSync(join(OUT, 'index.html'), html, 'utf8');
 writeFileSync(join(OUT, 'data.json'), JSON.stringify(payload, null, 2), 'utf8');
 
@@ -579,6 +616,7 @@ a.brand:hover h1 span { text-decoration:underline; }
   .panel h2 { margin:0 0 8px; font-size:17px; }
   .panel p { color:var(--dim); }
   footer { border-top:1px solid var(--line); padding:18px 24px 40px; color:var(--dim); font-size:13px; max-width:1200px; margin:0 auto; }
+${INVITE_CSS}
 </style>
 ${YM_COUNTER}
 ${GTM_COUNTER}
@@ -604,6 +642,7 @@ ${GTM_COUNTER}
     <span>·</span>
     <a href="world.html">deps-watch world</a>
   </nav>
+${TETRIS_INVITE}
   <div class="card"><b>${clean.length}</b><small>clean of ${rows.length} scanned</small></div>
   <div class="card" style="margin-left:10px"><b>${cleanUpToDate}</b><small>also fully up to date</small></div>
 </header>

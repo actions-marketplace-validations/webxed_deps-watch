@@ -4,10 +4,11 @@
 Поддерживать deps-watch 1.x (CLI/MCP) и публичный сайт деплоя: доска риска, clean-каталог и deps-watch world. Релиз — 1.129.2; сейчас проверяем и документируем сайт.
 
 ## Текущая фаза
-HEAD `c9c05d8` docs: refresh world docs and board totals; origin/main `ab34051`. Локально ahead 6 docs-коммитов — не пушить.
+origin/main `ab34051`; локально ahead 8 (docs-коммиты + header invite) — не пушить. База docs: `c9c05d8`, `cdb507d`.
 - Волна сайта: mobile, RU/ZH i18n, панорама Y, кнопка ТЕТРИС, автосейв, holey→red, AUTO, favicon.ico — всё уже на origin/main.
 - deploy run `50482305627` success; live https://webxed.github.io/deps-watch/world.html?v=10
 - READMEs обновлены (952 / 100 951 / 11 328 / 1 988 / 15 253 / 55%) + новый board-overview.png; записка в NEIGHBOR.md.
+- Header invite: главная и clean показывают реальные кадры ТЕТРИСА (анимированный WebP 42 KB, `loading=lazy`, без игрового JS) и ведут в `world.html?play=tetris`.
 
 ## Принятые решения
 - Push/PR/comments — только после явного «пуш»; соседние docs-коммиты не пушить.

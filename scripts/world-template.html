@@ -1895,6 +1895,15 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
   if (!restoredFromHistory) showStandby();
 
+  // Header invitation on the board: world.html?play=tetris opens the game
+  // straight away (picking the biggest planet if no level was restored).
+  var playRequested = false;
+  try { playRequested = new URLSearchParams(location.search).get('play') === 'tetris'; } catch (e) {}
+  if (playRequested) {
+    if (state.eco === null) enterEco('npm');
+    tetrisOpenModal();
+  }
+
   /* ---------- animation ---------- */
   var lastT = 0;
   function tick(t) {

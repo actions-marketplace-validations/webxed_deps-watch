@@ -206,7 +206,10 @@
    "Cosmic TETRIS": "Космический тетрис",
    "AUTO": "АВТО",
    "HOLEY — all blocks are red": "ДЫРЯВЫЙ — все кубики красные",
-   "Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks. A holey slice (vulnerable > 0) → all blocks are red.": "Блоки — это пакеты из выбранного среза: голубые = свежие, красные = протухшие. Оттенки — чтобы отличать блоки. Дырявый срез (уязвимые > 0) → все кубики красные."
+   "Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks. A holey slice (vulnerable > 0) → all blocks are red.": "Блоки — это пакеты из выбранного среза: голубые = свежие, красные = протухшие. Оттенки — чтобы отличать блоки. Дырявый срез (уязвимые > 0) → все кубики красные.",
+   "WANNA PLAY TETRIS?": "А СЛАБО СЫГРАТЬ В ТЕТРИС?",
+   "Real autoplay preview · blue = fresh, red = stale · progress saves in your browser.": "Настоящая автоигра · голубые блоки — свежие, красные — протухшие · прогресс сохраняется в вашем браузере.",
+   "PLAY →": "ИГРАТЬ →"
   },
   "rules": [
    [
@@ -586,7 +589,10 @@
    "Cosmic TETRIS": "宇宙俄罗斯方块",
    "AUTO": "自动",
    "HOLEY — all blocks are red": "有漏洞 — 所有方块都是红色",
-   "Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks. A holey slice (vulnerable > 0) → all blocks are red.": "方块来自所选切片的包：蓝色 = 新鲜，红色 = 过期。不同深浅用于区分方块。有漏洞的切片（vulnerable > 0）→ 所有方块都是红色。"
+   "Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks. A holey slice (vulnerable > 0) → all blocks are red.": "方块来自所选切片的包：蓝色 = 新鲜，红色 = 过期。不同深浅用于区分方块。有漏洞的切片（vulnerable > 0）→ 所有方块都是红色。",
+   "WANNA PLAY TETRIS?": "想玩俄罗斯方块吗？",
+   "Real autoplay preview · blue = fresh, red = stale · progress saves in your browser.": "真实自动游戏预览 · 蓝色 = 新鲜，红色 = 过期 · 进度自动保存在浏览器中。",
+   "PLAY →": "开始游戏 →"
   },
   "rules": [
    [

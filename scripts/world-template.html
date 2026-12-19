@@ -115,6 +115,9 @@ a { color: #c9d9bd; }
 .legend .tiny { color: #6d8468; margin-top: 5px; font-size: 10px; }
 .legend .gap { height: 5px; }
 
+.backbar { position:absolute; left:50%; top:14px; transform:translateX(-50%); z-index:6; padding:8px 16px; font:inherit; font-size:12.5px; font-weight:800; letter-spacing:.12em; color:#110b02; background:linear-gradient(180deg,#ffd15c,#e0a52e 60%,#a77516); border:2px solid #ffe29a; box-shadow:0 0 0 1px #4a340e, 0 2px 0 #5b4010, 0 0 20px rgba(255,187,63,.25); cursor:pointer; }
+.backbar:hover { background:linear-gradient(180deg,#ffe589,#f0b53c 60%,#c08b1b); box-shadow:0 0 0 1px #4a340e, 0 2px 0 #5b4010, 0 0 28px rgba(255,210,100,.55); }
+.backbar:active { transform:translateX(-50%) translateY(1px); }
 .worldstats {
   position: absolute;
   right: 14px;
@@ -390,6 +393,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       <div class="tiny">line: ecosystem planet → its project · click a project → first-level deps</div>
     </div>
 
+    <button type="button" id="backbar" class="backbar" style="display:none" title="Вернуться к планетам">← К ПЛАНЕТАМ</button>
     <div class="worldstats" id="worldstats"></div>
     <div class="hintbar" id="hintbar">WHEEL — zoom · CLICK a planet — open ecosystem · ESC — back</div>
     <div class="stamp">source: demo/reports + CycloneDX SBOM · 12 demo units · first-level dependencies only</div>
@@ -429,6 +433,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   var btnSpin = document.getElementById('btn-spin');
   var btnBack = document.getElementById('btn-back');
   var hintbar = document.getElementById('hintbar');
+  var backbar = document.getElementById('backbar');
   var units = DATA.units, links = DATA.links;
   var U = {}; units.forEach(function (u) { U[u.id] = u; });
   var ECO = {}; DATA.ecosystems.forEach(function (e) { ECO[e.key] = e; });
@@ -531,6 +536,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     if (!e) return;
     state.auto = false; btnSpin.textContent = 'SPIN: OFF'; btnSpin.style.display = 'none';
     state.eco = key; state.unit = null; state.zoom = 1;
+    backbar.style.display = '';
     hintbar.textContent = 'CLICK a unit — first-level dependencies · WHEEL — zoom · ESC — back';
     gSolar.style.display = 'none';
     gEco.style.display = '';
@@ -542,6 +548,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
 
   function backToSolar() {
     state.eco = null; state.unit = null; state.zoom = 1; state.auto = true;
+    backbar.style.display = 'none';
     gEco.style.display = 'none'; gEco.innerHTML = '';
     hintbar.textContent = 'WHEEL — zoom · CLICK a planet — open ecosystem · ESC — back';
     gSolar.style.display = '';
@@ -559,6 +566,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     var parts = [];
     // central planet
     parts.push(
+      '<g id="eco-home" style="cursor:pointer" role="button" tabindex="0" aria-label="Back to the planets">' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="130" fill="' + e.color + '" opacity=".06"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="80" fill="#0a141c" stroke="' + e.color + '" stroke-width="2.5"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="80" fill="url(#planetShine)" opacity=".9"/>' +
@@ -566,7 +574,8 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-size="30" font-weight="700" fill="' + e.color + '">' + esc(e.key) + '</text>' +
       '<text x="' + cx + '" y="' + (cy + 20) + '" text-anchor="middle" font-size="12" fill="#a9bfa1">' +
         plural(e.unitCount, 'unit') + ' · ' + fmt(e.deps) + ' deps</text>' +
-      '<text x="' + cx + '" y="' + (cy + 37) + '" text-anchor="middle" font-size="10" fill="#7e9579">fresh ' + e.freshPct + '%</text>'
+      '<text x="' + cx + '" y="' + (cy + 37) + '" text-anchor="middle" font-size="10" fill="#7e9579">fresh ' + e.freshPct + '%</text>' +
+      '</g>'
     );
 
     // project positions around the planet
@@ -582,6 +591,11 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     });
 
     gEco.innerHTML = parts.join('');
+    var homeEl = document.getElementById('eco-home');
+    if (homeEl) {
+      homeEl.addEventListener('click', backToSolar);
+      homeEl.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); backToSolar(); } });
+    }
 
     us.forEach(function (u, i) {
       var p = poss[i];
@@ -748,6 +762,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   });
 
   document.getElementById('btn-back').addEventListener('click', backToSolar);
+  document.getElementById('backbar').addEventListener('click', backToSolar);
   document.getElementById('btn-reset').addEventListener('click', function () {
     state.zoom = 1; applyZoom();
     if (state.eco) backToSolar(); else state.t = 0;

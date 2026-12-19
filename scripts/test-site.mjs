@@ -927,6 +927,31 @@ async function run() {
     await click('#tetrisClose');
   });
 
+  await test('GAME OVER → RESTART: RESTART unfreezes a topped-out game', async () => {
+    await openPage('world.html');
+    await ev('localStorage.removeItem("depsWatchWorld.tetris.v1")');
+    await clickPlanet('npm');
+    await click('#tetrisBtn');
+    await sleep(200);
+    let over = false;
+    for (let i = 0; i < 80 && !over; i++) {
+      await key(' ');
+      over = (await tstate()) === null;
+    }
+    assert.ok(over, 'hard drops reached GAME OVER');
+    await click('#tetrisRestart');
+    await sleep(80);
+    const s = await tstate();
+    assert.ok(s, 'a fresh save exists after RESTART');
+    assert.equal(s.score, 0);
+    assert.equal(s.lines, 0);
+    assert.equal(s.board.flat().filter(Boolean).length, 0);
+    assert.equal(s.y, -1);
+    await sleep(1100);
+    const after = await tstate();
+    assert.ok(after.y > s.y || after.score > 0, 'the game keeps falling after RESTART');
+  });
+
   /* ------------------------------------------------------------------ */
   section('MOBILE — 390×844 touch emulation, zoom/pan, D-pad drop');
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });

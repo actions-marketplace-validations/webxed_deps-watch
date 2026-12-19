@@ -30,6 +30,17 @@ const YM_COUNTER = `
 <!-- /Yandex.Metrika counter -->
 `;
 
+const GTM_COUNTER = `
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K6BJSZ78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+`;
+
 const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const projects = read('portfolio/projects.json').projects;
 const { summaries, updatedAt, appVersion } = read('portfolio/summaries.json');
@@ -201,6 +212,7 @@ a.brand:hover h1 span { text-decoration:underline; }
   .close { float:right; cursor:pointer; color:var(--dim); font-size:20px; line-height:1; }
 </style>
 ${YM_COUNTER}
+${GTM_COUNTER}
 </head>
 <body>
 <header>
@@ -563,6 +575,7 @@ a.brand:hover h1 span { text-decoration:underline; }
   footer { border-top:1px solid var(--line); padding:18px 24px 40px; color:var(--dim); font-size:13px; max-width:1200px; margin:0 auto; }
 </style>
 ${YM_COUNTER}
+${GTM_COUNTER}
 </head>
 <body>
 <header>

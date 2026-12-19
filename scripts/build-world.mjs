@@ -24,4 +24,4 @@ const html = template.replace('__WORLD_DATA__', () => json);
 
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, 'world.html'), html, 'utf8');
-console.log(`world: ${world.stats.units} units, ${world.stats.links} links (${world.stats.green}/${world.stats.orange}/${world.stats.red}) -> ${join(OUT, 'world.html')} (${html.length} bytes)`);
+console.log(`world: ${world.stats.ecosystems || world.ecosystems.length} planets, ${world.stats.units} units, ${world.stats.links} shared links, ${world.stats.greenUnits} fresh / ${world.stats.redUnits} stale -> ${join(OUT, 'world.html')} (${html.length} bytes)`);

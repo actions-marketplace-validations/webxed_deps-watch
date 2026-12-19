@@ -32,7 +32,7 @@ Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 
 Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a filterable table.
 
-**deps-watch world:** a rotating pseudo-3D star chart of the demo fleet — projects joined by shared libraries (green — fresh, orange/red — stale): **<https://webxed.github.io/deps-watch/world.html>**
+**deps-watch world:** nine ecosystem planets — click a planet to freeze its orbit and open its projects, then read a project's first-level dependencies (green — fresh ≥30%, red — stale): **<https://webxed.github.io/deps-watch/world.html>**
 
 **Check your repository:** paste a public GitHub URL into the [form on the board](https://webxed.github.io/deps-watch/#check) — it opens a `scan-request` issue and the workflow posts the deps-watch report in that issue. Alternatively summon the bot in any issue or pull request of this repository by commenting `/scan owner/repo`, or add the same bot to your own repository ([`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml), see [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)). No repository code is executed; only manifests and lockfiles are read.
 

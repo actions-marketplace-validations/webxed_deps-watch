@@ -3,19 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>deps-watch world — dependency star chart</title>
-<meta name="description" content="deps-watch world: a rotating 3D dependency chart of demo repositories tied together by shared libraries. Green links are fresh, orange and red are stale.">
+<title>deps-watch world — ecosystem planets</title>
+<meta name="description" content="deps-watch world: ecosystems as planets. Click a planet to stop the rotation and open its projects; click a project to see its first-level dependencies.">
 <style>
 :root {
   --bg: #04070a;
   --ink: #d9e5cc;
   --dim: #80967c;
-  --line: #283b2d;
   --gold: #d4a83f;
-  --gold-dim: #78652e;
   --green: #57e38a;
-  --orange: #ffa23f;
   --red: #ff5d55;
+  --orange: #ffa23f;
   --panel: #09110c;
 }
 * { box-sizing: border-box; }
@@ -95,10 +93,7 @@ a { color: #c9d9bd; }
   z-index: 3;
   border: 1px solid rgba(212, 168, 63, .16);
 }
-#world { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; }
-#world.dragging { cursor: grabbing; }
-.unit { cursor: pointer; outline: none; }
-.unit:focus-visible .orb { stroke-width: 3.4px; }
+#world { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; }
 
 .legend {
   position: absolute;
@@ -110,15 +105,15 @@ a { color: #c9d9bd; }
   border: 1px solid #31432b;
   font-size: 10.5px;
   line-height: 1.7;
-  max-width: 300px;
+  max-width: 330px;
   pointer-events: none;
 }
 .legend h4 { margin: 0 0 3px; color: var(--gold); font-size: 10px; letter-spacing: .16em; font-weight: 600; }
 .legend .sw { display: inline-block; width: 24px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 7px; }
 .legend .sw.green { border-color: var(--green); }
-.legend .sw.orange { border-color: var(--orange); }
 .legend .sw.red { border-color: var(--red); }
 .legend .tiny { color: #6d8468; margin-top: 5px; font-size: 10px; }
+.legend .gap { height: 5px; }
 
 .worldstats {
   position: absolute;
@@ -135,7 +130,6 @@ a { color: #c9d9bd; }
 }
 .worldstats b { color: #d4a83f; font-weight: 600; }
 .worldstats .numgreen { color: var(--green); }
-.worldstats .numorange { color: var(--orange); }
 .worldstats .numred { color: var(--red); }
 
 .camhud {
@@ -177,7 +171,7 @@ a { color: #c9d9bd; }
 .stamp {
   position: absolute;
   right: 14px;
-  bottom: 34px;
+  bottom: 32px;
   z-index: 4;
   font-size: 9.5px;
   color: #4d6050;
@@ -186,7 +180,7 @@ a { color: #c9d9bd; }
   pointer-events: none;
 }
 
-/* ---------- dossier (Brood War style console) ---------- */
+/* ---------- dossier ---------- */
 .dossier {
   min-height: 0;
   display: flex;
@@ -240,13 +234,8 @@ a { color: #c9d9bd; }
 .standby { color: #8fa588; padding-top: 22px; }
 .standby .big { color: var(--gold); font-size: 15px; letter-spacing: .14em; }
 .standby p { font-size: 12px; line-height: 1.6; }
-.standby kbd {
-  border: 1px solid #3a4d35;
-  background: #0c150e;
-  padding: 0 4px;
-  color: #b9c9a7;
-  font-family: inherit;
-}
+.standby .steps { list-style: none; padding: 8px 0 0; margin: 0; font-size: 12px; line-height: 1.9; color: #b8cba9; }
+.standby .steps li span { color: var(--gold); margin-right: 7px; }
 
 .kicker { color: #84a37a; font-size: 9.5px; letter-spacing: .18em; }
 .unit-head { display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #304228; padding-bottom: 12px; margin-bottom: 12px; }
@@ -290,6 +279,10 @@ a { color: #c9d9bd; }
 .chip.major { color: #ff857a; border-color: #5b2c28; background: #170d0b; }
 .chip.minor { color: #f1b255; border-color: #4a3920; background: #151006; }
 .chip.patch { color: #b8cba9; }
+.chip.fresh { color: #8fd0a0; border-color: #2d4a33; }
+
+.dep-meta { font-size: 10px; color: #7f957b; margin: -1px 0 5px; }
+.dep-list { max-height: 250px; overflow: auto; border: 1px solid #223324; background: #070e09; padding: 6px 7px; display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
 
 .rels { display: flex; flex-direction: column; gap: 3px; }
 button.rel {
@@ -301,15 +294,12 @@ button.rel {
 button.rel:hover { border-color: var(--gold); color: #fff; background: #132016; }
 button.rel .cnt { color: var(--gold); white-space: nowrap; font-size: 10px; }
 button.rel .tag { font-size: 9px; padding: 0 3px; border: 1px solid currentColor; }
-button.rel .tag.green { color: var(--green); } .rel .tag.orange { color: var(--orange); } .rel .tag.red { color: var(--red); }
-button.rel.small { font-size: 10px; color: #9bb78e; padding: 3px 8px; }
+button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(--red); }
 
-.route-title { font-size: 16px; color: #f4f0d6; margin: 3px 0 2px; line-height: 1.3; }
-.route-class { font-size: 11px; letter-spacing: .06em; }
-.route-class.green { color: var(--green); } .route-class.orange { color: var(--orange); } .route-class.red { color: var(--red); }
-
-.standby-list { list-style: none; padding: 0; margin: 10px 0 0; color: #6f866b; font-size: 11px; }
-.standby-list li { padding: 2px 0; border-bottom: 1px dotted #1c2a1d; }
+.eco-head { display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #304228; padding-bottom: 12px; margin-bottom: 12px; }
+.eco-sigil { width: 58px; height: 58px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; border: 2px solid var(--ec); color: var(--ec); background: radial-gradient(circle at 35% 30%, #16251b, #060b08); }
+.eco-head h2 { margin: 2px 0 3px; font-size: 20px; color: #f4f0d6; }
+.eco-head .sub { font-size: 11px; color: #d5b34b; }
 
 @media (max-width: 1100px) {
   body { overflow: auto; }
@@ -343,58 +333,74 @@ button.rel.small { font-size: 10px; color: #9bb78e; padding: 3px 8px; }
 <main class="layout">
   <section class="stage" id="stage">
     <svg id="world" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid meet" role="img"
-         aria-label="deps-watch world: a rotating 3D dependency globe of 12 demo repositories tied together by shared libraries; green links are fresh, orange and red are stale">
+         aria-label="deps-watch world: nine ecosystem planets. Click a planet to stop the orbits and open its projects; lines to projects are green when a project is at least 30 percent fresh and red otherwise.">
       <defs>
         <radialGradient id="space" cx="48%" cy="44%" r="72%">
           <stop offset="0%" stop-color="#10202b"/>
           <stop offset="46%" stop-color="#07111a"/>
           <stop offset="100%" stop-color="#02050a"/>
         </radialGradient>
-        <radialGradient id="core" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#2d4c67" stop-opacity=".40"/>
-          <stop offset="55%" stop-color="#14283a" stop-opacity=".18"/>
-          <stop offset="100%" stop-color="#0a141d" stop-opacity="0"/>
+        <radialGradient id="sunCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff6d2"/>
+          <stop offset="35%" stop-color="#ffd269"/>
+          <stop offset="100%" stop-color="#ff8c3d"/>
+        </radialGradient>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffb44a" stop-opacity=".42"/>
+          <stop offset="55%" stop-color="#ff8a3d" stop-opacity=".12"/>
+          <stop offset="100%" stop-color="#ff8a3d" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity=".5"/>
-          <stop offset="60%" stop-color="#ffffff" stop-opacity=".08"/>
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".45"/>
+          <stop offset="60%" stop-color="#ffffff" stop-opacity=".07"/>
           <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
         </radialGradient>
-        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="2.4" result="b"/>
-          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
+        <radialGradient id="planetShine" cx="34%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".5"/>
+          <stop offset="32%" stop-color="#ffffff" stop-opacity=".1"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity=".42"/>
+        </radialGradient>
       </defs>
       <rect id="bg" width="1400" height="900" fill="url(#space)"/>
-      <circle cx="700" cy="450" r="310" fill="url(#core)"/>
       <g id="stars"></g>
-      <g id="grid"></g>
-      <g id="links" filter="url(#soft)"></g>
-      <g id="units"></g>
+      <g id="solar">
+        <g id="orbits"></g>
+        <g id="sun">
+          <circle cx="700" cy="450" r="130" fill="url(#sunGlow)"/>
+          <circle cx="700" cy="450" r="30" fill="url(#sunCore)"/>
+          <circle cx="700" cy="450" r="46" fill="none" stroke="#ffcf7a" stroke-opacity=".22" stroke-dasharray="2 5"/>
+          <text x="700" y="502" text-anchor="middle" font-size="11" letter-spacing=".14em" fill="#c69c55">DEPS-WATCH</text>
+        </g>
+        <g id="planets"></g>
+      </g>
+      <g id="eco" style="display:none"></g>
     </svg>
 
     <div class="legend">
-      <h4>LANE SIGNAL</h4>
-      <div><span class="sw green"></span>green — shares a fresh library</div>
-      <div><span class="sw orange"></span>orange — only stale, small overlap (&lt;8)</div>
-      <div><span class="sw red"></span>red — only stale, heavy overlap (≥8)</div>
-      <div class="tiny">unit size = dependencies · arc = fresh share</div>
+      <h4>SOLAR MAP</h4>
+      <div>click a planet → the orbits freeze</div>
+      <div>planet size = dependencies · colour = ecosystem</div>
+      <h4 style="margin-top:6px">FRESH SIGNAL</h4>
+      <div><span class="sw green"></span>green — project ≥30% fresh</div>
+      <div><span class="sw red"></span>red — project &lt;30% fresh</div>
+      <div class="tiny">line: ecosystem planet → its project · click a project → first-level deps</div>
     </div>
 
     <div class="worldstats" id="worldstats"></div>
-    <div class="hintbar">DRAG — rotate · WHEEL — zoom · CLICK — dossier · ESC — close</div>
-    <div class="stamp">source: demo/reports + CycloneDX SBOM · 12 demo units</div>
+    <div class="hintbar" id="hintbar">WHEEL — zoom · CLICK a planet — open ecosystem · ESC — back</div>
+    <div class="stamp">source: demo/reports + CycloneDX SBOM · 12 demo units · first-level dependencies only</div>
     <div class="camhud">
       <span id="camreadout">CAM 1.00×</span>
-      <button type="button" id="btn-reset" title="Reset rotation and zoom">RESET VIEW</button>
-      <button type="button" id="btn-spin" title="Toggle auto rotation">SPIN: ON</button>
+      <button type="button" id="btn-reset" title="Back to the solar system, reset zoom">RESET VIEW</button>
+      <button type="button" id="btn-spin" title="Toggle the orbit animation">SPIN: ON</button>
+      <button type="button" id="btn-back" style="display:none" title="Back to the solar system">◄ BACK</button>
     </div>
   </section>
 
   <aside class="dossier" id="dossier" aria-live="polite">
     <div class="dos-head">
-      <span id="dos-kicker">UNIT DOSSIER</span>
-      <button type="button" id="dos-close" title="Close (Esc)">✕ ESC</button>
+      <span id="dos-kicker">WORLD DOSSIER</span>
+      <button type="button" id="dos-close" title="Back (Esc)">✕ ESC</button>
     </div>
     <div class="dos-body" id="dos-body"></div>
     <div class="dos-foot">TACTICAL FEED // DEPS-WATCH WORLD</div>
@@ -408,23 +414,23 @@ button.rel.small { font-size: 10px; color: #9bb78e; padding: 3px 8px; }
   var DATA = JSON.parse(document.getElementById('world-data').textContent);
   var NS = 'http://www.w3.org/2000/svg';
   var svg = document.getElementById('world');
-  var gGrid = document.getElementById('grid');
-  var gLinks = document.getElementById('links');
-  var gUnits = document.getElementById('units');
   var gStars = document.getElementById('stars');
+  var gSolar = document.getElementById('solar');
+  var gOrbits = document.getElementById('orbits');
+  var gPlanets = document.getElementById('planets');
+  var gEco = document.getElementById('eco');
   var dosBody = document.getElementById('dos-body');
   var dosKicker = document.getElementById('dos-kicker');
   var camreadout = document.getElementById('camreadout');
+  var btnSpin = document.getElementById('btn-spin');
+  var btnBack = document.getElementById('btn-back');
+  var hintbar = document.getElementById('hintbar');
   var units = DATA.units, links = DATA.links;
-  var U = {};
-  units.forEach(function (u) { U[u.id] = u; });
+  var U = {}; units.forEach(function (u) { U[u.id] = u; });
+  var ECO = {}; DATA.ecosystems.forEach(function (e) { ECO[e.key] = e; });
+  var CX = 700, CY = 450;
 
-  var ECO = {
-    'c#': '#7ad1ff', 'dart': '#49c9ff', 'go': '#39d5c0', 'java': '#ff9b54',
-    'javascript': '#f2d94e', 'kotlin': '#c084fc', 'php': '#7b8cd4', 'python': '#5a9fd4',
-    'ruby': '#ff6b8a', 'rust': '#f3914b', 'typescript': '#4b9df7'
-  };
-  var CLS_COLOR = { green: '#57e38a', orange: '#ffa23f', red: '#ff5d55' };
+  var state = { auto: true, t: 0, zoom: 1, eco: null, unit: null };
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -432,49 +438,15 @@ button.rel.small { font-size: 10px; color: #9bb78e; padding: 3px 8px; }
     });
   }
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
-  function bareLib(k) { var i = k.indexOf(':'); return i < 0 ? k : k.slice(i + 1); }
+  function bare(k) { var i = k.indexOf(':'); return i < 0 ? k : k.slice(i + 1); }
+  function plural(n, s) { return n + ' ' + s + (n === 1 ? '' : 's'); }
 
-  /* ---------- 3D: points on a unit sphere ---------- */
-  var N = units.length;
-  function fibSphere(i, n) {
-    var y = 1 - (i + 0.5) * 2 / n;
-    var r = Math.sqrt(Math.max(0, 1 - y * y));
-    var a = i * 2.399963229728653;
-    return [r * Math.cos(a), y, r * Math.sin(a)];
-  }
-  var pos = units.map(function (_, i) { return fibSphere(i, N); });
-
-  var state = { yaw: 0.72, pitch: -0.26, zoom: 1.0, auto: true, dragging: false };
-  var R = 300, CX = 700, CY = 450;
-  var lastT = 0;
-
-  function rotate(p) {
-    var x = p[0], y = p[1], z = p[2];
-    var cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
-    var x1 = x * cy - z * sy;
-    var z1 = x * sy + z * cy;
-    var cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
-    var y1 = y * cp - z1 * sp;
-    var z2 = y * sp + z1 * cp;
-    return [x1, y1, z2];
-  }
-  function project(p) {
-    var q = rotate(p);
-    var persp = 1 + q[2] * 0.20;
-    return {
-      x: CX + q[0] * R * state.zoom * persp,
-      y: CY - q[1] * R * state.zoom * persp,
-      z: q[2],
-      s: state.zoom * (0.72 + 0.28 * (q[2] + 1) / 2)
-    };
-  }
-
-  /* ---------- starfield (static) ---------- */
+  /* ---------- starfield ---------- */
   (function () {
     var seed = 20261219;
     function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
     var frag = document.createDocumentFragment();
-    for (var i = 0; i < 230; i++) {
+    for (var i = 0; i < 240; i++) {
       var c = document.createElementNS(NS, 'circle');
       c.setAttribute('cx', (rnd() * 1400).toFixed(1));
       c.setAttribute('cy', (rnd() * 900).toFixed(1));
@@ -486,173 +458,224 @@ button.rel.small { font-size: 10px; color: #9bb78e; padding: 3px 8px; }
     gStars.appendChild(frag);
   })();
 
-  /* ---------- globe graticule ---------- */
-  var gridEls = [];
-  (function () {
-    function pushRing(points) {
-      var el = document.createElementNS(NS, 'path');
-      el.setAttribute('class', 'gridline');
-      el.setAttribute('fill', 'none');
-      el.setAttribute('stroke', 'rgba(96, 162, 148, .16)');
-      el.setAttribute('stroke-width', '1');
-      gGrid.appendChild(el);
-      gridEls.push(points);
-    }
-    var lats = [-60, -30, 0, 30, 60];
-    lats.forEach(function (lat) {
-      var cp = Math.cos(lat * Math.PI / 180), sp = Math.sin(lat * Math.PI / 180);
-      var pts = [];
-      for (var i = 0; i <= 72; i++) {
-        var lon = i * 2 * Math.PI / 72;
-        pts.push([cp * Math.cos(lon), sp, cp * Math.sin(lon)]);
-      }
-      pushRing(pts);
-    });
-    for (var k = 0; k < 12; k++) {
-      var lon = k * Math.PI / 6, pts = [];
-      for (var j = 0; j <= 60; j++) {
-        var t = -Math.PI / 2 + j * Math.PI / 60;
-        pts.push([Math.cos(t) * Math.cos(lon), Math.sin(t), Math.cos(t) * Math.sin(lon)]);
-      }
-      pushRing(pts);
-    }
-  })();
-
-  function ringPath(pts) {
-    var d = '';
-    for (var i = 0; i < pts.length; i++) {
-      var q = project(pts[i]);
-      d += (i ? 'L' : 'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1);
-    }
-    return d;
-  }
-
-  /* ---------- links ---------- */
-  var linkViews = links.map(function (l, i) {
-    var el = document.createElementNS(NS, 'path');
-    el.setAttribute('class', 'link ' + l.cls);
-    el.setAttribute('fill', 'none');
-    el.setAttribute('stroke', CLS_COLOR[l.cls]);
-    el.setAttribute('stroke-linecap', 'round');
-    el.setAttribute('stroke-width', (1.15 + Math.log2(1 + l.shared) * 0.62).toFixed(2));
-    el.style.cursor = 'pointer';
-    el.addEventListener('click', function (ev) { ev.stopPropagation(); showLink(i); });
-    gLinks.appendChild(el);
-    return { el: el, l: l, i: i };
+  /* ---------- solar system: one planet per ecosystem ---------- */
+  var orbits = DATA.ecosystems.map(function (e, i) {
+    var rx = 125 + i * 54;
+    return { e: e, rx: rx, ry: rx * 0.36, base: i * 0.73 + 0.25, speed: 0.38 / Math.pow(rx / 125, 1.1), g: null };
   });
 
-  /* ---------- units ---------- */
-  var nodeViews = units.map(function (u, i) {
-    var r = 11 + Math.sqrt(u.deps) * 0.8;
-    var col = ECO[u.ecoKey] || '#d4a83f';
+  orbits.forEach(function (o) {
+    var el = document.createElementNS(NS, 'ellipse');
+    el.setAttribute('cx', CX); el.setAttribute('cy', CY);
+    el.setAttribute('rx', o.rx); el.setAttribute('ry', o.ry);
+    el.setAttribute('fill', 'none');
+    el.setAttribute('stroke', o.e.color);
+    el.setAttribute('stroke-opacity', '.16');
+    el.setAttribute('stroke-width', '1');
+    gOrbits.appendChild(el);
+    o.orbitEl = el;
+  });
+
+  orbits.forEach(function (o) {
+    var e = o.e;
+    var r = 14 + Math.sqrt(e.deps) * 0.45;
     var g = document.createElementNS(NS, 'g');
-    g.setAttribute('class', 'unit');
+    g.setAttribute('class', 'planet');
+    g.setAttribute('data-eco', e.key);
     g.setAttribute('tabindex', '0');
     g.setAttribute('role', 'button');
-    g.setAttribute('aria-label', u.slug + ' — ' + u.eco + ', ' + u.deps + ' dependencies, ' + u.freshPct + '% fresh');
-    g.setAttribute('data-id', u.id);
+    g.setAttribute('aria-label', e.key + ' ecosystem: ' + plural(e.unitCount, 'project') + ', ' + e.deps + ' dependencies. Click to open.');
+    g.style.cursor = 'pointer';
     g.innerHTML =
-      '<circle class="halo" r="' + (r + 13) + '" fill="url(#nodeGlow)"/>' +
-      '<circle class="orb" r="' + r + '" fill="#07120f" stroke="' + col + '" stroke-width="2.2"/>' +
-      '<circle class="fresharc" r="' + (r + 5.5) + '" fill="none" stroke="#57e38a" stroke-width="2.6" ' +
-        'pathLength="100" stroke-dasharray="' + u.freshPct + ' 100" stroke-linecap="round" transform="rotate(-90)"/>' +
-      '<circle class="track" r="' + (r + 5.5) + '" fill="none" stroke="rgba(140,170,150,.20)" stroke-width="1"/>' +
-      '<circle class="selring" r="' + (r + 11) + '" fill="none" stroke="#e6c35c" stroke-width="1.6" stroke-dasharray="3 4" opacity="0"/>' +
-      '<text class="ulabel" y="' + (r + 19) + '" text-anchor="middle" font-size="11.5" fill="#b8cfb0" ' +
-        'style="paint-order:stroke;stroke:#030805;stroke-width:3px;stroke-linejoin:round;font-family:Consolas,monospace">' +
-        esc(u.name) + '</text>';
-    g.addEventListener('click', function (ev) {
-      ev.stopPropagation();
-      if (state.dragMoved) return;
-      showUnit(u.id);
-    });
+      '<circle r="' + (r + 22) + '" fill="url(#nodeGlow)"/>' +
+      '<circle r="' + r + '" fill="' + e.color + '" stroke="#f2f5e8" stroke-width="1.1"/>' +
+      '<circle r="' + r + '" fill="url(#planetShine)"/>' +
+      '<circle r="' + (r + 6) + '" fill="none" stroke="' + e.color + '" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 4"/>' +
+      '<text y="' + (r + 22) + '" text-anchor="middle" font-size="15" font-weight="600" fill="' + e.color + '" ' +
+        'style="paint-order:stroke;stroke:#030805;stroke-width:3px;font-family:Consolas,monospace">' + esc(e.key) + '</text>' +
+      '<text y="' + (r + 37) + '" text-anchor="middle" font-size="10" fill="#8fa588" ' +
+        'style="paint-order:stroke;stroke:#030805;stroke-width:3px;font-family:Consolas,monospace">' +
+        plural(e.unitCount, 'unit') + ' · ' + fmt(e.deps) + ' deps</text>';
+    g.addEventListener('click', function (ev) { ev.stopPropagation(); enterEco(e.key); });
     g.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showUnit(u.id); }
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); enterEco(e.key); }
     });
-    gUnits.appendChild(g);
-    return { g: g, u: u, r: r, i: i };
+    gPlanets.appendChild(g);
+    o.g = g;
   });
 
-  function edgeMid(a, b) {
-    var m = [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-    var len = Math.sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]);
-    if (len < 0.05) return [0, 1, 0];
-    return [m[0] / len, m[1] / len, m[2] / len];
+  function drawSolar() {
+    var sorted = [];
+    orbits.forEach(function (o) {
+      var a = o.base + state.t * o.speed;
+      var x = CX + o.rx * Math.cos(a);
+      var y = CY + o.ry * Math.sin(a);
+      var z = Math.sin(a);
+      var sc = 0.8 + 0.22 * ((z + 1) / 2);
+      o.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + sc.toFixed(3) + ')');
+      o.g.style.opacity = (0.6 + 0.4 * ((z + 1) / 2)).toFixed(2);
+      sorted.push({ z: z, g: o.g });
+    });
+    sorted.sort(function (a, b) { return a.z - b.z; });
+    sorted.forEach(function (s) { gPlanets.appendChild(s.g); });
   }
 
-  function draw() {
-    var pr = units.map(function (_, i) { return project(pos[i]); });
-
-    for (var gi = 0; gi < gridEls.length; gi++) {
-      gGrid.children[gi].setAttribute('d', ringPath(gridEls[gi]));
-    }
-
-    for (var li = 0; li < linkViews.length; li++) {
-      var lv = linkViews[li], l = lv.l;
-      var ai = units.findIndex(function (u) { return u.id === l.a; });
-      var bi = units.findIndex(function (u) { return u.id === l.b; });
-      var pa = pr[ai], pb = pr[bi];
-      var pm = project(edgeMid(pos[ai], pos[bi]));
-      lv.el.setAttribute('d', 'M' + pa.x.toFixed(1) + ' ' + pa.y.toFixed(1) +
-        'Q' + pm.x.toFixed(1) + ' ' + pm.y.toFixed(1) + ' ' +
-        pb.x.toFixed(1) + ' ' + pb.y.toFixed(1));
-      var zz = (pa.z + pb.z) / 2;
-      var op = 0.18 + 0.72 * (zz + 1) / 2;
-      lv.el.style.opacity = (selectedLink === li ? 1 : op).toFixed(2);
-      lv.el.style.strokeWidth = (selectedLink === li ? 2.0 : 1.0) + (1.15 + Math.log2(1 + l.shared) * 0.62) + 'px';
-    }
-
-    var order = units.map(function (_, i) { return i; }).sort(function (a, b) { return pr[a].z - pr[b].z; });
-    for (var oi = 0; oi < order.length; oi++) {
-      var i = order[oi], v = nodeViews[i], q = pr[i];
-      v.g.setAttribute('transform', 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') scale(' + q.s.toFixed(3) + ')');
-      v.g.style.opacity = (0.55 + 0.45 * (q.z + 1) / 2).toFixed(2);
-      gUnits.appendChild(v.g);
-    }
-
-    camreadout.textContent = 'CAM ' + state.zoom.toFixed(2) + '× · YAW ' + Math.round(state.yaw * 180 / Math.PI) + '°';
+  /* ---------- ecosystem view ---------- */
+  function enterEco(key) {
+    var e = ECO[key];
+    if (!e) return;
+    state.auto = false; btnSpin.textContent = 'SPIN: OFF'; btnSpin.style.display = 'none';
+    state.eco = key; state.unit = null; state.zoom = 1;
+    hintbar.textContent = 'CLICK a unit — first-level dependencies · WHEEL — zoom · ESC — back';
+    gSolar.style.display = 'none';
+    gEco.style.display = '';
+    btnBack.style.display = '';
+    applyZoom();
+    buildEco(key);
+    if (e.unitCount === 1) showUnit(e.units[0]); else showEco(key);
   }
+
+  function backToSolar() {
+    state.eco = null; state.unit = null; state.zoom = 1; state.auto = true;
+    gEco.style.display = 'none'; gEco.innerHTML = '';
+    hintbar.textContent = 'WHEEL — zoom · CLICK a planet — open ecosystem · ESC — back';
+    gSolar.style.display = '';
+    btnBack.style.display = 'none';
+    btnSpin.style.display = '';
+    btnSpin.textContent = 'SPIN: ON';
+    applyZoom();
+    showStandby();
+  }
+
+  function buildEco(key) {
+    var e = ECO[key];
+    var us = e.units.map(function (id) { return U[id]; });
+    var cx = 620, cy = 450;
+    var parts = [];
+    // central planet
+    parts.push(
+      '<circle cx="' + cx + '" cy="' + cy + '" r="130" fill="' + e.color + '" opacity=".06"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="80" fill="#0a141c" stroke="' + e.color + '" stroke-width="2.5"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="80" fill="url(#planetShine)" opacity=".9"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="94" fill="none" stroke="' + e.color + '" stroke-opacity=".3" stroke-dasharray="3 5"/>' +
+      '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-size="30" font-weight="700" fill="' + e.color + '">' + esc(e.key) + '</text>' +
+      '<text x="' + cx + '" y="' + (cy + 20) + '" text-anchor="middle" font-size="12" fill="#a9bfa1">' +
+        plural(e.unitCount, 'unit') + ' · ' + fmt(e.deps) + ' deps</text>' +
+      '<text x="' + cx + '" y="' + (cy + 37) + '" text-anchor="middle" font-size="10" fill="#7e9579">fresh ' + e.freshPct + '%</text>'
+    );
+
+    // project positions around the planet
+    var poss = us.map(function (u, i) {
+      if (us.length === 1) return [cx + 310, cy];
+      var ang = -Math.PI / 2 + i * 2 * Math.PI / us.length;
+      return [cx + Math.cos(ang) * 330, cy + Math.sin(ang) * 225];
+    });
+    us.forEach(function (u, i) {
+      var p = poss[i];
+      var col = u.freshFlag ? '#57e38a' : '#ff5d55';
+      parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="' + col + '" stroke-width="3" stroke-opacity=".68" stroke-linecap="round"/>');
+    });
+
+    gEco.innerHTML = parts.join('');
+
+    us.forEach(function (u, i) {
+      var p = poss[i];
+      var r = 13 + Math.sqrt(u.deps) * 0.7;
+      var g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'unit');
+      g.setAttribute('data-id', u.id);
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', u.slug + ' — ' + u.deps + ' dependencies, ' + u.freshPct + '% fresh. Click to open its first-level dependencies.');
+      g.setAttribute('transform', 'translate(' + p[0] + ' ' + p[1] + ')');
+      g.style.cursor = 'pointer';
+      g.innerHTML =
+        '<circle class="halo" r="' + (r + 13) + '" fill="url(#nodeGlow)"/>' +
+        '<circle class="orb" r="' + r + '" fill="#07120f" stroke="' + u.ecoColor + '" stroke-width="2.2"/>' +
+        '<circle class="fresharc" r="' + (r + 5.5) + '" fill="none" stroke="#57e38a" stroke-width="2.6" ' +
+          'pathLength="100" stroke-dasharray="' + u.freshPct + ' 100" stroke-linecap="round" transform="rotate(-90)"/>' +
+        '<circle class="track" r="' + (r + 5.5) + '" fill="none" stroke="rgba(140,170,150,.20)" stroke-width="1"/>' +
+        '<circle class="selring" r="' + (r + 11) + '" fill="none" stroke="#e6c35c" stroke-width="1.6" stroke-dasharray="3 4" opacity="0"/>' +
+        '<text class="ulabel" y="' + (r + 20) + '" text-anchor="middle" font-size="11.5" fill="#b8cfb0" ' +
+          'style="paint-order:stroke;stroke:#030805;stroke-width:3px;stroke-linejoin:round;font-family:Consolas,monospace">' +
+          esc(u.name) + '</text>';
+      g.addEventListener('click', function (ev) { ev.stopPropagation(); showUnit(u.id); });
+      g.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showUnit(u.id); }
+      });
+      gEco.appendChild(g);
+    });
+  }
+
+  /* ---------- zoom ---------- */
+  function applyZoom() {
+    var tr = 'translate(' + CX + ' ' + CY + ') scale(' + state.zoom.toFixed(3) + ') translate(-' + CX + ' -' + CY + ')';
+    gSolar.setAttribute('transform', tr);
+    gEco.setAttribute('transform', tr);
+    camreadout.textContent = 'CAM ' + state.zoom.toFixed(2) + '×';
+  }
+
+  svg.addEventListener('wheel', function (ev) {
+    ev.preventDefault();
+    var f = Math.exp(-ev.deltaY * 0.0014);
+    state.zoom = Math.max(0.65, Math.min(3.6, state.zoom * f));
+    applyZoom();
+  }, { passive: false });
 
   /* ---------- dossier ---------- */
-  var selectedUnit = null, selectedLink = null;
-
-  function deselect() {
-    if (selectedUnit) {
-      var v = nodeViews.find(function (n) { return n.u.id === selectedUnit; });
-      if (v) v.g.querySelector('.selring').setAttribute('opacity', '0');
-    }
-    if (selectedLink !== null && linkViews[selectedLink]) linkViews[selectedLink].el.style.stroke = CLS_COLOR[linkViews[selectedLink].l.cls];
-    selectedUnit = null; selectedLink = null;
-    dosKicker.textContent = 'UNIT DOSSIER';
-    dosBody.innerHTML = standbyHtml();
-  }
-
-  function standbyHtml() {
-    return '<div class="standby">' +
-      '<div class="big">[ SELECT A UNIT ]</div>' +
-      '<p>Click a star to open its dossier: dependency count, fresh share, stale components and shared uplinks.</p>' +
-      '<p>Click a route line to see which libraries two projects have in common.</p>' +
-      '<ul class="standby-list">' +
-      '<li>DRAG — rotate the world</li>' +
-      '<li>WHEEL — zoom in / out</li>' +
-      '<li>ESC or click the void — close the dossier</li>' +
-      '</ul>' +
+  function showStandby() {
+    dosKicker.textContent = 'WORLD DOSSIER';
+    dosBody.innerHTML =
+      '<div class="standby">' +
+        '<div class="big">[ SELECT A PLANET ]</div>' +
+        '<p>Nine ecosystem planets orbit the deps-watch core. Pick one to open its world.</p>' +
+        '<ul class="steps">' +
+          '<li><span>01</span> click a planet — the orbits freeze</li>' +
+          '<li><span>02</span> pick a project on its ring</li>' +
+          '<li><span>03</span> read its first-level dependencies</li>' +
+        '</ul>' +
+        '<p style="margin-top:12px">Line colour tells the project freshness: <b style="color:#57e38a">green ≥30% fresh</b>, <b style="color:#ff5d55">red &lt;30% fresh</b>.</p>' +
+        '<p>WHEEL — zoom · ESC — back to the solar system</p>' +
       '</div>';
   }
 
-  function tagClass(c) { return c === 'green' ? 'green' : c === 'orange' ? 'orange' : 'red'; }
+  function showEco(key) {
+    var e = ECO[key];
+    var us = e.units.map(function (id) { return U[id]; });
+    var rows = us.map(function (u) {
+      return '<button type="button" class="rel" data-unit="' + esc(u.id) + '">' +
+        '<span>' + esc(u.slug) + ' <span class="tag ' + (u.freshFlag ? 'green' : 'red') + '">' + u.freshPct + '% fresh</span></span>' +
+        '<span class="cnt">' + fmt(u.deps) + ' deps</span></button>';
+    }).join('');
+    dosKicker.textContent = 'ECOSYSTEM DOSSIER // ' + key.toUpperCase();
+    dosBody.innerHTML =
+      '<div class="eco-head">' +
+        '<div class="eco-sigil" style="--ec:' + e.color + '">' + esc(key) + '</div>' +
+        '<div><div class="kicker">ECOSYSTEM PLANET</div><h2>' + esc(key) + '</h2>' +
+        '<div class="sub">' + plural(e.unitCount, 'unit') + ' · ' + fmt(e.deps) + ' deps · fresh ' + e.freshPct + '%</div></div>' +
+      '</div>' +
+      '<div class="vitals">' +
+        '<div class="vit"><span>UNITS</span><b>' + e.unitCount + '</b></div>' +
+        '<div class="vit"><span>DEPENDENCIES</span><b>' + fmt(e.deps) + '</b></div>' +
+        '<div class="vit"><span>OUTDATED</span><b class="warn">' + fmt(e.outdated) + '</b></div>' +
+        '<div class="vit"><span>STARS</span><b>' + fmt(e.stars) + '</b></div>' +
+      '</div>' +
+      '<div class="barhead"><span>FRESH SHARE</span><span>' + e.freshPct + '%</span></div>' +
+      '<div class="bar' + (e.freshPct >= 30 ? '' : ' bad') + '"><i style="width:' + e.freshPct + '%"></i></div>' +
+      '<h3>UNITS ON THE RING — CHOOSE ONE</h3><div class="rels">' + rows + '</div>' +
+      '<h3>HOW TO READ THE RING</h3>' +
+      '<p style="font-size:11px;color:#8fa588;margin:3px 0">Lines from the planet to a unit are green when the project is at least 30% fresh, red otherwise. A unit opens its <b>first-level (direct) dependencies only</b>.</p>';
+  }
 
   function showUnit(id) {
     var u = U[id];
     if (!u) return;
-    if (selectedUnit) {
-      var old = nodeViews.find(function (n) { return n.u.id === selectedUnit; });
-      if (old) old.g.querySelector('.selring').setAttribute('opacity', '0');
-    }
-    selectedUnit = id; selectedLink = null;
-    var v = nodeViews.find(function (n) { return n.u.id === id; });
-    if (v) v.g.querySelector('.selring').setAttribute('opacity', '1');
-    linkViews.forEach(function (lv) { lv.el.style.stroke = CLS_COLOR[lv.l.cls]; });
+    if (state.eco !== u.ecoGroup) { enterEco(u.ecoGroup); if (state.eco !== u.ecoGroup) return; }
+    state.unit = id;
+    var sel = gEco.querySelectorAll('.selring');
+    for (var i = 0; i < sel.length; i++) sel[i].setAttribute('opacity', '0');
+    var my = gEco.querySelector('.unit[data-id="' + id + '"] .selring');
+    if (my) my.setAttribute('opacity', '1');
 
     var rel = links.filter(function (l) { return l.a === id || l.b === id; })
       .sort(function (a, b) { return b.shared - a.shared; });
@@ -664,19 +687,24 @@ button.rel.small { font-size: 10px; color: #9bb78e; padding: 3px 8px; }
     var relHtml = rel.map(function (l) {
       var other = U[l.a === id ? l.b : l.a];
       return '<button type="button" class="rel" data-unit="' + esc(other.id) + '">' +
-        '<span>' + esc(other.slug) + ' <span class="tag ' + tagClass(l.cls) + '">' + l.cls.toUpperCase() + '</span></span>' +
-        '<span class="cnt">' + l.shared + ' shared</span></button>';
+        '<span>' + esc(other.slug) + ' <span class="tag ' + (l.cls === 'green' ? 'green' : 'red') + '">' + l.shared + ' shared</span></span>' +
+        '<span class="cnt">' + other.ecoGroup + '</span></button>';
     }).join('');
-    var col = ECO[u.ecoKey] || '#d4a83f';
+
+    var oldCount = 0, freshCount = 0;
+    var depChips = u.direct.map(function (d) {
+      if (d.old) { oldCount++; return '<span class="chip ' + esc(d.bump || 'patch') + '">' + esc(d.n) + '</span>'; }
+      freshCount++; return '<span class="chip fresh">' + esc(d.n) + '</span>';
+    }).join('');
     var pct = u.freshPct;
     var barCls = pct >= 50 ? '' : pct >= 30 ? ' warn' : ' bad';
 
-    dosKicker.textContent = 'UNIT DOSSIER // ' + u.eco.toUpperCase();
+    dosKicker.textContent = 'UNIT DOSSIER // ' + String(u.ecoGroup).toUpperCase();
     dosBody.innerHTML =
       '<div class="unit-head">' +
-        '<div class="sigil" style="--ec:' + col + '">' + esc(u.eco.slice(0, 2).toUpperCase()) + '</div>' +
+        '<div class="sigil" style="--ec:' + u.ecoColor + '">' + esc(u.eco.slice(0, 2).toUpperCase()) + '</div>' +
         '<div><div class="kicker">' + esc(u.eco) + ' FACTION · SCANNED UNIT</div>' +
-        '<h2>' + esc(u.slug) + '</h2><div class="stars">★ ' + fmt(u.stars) + ' stars</div></div>' +
+        '<h2>' + esc(u.slug) + '</h2><div class="stars">★ ' + fmt(u.stars) + ' stars · ' + esc(u.ecoGroup) + ' planet</div></div>' +
       '</div>' +
       '<div class="vitals">' +
         '<div class="vit"><span>DEPENDENCIES</span><b>' + fmt(u.deps) + '</b></div>' +
@@ -688,40 +716,12 @@ button.rel.small { font-size: 10px; color: #9bb78e; padding: 3px 8px; }
       '</div>' +
       '<div class="barhead"><span>FRESH SHARE</span><span>' + pct + '%</span></div>' +
       '<div class="bar' + barCls + '"><i style="width:' + pct + '%"></i></div>' +
-      '<h3>STALE BY ECOSYSTEM</h3><div class="chips">' + byEco + '</div>' +
+      '<h3>DIRECT DEPENDENCIES · FIRST LEVEL · ' + u.direct.length + '</h3>' +
+      '<div class="dep-meta">' + oldCount + ' outdated · ' + freshCount + ' fresh — first-level only · unique names from SBOM</div>' +
+      '<div class="dep-list">' + depChips + '</div>' +
+      '<h3>STALE BY ECOSYSTEM (SCAN REPORT)</h3><div class="chips">' + byEco + '</div>' +
       '<h3>STALE COMPONENTS · TOP</h3><div class="chips">' + (stale || '<span class="chip">none</span>') + '</div>' +
-      '<h3>SHARED UPLINKS · ' + rel.length + '</h3><div class="rels">' + (relHtml || '<span class="chip">no shared links</span>') + '</div>';
-    dosBody.scrollTop = 0;
-  }
-
-  function showLink(i) {
-    var l = links[i];
-    if (!l) return;
-    if (selectedUnit) {
-      var old = nodeViews.find(function (n) { return n.u.id === selectedUnit; });
-      if (old) old.g.querySelector('.selring').setAttribute('opacity', '0');
-    }
-    if (selectedLink !== null && linkViews[selectedLink]) linkViews[selectedLink].el.style.stroke = CLS_COLOR[linkViews[selectedLink].l.cls];
-    selectedUnit = null; selectedLink = i;
-    var a = U[l.a], b = U[l.b];
-    var libHtml = l.libs.map(function (k) { return '<span class="chip">' + esc(bareLib(k)) + '</span>'; }).join('');
-    var col = CLS_COLOR[l.cls];
-    dosKicker.textContent = 'ROUTE DOSSIER // SHARED LIBRARIES';
-    dosBody.innerHTML =
-      '<div class="kicker">ROUTE · ' + l.cls.toUpperCase() + '</div>' +
-      '<div class="route-title">' + esc(a.name) + ' ⇄ ' + esc(b.name) + '</div>' +
-      '<div class="route-class ' + l.cls + '" style="color:' + col + '">' + esc(l.cls.toUpperCase()) + ' LINK</div>' +
-      '<div class="vitals" style="margin-top:12px">' +
-        '<div class="vit"><span>SHARED</span><b>' + l.shared + '</b></div>' +
-        '<div class="vit"><span>FRESH</span><b>' + l.fresh + '</b></div>' +
-        '<div class="vit"><span>STALE</span><b>' + l.stale + '</b></div>' +
-        '<div class="vit"><span>FRESH SHARE</span><b>' + Math.round(100 * l.fresh / l.shared) + '%</b></div>' +
-      '</div>' +
-      '<h3>SHARED COMPONENTS · top ' + l.libs.length + ' of ' + l.shared + '</h3><div class="chips">' + libHtml + '</div>' +
-      '<h3>INSPECT ENDPOINT</h3><div class="rels">' +
-        '<button type="button" class="rel" data-unit="' + esc(a.id) + '"><span>' + esc(a.slug) + '</span><span class="cnt">unit →</span></button>' +
-        '<button type="button" class="rel" data-unit="' + esc(b.id) + '"><span>' + esc(b.slug) + '</span><span class="cnt">unit →</span></button>' +
-      '</div>';
+      '<h3>SHARED UPLINKS · FIRST-LEVEL — ' + rel.length + '</h3><div class="rels">' + (relHtml || '<span class="chip">no shared links</span>') + '</div>';
     dosBody.scrollTop = 0;
   }
 
@@ -729,71 +729,40 @@ button.rel.small { font-size: 10px; color: #9bb78e; padding: 3px 8px; }
     var el = ev.target.closest ? ev.target.closest('[data-unit]') : null;
     if (el) showUnit(el.getAttribute('data-unit'));
   });
-  document.getElementById('dos-close').addEventListener('click', deselect);
-  document.getElementById('bg').addEventListener('click', deselect);
+
+  document.getElementById('dos-close').addEventListener('click', backToSolar);
+  document.getElementById('bg').addEventListener('click', function () { if (state.eco === null) showStandby(); });
 
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape') deselect();
+    if (ev.key === 'Escape') backToSolar();
   });
 
-  /* ---------- interaction: drag / wheel / buttons ---------- */
-  var drag = null;
-  state.dragMoved = false;
-  svg.addEventListener('pointerdown', function (ev) {
-    if (ev.button !== 0) return;
-    drag = { x: ev.clientX, y: ev.clientY };
-    state.dragMoved = false;
-    state.dragging = true;
-    svg.classList.add('dragging');
-    try { svg.setPointerCapture(ev.pointerId); } catch (e) {}
-  });
-  svg.addEventListener('pointermove', function (ev) {
-    if (!drag) return;
-    var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
-    if (Math.abs(dx) + Math.abs(dy) > 2) state.dragMoved = true;
-    state.yaw += dx * 0.006;
-    state.pitch = Math.max(-1.45, Math.min(1.45, state.pitch + dy * 0.006));
-    drag.x = ev.clientX; drag.y = ev.clientY;
-  });
-  function endDrag(ev) {
-    if (!drag) return;
-    drag = null; state.dragging = false;
-    svg.classList.remove('dragging');
-    try { svg.releasePointerCapture(ev.pointerId); } catch (e) {}
-  }
-  svg.addEventListener('pointerup', endDrag);
-  svg.addEventListener('pointercancel', endDrag);
-
-  svg.addEventListener('wheel', function (ev) {
-    ev.preventDefault();
-    var f = Math.exp(-ev.deltaY * 0.0014);
-    state.zoom = Math.max(0.55, Math.min(4.5, state.zoom * f));
-  }, { passive: false });
-
+  document.getElementById('btn-back').addEventListener('click', backToSolar);
   document.getElementById('btn-reset').addEventListener('click', function () {
-    state.yaw = 0.72; state.pitch = -0.26; state.zoom = 1.0;
+    state.zoom = 1; applyZoom();
+    if (state.eco) backToSolar(); else state.t = 0;
   });
-  document.getElementById('btn-spin').addEventListener('click', function () {
+  btnSpin.addEventListener('click', function () {
+    if (state.eco) { backToSolar(); return; }
     state.auto = !state.auto;
-    this.textContent = 'SPIN: ' + (state.auto ? 'ON' : 'OFF');
+    btnSpin.textContent = 'SPIN: ' + (state.auto ? 'ON' : 'OFF');
   });
 
   /* ---------- stats ---------- */
   document.getElementById('worldstats').innerHTML =
-    '<b>' + DATA.stats.units + '</b> units · <b>' + DATA.stats.links + '</b> routes<br>' +
-    '<span class="numgreen">' + DATA.stats.green + '</span> fresh · ' +
-    '<span class="numorange">' + DATA.stats.orange + '</span> worn · ' +
-    '<span class="numred">' + DATA.stats.red + '</span> heavy · ' + DATA.stats.sharedLibs + ' shared<br>' +
-    'fresh% — node arc · size — dependencies';
+    '<b>' + DATA.ecosystems.length + '</b> planets · <b>' + units.length + '</b> units<br>' +
+    '<b>' + links.length + '</b> shared links · ' + DATA.stats.sharedLibs + ' shared first-level libs<br>' +
+    '<span class="numgreen">' + DATA.stats.greenUnits + ' fresh</span> · <span class="numred">' + DATA.stats.redUnits + ' stale</span> units';
   document.getElementById('build-date').textContent = (DATA.generated || '').slice(0, 10) || '2026-12-19';
 
-  dosBody.innerHTML = standbyHtml();
+  showStandby();
 
   /* ---------- animation ---------- */
+  var lastT = 0;
   function tick(t) {
-    if (state.auto && !state.dragging) state.yaw += 0.00012 * (t - (lastT || t));
+    if (state.auto && state.eco === null) state.t += 0.001 * (t - (lastT || t));
     lastT = t;
-    draw();
+    if (state.eco === null) drawSolar();
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);

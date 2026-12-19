@@ -202,7 +202,8 @@
    "✓ verified ↗": "✓ проверено ↗",
    "Filter by owner/repo or ecosystem…": "Фильтр по owner/repo или экосистеме…",
    "Repository URL or owner/repo": "URL репозитория или owner/repo",
-   "deps-watch on GitHub": "deps-watch на GitHub"
+   "deps-watch on GitHub": "deps-watch на GitHub",
+   "Cosmic TETRIS": "Космический тетрис"
   },
   "rules": [
    [
@@ -578,7 +579,8 @@
    "✓ verified ↗": "✓ 已验证 ↗",
    "Filter by owner/repo or ecosystem…": "按 owner/repo 或生态系统筛选…",
    "Repository URL or owner/repo": "仓库 URL 或 owner/repo",
-   "deps-watch on GitHub": "GitHub 上的 deps-watch"
+   "deps-watch on GitHub": "GitHub 上的 deps-watch",
+   "Cosmic TETRIS": "宇宙俄罗斯方块"
   },
   "rules": [
    [

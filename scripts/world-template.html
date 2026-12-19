@@ -313,6 +313,8 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
 .legend .sw.orange { border-color: var(--orange); }
 .legend .sw.slate { border-color: #7f9bb5; }
 .numamber { color: #ffb24a; }
+#world { cursor: grab; }
+#world.panning { cursor: grabbing; }
 .pnode { cursor: pointer; }
 .pnode .pdot { transition: stroke .12s, stroke-width .12s; }
 .pnode:hover .pdot { stroke: #ffe7a0; stroke-width: 1.6; }
@@ -408,12 +410,13 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       <div><span class="sw red"></span>red — &lt;25% fresh</div>
       <div class="tiny">line: planet → project · dot size = dependencies · click a dot → dependency star</div>
       <div class="tiny">in a dependency star: slate threads = freshness not reported by GitHub graph</div>
+      <div class="tiny">LEFT-DRAG — move the view left / right</div>
     </div>
 
     <div id="tip" class="tip"></div>
     <button type="button" id="backbar" class="backbar" style="display:none" title="Вернуться к планетам">← К ПЛАНЕТАМ</button>
     <div class="worldstats" id="worldstats"></div>
-    <div class="hintbar" id="hintbar">WHEEL — zoom · CLICK a planet — open ecosystem · ESC — back</div>
+    <div class="hintbar" id="hintbar">CLICK a planet — open · LEFT-DRAG — pan · WHEEL — zoom · ESC — back</div>
     <div class="stamp">source: board data.json · 953 projects · GitHub dep graphs + demo SBOM</div>
     <div class="camhud">
       <span id="camreadout">CAM 1.00×</span>
@@ -495,7 +498,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   var DEMO = {};
   (DATA.units || []).forEach(function (u) { DEMO[u.slug] = u; });
 
-  var state = { auto: true, t: 0, zoom: 1, eco: null, list: null, unit: null, project: null, ecoZoom: 1, coords: null };
+  var state = { auto: true, t: 0, zoom: 1, eco: null, list: null, unit: null, project: null, ecoZoom: 1, coords: null, panX: 0, ecoPanX: 0, suppressClickUntil: 0 };
   var anim = null;
 
   function esc(s) {
@@ -507,20 +510,20 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   function plural(n, s) { return n + ' ' + s + (n === 1 ? '' : 's'); }
   function hideTip() { if (tip) tip.style.display = 'none'; }
 
-  function focusTransform(s, px, py) {
-    return 'translate(' + CX + ' ' + CY + ') scale(' + s.toFixed(4) + ') translate(-' + px.toFixed(1) + ' -' + py.toFixed(1) + ')';
+  function focusTransform(s, px, py, panX) {
+    return 'translate(' + (CX + (panX || 0)).toFixed(1) + ' ' + CY + ') scale(' + s.toFixed(4) + ') translate(-' + px.toFixed(1) + ' -' + py.toFixed(1) + ')';
   }
   function startAnim(dur, step, done) { anim = { t0: performance.now(), dur: dur, step: step, done: done || null }; }
 
   function updateChromeForLevel() {
     if (state.project) {
       backbar.textContent = '← К ПРОЕКТАМ ' + String(state.eco).toUpperCase();
-      hintbar.textContent = 'HOVER a dependency — name · WHEEL — zoom + labels · ESC — back';
+      hintbar.textContent = 'HOVER — name · LEFT-DRAG — pan · WHEEL — zoom + labels · ESC — back';
     } else if (state.eco) {
       backbar.textContent = '← К ПЛАНЕТАМ';
-      hintbar.textContent = 'HOVER a dot — name · CLICK — dependency star · WHEEL — zoom + labels · ESC — back';
+      hintbar.textContent = 'CLICK — star · HOVER — name · LEFT-DRAG — pan · WHEEL — zoom + labels · ESC — back';
     } else {
-      hintbar.textContent = 'WHEEL — zoom · CLICK a planet — open its projects · ESC — back';
+      hintbar.textContent = 'CLICK a planet — open · LEFT-DRAG — pan · WHEEL — zoom · ESC — back';
     }
   }
 
@@ -531,7 +534,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     var z = state.zoom;
     var i;
     if (z < 1.22 || !els.length) { for (i = 0; i < els.length; i++) els[i].setAttribute('opacity', '0'); return; }
-    var vx0 = CX - CX / z, vx1 = CX + CX / z;
+    var vx0 = CX - (CX + state.panX) / z, vx1 = CX + (CX - state.panX) / z;
     var vy0 = CY - CY / z, vy1 = CY + CY / z;
     var cand = [];
     for (i = 0; i < els.length; i++) {
@@ -652,7 +655,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     var e = ECO[key];
     if (!e) return;
     state.auto = false; btnSpin.textContent = 'SPIN: OFF'; btnSpin.style.display = 'none';
-    state.eco = key; state.unit = null; state.project = null; state.zoom = 1; state.ecoZoom = 1;
+    state.eco = key; state.unit = null; state.project = null; state.zoom = 1; state.ecoZoom = 1; state.panX = 0; state.ecoPanX = 0;
     backbar.style.display = '';
     gSolar.style.display = 'none';
     gEco.style.display = ''; gEco.style.opacity = '1';
@@ -665,7 +668,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   }
 
   function backToSolar() {
-    state.eco = null; state.list = null; state.unit = null; state.project = null; state.zoom = 1; state.ecoZoom = 1; state.auto = true;
+    state.eco = null; state.list = null; state.unit = null; state.project = null; state.zoom = 1; state.ecoZoom = 1; state.panX = 0; state.ecoPanX = 0; state.auto = true;
     backbar.style.display = 'none';
     btnSpin.style.display = '';
     btnSpin.textContent = 'SPIN: ON';
@@ -851,6 +854,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     var c = state.coords && state.coords[i];
     if (!p || !c || state.project === p.slug) return;
     state.ecoZoom = state.zoom || 1;
+    state.ecoPanX = state.panX || 0;
     var s0 = state.zoom || 1;
     hideTip();
     gDep.style.display = 'none';
@@ -860,12 +864,12 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       var s = s0 + (s0 * 4.2 - s0) * er;
       var px = CX + (x - CX) * er;
       var py = CY + (y - CY) * er;
-      gEco.setAttribute('transform', focusTransform(s, px, py));
+      gEco.setAttribute('transform', focusTransform(s, px, py, state.ecoPanX * (1 - er)));
       gEco.style.opacity = String(1 - 0.85 * er);
     }, function () {
       gEco.style.display = 'none'; gEco.style.opacity = '1';
       state.project = p.slug;
-      state.zoom = 1;
+      state.zoom = 1; state.panX = 0;
       gDep.style.display = '';
       gDep.style.opacity = '0';
       gDep.setAttribute('transform', focusTransform(0.82, CX, CY));
@@ -886,9 +890,10 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     var i = state.unit;
     var c = state.coords && state.coords[i];
     var s0 = state.ecoZoom || 1;
+    var p0 = state.ecoPanX || 0;
     hideTip();
     if (!c) {
-      state.project = null; state.zoom = s0;
+      state.project = null; state.zoom = s0; state.panX = p0;
       gDep.style.display = 'none'; gEco.style.display = ''; gEco.style.opacity = '1';
       applyZoom(); showEco(state.eco); updateChromeForLevel();
       return;
@@ -900,12 +905,12 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       var s = s0 * 4.2 + (s0 - s0 * 4.2) * er;
       var px = x + (CX - x) * er;
       var py = y + (CY - y) * er;
-      gEco.setAttribute('transform', focusTransform(s, px, py));
+      gEco.setAttribute('transform', focusTransform(s, px, py, p0 * er));
       gEco.style.opacity = String(er);
       gDep.style.opacity = String(1 - er);
     }, function () {
       gDep.style.display = 'none'; gDep.style.opacity = '1';
-      state.project = null; state.zoom = s0;
+      state.project = null; state.zoom = s0; state.panX = p0;
       applyZoom();
       showEco(state.eco);
       state.unit = i;
@@ -995,7 +1000,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
 
   /* ---------- zoom ---------- */
   function applyZoom() {
-    var tr = 'translate(' + CX + ' ' + CY + ') scale(' + state.zoom.toFixed(3) + ') translate(-' + CX + ' -' + CY + ')';
+    var tr = focusTransform(state.zoom, CX, CY, state.panX);
     gSolar.setAttribute('transform', tr);
     if (state.project !== null) gDep.setAttribute('transform', tr); else gEco.setAttribute('transform', tr);
     camreadout.textContent = 'CAM ' + state.zoom.toFixed(2) + '×';
@@ -1010,6 +1015,44 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
     applyZoom();
   }, { passive: false });
 
+  /* ---------- left-button drag: pan the camera left / right ---------- */
+  var panDrag = null;
+  function panScale() {
+    var r = svg.getBoundingClientRect();
+    return Math.min(r.width / 1400, r.height / 900) || 1;
+  }
+  svg.addEventListener('pointerdown', function (ev) {
+    if (ev.button !== 0 || anim) return;
+    if (ev.target.closest && ev.target.closest('.planet')) return; // planet click selects the ecosystem
+    panDrag = { x: ev.clientX, sx: ev.clientX, moved: false, id: ev.pointerId };
+  });
+  svg.addEventListener('pointermove', function (ev) {
+    if (!panDrag) return;
+    if (!panDrag.moved) {
+      if (Math.abs(ev.clientX - panDrag.sx) < 4) return;
+      panDrag.moved = true;
+      try { svg.setPointerCapture(ev.pointerId); } catch (e) {}
+      svg.classList.add('panning');
+    }
+    var dx = (ev.clientX - panDrag.x) / panScale();
+    state.panX = Math.max(-1600, Math.min(1600, state.panX + dx));
+    panDrag.x = ev.clientX;
+    hideTip();
+    applyZoom();
+  });
+  function endPan(ev) {
+    if (!panDrag) return;
+    var moved = panDrag.moved, id = panDrag.id;
+    panDrag = null;
+    svg.classList.remove('panning');
+    try { svg.releasePointerCapture(id); } catch (e) {}
+    if (moved) state.suppressClickUntil = Date.now() + 350;
+  }
+  svg.addEventListener('pointerup', endPan);
+  svg.addEventListener('pointercancel', endPan);
+  window.addEventListener('pointerup', endPan);
+  window.addEventListener('pointercancel', endPan);
+
   /* ---------- dossier standby ---------- */
   function showStandby() {
     dosKicker.textContent = 'WORLD DOSSIER';
@@ -1023,13 +1066,13 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
           '<li><span>03</span> hover a dot for its name; click it to zoom into its first-level dependency star</li>' +
         '</ul>' +
         '<p style="margin-top:12px">Thread = planet → project. Dot size = dependencies.</p>' +
-        '<p>WHEEL — zoom · ESC — back to the solar system</p>' +
+        '<p>WHEEL — zoom · LEFT-DRAG — панорама влево/вправо · ESC — back</p>' +
       '</div>';
   }
 
   /* ---------- delegation: ring dots, central planet, dossier rows ---------- */
   gEco.addEventListener('click', function (ev) {
-    if (anim || !ev.target.closest) return;
+    if (anim || Date.now() < state.suppressClickUntil || !ev.target.closest) return;
     if (ev.target.closest('#eco-home')) { goUp(); return; }
     var n = ev.target.closest('.pnode');
     if (n) showProject(+n.getAttribute('data-i'));
@@ -1055,6 +1098,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   });
   gDep.addEventListener('pointerleave', hideTip);
   gDep.addEventListener('click', function (ev) {
+    if (Date.now() < state.suppressClickUntil) return;
     if (ev.target.closest && ev.target.closest('#dep-home')) goUp();
   });
 
@@ -1067,13 +1111,16 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   });
 
   document.getElementById('dos-close').addEventListener('click', goUp);
-  document.getElementById('bg').addEventListener('click', function () { if (state.eco === null) showStandby(); });
+  document.getElementById('bg').addEventListener('click', function () {
+    if (Date.now() < state.suppressClickUntil) return;
+    if (state.eco === null) showStandby();
+  });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') goUp(); });
 
   document.getElementById('btn-back').addEventListener('click', goUp);
   document.getElementById('backbar').addEventListener('click', goUp);
   document.getElementById('btn-reset').addEventListener('click', function () {
-    state.zoom = 1; applyZoom();
+    state.zoom = 1; state.panX = 0; applyZoom();
     if (state.eco) backToSolar(); else state.t = 0;
   });
   btnSpin.addEventListener('click', function () {

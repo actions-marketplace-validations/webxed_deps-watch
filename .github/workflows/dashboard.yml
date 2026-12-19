@@ -9,6 +9,8 @@ on:
       - "submissions.json"
       - "dashboard/**"
       - "scripts/build-dashboard.mjs"
+      - "scripts/build-world.mjs"
+      - "scripts/world-template.html"
       - "scripts/fetch-repo-meta.mjs"
       - ".github/workflows/dashboard.yml"
   schedule:
@@ -42,6 +44,9 @@ jobs:
 
       - name: Render dashboard
         run: node scripts/build-dashboard.mjs
+
+      - name: Render deps-watch world
+        run: node scripts/build-world.mjs
 
       - uses: actions/upload-pages-artifact@v3
         with:

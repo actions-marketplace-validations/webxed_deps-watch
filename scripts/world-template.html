@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deps-watch world — dependency star chart</title>
+<meta name="description" content="deps-watch world: a rotating 3D dependency chart of demo repositories tied together by shared libraries. Green links are fresh, orange and red are stale.">
+<style>
+:root {
+  --bg: #04070a;
+  --ink: #d9e5cc;
+  --dim: #80967c;
+  --line: #283b2d;
+  --gold: #d4a83f;
+  --gold-dim: #78652e;
+  --green: #57e38a;
+  --orange: #ffa23f;
+  --red: #ff5d55;
+  --panel: #09110c;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(1400px 800px at 45% 20%, #0c1820 0%, #04070a 70%);
+  color: var(--ink);
+  font-family: Consolas, "Lucida Console", "Courier New", monospace;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(to bottom, rgba(190, 255, 190, .028) 0 1px, transparent 1px 3px);
+  box-shadow: inset 0 0 180px 40px rgba(0, 0, 0, .72);
+}
+a { color: #c9d9bd; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 20px;
+  border-bottom: 1px solid #2b3d24;
+  background: linear-gradient(180deg, #0d1510, #060b08);
+  position: relative;
+  z-index: 5;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+.brand img { width: 38px; height: 38px; filter: drop-shadow(0 0 10px rgba(120, 220, 110, .35)); }
+.brandline { display: block; font-size: 21px; font-weight: 700; letter-spacing: .07em; color: #f0ecd2; line-height: 1.1; }
+.brandline em { font-style: normal; color: #ffb24a; }
+.braces { display: block; font-size: 11px; color: #859c7e; letter-spacing: .02em; margin-top: 3px; }
+.topmeta { margin-left: auto; text-align: right; font-size: 10.5px; line-height: 1.7; letter-spacing: .08em; }
+.topmeta .tag { color: var(--gold); }
+.topmeta .dim { color: #6e856a; display: block; }
+.topnav a {
+  display: inline-block;
+  color: #b7c9a9;
+  text-decoration: none;
+  border: 1px solid #33452c;
+  padding: 5px 9px;
+  margin-left: 6px;
+  font-size: 10.5px;
+  letter-spacing: .05em;
+}
+.topnav a:hover { border-color: var(--gold); color: #fff8d6; }
+
+/* ---------- layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 430px;
+  gap: 14px;
+  height: calc(100vh - 72px);
+  padding: 14px 16px 14px;
+}
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #2a4230;
+  background: #03060a;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .8), 0 0 0 3px #060b08;
+  overflow: hidden;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border: 1px solid rgba(212, 168, 63, .16);
+}
+#world { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; }
+#world.dragging { cursor: grabbing; }
+.unit { cursor: pointer; outline: none; }
+.unit:focus-visible .orb { stroke-width: 3.4px; }
+
+.legend {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 4;
+  padding: 9px 13px 10px;
+  background: rgba(3, 8, 6, .84);
+  border: 1px solid #31432b;
+  font-size: 10.5px;
+  line-height: 1.7;
+  max-width: 300px;
+  pointer-events: none;
+}
+.legend h4 { margin: 0 0 3px; color: var(--gold); font-size: 10px; letter-spacing: .16em; font-weight: 600; }
+.legend .sw { display: inline-block; width: 24px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 7px; }
+.legend .sw.green { border-color: var(--green); }
+.legend .sw.orange { border-color: var(--orange); }
+.legend .sw.red { border-color: var(--red); }
+.legend .tiny { color: #6d8468; margin-top: 5px; font-size: 10px; }
+
+.worldstats {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 4;
+  text-align: right;
+  font-size: 10.5px;
+  color: #789073;
+  line-height: 1.7;
+  letter-spacing: .06em;
+  pointer-events: none;
+  text-shadow: 0 0 6px #000;
+}
+.worldstats b { color: #d4a83f; font-weight: 600; }
+.worldstats .numgreen { color: var(--green); }
+.worldstats .numorange { color: var(--orange); }
+.worldstats .numred { color: var(--red); }
+
+.camhud {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #95ab8d;
+  background: rgba(3, 8, 6, .78);
+  padding: 4px 9px;
+  border: 1px solid #2b3d27;
+}
+.camhud button {
+  background: #101a12;
+  border: 1px solid #405436;
+  color: #b8cba9;
+  font: inherit;
+  font-size: 10px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.camhud button:hover { border-color: var(--gold); color: #fff2c2; }
+.hintbar {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 4;
+  font-size: 10px;
+  color: #61785d;
+  letter-spacing: .05em;
+  text-align: right;
+  text-shadow: 0 0 5px #000;
+  pointer-events: none;
+}
+.stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 34px;
+  z-index: 4;
+  font-size: 9.5px;
+  color: #4d6050;
+  letter-spacing: .06em;
+  text-align: right;
+  pointer-events: none;
+}
+
+/* ---------- dossier (Brood War style console) ---------- */
+.dossier {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #6f6030;
+  background: linear-gradient(180deg, #0b130c, #050908);
+  box-shadow: 0 0 0 1px #101b12, inset 0 0 40px rgba(0, 0, 0, .65), 0 0 30px rgba(0, 0, 0, .6);
+  position: relative;
+}
+.dossier::before, .dossier::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--gold);
+  z-index: 2;
+  pointer-events: none;
+}
+.dossier::before { left: -2px; top: -2px; border-right: 0; border-bottom: 0; }
+.dossier::after { right: -2px; bottom: -2px; border-left: 0; border-top: 0; }
+.dos-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #3e3012, #241c0c 70%, #13170d);
+  border-bottom: 1px solid #6a5a2a;
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  color: #e3c871;
+}
+.dos-head button {
+  background: #182113;
+  border: 1px solid #5c4c27;
+  color: #bfc7a0;
+  font: inherit;
+  font-size: 10px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+.dos-head button:hover { color: #ffe6a0; border-color: var(--gold); }
+.dos-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 16px 18px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.dos-foot { padding: 6px 12px; border-top: 1px solid #2a3b28; color: #5e7a5c; font-size: 9.5px; letter-spacing: .08em; }
+.standby { color: #8fa588; padding-top: 22px; }
+.standby .big { color: var(--gold); font-size: 15px; letter-spacing: .14em; }
+.standby p { font-size: 12px; line-height: 1.6; }
+.standby kbd {
+  border: 1px solid #3a4d35;
+  background: #0c150e;
+  padding: 0 4px;
+  color: #b9c9a7;
+  font-family: inherit;
+}
+
+.kicker { color: #84a37a; font-size: 9.5px; letter-spacing: .18em; }
+.unit-head { display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #304228; padding-bottom: 12px; margin-bottom: 12px; }
+.sigil {
+  width: 58px; height: 58px; flex: none;
+  border: 2px solid var(--ec, #d4a83f);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ec, #d4a83f);
+  font-weight: 700; font-size: 19px;
+  background: radial-gradient(circle at 35% 30%, #1b2a18, #050a07);
+  box-shadow: 0 0 18px -4px var(--ec, #d4a83f);
+}
+.unit-head h2 { margin: 2px 0 3px; font-size: 18px; letter-spacing: .01em; color: #f4f0d6; word-break: break-word; line-height: 1.2; }
+.stars { color: #d5b34b; font-size: 10.5px; }
+
+.vitals { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin-bottom: 8px; }
+.vit { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted #293b26; padding: 3px 0; font-size: 12px; }
+.vit span { color: #89a182; font-size: 10px; letter-spacing: .05em; }
+.vit b { color: #f1efd4; font-weight: 600; }
+.vit b.bad { color: #ff857a; }
+.vit b.warn { color: #f1b255; }
+
+.barhead { display: flex; justify-content: space-between; font-size: 10px; color: #89a182; margin: 10px 0 3px; letter-spacing: .05em; }
+.bar { height: 7px; border: 1px solid #2a3d2b; background: #0a120c; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #2f9a52, #77f09e); }
+.bar.warn i { background: linear-gradient(90deg, #a5611c, #ffb04a); }
+.bar.bad i { background: linear-gradient(90deg, #8c2622, #ff6c61); }
+
+.dos-body h3 {
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: #9bb78e;
+  margin: 15px 0 5px;
+  border-bottom: 1px solid #2a3b28;
+  padding-bottom: 4px;
+  font-weight: 600;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { font-size: 10px; padding: 1px 5px; border: 1px solid #33452b; background: #0b140d; color: #b9c9a7; white-space: nowrap; }
+.chip.major { color: #ff857a; border-color: #5b2c28; background: #170d0b; }
+.chip.minor { color: #f1b255; border-color: #4a3920; background: #151006; }
+.chip.patch { color: #b8cba9; }
+
+.rels { display: flex; flex-direction: column; gap: 3px; }
+button.rel {
+  display: flex; justify-content: space-between; gap: 8px; align-items: center;
+  width: 100%; text-align: left;
+  background: #0b150f; border: 1px solid #2a3d2c; color: #cdd9c1;
+  padding: 4px 8px; font: inherit; font-size: 11px; cursor: pointer;
+}
+button.rel:hover { border-color: var(--gold); color: #fff; background: #132016; }
+button.rel .cnt { color: var(--gold); white-space: nowrap; font-size: 10px; }
+button.rel .tag { font-size: 9px; padding: 0 3px; border: 1px solid currentColor; }
+button.rel .tag.green { color: var(--green); } .rel .tag.orange { color: var(--orange); } .rel .tag.red { color: var(--red); }
+button.rel.small { font-size: 10px; color: #9bb78e; padding: 3px 8px; }
+
+.route-title { font-size: 16px; color: #f4f0d6; margin: 3px 0 2px; line-height: 1.3; }
+.route-class { font-size: 11px; letter-spacing: .06em; }
+.route-class.green { color: var(--green); } .route-class.orange { color: var(--orange); } .route-class.red { color: var(--red); }
+
+.standby-list { list-style: none; padding: 0; margin: 10px 0 0; color: #6f866b; font-size: 11px; }
+.standby-list li { padding: 2px 0; border-bottom: 1px dotted #1c2a1d; }
+
+@media (max-width: 1100px) {
+  body { overflow: auto; }
+  .layout { display: flex; flex-direction: column; height: auto; }
+  .stage { height: 72vh; min-height: 420px; }
+  .dossier { height: auto; min-height: 300px; }
+  .topmeta { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html" title="deps-watch board">
+    <img src="logo.svg" alt="" width="38" height="38">
+    <span class="brandtxt">
+      <span class="brandline">deps-watch <em>world</em></span>
+      <span class="braces">{cargo, go, npm, pypi, maven, nuget, composer, pub, rubygems}</span>
+    </span>
+  </a>
+  <div class="topmeta">
+    <span class="tag">TACTICAL DEPENDENCY OVERLAY</span>
+    <span class="dim">demo fleet snapshot · <span id="build-date"></span></span>
+  </div>
+  <nav class="topnav">
+    <a href="index.html">◄ the board</a>
+    <a href="clean.html">clean repositories</a>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="stage" id="stage">
+    <svg id="world" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid meet" role="img"
+         aria-label="deps-watch world: a rotating 3D dependency globe of 12 demo repositories tied together by shared libraries; green links are fresh, orange and red are stale">
+      <defs>
+        <radialGradient id="space" cx="48%" cy="44%" r="72%">
+          <stop offset="0%" stop-color="#10202b"/>
+          <stop offset="46%" stop-color="#07111a"/>
+          <stop offset="100%" stop-color="#02050a"/>
+        </radialGradient>
+        <radialGradient id="core" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#2d4c67" stop-opacity=".40"/>
+          <stop offset="55%" stop-color="#14283a" stop-opacity=".18"/>
+          <stop offset="100%" stop-color="#0a141d" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".5"/>
+          <stop offset="60%" stop-color="#ffffff" stop-opacity=".08"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2.4" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <rect id="bg" width="1400" height="900" fill="url(#space)"/>
+      <circle cx="700" cy="450" r="310" fill="url(#core)"/>
+      <g id="stars"></g>
+      <g id="grid"></g>
+      <g id="links" filter="url(#soft)"></g>
+      <g id="units"></g>
+    </svg>
+
+    <div class="legend">
+      <h4>LANE SIGNAL</h4>
+      <div><span class="sw green"></span>green — shares a fresh library</div>
+      <div><span class="sw orange"></span>orange — only stale, small overlap (&lt;8)</div>
+      <div><span class="sw red"></span>red — only stale, heavy overlap (≥8)</div>
+      <div class="tiny">unit size = dependencies · arc = fresh share</div>
+    </div>
+
+    <div class="worldstats" id="worldstats"></div>
+    <div class="hintbar">DRAG — rotate · WHEEL — zoom · CLICK — dossier · ESC — close</div>
+    <div class="stamp">source: demo/reports + CycloneDX SBOM · 12 demo units</div>
+    <div class="camhud">
+      <span id="camreadout">CAM 1.00×</span>
+      <button type="button" id="btn-reset" title="Reset rotation and zoom">RESET VIEW</button>
+      <button type="button" id="btn-spin" title="Toggle auto rotation">SPIN: ON</button>
+    </div>
+  </section>
+
+  <aside class="dossier" id="dossier" aria-live="polite">
+    <div class="dos-head">
+      <span id="dos-kicker">UNIT DOSSIER</span>
+      <button type="button" id="dos-close" title="Close (Esc)">✕ ESC</button>
+    </div>
+    <div class="dos-body" id="dos-body"></div>
+    <div class="dos-foot">TACTICAL FEED // DEPS-WATCH WORLD</div>
+  </aside>
+</main>
+
+<script id="world-data" type="application/json">__WORLD_DATA__</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('world-data').textContent);
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.getElementById('world');
+  var gGrid = document.getElementById('grid');
+  var gLinks = document.getElementById('links');
+  var gUnits = document.getElementById('units');
+  var gStars = document.getElementById('stars');
+  var dosBody = document.getElementById('dos-body');
+  var dosKicker = document.getElementById('dos-kicker');
+  var camreadout = document.getElementById('camreadout');
+  var units = DATA.units, links = DATA.links;
+  var U = {};
+  units.forEach(function (u) { U[u.id] = u; });
+
+  var ECO = {
+    'c#': '#7ad1ff', 'dart': '#49c9ff', 'go': '#39d5c0', 'java': '#ff9b54',
+    'javascript': '#f2d94e', 'kotlin': '#c084fc', 'php': '#7b8cd4', 'python': '#5a9fd4',
+    'ruby': '#ff6b8a', 'rust': '#f3914b', 'typescript': '#4b9df7'
+  };
+  var CLS_COLOR = { green: '#57e38a', orange: '#ffa23f', red: '#ff5d55' };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c];
+    });
+  }
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function bareLib(k) { var i = k.indexOf(':'); return i < 0 ? k : k.slice(i + 1); }
+
+  /* ---------- 3D: points on a unit sphere ---------- */
+  var N = units.length;
+  function fibSphere(i, n) {
+    var y = 1 - (i + 0.5) * 2 / n;
+    var r = Math.sqrt(Math.max(0, 1 - y * y));
+    var a = i * 2.399963229728653;
+    return [r * Math.cos(a), y, r * Math.sin(a)];
+  }
+  var pos = units.map(function (_, i) { return fibSphere(i, N); });
+
+  var state = { yaw: 0.72, pitch: -0.26, zoom: 1.0, auto: true, dragging: false };
+  var R = 300, CX = 700, CY = 450;
+  var lastT = 0;
+
+  function rotate(p) {
+    var x = p[0], y = p[1], z = p[2];
+    var cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+    var x1 = x * cy - z * sy;
+    var z1 = x * sy + z * cy;
+    var cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+    var y1 = y * cp - z1 * sp;
+    var z2 = y * sp + z1 * cp;
+    return [x1, y1, z2];
+  }
+  function project(p) {
+    var q = rotate(p);
+    var persp = 1 + q[2] * 0.20;
+    return {
+      x: CX + q[0] * R * state.zoom * persp,
+      y: CY - q[1] * R * state.zoom * persp,
+      z: q[2],
+      s: state.zoom * (0.72 + 0.28 * (q[2] + 1) / 2)
+    };
+  }
+
+  /* ---------- starfield (static) ---------- */
+  (function () {
+    var seed = 20261219;
+    function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 230; i++) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', (rnd() * 1400).toFixed(1));
+      c.setAttribute('cy', (rnd() * 900).toFixed(1));
+      c.setAttribute('r', (rnd() * 1.25 + .25).toFixed(2));
+      c.setAttribute('fill', rnd() > .82 ? '#e8cf8b' : '#a9c5d6');
+      c.setAttribute('opacity', (rnd() * .45 + .12).toFixed(2));
+      frag.appendChild(c);
+    }
+    gStars.appendChild(frag);
+  })();
+
+  /* ---------- globe graticule ---------- */
+  var gridEls = [];
+  (function () {
+    function pushRing(points) {
+      var el = document.createElementNS(NS, 'path');
+      el.setAttribute('class', 'gridline');
+      el.setAttribute('fill', 'none');
+      el.setAttribute('stroke', 'rgba(96, 162, 148, .16)');
+      el.setAttribute('stroke-width', '1');
+      gGrid.appendChild(el);
+      gridEls.push(points);
+    }
+    var lats = [-60, -30, 0, 30, 60];
+    lats.forEach(function (lat) {
+      var cp = Math.cos(lat * Math.PI / 180), sp = Math.sin(lat * Math.PI / 180);
+      var pts = [];
+      for (var i = 0; i <= 72; i++) {
+        var lon = i * 2 * Math.PI / 72;
+        pts.push([cp * Math.cos(lon), sp, cp * Math.sin(lon)]);
+      }
+      pushRing(pts);
+    });
+    for (var k = 0; k < 12; k++) {
+      var lon = k * Math.PI / 6, pts = [];
+      for (var j = 0; j <= 60; j++) {
+        var t = -Math.PI / 2 + j * Math.PI / 60;
+        pts.push([Math.cos(t) * Math.cos(lon), Math.sin(t), Math.cos(t) * Math.sin(lon)]);
+      }
+      pushRing(pts);
+    }
+  })();
+
+  function ringPath(pts) {
+    var d = '';
+    for (var i = 0; i < pts.length; i++) {
+      var q = project(pts[i]);
+      d += (i ? 'L' : 'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1);
+    }
+    return d;
+  }
+
+  /* ---------- links ---------- */
+  var linkViews = links.map(function (l, i) {
+    var el = document.createElementNS(NS, 'path');
+    el.setAttribute('class', 'link ' + l.cls);
+    el.setAttribute('fill', 'none');
+    el.setAttribute('stroke', CLS_COLOR[l.cls]);
+    el.setAttribute('stroke-linecap', 'round');
+    el.setAttribute('stroke-width', (1.15 + Math.log2(1 + l.shared) * 0.62).toFixed(2));
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', function (ev) { ev.stopPropagation(); showLink(i); });
+    gLinks.appendChild(el);
+    return { el: el, l: l, i: i };
+  });
+
+  /* ---------- units ---------- */
+  var nodeViews = units.map(function (u, i) {
+    var r = 11 + Math.sqrt(u.deps) * 0.8;
+    var col = ECO[u.ecoKey] || '#d4a83f';
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'unit');
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', u.slug + ' — ' + u.eco + ', ' + u.deps + ' dependencies, ' + u.freshPct + '% fresh');
+    g.setAttribute('data-id', u.id);
+    g.innerHTML =
+      '<circle class="halo" r="' + (r + 13) + '" fill="url(#nodeGlow)"/>' +
+      '<circle class="orb" r="' + r + '" fill="#07120f" stroke="' + col + '" stroke-width="2.2"/>' +
+      '<circle class="fresharc" r="' + (r + 5.5) + '" fill="none" stroke="#57e38a" stroke-width="2.6" ' +
+        'pathLength="100" stroke-dasharray="' + u.freshPct + ' 100" stroke-linecap="round" transform="rotate(-90)"/>' +
+      '<circle class="track" r="' + (r + 5.5) + '" fill="none" stroke="rgba(140,170,150,.20)" stroke-width="1"/>' +
+      '<circle class="selring" r="' + (r + 11) + '" fill="none" stroke="#e6c35c" stroke-width="1.6" stroke-dasharray="3 4" opacity="0"/>' +
+      '<text class="ulabel" y="' + (r + 19) + '" text-anchor="middle" font-size="11.5" fill="#b8cfb0" ' +
+        'style="paint-order:stroke;stroke:#030805;stroke-width:3px;stroke-linejoin:round;font-family:Consolas,monospace">' +
+        esc(u.name) + '</text>';
+    g.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (state.dragMoved) return;
+      showUnit(u.id);
+    });
+    g.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showUnit(u.id); }
+    });
+    gUnits.appendChild(g);
+    return { g: g, u: u, r: r, i: i };
+  });
+
+  function edgeMid(a, b) {
+    var m = [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+    var len = Math.sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]);
+    if (len < 0.05) return [0, 1, 0];
+    return [m[0] / len, m[1] / len, m[2] / len];
+  }
+
+  function draw() {
+    var pr = units.map(function (_, i) { return project(pos[i]); });
+
+    for (var gi = 0; gi < gridEls.length; gi++) {
+      gGrid.children[gi].setAttribute('d', ringPath(gridEls[gi]));
+    }
+
+    for (var li = 0; li < linkViews.length; li++) {
+      var lv = linkViews[li], l = lv.l;
+      var ai = units.findIndex(function (u) { return u.id === l.a; });
+      var bi = units.findIndex(function (u) { return u.id === l.b; });
+      var pa = pr[ai], pb = pr[bi];
+      var pm = project(edgeMid(pos[ai], pos[bi]));
+      lv.el.setAttribute('d', 'M' + pa.x.toFixed(1) + ' ' + pa.y.toFixed(1) +
+        'Q' + pm.x.toFixed(1) + ' ' + pm.y.toFixed(1) + ' ' +
+        pb.x.toFixed(1) + ' ' + pb.y.toFixed(1));
+      var zz = (pa.z + pb.z) / 2;
+      var op = 0.18 + 0.72 * (zz + 1) / 2;
+      lv.el.style.opacity = (selectedLink === li ? 1 : op).toFixed(2);
+      lv.el.style.strokeWidth = (selectedLink === li ? 2.0 : 1.0) + (1.15 + Math.log2(1 + l.shared) * 0.62) + 'px';
+    }
+
+    var order = units.map(function (_, i) { return i; }).sort(function (a, b) { return pr[a].z - pr[b].z; });
+    for (var oi = 0; oi < order.length; oi++) {
+      var i = order[oi], v = nodeViews[i], q = pr[i];
+      v.g.setAttribute('transform', 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') scale(' + q.s.toFixed(3) + ')');
+      v.g.style.opacity = (0.55 + 0.45 * (q.z + 1) / 2).toFixed(2);
+      gUnits.appendChild(v.g);
+    }
+
+    camreadout.textContent = 'CAM ' + state.zoom.toFixed(2) + '× · YAW ' + Math.round(state.yaw * 180 / Math.PI) + '°';
+  }
+
+  /* ---------- dossier ---------- */
+  var selectedUnit = null, selectedLink = null;
+
+  function deselect() {
+    if (selectedUnit) {
+      var v = nodeViews.find(function (n) { return n.u.id === selectedUnit; });
+      if (v) v.g.querySelector('.selring').setAttribute('opacity', '0');
+    }
+    if (selectedLink !== null && linkViews[selectedLink]) linkViews[selectedLink].el.style.stroke = CLS_COLOR[linkViews[selectedLink].l.cls];
+    selectedUnit = null; selectedLink = null;
+    dosKicker.textContent = 'UNIT DOSSIER';
+    dosBody.innerHTML = standbyHtml();
+  }
+
+  function standbyHtml() {
+    return '<div class="standby">' +
+      '<div class="big">[ SELECT A UNIT ]</div>' +
+      '<p>Click a star to open its dossier: dependency count, fresh share, stale components and shared uplinks.</p>' +
+      '<p>Click a route line to see which libraries two projects have in common.</p>' +
+      '<ul class="standby-list">' +
+      '<li>DRAG — rotate the world</li>' +
+      '<li>WHEEL — zoom in / out</li>' +
+      '<li>ESC or click the void — close the dossier</li>' +
+      '</ul>' +
+      '</div>';
+  }
+
+  function tagClass(c) { return c === 'green' ? 'green' : c === 'orange' ? 'orange' : 'red'; }
+
+  function showUnit(id) {
+    var u = U[id];
+    if (!u) return;
+    if (selectedUnit) {
+      var old = nodeViews.find(function (n) { return n.u.id === selectedUnit; });
+      if (old) old.g.querySelector('.selring').setAttribute('opacity', '0');
+    }
+    selectedUnit = id; selectedLink = null;
+    var v = nodeViews.find(function (n) { return n.u.id === id; });
+    if (v) v.g.querySelector('.selring').setAttribute('opacity', '1');
+    linkViews.forEach(function (lv) { lv.el.style.stroke = CLS_COLOR[lv.l.cls]; });
+
+    var rel = links.filter(function (l) { return l.a === id || l.b === id; })
+      .sort(function (a, b) { return b.shared - a.shared; });
+    var byEco = Object.keys(u.byEco).sort(function (a, b) { return u.byEco[b] - u.byEco[a]; })
+      .map(function (k) { return '<span class="chip">' + esc(k) + ' ' + u.byEco[k] + '</span>'; }).join('');
+    var stale = u.topOld.map(function (o) {
+      return '<span class="chip ' + esc(o.bump) + '">' + esc(o.name) + ' · ' + esc(o.bump) + '</span>';
+    }).join('');
+    var relHtml = rel.map(function (l) {
+      var other = U[l.a === id ? l.b : l.a];
+      return '<button type="button" class="rel" data-unit="' + esc(other.id) + '">' +
+        '<span>' + esc(other.slug) + ' <span class="tag ' + tagClass(l.cls) + '">' + l.cls.toUpperCase() + '</span></span>' +
+        '<span class="cnt">' + l.shared + ' shared</span></button>';
+    }).join('');
+    var col = ECO[u.ecoKey] || '#d4a83f';
+    var pct = u.freshPct;
+    var barCls = pct >= 50 ? '' : pct >= 30 ? ' warn' : ' bad';
+
+    dosKicker.textContent = 'UNIT DOSSIER // ' + u.eco.toUpperCase();
+    dosBody.innerHTML =
+      '<div class="unit-head">' +
+        '<div class="sigil" style="--ec:' + col + '">' + esc(u.eco.slice(0, 2).toUpperCase()) + '</div>' +
+        '<div><div class="kicker">' + esc(u.eco) + ' FACTION · SCANNED UNIT</div>' +
+        '<h2>' + esc(u.slug) + '</h2><div class="stars">★ ' + fmt(u.stars) + ' stars</div></div>' +
+      '</div>' +
+      '<div class="vitals">' +
+        '<div class="vit"><span>DEPENDENCIES</span><b>' + fmt(u.deps) + '</b></div>' +
+        '<div class="vit"><span>OUTDATED</span><b class="' + (pct < 30 ? 'bad' : pct < 50 ? 'warn' : '') + '">' + fmt(u.outdated) + '</b></div>' +
+        '<div class="vit"><span>FRESH</span><b>' + fmt(u.fresh) + '</b></div>' +
+        '<div class="vit"><span>VULN PKGS</span><b>' + fmt(u.vuln) + '</b></div>' +
+        '<div class="vit"><span>CRITICAL</span><b class="' + (u.critical ? 'bad' : '') + '">' + fmt(u.critical) + '</b></div>' +
+        '<div class="vit"><span>HIGH</span><b class="' + (u.high ? 'warn' : '') + '">' + fmt(u.high) + '</b></div>' +
+      '</div>' +
+      '<div class="barhead"><span>FRESH SHARE</span><span>' + pct + '%</span></div>' +
+      '<div class="bar' + barCls + '"><i style="width:' + pct + '%"></i></div>' +
+      '<h3>STALE BY ECOSYSTEM</h3><div class="chips">' + byEco + '</div>' +
+      '<h3>STALE COMPONENTS · TOP</h3><div class="chips">' + (stale || '<span class="chip">none</span>') + '</div>' +
+      '<h3>SHARED UPLINKS · ' + rel.length + '</h3><div class="rels">' + (relHtml || '<span class="chip">no shared links</span>') + '</div>';
+    dosBody.scrollTop = 0;
+  }
+
+  function showLink(i) {
+    var l = links[i];
+    if (!l) return;
+    if (selectedUnit) {
+      var old = nodeViews.find(function (n) { return n.u.id === selectedUnit; });
+      if (old) old.g.querySelector('.selring').setAttribute('opacity', '0');
+    }
+    if (selectedLink !== null && linkViews[selectedLink]) linkViews[selectedLink].el.style.stroke = CLS_COLOR[linkViews[selectedLink].l.cls];
+    selectedUnit = null; selectedLink = i;
+    var a = U[l.a], b = U[l.b];
+    var libHtml = l.libs.map(function (k) { return '<span class="chip">' + esc(bareLib(k)) + '</span>'; }).join('');
+    var col = CLS_COLOR[l.cls];
+    dosKicker.textContent = 'ROUTE DOSSIER // SHARED LIBRARIES';
+    dosBody.innerHTML =
+      '<div class="kicker">ROUTE · ' + l.cls.toUpperCase() + '</div>' +
+      '<div class="route-title">' + esc(a.name) + ' ⇄ ' + esc(b.name) + '</div>' +
+      '<div class="route-class ' + l.cls + '" style="color:' + col + '">' + esc(l.cls.toUpperCase()) + ' LINK</div>' +
+      '<div class="vitals" style="margin-top:12px">' +
+        '<div class="vit"><span>SHARED</span><b>' + l.shared + '</b></div>' +
+        '<div class="vit"><span>FRESH</span><b>' + l.fresh + '</b></div>' +
+        '<div class="vit"><span>STALE</span><b>' + l.stale + '</b></div>' +
+        '<div class="vit"><span>FRESH SHARE</span><b>' + Math.round(100 * l.fresh / l.shared) + '%</b></div>' +
+      '</div>' +
+      '<h3>SHARED COMPONENTS · top ' + l.libs.length + ' of ' + l.shared + '</h3><div class="chips">' + libHtml + '</div>' +
+      '<h3>INSPECT ENDPOINT</h3><div class="rels">' +
+        '<button type="button" class="rel" data-unit="' + esc(a.id) + '"><span>' + esc(a.slug) + '</span><span class="cnt">unit →</span></button>' +
+        '<button type="button" class="rel" data-unit="' + esc(b.id) + '"><span>' + esc(b.slug) + '</span><span class="cnt">unit →</span></button>' +
+      '</div>';
+    dosBody.scrollTop = 0;
+  }
+
+  dosBody.addEventListener('click', function (ev) {
+    var el = ev.target.closest ? ev.target.closest('[data-unit]') : null;
+    if (el) showUnit(el.getAttribute('data-unit'));
+  });
+  document.getElementById('dos-close').addEventListener('click', deselect);
+  document.getElementById('bg').addEventListener('click', deselect);
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') deselect();
+  });
+
+  /* ---------- interaction: drag / wheel / buttons ---------- */
+  var drag = null;
+  state.dragMoved = false;
+  svg.addEventListener('pointerdown', function (ev) {
+    if (ev.button !== 0) return;
+    drag = { x: ev.clientX, y: ev.clientY };
+    state.dragMoved = false;
+    state.dragging = true;
+    svg.classList.add('dragging');
+    try { svg.setPointerCapture(ev.pointerId); } catch (e) {}
+  });
+  svg.addEventListener('pointermove', function (ev) {
+    if (!drag) return;
+    var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 2) state.dragMoved = true;
+    state.yaw += dx * 0.006;
+    state.pitch = Math.max(-1.45, Math.min(1.45, state.pitch + dy * 0.006));
+    drag.x = ev.clientX; drag.y = ev.clientY;
+  });
+  function endDrag(ev) {
+    if (!drag) return;
+    drag = null; state.dragging = false;
+    svg.classList.remove('dragging');
+    try { svg.releasePointerCapture(ev.pointerId); } catch (e) {}
+  }
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
+
+  svg.addEventListener('wheel', function (ev) {
+    ev.preventDefault();
+    var f = Math.exp(-ev.deltaY * 0.0014);
+    state.zoom = Math.max(0.55, Math.min(4.5, state.zoom * f));
+  }, { passive: false });
+
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    state.yaw = 0.72; state.pitch = -0.26; state.zoom = 1.0;
+  });
+  document.getElementById('btn-spin').addEventListener('click', function () {
+    state.auto = !state.auto;
+    this.textContent = 'SPIN: ' + (state.auto ? 'ON' : 'OFF');
+  });
+
+  /* ---------- stats ---------- */
+  document.getElementById('worldstats').innerHTML =
+    '<b>' + DATA.stats.units + '</b> units · <b>' + DATA.stats.links + '</b> routes<br>' +
+    '<span class="numgreen">' + DATA.stats.green + '</span> fresh · ' +
+    '<span class="numorange">' + DATA.stats.orange + '</span> worn · ' +
+    '<span class="numred">' + DATA.stats.red + '</span> heavy · ' + DATA.stats.sharedLibs + ' shared<br>' +
+    'fresh% — node arc · size — dependencies';
+  document.getElementById('build-date').textContent = (DATA.generated || '').slice(0, 10) || '2026-12-19';
+
+  dosBody.innerHTML = standbyHtml();
+
+  /* ---------- animation ---------- */
+  function tick(t) {
+    if (state.auto && !state.dragging) state.yaw += 0.00012 * (t - (lastT || t));
+    lastT = t;
+    draw();
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

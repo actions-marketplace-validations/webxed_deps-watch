@@ -1,0 +1,974 @@
+{
+ "generated": "2026-12-19T09:00:41.598Z",
+ "source": "demo/reports + CycloneDX SBOM snapshots (decs 2026)",
+ "units": [
+  {
+   "id": "csharp-powertoys",
+   "slug": "microsoft/PowerToys",
+   "name": "PowerToys",
+   "eco": "C#",
+   "ecoKey": "c-",
+   "stars": 142540,
+   "deps": 99,
+   "outdated": 84,
+   "fresh": 15,
+   "freshPct": 15,
+   "vuln": 1,
+   "critical": 0,
+   "high": 1,
+   "other": 1,
+   "byEco": {
+    "npm": 3,
+    "nuget": 81
+   },
+   "topOld": [
+    {
+     "name": "@docmd/core",
+     "bump": "major",
+     "cur": "0.8.6",
+     "latest": "0.10.2"
+    },
+    {
+     "name": "ControlzEx",
+     "bump": "major",
+     "cur": "6.0.0",
+     "latest": "7.0.4"
+    },
+    {
+     "name": "HelixToolkit",
+     "bump": "major",
+     "cur": "2.24.0",
+     "latest": "2015.1.715"
+    },
+    {
+     "name": "Markdig.Signed",
+     "bump": "major",
+     "cur": "0.34.0",
+     "latest": "1.6.0"
+    },
+    {
+     "name": "MessagePack",
+     "bump": "major",
+     "cur": "3.1.9",
+     "latest": "4.0.0"
+    }
+   ]
+  },
+  {
+   "id": "dart-flutter",
+   "slug": "flutter/flutter",
+   "name": "flutter",
+   "eco": "Dart",
+   "ecoKey": "dart",
+   "stars": 181611,
+   "deps": 186,
+   "outdated": 45,
+   "fresh": 141,
+   "freshPct": 76,
+   "vuln": 2,
+   "critical": 0,
+   "high": 1,
+   "other": 3,
+   "byEco": {
+    "pub": 36,
+    "maven": 9
+   },
+   "topOld": [
+    {
+     "name": "_fe_analyzer_shared",
+     "bump": "major",
+     "cur": "107.0.0",
+     "latest": "111.0.0"
+    },
+    {
+     "name": "animations",
+     "bump": "major",
+     "cur": "2.2.0",
+     "latest": "3.0.0"
+    },
+    {
+     "name": "archive",
+     "bump": "major",
+     "cur": "3.6.1",
+     "latest": "4.7.1"
+    },
+    {
+     "name": "built_collection",
+     "bump": "major",
+     "cur": "5.1.2",
+     "latest": "6.0.0"
+    },
+    {
+     "name": "cli_util",
+     "bump": "major",
+     "cur": "0.4.2",
+     "latest": "0.6.2"
+    }
+   ]
+  },
+  {
+   "id": "go-ollama",
+   "slug": "ollama/ollama",
+   "name": "ollama",
+   "eco": "Go",
+   "ecoKey": "go",
+   "stars": 190201,
+   "deps": 138,
+   "outdated": 80,
+   "fresh": 58,
+   "freshPct": 42,
+   "vuln": 7,
+   "critical": 5,
+   "high": 7,
+   "other": 12,
+   "byEco": {
+    "npm": 45,
+    "go": 35
+   },
+   "topOld": [
+    {
+     "name": "@chromatic-com/storybook",
+     "bump": "major",
+     "cur": "4.0.1",
+     "latest": "5.6.1"
+    },
+    {
+     "name": "@eslint/js",
+     "bump": "major",
+     "cur": "9.28.0",
+     "latest": "10.0.1"
+    },
+    {
+     "name": "@storybook/addon-a11y",
+     "bump": "major",
+     "cur": "9.0.14",
+     "latest": "11.0.3"
+    },
+    {
+     "name": "@storybook/addon-docs",
+     "bump": "major",
+     "cur": "9.0.14",
+     "latest": "11.0.3"
+    },
+    {
+     "name": "@storybook/addon-onboarding",
+     "bump": "major",
+     "cur": "9.0.14",
+     "latest": "11.0.3"
+    }
+   ]
+  },
+  {
+   "id": "java-hello-algo",
+   "slug": "krahets/hello-algo",
+   "name": "hello-algo",
+   "eco": "Java",
+   "ecoKey": "java",
+   "stars": 133261,
+   "deps": 7,
+   "outdated": 7,
+   "fresh": 0,
+   "freshPct": 0,
+   "vuln": 1,
+   "critical": 0,
+   "high": 0,
+   "other": 1,
+   "byEco": {
+    "npm": 2,
+    "nuget": 4,
+    "cargo": 1
+   },
+   "topOld": [
+    {
+     "name": "@types/node",
+     "bump": "major",
+     "cur": "24.9.2",
+     "latest": "26.6.11"
+    },
+    {
+     "name": "Microsoft.NET.Test.Sdk",
+     "bump": "major",
+     "cur": "17.8.0",
+     "latest": "18.12.1"
+    },
+    {
+     "name": "NUnit",
+     "bump": "major",
+     "cur": "3.14.0",
+     "latest": "5.0.0"
+    },
+    {
+     "name": "NUnit3TestAdapter",
+     "bump": "major",
+     "cur": "4.5.0",
+     "latest": "6.4.0"
+    },
+    {
+     "name": "coverlet.collector",
+     "bump": "major",
+     "cur": "6.0.0",
+     "latest": "10.1.1"
+    }
+   ]
+  },
+  {
+   "id": "javascript-omniroute",
+   "slug": "cheaper-inference/OmniRoute",
+   "name": "OmniRoute",
+   "eco": "JavaScript",
+   "ecoKey": "javascript",
+   "stars": 94925,
+   "deps": 176,
+   "outdated": 109,
+   "fresh": 67,
+   "freshPct": 38,
+   "vuln": 0,
+   "critical": 0,
+   "high": 0,
+   "other": 0,
+   "byEco": {
+    "npm": 108,
+    "pypi": 1
+   },
+   "topOld": [
+    {
+     "name": "@agentclientprotocol/sdk",
+     "bump": "major",
+     "cur": "1.4.0",
+     "latest": "2.14.0"
+    },
+    {
+     "name": "@cyclonedx/cyclonedx-npm",
+     "bump": "major",
+     "cur": "6.0.1",
+     "latest": "7.0.1"
+    },
+    {
+     "name": "@lobehub/icons",
+     "bump": "major",
+     "cur": "5.16.0",
+     "latest": "6.21.0"
+    },
+    {
+     "name": "@testing-library/jest-dom",
+     "bump": "major",
+     "cur": "7.0.1",
+     "latest": "8.0.0"
+    },
+    {
+     "name": "@xyflow/react",
+     "bump": "major",
+     "cur": "12.11.5",
+     "latest": "13.1.0"
+    }
+   ]
+  },
+  {
+   "id": "javascript-react",
+   "slug": "react/react",
+   "name": "react",
+   "eco": "JavaScript",
+   "ecoKey": "javascript",
+   "stars": 252584,
+   "deps": 362,
+   "outdated": 278,
+   "fresh": 84,
+   "freshPct": 23,
+   "vuln": 33,
+   "critical": 7,
+   "high": 49,
+   "other": 62,
+   "byEco": {
+    "npm": 267,
+    "cargo": 11
+   },
+   "topOld": [
+    {
+     "name": "@babel/cli",
+     "bump": "major",
+     "cur": "7.10.5",
+     "latest": "8.1.5"
+    },
+    {
+     "name": "@babel/code-frame",
+     "bump": "major",
+     "cur": "7.10.4",
+     "latest": "8.1.5"
+    },
+    {
+     "name": "@babel/core",
+     "bump": "major",
+     "cur": "7.11.1",
+     "latest": "8.1.5"
+    },
+    {
+     "name": "@babel/eslint-parser",
+     "bump": "major",
+     "cur": "7.11.4",
+     "latest": "8.1.5"
+    },
+    {
+     "name": "@babel/generator",
+     "bump": "major",
+     "cur": "7.19.1",
+     "latest": "8.1.5"
+    }
+   ]
+  },
+  {
+   "id": "kotlin-signal-android",
+   "slug": "signalapp/Signal-Android",
+   "name": "Signal-Android",
+   "eco": "Kotlin",
+   "ecoKey": "kotlin",
+   "stars": 29820,
+   "deps": 174,
+   "outdated": 116,
+   "fresh": 58,
+   "freshPct": 33,
+   "vuln": 6,
+   "critical": 0,
+   "high": 10,
+   "other": 15,
+   "byEco": {
+    "maven": 116
+   },
+   "topOld": [
+    {
+     "name": "com.android.billingclient:billing-ktx",
+     "bump": "major",
+     "cur": "8.3.0",
+     "latest": "9.2.1"
+    },
+    {
+     "name": "com.google.accompanist:accompanist-permissions",
+     "bump": "major",
+     "cur": "0.28.0",
+     "latest": "0.37.3"
+    },
+    {
+     "name": "com.google.android.gms:play-services-auth",
+     "bump": "major",
+     "cur": "21.5.1",
+     "latest": "22.0.0"
+    },
+    {
+     "name": "com.google.android.gms:play-services-wallet",
+     "bump": "major",
+     "cur": "19.4.0",
+     "latest": "20.0.0"
+    },
+    {
+     "name": "com.google.firebase:firebase-messaging",
+     "bump": "major",
+     "cur": "25.0.1",
+     "latest": "26.0.2"
+    }
+   ]
+  },
+  {
+   "id": "php-composer",
+   "slug": "composer/composer",
+   "name": "composer",
+   "eco": "PHP",
+   "ecoKey": "php",
+   "stars": 29595,
+   "deps": 36,
+   "outdated": 12,
+   "fresh": 24,
+   "freshPct": 67,
+   "vuln": 1,
+   "critical": 0,
+   "high": 1,
+   "other": 0,
+   "byEco": {
+    "composer": 12
+   },
+   "topOld": [
+    {
+     "name": "composer/pcre",
+     "bump": "major",
+     "cur": "2.3.2",
+     "latest": "3.4.0"
+    },
+    {
+     "name": "phpstan/phpstan",
+     "bump": "major",
+     "cur": "1.12.33",
+     "latest": "2.4.0"
+    },
+    {
+     "name": "phpstan/phpstan-deprecation-rules",
+     "bump": "major",
+     "cur": "1.2.1",
+     "latest": "2.0.7"
+    },
+    {
+     "name": "phpstan/phpstan-phpunit",
+     "bump": "major",
+     "cur": "1.4.2",
+     "latest": "2.1.10"
+    },
+    {
+     "name": "phpstan/phpstan-strict-rules",
+     "bump": "major",
+     "cur": "1.6.2",
+     "latest": "2.1.3"
+    }
+   ]
+  },
+  {
+   "id": "python-yt-dlp",
+   "slug": "yt-dlp/yt-dlp",
+   "name": "yt-dlp",
+   "eco": "Python",
+   "ecoKey": "python",
+   "stars": 215457,
+   "deps": 5,
+   "outdated": 5,
+   "fresh": 0,
+   "freshPct": 0,
+   "vuln": 2,
+   "critical": 0,
+   "high": 7,
+   "other": 5,
+   "byEco": {
+    "pypi": 5
+   },
+   "topOld": [
+    {
+     "name": "websockets",
+     "bump": "major",
+     "cur": "13.0",
+     "latest": "17.4"
+    },
+    {
+     "name": "yt-dlp-ejs",
+     "bump": "major",
+     "cur": "0.8.0",
+     "latest": "0.9.0"
+    },
+    {
+     "name": "certifi",
+     "bump": "minor",
+     "cur": "2026.10.19",
+     "latest": "2026.11.20"
+    },
+    {
+     "name": "requests",
+     "bump": "minor",
+     "cur": "2.32.2",
+     "latest": "2.34.2"
+    },
+    {
+     "name": "urllib3",
+     "bump": "minor",
+     "cur": "2.0.2",
+     "latest": "2.8.0"
+    }
+   ]
+  },
+  {
+   "id": "ruby-sinatra",
+   "slug": "sinatra/sinatra",
+   "name": "sinatra",
+   "eco": "Ruby",
+   "ecoKey": "ruby",
+   "stars": 12464,
+   "deps": 11,
+   "outdated": 10,
+   "fresh": 1,
+   "freshPct": 9,
+   "vuln": 1,
+   "critical": 4,
+   "high": 23,
+   "other": 26,
+   "byEco": {
+    "ruby": 10
+   },
+   "topOld": [
+    {
+     "name": "falcon",
+     "bump": "major",
+     "cur": "0.40",
+     "latest": "0.57.0"
+    },
+    {
+     "name": "hamlit",
+     "bump": "major",
+     "cur": "3",
+     "latest": "4.0.0"
+    },
+    {
+     "name": "minitest",
+     "bump": "major",
+     "cur": "5.0",
+     "latest": "6.1.0"
+    },
+    {
+     "name": "rake",
+     "bump": "major",
+     "cur": "12.3.3",
+     "latest": "13.4.2"
+    },
+    {
+     "name": "childprocess",
+     "bump": "minor",
+     "cur": "5",
+     "latest": "5.1.0"
+    }
+   ]
+  },
+  {
+   "id": "rust-codex",
+   "slug": "openai/codex",
+   "name": "codex",
+   "eco": "Rust",
+   "ecoKey": "rust",
+   "stars": 138449,
+   "deps": 269,
+   "outdated": 202,
+   "fresh": 67,
+   "freshPct": 25,
+   "vuln": 12,
+   "critical": 0,
+   "high": 8,
+   "other": 13,
+   "byEco": {
+    "npm": 16,
+    "cargo": 178,
+    "pypi": 8
+   },
+   "topOld": [
+    {
+     "name": "@types/jest",
+     "bump": "major",
+     "cur": "29.5.14",
+     "latest": "30.0.0"
+    },
+    {
+     "name": "@types/node",
+     "bump": "major",
+     "cur": "20.19.18",
+     "latest": "26.6.11"
+    },
+    {
+     "name": "age",
+     "bump": "major",
+     "cur": "0.12.1",
+     "latest": "0.13.0"
+    },
+    {
+     "name": "ansi-to-tui",
+     "bump": "major",
+     "cur": "8.0.1",
+     "latest": "9.0.0"
+    },
+    {
+     "name": "cap-fs-ext",
+     "bump": "major",
+     "cur": "3.4.6",
+     "latest": "4.0.3"
+    }
+   ]
+  },
+  {
+   "id": "typescript-excalidraw",
+   "slug": "excalidraw/excalidraw",
+   "name": "excalidraw",
+   "eco": "TypeScript",
+   "ecoKey": "typescript",
+   "stars": 137408,
+   "deps": 116,
+   "outdated": 91,
+   "fresh": 25,
+   "freshPct": 22,
+   "vuln": 6,
+   "critical": 5,
+   "high": 17,
+   "other": 30,
+   "byEco": {
+    "npm": 91
+   },
+   "topOld": [
+    {
+     "name": "@babel/preset-env",
+     "bump": "major",
+     "cur": "7.26.9",
+     "latest": "8.1.5"
+    },
+    {
+     "name": "@braintree/sanitize-url",
+     "bump": "major",
+     "cur": "6.0.2",
+     "latest": "7.1.2"
+    },
+    {
+     "name": "@docusaurus/core",
+     "bump": "major",
+     "cur": "2.2.0",
+     "latest": "3.10.2"
+    },
+    {
+     "name": "@docusaurus/module-type-aliases",
+     "bump": "major",
+     "cur": "2.0.0-rc.1",
+     "latest": "3.10.2"
+    },
+    {
+     "name": "@docusaurus/preset-classic",
+     "bump": "major",
+     "cur": "2.2.0",
+     "latest": "3.10.2"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "a": "javascript-omniroute",
+   "b": "javascript-react",
+   "shared": 100,
+   "fresh": 10,
+   "stale": 90,
+   "cls": "green",
+   "libs": [
+    "npm:undici",
+    "npm:lru-cache",
+    "npm:@babel/code-frame",
+    "npm:@babel/core",
+    "npm:@babel/generator",
+    "npm:@babel/types",
+    "npm:@babel/parser",
+    "npm:@babel/traverse",
+    "npm:@babel/helper-module-imports",
+    "npm:@babel/plugin-syntax-jsx",
+    "npm:@babel/plugin-syntax-typescript",
+    "npm:@babel/plugin-transform-destructuring",
+    "npm:@babel/plugin-transform-modules-commonjs",
+    "npm:@babel/plugin-transform-react-jsx"
+   ]
+  },
+  {
+   "a": "javascript-omniroute",
+   "b": "typescript-excalidraw",
+   "shared": 37,
+   "fresh": 3,
+   "stale": 34,
+   "cls": "green",
+   "libs": [
+    "npm:@braintree/sanitize-url",
+    "npm:which",
+    "npm:@testing-library/dom",
+    "npm:@testing-library/jest-dom",
+    "npm:@testing-library/react",
+    "npm:@types/chai",
+    "npm:@types/node",
+    "npm:@types/react",
+    "npm:@types/react-dom",
+    "npm:@vitejs/plugin-react",
+    "npm:callsites",
+    "npm:chai",
+    "npm:clsx",
+    "npm:csstype"
+   ]
+  },
+  {
+   "a": "javascript-react",
+   "b": "typescript-excalidraw",
+   "shared": 25,
+   "fresh": 0,
+   "stale": 25,
+   "cls": "red",
+   "libs": [
+    "npm:@babel/preset-env",
+    "npm:eslint",
+    "npm:eslint-config-prettier",
+    "npm:eslint-plugin-react",
+    "npm:jest-diff",
+    "npm:prettier",
+    "npm:rimraf",
+    "npm:typescript",
+    "npm:http-server",
+    "npm:react",
+    "npm:react-dom",
+    "npm:cross-env",
+    "npm:@types/node",
+    "npm:@types/react"
+   ]
+  },
+  {
+   "a": "go-ollama",
+   "b": "javascript-omniroute",
+   "shared": 23,
+   "fresh": 7,
+   "stale": 16,
+   "cls": "green",
+   "libs": [
+    "npm:clsx",
+    "npm:framer-motion",
+    "npm:katex",
+    "npm:react",
+    "npm:react-dom",
+    "npm:rehype-raw",
+    "npm:@types/node",
+    "npm:@types/react",
+    "npm:@types/react-dom",
+    "npm:@vitejs/plugin-react",
+    "npm:eslint",
+    "npm:eslint-plugin-react-hooks",
+    "npm:globals",
+    "npm:playwright"
+   ]
+  },
+  {
+   "a": "dart-flutter",
+   "b": "kotlin-signal-android",
+   "shared": 19,
+   "fresh": 4,
+   "stale": 15,
+   "cls": "green",
+   "libs": [
+    "maven:junit:junit",
+    "maven:androidx.test:runner",
+    "maven:androidx.test.espresso:espresso-core",
+    "maven:com.android.tools.build:gradle",
+    "maven:com.google.guava:guava",
+    "maven:org.jetbrains.kotlin:kotlin-gradle-plugin",
+    "maven:org.jetbrains.kotlinx:kotlinx-serialization-json",
+    "maven:io.mockk:mockk",
+    "maven:androidx.appcompat:appcompat",
+    "maven:com.google.android.material:material",
+    "maven:androidx.test:core",
+    "maven:org.robolectric:robolectric",
+    "maven:androidx.test.ext:junit",
+    "maven:com.android.application:com.android.application.gradle.plugin"
+   ]
+  },
+  {
+   "a": "javascript-react",
+   "b": "rust-codex",
+   "shared": 19,
+   "fresh": 1,
+   "stale": 18,
+   "cls": "green",
+   "libs": [
+    "npm:eslint",
+    "npm:eslint-config-prettier",
+    "npm:eslint-plugin-jest",
+    "npm:jest",
+    "npm:prettier",
+    "npm:tsup",
+    "npm:typescript",
+    "npm:zod",
+    "npm:@types/node",
+    "npm:@modelcontextprotocol/sdk",
+    "npm:@types/jest",
+    "npm:ts-jest",
+    "npm:typescript-eslint",
+    "npm:ts-node"
+   ]
+  },
+  {
+   "a": "go-ollama",
+   "b": "javascript-react",
+   "shared": 16,
+   "fresh": 0,
+   "stale": 16,
+   "cls": "red",
+   "libs": [
+    "npm:@heroicons/react",
+    "npm:clsx",
+    "npm:react",
+    "npm:react-dom",
+    "npm:@eslint/js",
+    "npm:@types/node",
+    "npm:@types/react",
+    "npm:@types/react-dom",
+    "npm:autoprefixer",
+    "npm:eslint",
+    "npm:eslint-plugin-react-hooks",
+    "npm:postcss-preset-env",
+    "npm:react-markdown",
+    "npm:tailwindcss"
+   ]
+  },
+  {
+   "a": "go-ollama",
+   "b": "typescript-excalidraw",
+   "shared": 15,
+   "fresh": 1,
+   "stale": 14,
+   "cls": "green",
+   "libs": [
+    "npm:clsx",
+    "npm:react",
+    "npm:react-dom",
+    "npm:@types/node",
+    "npm:@types/react",
+    "npm:@types/react-dom",
+    "npm:@vitejs/plugin-react",
+    "npm:@vitest/coverage-v8",
+    "npm:@vitest/ui",
+    "npm:autoprefixer",
+    "npm:eslint",
+    "npm:playwright",
+    "npm:typescript",
+    "npm:vite"
+   ]
+  },
+  {
+   "a": "javascript-omniroute",
+   "b": "rust-codex",
+   "shared": 8,
+   "fresh": 0,
+   "stale": 8,
+   "cls": "red",
+   "libs": [
+    "npm:@modelcontextprotocol/sdk",
+    "npm:@types/node",
+    "npm:typescript",
+    "npm:eslint",
+    "npm:prettier",
+    "npm:typescript-eslint",
+    "npm:zod",
+    "npm:zod-to-json-schema"
+   ]
+  },
+  {
+   "a": "rust-codex",
+   "b": "typescript-excalidraw",
+   "shared": 6,
+   "fresh": 0,
+   "stale": 6,
+   "cls": "orange",
+   "libs": [
+    "npm:prettier",
+    "npm:@types/jest",
+    "npm:@types/node",
+    "npm:eslint",
+    "npm:eslint-config-prettier",
+    "npm:typescript"
+   ]
+  },
+  {
+   "a": "go-ollama",
+   "b": "rust-codex",
+   "shared": 4,
+   "fresh": 0,
+   "stale": 4,
+   "cls": "orange",
+   "libs": [
+    "npm:@types/node",
+    "npm:eslint",
+    "npm:typescript",
+    "npm:typescript-eslint"
+   ]
+  },
+  {
+   "a": "csharp-powertoys",
+   "b": "javascript-omniroute",
+   "shared": 3,
+   "fresh": 1,
+   "stale": 2,
+   "cls": "green",
+   "libs": [
+    "npm:dompurify",
+    "npm:monaco-editor",
+    "npm:esbuild"
+   ]
+  },
+  {
+   "a": "java-hello-algo",
+   "b": "rust-codex",
+   "shared": 3,
+   "fresh": 0,
+   "stale": 3,
+   "cls": "orange",
+   "libs": [
+    "cargo:rand",
+    "npm:@types/node",
+    "npm:typescript"
+   ]
+  },
+  {
+   "a": "csharp-powertoys",
+   "b": "javascript-react",
+   "shared": 2,
+   "fresh": 0,
+   "stale": 2,
+   "cls": "orange",
+   "libs": [
+    "npm:monaco-editor",
+    "npm:esbuild"
+   ]
+  },
+  {
+   "a": "go-ollama",
+   "b": "java-hello-algo",
+   "shared": 2,
+   "fresh": 0,
+   "stale": 2,
+   "cls": "orange",
+   "libs": [
+    "npm:@types/node",
+    "npm:typescript"
+   ]
+  },
+  {
+   "a": "java-hello-algo",
+   "b": "javascript-omniroute",
+   "shared": 2,
+   "fresh": 0,
+   "stale": 2,
+   "cls": "orange",
+   "libs": [
+    "npm:@types/node",
+    "npm:typescript"
+   ]
+  },
+  {
+   "a": "java-hello-algo",
+   "b": "javascript-react",
+   "shared": 2,
+   "fresh": 0,
+   "stale": 2,
+   "cls": "orange",
+   "libs": [
+    "npm:@types/node",
+    "npm:typescript"
+   ]
+  },
+  {
+   "a": "java-hello-algo",
+   "b": "typescript-excalidraw",
+   "shared": 2,
+   "fresh": 0,
+   "stale": 2,
+   "cls": "orange",
+   "libs": [
+    "npm:@types/node",
+    "npm:typescript"
+   ]
+  },
+  {
+   "a": "csharp-powertoys",
+   "b": "typescript-excalidraw",
+   "shared": 1,
+   "fresh": 0,
+   "stale": 1,
+   "cls": "orange",
+   "libs": [
+    "npm:esbuild"
+   ]
+  }
+ ],
+ "stats": {
+  "units": 12,
+  "links": 19,
+  "sharedLibs": 174,
+  "green": 7,
+  "orange": 9,
+  "red": 3
+ }
+}

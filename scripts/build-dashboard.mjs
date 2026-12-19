@@ -197,6 +197,7 @@ a.brand:hover h1 span { text-decoration:underline; }
   <nav class="nav">
     <a href="#fixed">★ fixed by our PRs (${fixed.length})</a>
     <a href="#check">check a repository</a>
+    <a href="world.html">deps-watch world</a>
     <a href="clean.html">clean repositories (${clean.length})</a>
     <a href="https://github.com/webxed/deps-watch/tree/main/portfolio">portfolio data</a>
     <a href="https://github.com/webxed/deps-watch/blob/main/portfolio/SUBMISSIONS.md">submissions</a>
@@ -562,6 +563,8 @@ a.brand:hover h1 span { text-decoration:underline; }
     <a href="https://github.com/webxed/deps-watch/blob/main/portfolio/clean.json">clean.json</a>
     <span>·</span>
     <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md">methodology v1</a>
+    <span>·</span>
+    <a href="world.html">deps-watch world</a>
   </nav>
   <div class="card"><b>${clean.length}</b><small>clean of ${rows.length} scanned</small></div>
   <div class="card" style="margin-left:10px"><b>${cleanUpToDate}</b><small>also fully up to date</small></div>

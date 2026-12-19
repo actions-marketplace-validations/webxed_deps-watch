@@ -30,6 +30,8 @@
 
 实时看板：**<https://webxed.github.io/deps-watch/>** — 同样的数字，可筛选的表格。
 
+**deps-watch world：** 旋转的伪 3D 演示项目星图 — 用共享库连接的项目（绿色为最新，橙/红色为过时）：**<https://webxed.github.io/deps-watch/world.html>**
+
 **检查你的仓库：** 把公开的 GitHub URL 粘贴到[看板上的表单](https://webxed.github.io/deps-watch/#check) — 它会打开一个 `scan-request` issue，workflow 会在该 issue 里发布 deps-watch 报告。也可以在本仓库的任意 issue 或 pull request 下评论 `/scan owner/repo` 召唤机器人，或者把同一个机器人加到自己的仓库（[`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml)，见 [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)）。不会执行仓库里的任何代码；只读取 manifest 和 lockfile。
 
 <p align="center">

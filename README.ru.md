@@ -32,6 +32,8 @@ git не требуется.
 
 Живая доска: **<https://webxed.github.io/deps-watch/>** — те же числа в виде фильтруемой таблицы.
 
+**deps-watch world:** вращающаяся псевдо-3D звёздная карта демо-флота — проекты, связанные общими библиотеками (зелёные — свежие, оранжевые/красные — устаревшие): **<https://webxed.github.io/deps-watch/world.html>**
+
 **Check your repository:** вставьте публичный GitHub URL в [форму на доске](https://webxed.github.io/deps-watch/#check) — откроется issue `scan-request`, а workflow опубликует отчёт deps-watch в этом issue. Или позовите бота в любом issue или pull request этого репозитория, написав комментарий `/scan owner/repo`, а можно добавить того же бота в свой репозиторий ([`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml), см. [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)). Код репозитория не выполняется — читаются только манифесты и локи.
 
 <p align="center">

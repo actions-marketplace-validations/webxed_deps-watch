@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-18T10:40Z",
- "snapshot": "2026-12-18T10:40Z",
- "appVersion": "1.128.0",
+ "generatedAt": "2026-12-19T09:20Z",
+ "snapshot": "2026-12-19T09:20Z",
+ "appVersion": "1.129.2",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
- "totalScanned": 953,
- "totalClean": 180,
+ "totalScanned": 952,
+ "totalClean": 182,
  "byEco": {
   "npm": 67,
   "pypi": 22,
@@ -12,8 +12,8 @@
   "maven": 39,
   "composer": 13,
   "go": 8,
+  "rubygems": 11,
   "pub": 12,
-  "rubygems": 9,
   "cargo": 4
  },
  "entries": [
@@ -66,10 +66,10 @@
    "url": "https://github.com/2dust/v2rayN",
    "eco": "nuget",
    "deps": 26,
-   "outdated": 5,
+   "outdated": 4,
    "stars": 122803,
    "archived": false,
-   "scannedAt": "2026-12-11T11:47Z",
+   "scannedAt": "2026-12-19T09:20Z",
    "upToDate": false
   },
   {
@@ -99,10 +99,10 @@
    "url": "https://github.com/2dust/v2rayNG",
    "eco": "maven",
    "deps": 34,
-   "outdated": 7,
+   "outdated": 9,
    "stars": 67713,
    "archived": false,
-   "scannedAt": "2026-12-11T11:43Z",
+   "scannedAt": "2026-12-19T09:19Z",
    "upToDate": false
   },
   {
@@ -150,6 +150,28 @@
    "upToDate": false
   },
   {
+   "slug": "huginn/huginn",
+   "url": "https://github.com/huginn/huginn",
+   "eco": "rubygems",
+   "deps": 31,
+   "outdated": 4,
+   "stars": 50772,
+   "archived": false,
+   "scannedAt": "2026-12-19T09:18Z",
+   "upToDate": false
+  },
+  {
+   "slug": "mastodon/mastodon",
+   "url": "https://github.com/mastodon/mastodon",
+   "eco": "rubygems",
+   "deps": 199,
+   "outdated": 27,
+   "stars": 50659,
+   "archived": false,
+   "scannedAt": "2026-12-19T09:19Z",
+   "upToDate": false
+  },
+  {
    "slug": "slidevjs/slidev",
    "url": "https://github.com/slidevjs/slidev",
    "eco": "npm",
@@ -187,10 +209,10 @@
    "url": "https://github.com/fastlane/fastlane",
    "eco": "rubygems",
    "deps": 23,
-   "outdated": 17,
+   "outdated": 18,
    "stars": 42648,
    "archived": false,
-   "scannedAt": "2026-12-11T11:43Z",
+   "scannedAt": "2026-12-19T09:19Z",
    "upToDate": false
   },
   {

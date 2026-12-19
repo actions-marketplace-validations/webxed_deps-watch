@@ -1,26 +1,30 @@
 {
- "updatedAt": "2026-12-18T10:40Z",
- "appVersion": "1.128.0",
+ "updatedAt": "2026-12-19T09:20Z",
+ "appVersion": "1.129.2",
  "summaries": {
   "2dust/v2rayN": {
    "eco": "nuget",
    "deps": 26,
-   "outdated": 5,
+   "outdated": 4,
    "vulnerable": 0,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:47Z"
+   "scannedAt": "2026-12-19T09:20Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "2dust/v2rayNG": {
    "eco": "maven",
    "deps": 34,
-   "outdated": 7,
+   "outdated": 9,
    "vulnerable": 0,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:43Z"
+   "scannedAt": "2026-12-19T09:19Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "addyosmani/agent-skills": {
    "eco": "npm",
@@ -130,13 +134,15 @@
   },
   "bannedbook/fanqiang": {
    "eco": "maven",
-   "deps": 137,
-   "outdated": 98,
-   "vulnerable": 19,
+   "deps": 140,
+   "outdated": 101,
+   "vulnerable": 21,
    "critical": 10,
-   "high": 15,
+   "high": 18,
    "errors": 7,
-   "scannedAt": "2026-12-11T11:44Z"
+   "scannedAt": "2026-12-19T09:20Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "blueimp/jQuery-File-Upload": {
    "eco": "composer",
@@ -304,13 +310,15 @@
   },
   "discourse/discourse": {
    "eco": "rubygems",
-   "deps": 215,
-   "outdated": 69,
-   "vulnerable": 6,
+   "deps": 137,
+   "outdated": 52,
+   "vulnerable": 3,
    "critical": 0,
    "high": 3,
-   "errors": 2,
-   "scannedAt": "2026-12-11T11:42Z"
+   "errors": 0,
+   "scannedAt": "2026-12-19T09:19Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "dotnet/aspnetcore": {
    "eco": "nuget",
@@ -373,12 +381,14 @@
   "fastlane/fastlane": {
    "eco": "rubygems",
    "deps": 23,
-   "outdated": 17,
+   "outdated": 18,
    "vulnerable": 0,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:43Z"
+   "scannedAt": "2026-12-19T09:19Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "fatedier/frp": {
    "eco": "go",
@@ -456,7 +466,9 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:47Z"
+   "scannedAt": "2026-12-19T09:20Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "ggml-org/llama.cpp": {
    "eco": "cpp",
@@ -497,12 +509,14 @@
   "gkd-kit/gkd": {
    "eco": "maven",
    "deps": 87,
-   "outdated": 42,
+   "outdated": 45,
    "vulnerable": 0,
    "critical": 0,
    "high": 0,
    "errors": 3,
-   "scannedAt": "2026-12-11T11:47Z"
+   "scannedAt": "2026-12-19T09:20Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "gohugoio/hugo": {
    "eco": "go",
@@ -582,17 +596,21 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:41Z"
+   "scannedAt": "2026-12-19T09:19Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "huginn/huginn": {
    "eco": "rubygems",
    "deps": 31,
-   "outdated": 5,
-   "vulnerable": 1,
+   "outdated": 4,
+   "vulnerable": 0,
    "critical": 0,
-   "high": 2,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:40Z"
+   "scannedAt": "2026-12-19T09:18Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "huiyadanli/RevokeMsgPatcher": {
    "eco": "nuget",
@@ -648,7 +666,9 @@
    "critical": 4,
    "high": 24,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:40Z"
+   "scannedAt": "2026-12-19T09:19Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "jellyfin/jellyfin": {
    "eco": "nuget",
@@ -668,7 +688,8 @@
    "critical": 1,
    "high": 8,
    "errors": 56,
-   "scannedAt": "2026-12-11T11:45Z"
+   "scannedAt": "2026-12-19T09:20Z",
+   "scanError": "Command failed: tar -xzf /home/runner/work/_temp/portfolio-scan/JetBrains__kotlin.tar.gz -C /home/runner/work/_temp/portfolio-scan/JetBrains__kotlin --strip-components=1"
   },
   "JuliusBrussee/caveman": {
    "eco": "go",
@@ -824,23 +845,27 @@
   },
   "mastodon/mastodon": {
    "eco": "rubygems",
-   "deps": 261,
-   "outdated": 55,
+   "deps": 199,
+   "outdated": 27,
    "vulnerable": 0,
    "critical": 0,
    "high": 0,
-   "errors": 1,
-   "scannedAt": "2026-12-11T11:40Z"
+   "errors": 0,
+   "scannedAt": "2026-12-19T09:19Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "maybe-finance/maybe": {
    "eco": "rubygems",
-   "deps": 14,
-   "outdated": 13,
+   "deps": 13,
+   "outdated": 12,
    "vulnerable": 35,
    "critical": 6,
    "high": 35,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:39Z"
+   "scannedAt": "2026-12-19T09:18Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "microsoft/markitdown": {
    "eco": "pypi",
@@ -1137,13 +1162,15 @@
   },
   "rails/rails": {
    "eco": "rubygems",
-   "deps": 55,
-   "outdated": 45,
-   "vulnerable": 23,
+   "deps": 40,
+   "outdated": 31,
+   "vulnerable": 21,
    "critical": 2,
-   "high": 19,
+   "high": 17,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:38Z"
+   "scannedAt": "2026-12-19T09:18Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "react/react-native": {
    "eco": "cpp",
@@ -1406,12 +1433,14 @@
   "topjohnwu/Magisk": {
    "eco": "maven",
    "deps": 88,
-   "outdated": 43,
+   "outdated": 46,
    "vulnerable": 5,
    "critical": 0,
    "high": 0,
    "errors": 3,
-   "scannedAt": "2026-12-11T11:43Z"
+   "scannedAt": "2026-12-19T09:19Z",
+   "appVersion": "1.129.2",
+   "commit": null
   },
   "trekhleb/javascript-algorithms": {
    "eco": "npm",

@@ -40,18 +40,7 @@ Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a
 
 
 <p align="center">
-  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-solar-map.png" alt="deps-watch world solar map — ten ecosystem planets with 952 projects (379 green, 306 amber, 267 red); planet size = dependencies, colour = ecosystem" width="900"></a><br>
-  <sub>The solar map: ten ecosystem planets, 952 projects. Planet size = dependencies, colour = ecosystem.</sub>
-</p>
-
-<p align="center">
-  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-quality-threads.png" alt="deps-watch world — npm planet opened: 342 projects on quality threads (149 green, 102 amber, 91 red) and an ecosystem dossier" width="900"></a><br>
-  <sub>The npm planet: 342 projects on quality threads (149 green — fresh, 102 amber, 91 red); the dossier lists every project.</sub>
-</p>
-
-<p align="center">
-  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-dependency-star.png" alt="deps-watch world — react/react project dossier: first-level dependency star of 348 direct dependencies (78 vulnerable, 17 critical)" width="900"></a><br>
-  <sub>react/react: its first-level dependency star, the project dossier and direct dependency list.</sub>
+  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-collage.png" alt="deps-watch world collage: solar map of ten ecosystem planets → npm planet with 342 projects on quality threads → react/react first-level dependency star (348 direct dependencies, 78 vulnerable, 17 critical)" width="1200"></a>
 </p>
 
 Site interaction tests: `node scripts/test-site.mjs` (Chrome/Chromium over CDP, after the two build scripts).

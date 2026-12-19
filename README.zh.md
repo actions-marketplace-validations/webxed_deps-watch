@@ -38,18 +38,7 @@
 
 
 <p align="center">
-  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-solar-map.png" alt="deps-watch world 太阳系地图 — 十颗生态系统行星与 952 个项目（379 绿色、306 琥珀色、267 红色）；行星大小 = 依赖数量，颜色 = 生态系统" width="900"></a><br>
-  <sub>太阳系地图：十颗生态系统行星，952 个项目。行星大小 = 依赖数量，颜色 = 生态系统。</sub>
-</p>
-
-<p align="center">
-  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-quality-threads.png" alt="deps-watch world — 打开 npm 行星：质量线上的 342 个项目（149 绿、102 琥珀、91 红）与生态系统档案" width="900"></a><br>
-  <sub>npm 行星：质量线上的 342 个项目（149 绿 — 新鲜、102 琥珀、91 红）；档案列出全部项目。</sub>
-</p>
-
-<p align="center">
-  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-dependency-star.png" alt="deps-watch world — react/react 项目档案：348 个直接依赖的第一层依赖星图（78 个 vulnerable、17 个 critical）" width="900"></a><br>
-  <sub>react/react：第一层依赖星图、项目档案与直接依赖列表。</sub>
+  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-collage.png" alt="deps-watch world 拼图：十颗生态系统行星的太阳系地图 → 质量线上 342 个项目的 npm 行星 → react/react 第一层依赖星图（348 个直接依赖、78 个 vulnerable、17 个 critical）" width="1200"></a>
 </p>
 
 站点交互测试：`node scripts/test-site.mjs`（通过 CDP 驱动 Chrome/Chromium，先运行两个构建脚本）。

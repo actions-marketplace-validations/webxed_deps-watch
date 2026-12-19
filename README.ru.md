@@ -40,18 +40,7 @@ git не требуется.
 
 
 <p align="center">
-  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-solar-map.png" alt="deps-watch world — солнечная карта: десять планет-экосистем, 952 проекта (379 зелёных, 306 янтарных, 267 красных); размер планеты = зависимости, цвет = экосистема" width="900"></a><br>
-  <sub>Солнечная карта: десять планет-экосистем, 952 проекта. Размер планеты = зависимости, цвет = экосистема.</sub>
-</p>
-
-<p align="center">
-  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-quality-threads.png" alt="deps-watch world — планета npm: 342 проекта на нитях качества (149 зелёных, 102 янтарных, 91 красный) и досье экосистемы" width="900"></a><br>
-  <sub>Планета npm: 342 проекта на нитях качества (149 зелёных — свежие, 102 янтарных, 91 красный); в досье — все проекты.</sub>
-</p>
-
-<p align="center">
-  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-dependency-star.png" alt="deps-watch world — досье react/react: звезда зависимостей первого уровня из 348 прямых зависимостей (78 vulnerable, 17 critical)" width="900"></a><br>
-  <sub>react/react: звезда зависимостей первого уровня, досье проекта и список прямых зависимостей.</sub>
+  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-collage.png" alt="коллаж deps-watch world: солнечная карта десяти планет-экосистем → планета npm с 342 проектами на нитях качества → звезда зависимостей первого уровня react/react (348 прямых зависимостей, 78 vulnerable, 17 critical)" width="1200"></a>
 </p>
 
 Интерактивные тесты сайта: `node scripts/test-site.mjs` (Chrome/Chromium через CDP, после двух скриптов сборки).

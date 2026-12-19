@@ -500,6 +500,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       '<text y="' + (r + 37) + '" text-anchor="middle" font-size="10" fill="#8fa588" ' +
         'style="paint-order:stroke;stroke:#030805;stroke-width:3px;font-family:Consolas,monospace">' +
         plural(e.unitCount, 'unit') + ' · ' + fmt(e.deps) + ' deps</text>';
+    g.addEventListener('pointerdown', function (ev) { if (ev.pointerType === 'mouse' && ev.button !== 0) return; enterEco(e.key); });
     g.addEventListener('click', function (ev) { ev.stopPropagation(); enterEco(e.key); });
     g.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); enterEco(e.key); }
@@ -509,7 +510,10 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
   });
 
   function drawSolar() {
-    var sorted = [];
+    // NOTE: never re-append / re-order the planet groups here. Moving a node in
+    // the DOM between mousedown and mouseup makes the browser cancel the click,
+    // which broke planet selection for any real (held) mouse click. Planets are
+    // updated in place; fixed DOM order is fine at these orbit sizes.
     orbits.forEach(function (o) {
       var a = o.base + state.t * o.speed;
       var x = CX + o.rx * Math.cos(a);
@@ -518,10 +522,7 @@ button.rel .tag.green { color: var(--green); } button.rel .tag.red { color: var(
       var sc = 0.8 + 0.22 * ((z + 1) / 2);
       o.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + sc.toFixed(3) + ')');
       o.g.style.opacity = (0.6 + 0.4 * ((z + 1) / 2)).toFixed(2);
-      sorted.push({ z: z, g: o.g });
     });
-    sorted.sort(function (a, b) { return a.z - b.z; });
-    sorted.forEach(function (s) { gPlanets.appendChild(s.g); });
   }
 
   /* ---------- ecosystem view ---------- */

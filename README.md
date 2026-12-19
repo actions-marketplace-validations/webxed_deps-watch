@@ -38,6 +38,8 @@ Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a
 - **TETRIS:** open it from the top banner, or from the **TETRIS** button under the back button after you enter a planet or project. Blue blocks are fresh packages, red — stale; a holey slice (`vulnerable > 0`) makes every block red. Board, active and next piece, score, level and AUTO are autosaved in the browser; **AUTO** lets the machine play — it keeps the stack just above half-full, and clears just enough top rows to never lose. The board header also shows a small real-gameplay preview that links straight into the game — it is a 42 KB animated WebP, so no game JS is loaded on the board or clean pages.
 - **Languages:** all three pages have an **EN / RU / 中文** switcher in the header; the choice is remembered in the browser. The pages also share a multi-size `favicon.ico` and `favicon.svg`.
 
+
+Site interaction tests: `node scripts/test-site.mjs` (Chrome/Chromium over CDP, after the two build scripts).
 **Check your repository:** paste a public GitHub URL into the [form on the board](https://webxed.github.io/deps-watch/#check) — it opens a `scan-request` issue and the workflow posts the deps-watch report in that issue. Alternatively summon the bot in any issue or pull request of this repository by commenting `/scan owner/repo`, or add the same bot to your own repository ([`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml), see [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)). No repository code is executed; only manifests and lockfiles are read.
 
 <p align="center">

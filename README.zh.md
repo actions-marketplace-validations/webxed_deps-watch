@@ -36,6 +36,8 @@
 - **俄罗斯方块：** 可从顶部滚动横幅或进入行星/项目后「返回」按钮下方的 **俄罗斯方块** 按钮打开。蓝色方块为新鲜包，红色为过期包；有漏洞（`vulnerable > 0`）的切片会让所有方块变红。棋盘、当前与下一块、分数、等级和 AUTO 都会自动保存在浏览器中；**自动** 按钮让电脑代玩 —— 它把堆叠维持在略高于一半的位置，并在即将溢出时清理顶部几行，所以永不失败。看板和 clean 页面的页眉还有一幅真实游戏画面的小预览，点击直接进入俄罗斯方块——它只是 42 KB 的动画 WebP，所以这些页面不会加载游戏 JS。
 - **语言：** 三个页面页眉都有 **EN / RU / 中文** 切换器，选择会被记住。页面还共用多尺寸 `favicon.ico` 和 `favicon.svg`。
 
+
+站点交互测试：`node scripts/test-site.mjs`（通过 CDP 驱动 Chrome/Chromium，先运行两个构建脚本）。
 **检查你的仓库：** 把公开的 GitHub URL 粘贴到[看板上的表单](https://webxed.github.io/deps-watch/#check) — 它会打开一个 `scan-request` issue，workflow 会在该 issue 里发布 deps-watch 报告。也可以在本仓库的任意 issue 或 pull request 下评论 `/scan owner/repo` 召唤机器人，或者把同一个机器人加到自己的仓库（[`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml)，见 [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)）。不会执行仓库里的任何代码；只读取 manifest 和 lockfile。
 
 <p align="center">

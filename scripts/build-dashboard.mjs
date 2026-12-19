@@ -382,6 +382,7 @@ ${TETRIS_INVITE}
   <a href="https://github.com/webxed/deps-watch">source</a> ·
   <a href="https://github.com/webxed/deps-watch/blob/main/dashboard/METHODOLOGY.md">methodology v1</a> ·
   an empty scan means "no known advisory at scan time", not "safe".
+  · © 2026 markovskiy.pavel · <a href="https://github.com/webxed/deps-watch/blob/main/LICENSE">MIT</a>
 </footer>
 
 <script id="data" type="application/json">${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
@@ -682,6 +683,7 @@ ${cleanRowsHtml}
   <a href="https://github.com/webxed/deps-watch">source</a> ·
   <a href="index.html">the board</a> ·
   an empty scan means "no known advisory at scan time", not "safe".
+  · © 2026 markovskiy.pavel · <a href="https://github.com/webxed/deps-watch/blob/main/LICENSE">MIT</a>
 </footer>
 <script>
 const tbody = document.querySelector('tbody');

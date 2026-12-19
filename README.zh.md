@@ -171,4 +171,4 @@ MCP 客户端可以从 `tools/list`、`resources/list` 和 `prompts/list` 拿到
 
 ## 许可证
 
-MIT。
+MIT · © 2026 markovskiy.pavel。

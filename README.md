@@ -237,4 +237,4 @@ cli:
 
 ## License
 
-MIT.
+MIT · © 2026 markovskiy.pavel.

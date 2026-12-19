@@ -193,4 +193,4 @@ YAML между `<!-- nav:start -->` и `<!-- nav:end -->` со стабильн
 
 ## Лицензия
 
-MIT.
+MIT · © 2026 markovskiy.pavel.

@@ -32,12 +32,27 @@ Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 
 Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a filterable table.
 
-**deps-watch world:** ten ecosystem planets with all 952 board projects — click a planet to freeze its orbit and see every project on quality threads (green — ≥50% fresh, amber — 25–49%, red — <25%). Zoom in for project labels; click a project to zoom into its first-level dependency star (back goes one level up); left-drag pans the view in any direction; browser Back/Forward walks the levels. **<https://webxed.github.io/deps-watch/world.html>**
+**deps-watch world:** ten ecosystem planets with all 952 board projects — click a planet to freeze its orbit and see every project on quality threads (green — ≥50% fresh, amber — 25–49%, red — <25%). Planet size is its dependency count and colour is its ecosystem; every dot is a project (dot size = dependencies). Zoom in for project labels; click a project to zoom into its first-level dependency star (back goes one level up); left-drag pans the view in any direction; browser Back/Forward walks the levels. Each level has a dossier: for a planet — projects, dependencies, outdated/vulnerable counts, stars and fresh share; for a project — dependencies, fresh/vulnerable/critical/high counts, risk and the direct-dependency list. **<https://webxed.github.io/deps-watch/world.html>**
 
 - **Mobile:** the map scales to the phone screen; `−` / `+` zoom buttons, touch panning and a touch D-pad in TETRIS make it playable without a mouse or keyboard.
 - **TETRIS:** open it from the top banner, or from the **TETRIS** button under the back button after you enter a planet or project. Blue blocks are fresh packages, red — stale; a holey slice (`vulnerable > 0`) makes every block red. Board, active and next piece, score, level and AUTO are autosaved in the browser; **AUTO** lets the machine play — it keeps the stack just above half-full, and clears just enough top rows to never lose. The board header also shows a small real-gameplay preview that links straight into the game — it is a 42 KB animated WebP, so no game JS is loaded on the board or clean pages.
 - **Languages:** all three pages have an **EN / RU / 中文** switcher in the header; the choice is remembered in the browser. The pages also share a multi-size `favicon.ico` and `favicon.svg`.
 
+
+<p align="center">
+  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-solar-map.png" alt="deps-watch world solar map — ten ecosystem planets with 952 projects (379 green, 306 amber, 267 red); planet size = dependencies, colour = ecosystem" width="900"></a><br>
+  <sub>The solar map: ten ecosystem planets, 952 projects. Planet size = dependencies, colour = ecosystem.</sub>
+</p>
+
+<p align="center">
+  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-quality-threads.png" alt="deps-watch world — npm planet opened: 342 projects on quality threads (149 green, 102 amber, 91 red) and an ecosystem dossier" width="900"></a><br>
+  <sub>The npm planet: 342 projects on quality threads (149 green — fresh, 102 amber, 91 red); the dossier lists every project.</sub>
+</p>
+
+<p align="center">
+  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-dependency-star.png" alt="deps-watch world — react/react project dossier: first-level dependency star of 348 direct dependencies (78 vulnerable, 17 critical)" width="900"></a><br>
+  <sub>react/react: its first-level dependency star, the project dossier and direct dependency list.</sub>
+</p>
 
 Site interaction tests: `node scripts/test-site.mjs` (Chrome/Chromium over CDP, after the two build scripts).
 **Check your repository:** paste a public GitHub URL into the [form on the board](https://webxed.github.io/deps-watch/#check) — it opens a `scan-request` issue and the workflow posts the deps-watch report in that issue. Alternatively summon the bot in any issue or pull request of this repository by commenting `/scan owner/repo`, or add the same bot to your own repository ([`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml), see [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)). No repository code is executed; only manifests and lockfiles are read.

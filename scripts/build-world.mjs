@@ -16,7 +16,14 @@ const OUT = join(ROOT, 'dashboard', 'site');
 const world = JSON.parse(readFileSync(join(ROOT, 'dashboard', 'world-data.json'), 'utf8'));
 const template = readFileSync(join(HERE, 'world-template.html'), 'utf8');
 
-const json = JSON.stringify(world).replace(/</g, '\\u003c');
+// The full board list (953 rows) is embedded as compact arrays:
+// [slug, eco, deps, outdated, vulnerable, critical, high, risk, stars, scannedAt]
+const site = JSON.parse(readFileSync(join(OUT, 'data.json'), 'utf8'));
+const FIELDS = ['slug', 'eco', 'deps', 'outdated', 'vulnerable', 'critical', 'high', 'risk', 'stars', 'scannedAt'];
+const projects = site.rows.map((r) => FIELDS.map((k) => (r[k] === null || r[k] === undefined ? '' : r[k])));
+const payload = Object.assign({}, world, { generated: site.generated || new Date().toISOString(), projects });
+
+const json = JSON.stringify(payload).replace(/</g, '\\u003c');
 if (!template.includes('__WORLD_DATA__')) {
   throw new Error('world-template.html is missing the __WORLD_DATA__ placeholder');
 }
@@ -24,4 +31,4 @@ const html = template.replace('__WORLD_DATA__', () => json);
 
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, 'world.html'), html, 'utf8');
-console.log(`world: ${world.stats.ecosystems || world.ecosystems.length} planets, ${world.stats.units} units, ${world.stats.links} shared links, ${world.stats.greenUnits} fresh / ${world.stats.redUnits} stale -> ${join(OUT, 'world.html')} (${html.length} bytes)`);
+console.log(`world: ${projects.length} projects from the board data + ${world.units.length} demo details -> ${join(OUT, 'world.html')} (${html.length} bytes)`);

@@ -13,6 +13,7 @@
 ![binary size](https://img.shields.io/badge/binary-%3C10%20MB-informational)
 ![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
 ![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
+[![npm](https://img.shields.io/npm/v/deps-watch-mcp.svg)](https://www.npmjs.com/package/deps-watch-mcp)
 
 [![Deps Watch MCP server](https://mcprush.com/badge/deps-watch-mcp/card.svg)](https://mcprush.com/to/deps-watch-mcp?ref=badge)
 
@@ -25,6 +26,7 @@
 在 crates.io 上发布为 [`deps-watch`](https://crates.io/crates/deps-watch)：`cargo install deps-watch --locked`。
 
 - MCP Registry 名称：`mcp-name: io.github.webxed/deps-watch`
+- npm 包：[`deps-watch-mcp`](https://www.npmjs.com/package/deps-watch-mcp) — `npx -y deps-watch-mcp`（Zed 等 MCP Registry 浏览器使用的 npm 分发版本）
 
 ### 它发现了什么：在 950+ 个公开仓库上的实测
 

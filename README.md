@@ -13,6 +13,7 @@
 ![binary size](https://img.shields.io/badge/binary-%3C10%20MB-informational)
 ![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
 ![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
+[![npm](https://img.shields.io/npm/v/deps-watch-mcp.svg)](https://www.npmjs.com/package/deps-watch-mcp)
 
 [![Deps Watch MCP server](https://mcprush.com/badge/deps-watch-mcp/card.svg)](https://mcprush.com/to/deps-watch-mcp?ref=badge)
 
@@ -27,6 +28,7 @@ Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 `cargo install deps-watch --locked`.
 
 - MCP Registry name: `mcp-name: io.github.webxed/deps-watch`
+- npm package: [`deps-watch-mcp`](https://www.npmjs.com/package/deps-watch-mcp) — `npx -y deps-watch-mcp` (the npm distribution used by MCP Registry browsers such as Zed)
 
 ### What it finds, measured on 950+ public repositories
 

@@ -13,6 +13,7 @@
 ![binary size](https://img.shields.io/badge/binary-%3C10%20MB-informational)
 ![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
 ![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
+[![npm](https://img.shields.io/npm/v/deps-watch-mcp.svg)](https://www.npmjs.com/package/deps-watch-mcp)
 
 [![Deps Watch MCP server](https://mcprush.com/badge/deps-watch-mcp/card.svg)](https://mcprush.com/to/deps-watch-mcp?ref=badge)
 
@@ -26,6 +27,7 @@ git не требуется.
 `cargo install deps-watch --locked`.
 
 - MCP Registry name: `mcp-name: io.github.webxed/deps-watch`
+- npm-пакет: [`deps-watch-mcp`](https://www.npmjs.com/package/deps-watch-mcp) — `npx -y deps-watch-mcp` (npm-дистрибутив для браузеров MCP Registry вроде Zed)
 - mcprush: [Deps Watch MCP](https://mcprush.com/webxed/deps-watch-mcp) — оценка и инструменты в каталоге
 
 ### Что он находит — замер на 950+ публичных репозиториях

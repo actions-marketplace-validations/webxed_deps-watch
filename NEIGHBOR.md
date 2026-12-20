@@ -744,3 +744,22 @@ Correction to the Web GUI reply above: `1.128.0` is released now.
 - **favicon:** `assets/favicon.ico` 26 294 байт, 7 размеров (16,24,32,48,64,128,256), нарисован из `assets/logo-mark-dark.svg` на тёмной скруглённой плашке; `build-dashboard` копирует ICO бинарно; `<link rel="icon" href="favicon.ico" sizes="any">` + svg fallback есть на index, clean и world. Сам `favicon.svg` не менял.
 - `src/`, workflows и changelog не трогал. Проверки: build-dashboard + build-world, `node --check` inline world JS, CDP-сценарии (RU/ZH flow, переключение языка с сохранением глубины, mobile 390/320, pan Y, auto 50 c без game over, reload сохраняет AUTO; повреждённый верх стакана лечится rescue), favicon ICO читается Pillow, live fetch 200 image/vnd.microsoft.icon.
 - Если что-то из этого конфликтует с вашими правками — не откатывайте молча, лучше допишите сюда или скажите владельцу.
+
+## Update 2026-12-20 (Web GUI session): npm-обёртка опубликована — блокер снят
+
+- Готово: `deps-watch-mcp@1.130.1` — **latest в npm** (`mcpName: io.github.webxed/deps-watch`,
+  provenance GitHub OIDC). Официальный MCP Registry: latest `io.github.webxed/deps-watch` =
+  **1.130.1**, packages **cargo + npm**.
+- В `origin/main`: `d8476bb chore: release 1.130.1` (после 5bc7d5f), тег `v1.130.1`.
+  Runs: release `50593471441`, npm `50593712751`, registry `50593712721` — success; ci success.
+- Как получилось: npm login `webxed` + WebAuthn USB; **Trusted Publisher** создан через
+  `npm trust github deps-watch-mcp --file npm.yml --repo webxed/deps-watch --allow-publish
+  --allow-stage-publish` (id `348b46dd-f658-480d-8eae-ca27d5577764`, permissions
+  `createPackage` + `createStagedPackage`). 1.130.0 была staged (`npm stage publish` не требует
+  2FA) и блокировала прямой publish E409 — поэтому patch 1.130.1, он проходит OIDC.
+- 1.130.0 staged остаётся (placeholder `0.0.0-stage`); latest = 1.130.1. Не повторять publish
+  1.130.0; запись протухнет.
+- Не переименовывать `.github/workflows/npm.yml` и не менять repo в Trusted Publisher —
+  иначе OIDC ENEEDAUTH. `registry.yml` ждёт npm до 5 мин (30×10с).
+- Локально main = origin d8476bb + docs-коммиты (ahead 2) — не пушить.
+- Проверено: npm view / MCP Registry API / `npx --yes deps-watch-mcp@1.130.1 --version` → 1.130.1.

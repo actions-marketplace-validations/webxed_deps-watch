@@ -25,7 +25,7 @@ deps-watch mcp-config --target zed   # prints the JSON below with the absolute p
 
 在 Zed 里：**Settings → AI → MCP Servers → Add Local Server**，粘贴这段块，指示点变绿。服务器已在 MCP Registry 注册为 `io.github.webxed/deps-watch`。
 
-同一个服务器也以 **`deps-watch-mcp`** 发布在 npm 上——`npx -y deps-watch-mcp` 会为当前平台下载发布版二进制（校验 SHA-256）并启动 `deps-watch mcp`。Zed 的 MCP Registry 浏览器也使用这一分发方式。
+同一个服务器也以 [`deps-watch-mcp`](https://www.npmjs.com/package/deps-watch-mcp) 发布在 npm 上——`npx -y deps-watch-mcp` 会为当前平台下载发布版二进制（校验 SHA-256）并启动 `deps-watch mcp`。官方 MCP Registry 中的 `io.github.webxed/deps-watch` 同时包含 cargo 与 npm 包；Zed 的 MCP Registry 浏览器（截至 2026 年 12 月仍为功能开关）会安装 npm 分发版本。
 
 它暴露七个工具：
 

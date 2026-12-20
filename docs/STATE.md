@@ -1,42 +1,54 @@
-# STATE: deps-watch-rs (2026-12-19)
+# STATE: deps-watch-rs (2026-12-20)
 
 ## Цель
-Поддерживать deps-watch 1.x (CLI/MCP) и публичный сайт деплоя: доска риска, clean-каталог и deps-watch world. Релиз — 1.129.2; сейчас проверяем и документируем сайт.
+Поддерживать deps-watch 1.x (CLI/MCP), публичный сайт (доска, clean, world) и MCP-дистрибуцию
+для registry-клиентов (Zed).
 
 ## Текущая фаза
-origin/main `ab34051`; локально ahead 8 (docs-коммиты + header invite) — не пушить. База docs: `c9c05d8`, `cdb507d`.
-- Волна сайта: mobile, RU/ZH i18n, панорама Y, кнопка ТЕТРИС, автосейв, holey→red, AUTO, favicon.ico — всё уже на origin/main.
-- deploy run `50482305627` success; live https://webxed.github.io/deps-watch/world.html?v=10
-- READMEs обновлены (952 / 100 951 / 11 328 / 1 988 / 15 253 / 55%) + новый board-overview.png; записка в NEIGHBOR.md.
-- Header invite: главная и clean показывают реальные кадры ТЕТРИСА (анимированный WebP 42 KB, `loading=lazy`, без игрового JS) и ведут в `world.html?play=tetris`.
+- Релиз **1.130.1**; `origin/main = d8476bb chore: release 1.130.1`, тег `v1.130.1`.
+- `deps-watch-mcp@1.130.1` — latest в npm; официальный MCP Registry: latest
+  `io.github.webxed/deps-watch` = 1.130.1, `packages: cargo + npm`.
+  OIDC Trusted Publisher настроен (repo `webxed/deps-watch`, workflow `npm.yml`,
+  `createPackage` + `createStagedPackage`), provenance подписан.
+- `1.130.0` осталась в npm как staged-запись (placeholder `0.0.0-stage`); не мешает,
+  протухнет. Не публиковать 1.130.0 повторно.
+- Локально `main` = origin + docs-коммиты (ahead 2 до этой правки) — не пушить.
+- Статус PR-кампании: 30 записей в submissions.json (16 open / 9 merged / 5 closed);
+  свежая страница — portfolio/SUBMISSIONS.md.
 
 ## Принятые решения
-- Push/PR/comments — только после явного «пуш»; соседние docs-коммиты не пушить.
-- i18n: английский шаблон — источник; ru/zh в `scripts/i18n-data.json`; язык по navigator.language → localStorage `dw_lang` → `?lang=en|ru|zh`.
-- holey = `vulnerable > 0` для выбранного среза (проект или экосистема) → все блоки TET_RED.
-- AUTO: El-Tetris score + target aggregate height 90; rescue очищает верхние ряды до посадки фигуры.
-- favicon.ico: 7 размеров (16–256), тёмная плашка; SVG остаётся fallback.
+- Push/PR/comments — только после явного «пуш»; docs-коммиты не пушить.
+- Версия двигается только кодом: фича → minor bump + CHANGELOG; docs — без версии.
+- npm: `npm/deps-watch-mcp`; `mcpName = io.github.webxed/deps-watch`; bin без аргументов →
+  `deps-watch mcp`; postinstall качает release-ассет платформы и сверяет SHA-256 по
+  `checksums.json` (пишет `scripts/prepare-npm-package.mjs` из release-ассетов).
+- Zed пока не видит cargo-пакеты: PR #68233/#68239/#68241/#68268/#68299/#68300 ещё open,
+  фича-флаг `mcp-registry` выключен. npm-путь — то, что мы даём; `README/mcp.md` предупреждает,
+  что браузер за фича-флагом.
+- Сайт: i18n EN-источник → `scripts/i18n-data.json` ru/zh; TETRIS restore x/y;
+  `build-dashboard` перед `build-world`; `dashboard/site/` gitignored.
 
-## Проверено
-- `node scripts/build-dashboard.mjs` → 952 repos, 100 951 deps; `node scripts/build-world.mjs` → ok.
-- `node scripts/portfolio.mjs` → 953 (включает unscanned PR row), diff пуст.
-- CDP: RU/ZH flow, переключение языка сохраняет глубину, mobile 390/320, pan Y, Tetris restore/auto 50 c без game over, reload хранит auto.
-- `gh run view 50482305627` → success; live favicon.ico 200 image/vnd.microsoft.icon.
-- `cargo test` / clippy не запускались — эта фаза только сайт и docs.
+## Проверено (20.12)
+- `npm view deps-watch-mcp version` → 1.130.1; `mcpName` ок; `npx --yes deps-watch-mcp@1.130.1 --version`
+  → `deps-watch 1.130.1`.
+- MCP Registry API latest: 1.130.1, типы cargo + npm.
+- gh runs: release 50593471441, npm 50593712751, registry 50593712721 — success, ci success.
+- unit-тесты npm-обёртки pass; `scripts/check-mcp-registry.mjs` pass.
+- `cargo test` в этом окружении: 77 PermissionDenied на temp-каталогах; на baseline 75d04d8
+  тот же тест падает так же — это среда, не изменение.
+- Trusted Publisher id: `348b46dd-f658-480d-8eae-ca27d5577764` (npm trust github).
 
 ## Следующий шаг
-1. Сверить `git fetch origin main` и `git log --oneline -8`: соседи могут добавить docs или новые сканы.
-2. Для правок сайта собрать оба builder-скрипта, добавить новые строки в i18n-data, прогнать CDP-сценарии.
-3. После явного «пуш» отправить только свои коммиты через worktree/cherry-pick и дождаться dashboard.yml.
-
-## Ловушки
-- `docs/` gitignored: новые файлы — `git add -f`; tracked STATE/NEIGHBOR менять можно.
-- `tetrisRestore` обязан восстанавливать x/y (иначе NaN; fix `61c6a68`).
-- Сначала build-dashboard, потом build-world: i18n.js и favicon.ico пишет dashboard.
-- На русской машине язык сайта может стать ru по умолчанию: e2e открывать с `?lang=en`.
-- `portfolio.mjs` считает 953 проекта (есть строка PR без скана), доска — 952 строки; это не рассинхрон.
+1. Ждать включения `mcp-registry` в Zed (issue #59351) — тогда search `deps-watch` должен
+   показать наш npm-пакет; при желании напомнить о себе в issue/PR.
+2. При следующем релизе: bump → commit → push main → tag → release → npm → registry идут
+   автоматически (Trusted Publisher, OIDC).
+3. Не переименовывать `.github/workflows/npm.yml` и не менять repo в Trusted Publisher,
+   иначе OIDC publish → ENEEDAUTH; registry.yml ждёт npm до 5 минут.
 
 ## Проект
-- Проверка: `CARGO_TARGET_DIR="C:/Users/exed/Documents/WibeCoding/deps-watch-rs/target" cargo test`; `scripts/test.cmd`.
-- Сайт: `node scripts/build-dashboard.mjs && node scripts/build-world.mjs`.
-- Документы: README EN/RU/ZH; оперативные заметки в docs/ (частично ignored).
+- Проверка: `CARGO_TARGET_DIR="C:/Users/exed/Documents/WibeCoding/deps-watch-rs/target" cargo test`;
+  `scripts/test.cmd`.
+- Сайт: `node scripts/build-dashboard.mjs && node scripts/build-world.mjs`;
+  `node scripts/test-site.mjs`.
+- Документы: README EN/RU/ZH; `README/{ru,zh}/`; оперативные заметки в `docs/`.

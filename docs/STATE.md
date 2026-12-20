@@ -4,12 +4,13 @@
 Поддерживать deps-watch 1.x (CLI/MCP), публичный сайт (доска, clean, world) и MCP-дистрибуцию для registry-клиентов.
 
 ## Текущая фаза
-- HEAD `0ed6dd6 fix(workflows): stop TETRIS result issues from triggering scan-request`; изменения TETRIS запушены в `origin/main`.
+- HEAD `20e4be4 fix(world): spread rotating planets for reliable click targets`; последний запушенный `origin/main = 5ad81e3`.
 - Релиз **1.130.1** (`v1.130.1`); `deps-watch-mcp@1.130.1` latest в npm, MCP Registry latest `io.github.webxed/deps-watch` = 1.130.1 (cargo + npm). OIDC Trusted Publisher.
 - `1.130.0` staged (placeholder `0.0.0-stage`) — не публиковать повторно.
 - TETRIS: фигуры получают имена пакетов (в проекте — прямые зависимости, в экосистеме — union), CURRENT/NEXT в HUD; **BUILD PROGRESS** +10% за каждую сгоревшую линию, 100% = done; прогресс и имена сохраняются, старые сейвы без имён бэкфиллятся; тема (fresh/stale, holey, critical/high) привязана к срезу — смена репозитория начинает новую игру с его палитрой; на уровне планеты подхватывается последний сейв (со своей темой), RESTART даёт новую игру с темой планеты. На 100% (10 линий) — экран **PACKAGE BUILT!** со статистикой, CHECK IT ! → `tetris-run.yml` issue (self-reported) и CONTINUE; winSeen сохраняется.
-- `main = origin/main`, ahead 0 — запушено 20.12; локальные docs-заметки соседей в main не входят.
+- `main = origin/main + 2` (фикс орбит + STATE), ahead 2 — не пушить; локальные docs-заметки соседей в main не входят.
 - Scan-request workflow больше не стартует на `issues.opened` (только `labeled`/`edited`): победная issue без метки не создаёт даже skipped run; заявки скана по-прежнему идут по метке `scan-request`.
+- Солнечная карта: golden-angle фазы + одна угловая скорость 0.16 + `ry = rx*0.42`; центры планет кликабельны, видимые диски не перекрываются (тест проверяет 8 замеров вращения).
 - PR-кампания: 30 записей в submissions.json (16 open / 9 merged / 5 closed); свежая страница — portfolio/SUBMISSIONS.md.
 
 ## Принятые решения
@@ -23,7 +24,7 @@
 ## Проверено
 - `npm view deps-watch-mcp version` → 1.130.1; `npx --yes deps-watch-mcp@1.130.1 --version` → 1.130.1.
 - MCP Registry API latest 1.130.1, cargo + npm; gh runs release/npm/registry/ci success.
-- `node scripts/build-dashboard.mjs && node scripts/build-world.mjs` → ok; `node scripts/test-site.mjs` → **53 passed, 0 failed** (~60 с).
+- `node scripts/build-dashboard.mjs && node scripts/build-world.mjs` → ok; `node scripts/test-site.mjs` → **54 passed, 0 failed** (~62 с).
 - Extract inline world JS → `node --check` exit 0; CDP screenshot of new TETRIS HUD ok.
 - `cargo test` тут падает 77 PermissionDenied на temp-каталогах — среда, same baseline.
 

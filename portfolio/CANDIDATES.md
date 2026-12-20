@@ -349,6 +349,11 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 
 | repository | eco | verdict | why |
 |---|---|---|---|
+| NASA-AMMOS/3DTilesRendererJS | npm | PR #1844 | semver 6.3.1 -> 6.3.2 and colord 2.9.3 -> 2.14.1 (lockfile only); GHSA-rfgr-cjwv-66j6, GHSA-2wm5-q62r-hmrv; vulnerable 2 -> 0; npm test 787 passed |
+| physicsdolphin/nv-uefi-unlocker | cargo | PR #353 | rustix 1.1.5 -> 1.1.6 (Cargo.lock only); RUSTSEC-2026-0486; vulnerable 1 -> 0; cargo xt passes |
+| danbooru/danbooru | npm | PR #7328 | minimatch 11.0.9 -> 11.0.19 (lockfile only, dev); GHSA-3924-r96c-gp9w low; vulnerable 1 -> 0 |
+| GitTools/GitVersion | npm | PR #5609 | npm overrides: glob 14.0.3 -> 14.0.6, minimatch 11.0.2 -> 11.0.10, semver 7.8.5 -> 7.8.6; vulnerable 3 -> 0 |
+| projectdiscovery/nuclei | go | PR #9060 | gobwas/ws 1.5.0 -> 1.6.1 + modelcontextprotocol/go-sdk 1.3.1 -> 1.9.1 (+jwt/v5 5.3.1); vulnerable 2 -> 0 |
 | TauricResearch/TradingAgents | npm | PR #1801 | cross-spawn 7.0.6 → 7.1.2 via `npm update` (3 lockfile lines); GHSA-ghv9-86vm-4v8m critical + 2 high; 1 → 0 vulnerable |
 | huginn/huginn | rubygems | skip | re-scan by deps-watch 1.123.1: 0 vulnerable (summary in summaries.json is stale) |
 | coreui/coreui-free-react-admin-template | npm | skip | re-scan by deps-watch 1.123.1: 0 vulnerable (summary is stale) |

@@ -833,7 +833,11 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   /* ---------- solar system: one planet per ecosystem ---------- */
   var orbits = ECOS.map(function (e, i) {
     var rx = 115 + i * 50.5;
-    return { e: e, rx: rx, ry: rx * 0.36, base: i * 0.73 + 0.25, speed: 0.38 / Math.pow(rx / 115, 1.1), g: null };
+    // Spread the planets with golden-angle phases and one shared angular speed:
+    // the old per-orbit speed differences periodically bunched them up and let
+    // one planet's invisible hit circle cover another's center. A slightly
+    // taller ellipse adds breathing room without growing the map.
+    return { e: e, rx: rx, ry: rx * 0.42, base: (i * 2.399963229728653 + 0.25) % (2 * Math.PI), speed: 0.16, g: null };
   });
 
   orbits.forEach(function (o) {

@@ -435,6 +435,28 @@ async function run() {
     assert.match(await text('#btn-spin'), /SPIN: ON/);
   });
 
+  await test('rotating planets keep clear click centers (no hit target covers another planet)', async () => {
+    for (let sample = 0; sample < 8; sample++) {
+      const planets = JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('#planets .planet')].map(g => {
+        const t = g.transform.baseVal.consolidate().matrix;
+        const c = g.getScreenCTM();
+        const el = document.elementFromPoint(c.e, c.f);
+        const hit = +g.querySelector('circle').getAttribute('r');
+        return { k: g.dataset.eco, x: t.e, y: t.f, sc: t.a, hit, at: el && el.closest ? ((el.closest('.planet') || {}).dataset || {}).eco : null };
+      }))`));
+      assert.equal(planets.length, ECOS.length);
+      for (const a of planets) assert.equal(a.at, a.k, 'center of ' + a.k + ' is clickable at rotation sample ' + sample);
+      for (let i = 0; i < planets.length; i++) for (let j = i + 1; j < planets.length; j++) {
+        const a = planets[i], b = planets[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        assert.ok(d >= b.hit * b.sc, a.k + ' center is covered by ' + b.k + ' hit circle at sample ' + sample);
+        const visible = (a.hit - 34) * a.sc + (b.hit - 34) * b.sc;
+        assert.ok(d >= visible, 'visible discs of ' + a.k + ' and ' + b.k + ' overlap at sample ' + sample);
+      }
+      await sleep(350);
+    }
+  });
+
   await test('zoom +/− buttons change CAM and reset restores 1.00×', async () => {
     assert.match(await text('#camreadout'), /CAM 1\.00×/);
     await click('#btn-zoom-in');

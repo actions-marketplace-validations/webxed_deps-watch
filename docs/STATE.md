@@ -4,11 +4,11 @@
 Поддерживать deps-watch 1.x (CLI/MCP), публичный сайт (доска, clean, world) и MCP-дистрибуцию для registry-клиентов.
 
 ## Текущая фаза
-- HEAD `4d70526 feat(world): add PACKAGE BUILT winner screen with CHECK issue link`; `origin/main = cc35ec5`.
+- HEAD `4d70526 feat(world): add PACKAGE BUILT winner screen with CHECK issue link`; изменения TETRIS запушены в `origin/main`.
 - Релиз **1.130.1** (`v1.130.1`); `deps-watch-mcp@1.130.1` latest в npm, MCP Registry latest `io.github.webxed/deps-watch` = 1.130.1 (cargo + npm). OIDC Trusted Publisher.
 - `1.130.0` staged (placeholder `0.0.0-stage`) — не публиковать повторно.
 - TETRIS: фигуры получают имена пакетов (в проекте — прямые зависимости, в экосистеме — union), CURRENT/NEXT в HUD; **BUILD PROGRESS** +10% за каждую сгоревшую линию, 100% = done; прогресс и имена сохраняются, старые сейвы без имён бэкфиллятся; тема (fresh/stale, holey, critical/high) привязана к срезу — смена репозитория начинает новую игру с его палитрой; на уровне планеты подхватывается последний сейв (со своей темой), RESTART даёт новую игру с темой планеты. На 100% (10 линий) — экран **PACKAGE BUILT!** со статистикой, CHECK IT ! → `tetris-run.yml` issue (self-reported) и CONTINUE; winSeen сохраняется.
-- Локально `main = origin/main + 8` (4 фичи TETRIS + 4 STATE) — готово к пушу после явного «пуш».
+- `main = origin/main`, ahead 0 — запушено 20.12; локальные docs-заметки соседей в main не входят.
 - PR-кампания: 30 записей в submissions.json (16 open / 9 merged / 5 closed); свежая страница — portfolio/SUBMISSIONS.md.
 
 ## Принятые решения

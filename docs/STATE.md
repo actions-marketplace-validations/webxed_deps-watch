@@ -4,11 +4,11 @@
 Поддерживать deps-watch 1.x (CLI/MCP), публичный сайт (доска, clean, world) и MCP-дистрибуцию для registry-клиентов.
 
 ## Текущая фаза
-- HEAD `6cd5a72 feat(world): tie TETRIS theme to the selected repository`; `origin/main = cc35ec5`.
+- HEAD `b483351 fix(world): resume latest TETRIS save at planet level`; `origin/main = cc35ec5`.
 - Релиз **1.130.1** (`v1.130.1`); `deps-watch-mcp@1.130.1` latest в npm, MCP Registry latest `io.github.webxed/deps-watch` = 1.130.1 (cargo + npm). OIDC Trusted Publisher.
 - `1.130.0` staged (placeholder `0.0.0-stage`) — не публиковать повторно.
-- TETRIS: фигуры получают имена пакетов (в проекте — прямые зависимости, в экосистеме — union), CURRENT/NEXT в HUD; **BUILD PROGRESS** +10% за каждую сгоревшую линию, 100% = done; прогресс и имена сохраняются, старые сейвы без имён бэкфиллятся; тема (fresh/stale, holey, critical/high) привязана к срезу — смена репозитория/планеты начинает новую игру с его палитрой, а не продолжает старый сейв.
-- Локально `main = origin/main + 5` (docs-заметка соседей + две фичи TETRIS + STATE) — **не пушить**.
+- TETRIS: фигуры получают имена пакетов (в проекте — прямые зависимости, в экосистеме — union), CURRENT/NEXT в HUD; **BUILD PROGRESS** +10% за каждую сгоревшую линию, 100% = done; прогресс и имена сохраняются, старые сейвы без имён бэкфиллятся; тема (fresh/stale, holey, critical/high) привязана к срезу — смена репозитория начинает новую игру с его палитрой; на уровне планеты подхватывается последний сейв (со своей темой), RESTART даёт новую игру с темой планеты.
+- Локально `main = origin/main + 7` (docs-заметка соседей + фичи TETRIS + STATE) — **не пушить**.
 - PR-кампания: 30 записей в submissions.json (16 open / 9 merged / 5 closed); свежая страница — portfolio/SUBMISSIONS.md.
 
 ## Принятые решения
@@ -22,7 +22,7 @@
 ## Проверено
 - `npm view deps-watch-mcp version` → 1.130.1; `npx --yes deps-watch-mcp@1.130.1 --version` → 1.130.1.
 - MCP Registry API latest 1.130.1, cargo + npm; gh runs release/npm/registry/ci success.
-- `node scripts/build-dashboard.mjs && node scripts/build-world.mjs` → ok; `node scripts/test-site.mjs` → **50 passed, 0 failed** (~52 с).
+- `node scripts/build-dashboard.mjs && node scripts/build-world.mjs` → ok; `node scripts/test-site.mjs` → **51 passed, 0 failed** (~57 с).
 - Extract inline world JS → `node --check` exit 0; CDP screenshot of new TETRIS HUD ok.
 - `cargo test` тут падает 77 PermissionDenied на temp-каталогах — среда, same baseline.
 
@@ -35,7 +35,7 @@
 - Не переименовывать `.github/workflows/npm.yml` и repo в Trusted Publisher — OIDC publish → ENEEDAUTH.
 - 1.130.0 staged не перепубликовать — latest 1.130.1.
 - После reload world-проекта `state.project` появляется только после zoom-анимации (~620 мс); тесты ждут.
-- В TETRIS `T()` undefined ронял paused draw и убивал rAF; helper добавлен. Сейв привязан к `theme.key`; смена среза начинает новую игру (старый прогресс перезаписывается).
+- В TETRIS `T()` undefined ронял paused draw и убивал rAF; helper добавлен. Сейв привязан к `theme.key`; смена репозитория начинает новую игру, а на планете подхватывается последний сейв.
 - Тесты сайта требуют Chrome; `SITE_TEST_FILTER=...` — для подмножества.
 
 ## Проект

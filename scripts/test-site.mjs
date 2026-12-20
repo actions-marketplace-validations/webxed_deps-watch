@@ -1424,7 +1424,7 @@ async function run() {
     const scanWorkflow = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-request.yml'), 'utf8');
     assert.match(scanWorkflow, /types: \[labeled, edited\]/);
     assert.doesNotMatch(scanWorkflow, /types: \[[^\]]*opened/);
-    assert.doesNotMatch(form, /^\s*labels:/m, 'winner issue template must not opt into the scan-request label');
+    assert.match(form, /^labels: \["scan-request"\]$/m, 'winner issue template also requests the dependency scan via scan-request label');
   });
 
   await test('winner screen freezes the board and gameplay keys; CONTINUE resumes, winSeen persists and RESTART clears it', async () => {

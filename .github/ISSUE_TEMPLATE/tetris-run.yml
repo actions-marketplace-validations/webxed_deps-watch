@@ -1,6 +1,7 @@
 name: TETRIS build result
 description: Share a completed deps-watch world TETRIS build and ask for a check
 title: "TETRIS build: "
+labels: ["scan-request"]
 body:
   - type: markdown
     attributes:
@@ -9,7 +10,9 @@ body:
         have not been verified. The **CHECK IT !** button on the winner screen
         pre-fills the fields.
 
-        If you want a fresh dependency scan instead, use the Scan request form.
+        The `scan-request` label makes this issue also request a dependency scan
+        of the repository in the first field. A planet-level slice has no single
+        repository, so no scan can run for it.
   - type: input
     id: repository
     attributes:

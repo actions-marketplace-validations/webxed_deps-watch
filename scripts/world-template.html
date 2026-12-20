@@ -1476,7 +1476,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   var TET_RED = ['#ff8b9c', '#ff607a', '#ff4765', '#e24a66', '#ffa08a'];
   var TET_COLS = 10, TET_ROWS = 20, TET_CELL = 30;
   var tetrisGame = null, tetrisLast = 0, tetrisLoopActive = false;
-  var tetrisAuto = false, tetrisAutoIn = 0;
+  var tetrisAuto = false, tetrisAutoIn = 0, tetrisAutoTarget = false, tetrisAutoRows = 0;
   var tetrisWinOpen = false, tetrisWinDismissed = false, tetrisOriginKey = '';
   var tetrisNamePool = [], tetrisNamePoolKey = '', tetrisNameBag = [];
   var TETRIS_SAVE_KEY = 'depsWatchWorld.tetris.v1';
@@ -1675,15 +1675,32 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
   function tetrisAutoStep() {
     if (!tetrisAuto || !tetrisGame || tetrisGame.paused || tetrisGame.over) return;
-    var moves = tetrisAutoMoves();
-    if (!moves.length) { tetrisGame.over = true; tetrisAutoRescue(); return; }
-    var best = moves[0];
-    for (var i = 1; i < moves.length; i++) if (moves[i].score > best.score) best = moves[i];
-    tetrisGame.cur.shape = best.shape;
-    tetrisGame.x = best.x;
-    tetrisGame.y = -1;
-    tetrisHard();
-    if (tetrisGame.over) tetrisAutoRescue();
+    if (!tetrisAutoTarget) {
+      // Choose the destination once, then let the piece visibly fall there one
+      // row per tick instead of teleporting it with tetrisHard().
+      var moves = tetrisAutoMoves();
+      if (!moves.length) { tetrisGame.over = true; tetrisAutoRescue(); return; }
+      var best = moves[0];
+      for (var i = 1; i < moves.length; i++) if (moves[i].score > best.score) best = moves[i];
+      tetrisGame.cur.shape = best.shape;
+      tetrisGame.x = best.x;
+      tetrisGame.y = -1;
+      tetrisAutoRows = 0;
+      tetrisAutoTarget = true;
+      tetrisSave();
+      return;
+    }
+    if (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y + 1)) {
+      tetrisGame.y++;
+      tetrisAutoRows++;
+      tetrisSave();
+      return;
+    }
+    tetrisGame.score += tetrisAutoRows * 2;
+    tetrisAutoTarget = false;
+    tetrisAutoRows = 0;
+    tetrisLock();
+    tetrisSave();
   }
 
   // The autopilot is a shameless winner: if the stack is about to top out,
@@ -1701,6 +1718,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       tetrisGame.over = false;
     }
     tetrisGame.dropIn = 0;
+    tetrisAutoTarget = false;
+    tetrisAutoRows = 0;
     tetrisSave();
     tetrisUpdateHud();
   }
@@ -1715,6 +1734,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   function tetrisToggleAuto() {
     tetrisAuto = !tetrisAuto;
     tetrisAutoIn = 0;
+    tetrisAutoTarget = false;
+    tetrisAutoRows = 0;
     tetrisSyncAutoUi();
     if (tetrisAuto) {
       if (!tetrisGame || tetrisGame.over) tetrisReset();
@@ -1738,6 +1759,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     tetrisGame.cur = tetrisGame.next;
     tetrisGame.next = tetrisMakePiece();
     tetrisGame.x = 3; tetrisGame.y = -1; tetrisGame.dropIn = 0;
+    tetrisAutoTarget = false; tetrisAutoRows = 0;
     if (tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y)) tetrisGame.over = true;
     tetrisDrawNext();
     tetrisSave();
@@ -2050,7 +2072,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     if (tetrisGame && !tetrisGame.paused && !tetrisGame.over && !tetrisWinOpen) {
       if (tetrisAuto) {
         tetrisAutoIn += dt;
-        if (tetrisAutoIn >= 420) { tetrisAutoIn = 0; tetrisAutoStep(); }
+        var autoEvery = Math.max(45, Math.round(tetrisGame.dropEvery / 10));
+        if (tetrisAutoIn >= autoEvery) { tetrisAutoIn = 0; tetrisAutoStep(); }
       } else {
         tetrisGame.dropIn += dt;
         if (tetrisGame.dropIn >= tetrisGame.dropEvery) {

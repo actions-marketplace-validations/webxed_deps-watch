@@ -885,6 +885,8 @@ async function run() {
     assert.equal(await ev('document.getElementById("tetrisAuto").getAttribute("aria-pressed")'), 'true');
     assert.equal((await tstate()).auto, true);
     const score0 = (await tstate()).score;
+    const emptyY = (await tstate()).y;
+    await waitFor('AUTO visibly lowers the piece before locking it', async () => { const s = await tstate(); return s.y > emptyY && s.score === score0 && s.board.flat().filter(Boolean).length === 0; }, 4000);
     await waitFor('AUTO to place pieces and score', async () => (await tstate()).score > score0, 7000);
     const autoS = await tstate();
     assert.ok(autoS.score > score0);
@@ -1554,6 +1556,48 @@ async function run() {
     assert.equal(reopened.originKey, 'project:react/react');
     assert.equal(reopened.lines, 0);
     assert.equal(await text('#tetBuildPct'), '0%');
+    await click('#tetrisClose');
+  });
+
+  await test('AUTO keeps dropping after CONTINUE starts the next package', async () => {
+    await openPage('world.html');
+    await ev('localStorage.removeItem("depsWatchWorld.tetris.v1")');
+    await clickPlanet('npm');
+    await click('#tetrisBtn');
+    await sleep(200);
+    await click('#tetrisAuto');
+    assert.equal((await tstate()).auto, true);
+    await click('#tetrisClose');
+
+    const autoWin = await tstate();
+    const autoBoard = Array.from({ length: 20 }, () => Array(10).fill(null));
+    for (let c = 0; c < 6; c++) autoBoard[19][c] = '#ff8b9c';
+    autoWin.board = autoBoard;
+    autoWin.cur = { shape: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], colors: ['#ff8b9c','#ff607a','#ff4765','#e24a66'], name: autoWin.cur.name };
+    autoWin.x = 6; autoWin.y = -1; autoWin.score = 0; autoWin.lines = 9; autoWin.level = 1;
+    autoWin.dropEvery = 800; autoWin.dropIn = 0; autoWin.paused = false; autoWin.auto = true; autoWin.winSeen = false;
+    await ev(`localStorage.setItem("depsWatchWorld.tetris.v1", ${JSON.stringify(JSON.stringify(autoWin))})`);
+    await reload();
+    await sleep(300);
+    await click('#tetrisBtn');
+    await sleep(160);
+    assert.equal((await tstate()).auto, true);
+    for (let az = 0; az < 40 && !(await ev('document.getElementById("tetWin").classList.contains("open")')); az++) await sleep(500); // give rAF room; tight CDP polling starves the visible fall
+    assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), true, 'AUTO should eventually clear the staged line');
+    const atWin = await tstate();
+    assert.equal(atWin.lines, 10);
+
+    await click('#tetWinContinue');
+    await sleep(100);
+    const next = await tstate();
+    assert.equal(next.theme.key.startsWith('project:'), true, 'CONTINUE moved to the next package');
+    assert.equal(next.lines, 0);
+    assert.equal(next.auto, true, 'AUTO remains armed after CONTINUE');
+    const before = next.score;
+    await waitFor('AUTO to keep dropping after CONTINUE', async () => (await tstate()).score > before, 4000);
+    const after = await tstate();
+    assert.ok(after.board.flat().filter(Boolean).length > 0, 'AUTO placed a piece in the next package');
+    await click('#tetrisAuto');
     await click('#tetrisClose');
   });
 

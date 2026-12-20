@@ -4,6 +4,7 @@
  *
  *   node scripts/build-dashboard.mjs && node scripts/build-world.mjs
  *   node scripts/test-site.mjs
+ *   SITE_TEST_FILTER="build progress" node scripts/test-site.mjs   # optional subset
  *
  * Chrome/Chromium is driven over CDP (no npm dependencies). Set CHROME_PATH
  * if it is not in a usual location. The suite covers board/clean controls,
@@ -70,7 +71,9 @@ function section(name) {
   console.log(`\n${name}`);
 }
 
+const SITE_TEST_FILTER = (process.env.SITE_TEST_FILTER || '').toLowerCase();
 async function test(name, fn) {
+  if (SITE_TEST_FILTER && !name.toLowerCase().includes(SITE_TEST_FILTER)) return;
   const before = stats.exceptions.length;
   try {
     await fn();
@@ -655,6 +658,8 @@ async function run() {
       try { return await ev('performance.timeOrigin') !== t0 && await ev('window.__dwLang === "ru"') && await ev('document.readyState === "complete"'); } catch { return false; }
     }, 12000);
     await waitFor('RU dossier', async () => (await text('#dos-kicker')) === 'ДОСЬЕ ЭКОСИСТЕМЫ // NPM', 3000);
+    assert.equal(await text('#tetBuild .tet-label'), 'ПРОГРЕСС СБОРКИ');
+    assert.equal(await ev('document.getElementById("tetBuild").getAttribute("aria-label")'), 'прогресс сборки');
     assert.equal(await ev('history.state.depth'), 1);
     assert.equal(await ev('document.body.classList.contains("deep")'), true);
 
@@ -664,6 +669,8 @@ async function run() {
       try { return await ev('performance.timeOrigin') !== t0 && await ev('window.__dwLang === "zh"') && await ev('document.readyState === "complete"'); } catch { return false; }
     }, 12000);
     await waitFor('ZH dossier', async () => (await text('#dos-kicker')) === '生态系统档案 // NPM', 3000);
+    assert.equal(await text('#tetBuild .tet-label'), '构建进度');
+    assert.equal(await ev('document.getElementById("tetBuild").getAttribute("aria-label")'), '构建进度');
     assert.equal(await ev('history.state.depth'), 1);
 
     t0 = await ev('performance.timeOrigin');
@@ -672,6 +679,7 @@ async function run() {
       try { return await ev('performance.timeOrigin') !== t0 && await ev('window.__dwLang === "en"') && await ev('document.readyState === "complete"'); } catch { return false; }
     }, 12000);
     await waitFor('EN dossier', async () => (await text('#dos-kicker')) === 'ECOSYSTEM DOSSIER // NPM', 3000);
+    assert.equal(await text('#tetBuild .tet-label'), 'BUILD PROGRESS');
     assert.equal(await ev('history.state.depth'), 1);
     assert.equal(await ev('document.getElementById("eco").style.display'), '');
     assert.equal(await ev('document.getElementById("dos-body").textContent.includes("QUALITY THREADS")'), true);
@@ -1060,6 +1068,140 @@ async function run() {
     assert.equal(await ev('document.getElementById("tip").textContent'), aria);
     await ev('document.getElementById("dep").dispatchEvent(new PointerEvent("pointerleave", { bubbles: true }))');
     assert.equal(await ev('document.getElementById("tip").style.display'), 'none');
+  });
+
+  /* ------------------------------------------------------------------ */
+  section('TETRIS — named package pieces and build progress');
+
+  await openPage('world.html');
+  await ev('localStorage.removeItem("depsWatchWorld.tetris.v1")');
+  await clickPlanet('npm');
+  await openReact();
+
+  await test('pieces are named after real direct dependencies; NEXT becomes the falling piece', async () => {
+    const pool = await ev(`(() => { const w = JSON.parse(document.getElementById("world-data").textContent); const u = (w.units || []).find(x => x.slug === "react/react"); return ((u && u.direct) || []).map(d => d.n); })()`);
+    assert.ok(pool.length > 5, 'react/react has a direct-dependency pool');
+    await click('#tetrisBtn');
+    await sleep(200);
+    let s = await tstate();
+    assert.ok(pool.includes(s.cur.name), 'falling piece name is from react/react deps: ' + s.cur.name);
+    assert.ok(pool.includes(s.next.name), 'next piece name is from react/react deps: ' + s.next.name);
+    assert.notEqual(s.cur.name, s.next.name, 'a fresh shuffle does not hand out the same name twice');
+    assert.equal(await text('#tetCurName'), s.cur.name);
+    assert.equal(await text('#tetNextName'), s.next.name);
+    assert.equal(await text('#tetBuildPct'), '0%', 'a non-clearing drop leaves build at 0%');
+
+    const oldNext = s.next.name;
+    await key(' ');
+    s = await tstate();
+    assert.equal(s.lines, 0);
+    assert.equal(s.cur.name, oldNext, 'the NEXT piece takes the board with its package name');
+    assert.ok(pool.includes(s.cur.name));
+    assert.ok(pool.includes(s.next.name));
+    assert.notEqual(s.cur.name, s.next.name);
+    assert.equal(await text('#tetCurName'), s.cur.name);
+    assert.equal(await text('#tetNextName'), s.next.name);
+    assert.equal(await text('#tetBuildPct'), '0%');
+
+    const kept = s.cur.name;
+    await click('#tetrisClose');
+    await reload();
+    await sleep(800); // let the history-restored project dossier finish its zoom animation
+    await click('#tetrisBtn');
+    await sleep(350);
+    assert.equal((await tstate()).cur.name, kept, 'package name survives autosave/reload');
+    assert.equal(await text('#tetCurName'), kept);
+
+    // Saves written before named pieces existed must be upgraded on restore.
+    await click('#tetrisClose');
+    const legacy = await tstate();
+    delete legacy.cur.name; delete legacy.next.name;
+    await ev(`localStorage.setItem("depsWatchWorld.tetris.v1", ${JSON.stringify(JSON.stringify(legacy))})`);
+    await reload();
+    await sleep(800); // the project animation must finish so the name pool is the project's deps
+    await click('#tetrisBtn');
+    await sleep(300);
+    const shownCur = await text('#tetCurName');
+    const shownNext = await text('#tetNextName');
+    assert.ok(pool.includes(shownCur), 'legacy save gets a real package name for cur: ' + shownCur);
+    assert.ok(pool.includes(shownNext), 'legacy save gets a real package name for next: ' + shownNext);
+    await click('#tetrisClose'); // tetrisSave writes the backfilled names into localStorage
+    const upgraded = await tstate();
+    assert.equal(upgraded.cur.name, shownCur);
+    assert.equal(upgraded.next.name, shownNext);
+  });
+
+  await test('one cleared line moves BUILD PROGRESS 0% → 10%; it persists and RESTART zeroes it', async () => {
+    await openPage('world.html');
+    await ev('localStorage.removeItem("depsWatchWorld.tetris.v1")');
+    await clickPlanet('npm');
+    await openReact();
+    await click('#tetrisBtn');
+    await sleep(160);
+    await click('#tetrisRestart');
+    await sleep(60);
+    await click('#tetrisClose');
+
+    // Deterministic near-line: six cells of the bottom row + an I piece over
+    // the remaining four columns means one hard drop clears exactly one line.
+    let s = await tstate();
+    const board = Array.from({ length: 20 }, () => Array(10).fill(null));
+    for (let c = 0; c < 6; c++) board[19][c] = '#ff8b9c';
+    s.board = board;
+    s.cur = { shape: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], colors: ['#ff8b9c','#ff607a','#ff4765','#e24a66'], name: s.cur.name };
+    s.x = 6; s.y = -1; s.score = 0; s.lines = 0; s.level = 1;
+    s.dropEvery = 800; s.dropIn = 0; s.paused = false; s.auto = false;
+    await ev(`localStorage.setItem("depsWatchWorld.tetris.v1", ${JSON.stringify(JSON.stringify(s))})`);
+    await reload();
+    await click('#tetrisBtn');
+    await sleep(250);
+
+    assert.equal(await text('#tetLines'), '0');
+    assert.equal(await text('#tetBuildPct'), '0%');
+    assert.equal(await ev('document.getElementById("tetBuildBar").style.width'), '0%');
+    assert.equal(await ev('document.getElementById("tetBuild").getAttribute("aria-valuenow")'), '0');
+
+    await key(' ');
+    assert.equal(await text('#tetLines'), '1');
+    assert.equal((await tstate()).lines, 1);
+    assert.equal(await text('#tetBuildPct'), '10%');
+    assert.equal(await ev('document.getElementById("tetBuildBar").style.width'), '10%');
+    assert.equal(await ev('document.getElementById("tetBuild").getAttribute("aria-valuenow")'), '10');
+    assert.equal(await ev('document.getElementById("tetBuild").classList.contains("done")'), false);
+
+    await click('#tetrisClose');
+    await reload();
+    await click('#tetrisBtn');
+    await sleep(300);
+    assert.equal(await text('#tetLines'), '1');
+    assert.equal(await text('#tetBuildPct'), '10%');
+    assert.equal(await ev('document.getElementById("tetBuildBar").style.width'), '10%');
+
+    await click('#tetrisRestart');
+    await sleep(60);
+    assert.equal(await text('#tetLines'), '0');
+    assert.equal(await text('#tetBuildPct'), '0%');
+    assert.equal(await ev('document.getElementById("tetBuildBar").style.width'), '0%');
+    assert.equal(await ev('document.getElementById("tetBuild").classList.contains("done")'), false);
+    await click('#tetrisClose');
+  });
+
+  await test('BUILD PROGRESS caps at 100% and gets its done state', async () => {
+    await click('#tetrisBtn');
+    await sleep(200);
+    let s = await tstate();
+    await click('#tetrisClose');
+    s.lines = 10;
+    await ev(`localStorage.setItem("depsWatchWorld.tetris.v1", ${JSON.stringify(JSON.stringify(s))})`);
+    await reload();
+    await click('#tetrisBtn');
+    await sleep(300);
+    assert.equal(await text('#tetLines'), '10');
+    assert.equal(await text('#tetBuildPct'), '100%');
+    assert.equal(await ev('document.getElementById("tetBuildBar").style.width'), '100%');
+    assert.equal(await ev('document.getElementById("tetBuild").getAttribute("aria-valuenow")'), '100');
+    assert.equal(await ev('document.getElementById("tetBuild").classList.contains("done")'), true);
+    await click('#tetrisClose');
   });
 
   console.log(`\nSummary: ${stats.passed} passed, ${stats.failed} failed`);

@@ -4,7 +4,7 @@
 Поддерживать deps-watch 1.x (CLI/MCP), публичный сайт (доска, clean, world) и MCP-дистрибуцию для registry-клиентов.
 
 ## Текущая фаза
-- HEAD `e79f552 fix(world): keep spread planets inside mobile view and fix touch tap`; изменения орбит и mobile-фиксы запушены в `origin/main`.
+- HEAD `9671a1c test(world): wait for full project zoom instead of fixed sleeps`; изменения орбит, mobile-фиксы и стабилизация тестов запушены в `origin/main`.
 - Релиз **1.130.1** (`v1.130.1`); `deps-watch-mcp@1.130.1` latest в npm, MCP Registry latest `io.github.webxed/deps-watch` = 1.130.1 (cargo + npm). OIDC Trusted Publisher.
 - `1.130.0` staged (placeholder `0.0.0-stage`) — не публиковать повторно.
 - TETRIS: фигуры получают имена пакетов (в проекте — прямые зависимости, в экосистеме — union), CURRENT/NEXT в HUD; **BUILD PROGRESS** +10% за каждую сгоревшую линию, 100% = done; прогресс и имена сохраняются, старые сейвы без имён бэкфиллятся; тема (fresh/stale, holey, critical/high) привязана к срезу — смена репозитория начинает новую игру с его палитрой; на уровне планеты подхватывается последний сейв (со своей темой), RESTART даёт новую игру с темой планеты. На 100% (10 линий) — экран **PACKAGE BUILT!** со статистикой, CHECK IT ! → `tetris-run.yml` issue (self-reported) и CONTINUE; winSeen сохраняется.
@@ -25,7 +25,7 @@
 ## Проверено
 - `npm view deps-watch-mcp version` → 1.130.1; `npx --yes deps-watch-mcp@1.130.1 --version` → 1.130.1.
 - MCP Registry API latest 1.130.1, cargo + npm; gh runs release/npm/registry/ci success.
-- `node scripts/build-dashboard.mjs && node scripts/build-world.mjs` → ok; `node scripts/test-site.mjs` → **54 passed, 0 failed** (~63 с); мобильный CDP-аудит 390×844: touch-поток планета→проект→ТЕТРИС→100% winner, 0 исключений; 320×720: без overflow, hit-круги влезают.
+- `node scripts/build-dashboard.mjs && node scripts/build-world.mjs` → ok; `node scripts/test-site.mjs` → **54 passed, 0 failed** (~59 с); мобильный CDP-аудит 390×844: touch-поток планета→проект→ТЕТРИС→100% winner, 0 исключений; 320×720: без overflow, hit-круги влезают.
 - Extract inline world JS → `node --check` exit 0; CDP screenshot of new TETRIS HUD ok.
 - `cargo test` тут падает 77 PermissionDenied на temp-каталогах — среда, same baseline.
 
@@ -40,6 +40,7 @@
 - После reload world-проекта `state.project` появляется только после zoom-анимации (~620 мс); тесты ждут.
 - В TETRIS `T()` undefined ронял paused draw и убивал rAF; helper добавлен. Сейв привязан к `theme.key`; смена репозитория начинает новую игру, а на планете подхватывается последний сейв.
 - Тесты сайта требуют Chrome; `SITE_TEST_FILTER=...` — для подмножества.
+- Тесты после открытия проекта ждут полный zoom (`backbar` + `dep opacity=1`), а не фиксированный sleep: 900ms на медленном CI однажды флакнули.
 
 ## Проект
 - гейт: `CARGO_TARGET_DIR="C:/Users/exed/Documents/WibeCoding/deps-watch-rs/target" cargo test`; `scripts/test.cmd`.

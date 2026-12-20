@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-19T09:20Z",
- "appVersion": "1.129.2",
+ "updatedAt": "2026-12-20T09:30Z",
+ "appVersion": "1.130.1",
  "summaries": {
   "2dust/v2rayN": {
    "eco": "nuget",
@@ -88,13 +88,15 @@
   },
   "AppFlowy-IO/AppFlowy": {
    "eco": "pub",
-   "deps": 225,
-   "outdated": 183,
-   "vulnerable": 61,
-   "critical": 1,
-   "high": 14,
+   "deps": 245,
+   "outdated": 201,
+   "vulnerable": 73,
+   "critical": 2,
+   "high": 15,
    "errors": 7,
-   "scannedAt": "2026-12-11T11:53Z"
+   "scannedAt": "2026-12-20T09:29Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "astral-sh/uv": {
    "eco": "cargo",
@@ -170,13 +172,15 @@
   },
   "ccch1mneyyy/dsh-Go": {
    "eco": "pub",
-   "deps": 91,
-   "outdated": 49,
+   "deps": 98,
+   "outdated": 62,
    "vulnerable": 21,
-   "critical": 1,
-   "high": 44,
+   "critical": 3,
+   "high": 63,
    "errors": 2,
-   "scannedAt": "2026-12-11T11:56Z"
+   "scannedAt": "2026-12-20T09:30Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "Chalarangelo/30-seconds-of-code": {
    "eco": "npm",
@@ -240,13 +244,15 @@
   },
   "concord-net/FlClash": {
    "eco": "pub",
-   "deps": 187,
-   "outdated": 71,
-   "vulnerable": 15,
+   "deps": 84,
+   "outdated": 43,
+   "vulnerable": 5,
    "critical": 0,
-   "high": 3,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:53Z"
+   "scannedAt": "2026-12-20T09:29Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "coollabsio/coolify": {
    "eco": "composer",
@@ -322,13 +328,15 @@
   },
   "dotnet/aspnetcore": {
    "eco": "nuget",
-   "deps": 281,
-   "outdated": 239,
-   "vulnerable": 19,
+   "deps": 227,
+   "outdated": 204,
+   "vulnerable": 16,
    "critical": 0,
-   "high": 15,
-   "errors": 17,
-   "scannedAt": "2026-12-11T11:50Z"
+   "high": 13,
+   "errors": 16,
+   "scannedAt": "2026-12-20T09:28Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "earendil-works/pi": {
    "eco": "npm",
@@ -417,12 +425,14 @@
   "files-community/Files": {
    "eco": "nuget",
    "deps": 47,
-   "outdated": 21,
+   "outdated": 22,
    "vulnerable": 0,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:48Z"
+   "scannedAt": "2026-12-20T09:28Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "firecrawl/firecrawl": {
    "eco": "npm",
@@ -438,13 +448,15 @@
   },
   "flutter/flutter": {
    "eco": "pub",
-   "deps": 191,
-   "outdated": 50,
-   "vulnerable": 2,
+   "deps": 217,
+   "outdated": 67,
+   "vulnerable": 4,
    "critical": 0,
    "high": 1,
    "errors": 3,
-   "scannedAt": "2026-12-11T11:50Z"
+   "scannedAt": "2026-12-20T09:28Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "garrytan/gstack": {
    "eco": "npm",
@@ -620,7 +632,9 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:48Z"
+   "scannedAt": "2026-12-20T09:28Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "iluwatar/java-design-patterns": {
    "eco": "maven",
@@ -678,7 +692,9 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:48Z"
+   "scannedAt": "2026-12-20T09:28Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "JetBrains/kotlin": {
    "eco": "maven",
@@ -813,23 +829,27 @@
   },
   "localsend/localsend": {
    "eco": "pub",
-   "deps": 122,
-   "outdated": 84,
-   "vulnerable": 14,
+   "deps": 130,
+   "outdated": 98,
+   "vulnerable": 15,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:51Z"
+   "scannedAt": "2026-12-20T09:29Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "lysine-dev/okhttp": {
    "eco": "maven",
    "deps": 91,
-   "outdated": 33,
+   "outdated": 30,
    "vulnerable": 1,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:47Z"
+   "scannedAt": "2026-12-20T09:28Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "macrozheng/mall": {
    "eco": "maven",
@@ -1132,23 +1152,27 @@
   },
   "PowerShell/PowerShell": {
    "eco": "nuget",
-   "deps": 66,
-   "outdated": 40,
-   "vulnerable": 2,
+   "deps": 81,
+   "outdated": 34,
+   "vulnerable": 0,
    "critical": 0,
-   "high": 1,
+   "high": 0,
    "errors": 6,
-   "scannedAt": "2026-12-11T11:48Z"
+   "scannedAt": "2026-12-20T09:28Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "Predidit/Kazumi": {
    "eco": "pub",
-   "deps": 60,
-   "outdated": 43,
+   "deps": 61,
+   "outdated": 44,
    "vulnerable": 0,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:54Z"
+   "scannedAt": "2026-12-20T09:29Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "qier222/YesPlayMusic": {
    "eco": "pub",
@@ -1252,17 +1276,21 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:48Z"
+   "scannedAt": "2026-12-20T09:28Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "ShareX/ShareX": {
    "eco": "nuget",
    "deps": 18,
-   "outdated": 8,
+   "outdated": 11,
    "vulnerable": 0,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:48Z"
+   "scannedAt": "2026-12-20T09:28Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "sherlock-project/sherlock": {
    "eco": "pypi",
@@ -1398,13 +1426,15 @@
   },
   "team-spotube/spotube": {
    "eco": "maven",
-   "deps": 109,
-   "outdated": 28,
+   "deps": 110,
+   "outdated": 47,
    "vulnerable": 3,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:47Z"
+   "scannedAt": "2026-12-20T09:28Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "termux/termux-app": {
    "eco": "maven",

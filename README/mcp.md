@@ -27,6 +27,11 @@ In Zed: **Settings → AI → MCP Servers → Add Local Server**, paste the bloc
 dot turns green. The server is registered with the MCP Registry as
 `io.github.webxed/deps-watch`.
 
+The same server is on npm as [`deps-watch-mcp`](https://www.npmjs.com/package/deps-watch-mcp) — `npx -y deps-watch-mcp` downloads the
+release binary for the current platform (SHA-256 checked) and starts `deps-watch mcp`.
+The official MCP Registry lists `io.github.webxed/deps-watch` with both cargo and npm packages;
+Zed's MCP Registry browser (feature-flagged as of December 2026) installs the npm distribution.
+
 It exposes seven tools:
 
 - `scan_dependencies` with arguments `project`, `include_changelogs`,

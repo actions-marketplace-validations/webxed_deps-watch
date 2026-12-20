@@ -150,6 +150,36 @@
       "repo": "TauricResearch/TradingAgents",
       "number": 1801,
       "note": "cross-spawn 7.0.6 -> 7.1.2 (lockfile only); GHSA-ghv9-86vm-4v8m critical + 2 high; vulnerable 1 -> 0"
+    },
+    {
+      "repo": "NASA-AMMOS/3DTilesRendererJS",
+      "number": 1844,
+      "note": "semver 6.3.1 -> 6.3.2 and colord 2.9.3 -> 2.14.1 (lockfile only); GHSA-rfgr-cjwv-66j6, GHSA-2wm5-q62r-hmrv; vulnerable 2 -> 0; npm test 787 passed"
+    },
+    {
+      "repo": "physicsdolphin/nv-uefi-unlocker",
+      "number": 353,
+      "note": "rustix 1.1.5 -> 1.1.6 (Cargo.lock only); RUSTSEC-2026-0486; vulnerable 1 -> 0; cargo xt passes"
+    },
+    {
+      "repo": "danbooru/danbooru",
+      "number": 7328,
+      "note": "minimatch 11.0.9 -> 11.0.19 (lockfile only, dev); GHSA-3924-r96c-gp9w low; vulnerable 1 -> 0"
+    },
+    {
+      "repo": "GitTools/GitVersion",
+      "number": 5609,
+      "note": "npm overrides: glob 14.0.3 -> 14.0.6, minimatch 11.0.2 -> 11.0.10, semver 7.8.5 -> 7.8.6; vulnerable 3 -> 0"
+    },
+    {
+      "repo": "projectdiscovery/nuclei",
+      "number": 9060,
+      "note": "gobwas/ws 1.5.0 -> 1.6.1 + modelcontextprotocol/go-sdk 1.3.1 -> 1.9.1 (+jwt/v5 5.3.1); vulnerable 2 -> 0"
+    },
+    {
+      "repo": "JuliusBrussee/caveman",
+      "number": 1725,
+      "note": "gobwas/ws 1.5.0 -> 1.6.1 only (go.mod/go.sum); GO-2026-7150; 4 -> 3 vulnerable overall, remaining 3 already covered by open PRs #1692/#1691, #1700, #1701; CC=gcc go build/test pass"
     }
   ],
   "issues": [

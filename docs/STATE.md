@@ -1,42 +1,50 @@
-# STATE: deps-watch-rs (2026-12-19)
+# STATE: deps-watch-rs (2026-12-20)
 
 ## Цель
-Поддерживать deps-watch 1.x (CLI/MCP) и публичный сайт деплоя: доска риска, clean-каталог и deps-watch world. Релиз — 1.129.2; сейчас проверяем и документируем сайт.
+Поддерживать deps-watch 1.x (CLI/MCP), публичный сайт (доска, clean, world) и MCP-дистрибуцию для registry-клиентов.
 
 ## Текущая фаза
-origin/main `ab34051`; локально ahead 8 (docs-коммиты + header invite) — не пушить. База docs: `c9c05d8`, `cdb507d`.
-- Волна сайта: mobile, RU/ZH i18n, панорама Y, кнопка ТЕТРИС, автосейв, holey→red, AUTO, favicon.ico — всё уже на origin/main.
-- deploy run `50482305627` success; live https://webxed.github.io/deps-watch/world.html?v=10
-- READMEs обновлены (952 / 100 951 / 11 328 / 1 988 / 15 253 / 55%) + новый board-overview.png; записка в NEIGHBOR.md.
-- Header invite: главная и clean показывают реальные кадры ТЕТРИСА (анимированный WebP 42 KB, `loading=lazy`, без игрового JS) и ведут в `world.html?play=tetris`.
+- HEAD `427692c fix(tetris): make AUTO pieces fall row by row`; последний запушенный `origin/main = 70a9c39`; локально ahead3 (2 submissions-коммита соседа + этот AUTO-фикс), не пушить.
+- Релиз **1.130.1** (`v1.130.1`); `deps-watch-mcp@1.130.1` latest в npm, MCP Registry latest `io.github.webxed/deps-watch` = 1.130.1 (cargo + npm). OIDC Trusted Publisher.
+- `1.130.0` staged (placeholder `0.0.0-stage`) — не публиковать повторно.
+- TETRIS: фигуры получают имена пакетов (в проекте — прямые зависимости, в экосистеме — union), CURRENT/NEXT в HUD; **BUILD PROGRESS** +10% за каждую сгоревшую линию, 100% = done; прогресс и имена сохраняются, старые сейвы без имён бэкфиллятся; тема (fresh/stale, holey, critical/high) привязана к срезу — смена репозитория начинает новую игру с его палитрой; на уровне планеты подхватывается последний сейв (со своей темой), RESTART даёт новую игру с темой планеты. На 100% (10 линий) — экран **PACKAGE BUILT!** со статистикой, CHECK IT ! → `tetris-run.yml` issue (self-reported) и CONTINUE; winSeen сохраняется. **CONTINUE →** новый билд: 0% / level 1 / чистое поле, следующий проект той же экосистемы (q↓, deps↓), новый theme/набор имён, общий score сохраняется; originKey в сейве держит цепочку при reload в исходном репо/планете.
+- `main = origin/main + 3` (7a1eebd, 67486d1 — submissions соседа; 427692c — AUTO-фикс) — не пушить; локальные docs-заметки соседей в main не входят.
+- Scan-request workflow: триггер `labeled`/`edited` (без `opened`). `tetris-run.yml` снова несёт `labels: ["scan-request"]`, поэтому победа тоже запускает скан; #17 после ручной метки — run 50626554616 success, отчёт в issue.
+- Солнечная карта: golden-angle фазы + одна угловая скорость 0.16 + `ry = rx*0.42`; центры планет кликабельны, видимые диски не перекрываются (тест проверяет 8 замеров вращения).
+- Mobile-фикс после разрядки: viewBox `60 0 1280 900` и aspect 1280/900 (все hit-круги влезают), touch-тап по планете идёт через click, а не pointerdown (без фантомного открытия TETRIS); проверены 390×844 и 320×720.
+- PR-кампания: 30 записей в submissions.json (16 open / 9 merged / 5 closed); свежая страница — portfolio/SUBMISSIONS.md.
 
 ## Принятые решения
-- Push/PR/comments — только после явного «пуш»; соседние docs-коммиты не пушить.
-- i18n: английский шаблон — источник; ru/zh в `scripts/i18n-data.json`; язык по navigator.language → localStorage `dw_lang` → `?lang=en|ru|zh`.
-- holey = `vulnerable > 0` для выбранного среза (проект или экосистема) → все блоки TET_RED.
-- AUTO: El-Tetris score + target aggregate height 90; rescue очищает верхние ряды до посадки фигуры.
-- favicon.ico: 7 размеров (16–256), тёмная плашка; SVG остаётся fallback.
+- Push/PR/comments — только после явного «пуш»; docs-коммиты не пушить.
+- Версия двигается только кодом: фича → minor bump + CHANGELOG; сайт-фичи версию не трогают.
+- npm: `npm/deps-watch-mcp`; `mcpName = io.github.webxed/deps-watch`; postinstall качает release-ассет и сверяет SHA-256 по `checksums.json`.
+- Zed пока не видит cargo-пакеты (issue #59351; feature-флаг закрыт) — npm-путь есть.
+- Сайт: i18n EN → `scripts/i18n-data.json` ru/zh; `build-dashboard` перед `build-world`; `dashboard/site/` gitignored.
+- Идеи вложенности world до библиотек/кода — `docs/PLAN.md`, D1 (2.0, не начато).
 
 ## Проверено
-- `node scripts/build-dashboard.mjs` → 952 repos, 100 951 deps; `node scripts/build-world.mjs` → ok.
-- `node scripts/portfolio.mjs` → 953 (включает unscanned PR row), diff пуст.
-- CDP: RU/ZH flow, переключение языка сохраняет глубину, mobile 390/320, pan Y, Tetris restore/auto 50 c без game over, reload хранит auto.
-- `gh run view 50482305627` → success; live favicon.ico 200 image/vnd.microsoft.icon.
-- `cargo test` / clippy не запускались — эта фаза только сайт и docs.
+- `npm view deps-watch-mcp version` → 1.130.1; `npx --yes deps-watch-mcp@1.130.1 --version` → 1.130.1.
+- MCP Registry API latest 1.130.1, cargo + npm; gh runs release/npm/registry/ci success.
+- `node scripts/build-dashboard.mjs && node scripts/build-world.mjs` → ok; `node scripts/test-site.mjs` → **56 passed, 0 failed** (~82 с); AUTO-тест: фигура опускается по клеткам до фиксации, затем начисляет 2×rows; после CONTINUE AUTO продолжает. CONTINUE-тест проверяет: hard drop в новом пакете увеличивает общий score, reload его сохраняет, RESTART сбрасывает в 0. Мобильный CDP 390×844: touch AUTO после CONTINUE (y 5→6, board 4, score 176), 0 исключений; 320×720: без overflow, hit-круги влезают.
+- Extract inline world JS → `node --check` exit 0; CDP screenshot of new TETRIS HUD ok.
+- `cargo test` тут падает 77 PermissionDenied на temp-каталогах — среда, same baseline.
 
 ## Следующий шаг
-1. Сверить `git fetch origin main` и `git log --oneline -8`: соседи могут добавить docs или новые сканы.
-2. Для правок сайта собрать оба builder-скрипта, добавить новые строки в i18n-data, прогнать CDP-сценарии.
-3. После явного «пуш» отправить только свои коммиты через worktree/cherry-pick и дождаться dashboard.yml.
+1. Ждать включения `mcp-registry` в Zed; npm-путь готов.
+2. При следующем релизе: bump → commit → push main → tag → release → npm → registry автоматически.
+3. Просмотреть TETRIS-идею вживую; при желании — расширить (библиотеки) только после решения по 2.0.
 
 ## Ловушки
-- `docs/` gitignored: новые файлы — `git add -f`; tracked STATE/NEIGHBOR менять можно.
-- `tetrisRestore` обязан восстанавливать x/y (иначе NaN; fix `61c6a68`).
-- Сначала build-dashboard, потом build-world: i18n.js и favicon.ico пишет dashboard.
-- На русской машине язык сайта может стать ru по умолчанию: e2e открывать с `?lang=en`.
-- `portfolio.mjs` считает 953 проекта (есть строка PR без скана), доска — 952 строки; это не рассинхрон.
+- Не переименовывать `.github/workflows/npm.yml` и repo в Trusted Publisher — OIDC publish → ENEEDAUTH.
+- 1.130.0 staged не перепубликовать — latest 1.130.1.
+- После reload world-проекта `state.project` появляется только после zoom-анимации (~620 мс); тесты ждут.
+- В TETRIS `T()` undefined ронял paused draw и убивал rAF; helper добавлен. Сейв привязан к `theme.key`; смена репозитория начинает новую игру, а на планете подхватывается последний сейв.
+- Тесты сайта требуют Chrome; `SITE_TEST_FILTER=...` — для подмножества.
+- Тесты после открытия проекта ждут полный zoom: `backbar` + `dep opacity=1` + `!window.__dwAnimating()` (иначе DOM мог выглядеть готовым при ещё активном `anim`, клик по back игнорировался; 900ms sleep на CI уже флакал).
+- TETRIS CONTINUE хранит `originKey`: при restore в проекте сохранённая theme принимается, только если originKey совпадает с текущим repo; смена repo по-прежнему сбрасывает. Не терять originKey в `tetrisSave`/`tetrisRestore`.
+- TETRIS AUTO выбирает позицию один раз (`tetrisAutoTarget`), затем роняет фигуру по строке с шагом `max(45, round(dropEvery/10))` (~80мс на уровне 1), очки за drop = 2×rows при фиксации. Сбрасывать target/rows в spawn, toggle, rescue. Частый CDP-waitFor душит rAF в тестах — ждать циклами sleep(500).
 
 ## Проект
-- Проверка: `CARGO_TARGET_DIR="C:/Users/exed/Documents/WibeCoding/deps-watch-rs/target" cargo test`; `scripts/test.cmd`.
-- Сайт: `node scripts/build-dashboard.mjs && node scripts/build-world.mjs`.
-- Документы: README EN/RU/ZH; оперативные заметки в docs/ (частично ignored).
+- гейт: `CARGO_TARGET_DIR="C:/Users/exed/Documents/WibeCoding/deps-watch-rs/target" cargo test`; `scripts/test.cmd`.
+- сайт: `node scripts/build-dashboard.mjs && node scripts/build-world.mjs && node scripts/test-site.mjs`.
+- язык документов: ru; README также EN/RU/ZH.

@@ -348,7 +348,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 /* ---------- cosmic TETRIS modal ---------- */
 .tetris-modal { display:none; position:fixed; inset:0; z-index:100; align-items:center; justify-content:center; padding:16px; overflow:auto; background:radial-gradient(circle at 50% 20%, rgba(24,44,74,.94), rgba(2,5,10,.97) 70%); }
 .tetris-modal.open { display:flex; }
-.tetris-panel { width:720px; max-width:96vw; max-height:96vh; overflow:auto; border:2px solid #c9a44a; background:linear-gradient(180deg,#0a1420,#050a12); box-shadow:0 0 0 3px #111c22, 0 0 60px rgba(70,150,255,.25); padding:14px 16px 12px; }
+.tetris-panel { position:relative; width:720px; max-width:96vw; max-height:96vh; overflow:auto; border:2px solid #c9a44a; background:linear-gradient(180deg,#0a1420,#050a12); box-shadow:0 0 0 3px #111c22, 0 0 60px rgba(70,150,255,.25); padding:14px 16px 12px; }
 .tetris-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:1px solid #31465c; margin-bottom:10px; padding-bottom:8px; }
 .tet-kicker { color:#84a3b7; font-size:10px; letter-spacing:.16em; }
 .tetris-head h2 { margin:2px 0 0; font-size:22px; letter-spacing:.08em; color:#ffdb7e; text-shadow:0 0 16px rgba(255,190,60,.4); }
@@ -365,6 +365,17 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 .tet-stats b { font-size:18px; color:#e9f4f0; }
 .tet-theme { font-size:11px; color:#ffe6a0; line-height:1.5; word-break:break-word; }
 .tet-mix { font-size:10.5px; color:#9bb7c9; line-height:1.6; }
+.tet-pkg-name { display:block; font:700 12px/1.35 Consolas,monospace; color:#cfeaff; overflow-wrap:anywhere; }
+.tet-now { border:1px solid #2a4054; background:#07101c; padding:4px 6px 5px; }
+.tet-now .tet-label { display:block; margin-bottom:1px; }
+.tet-now .tet-pkg-name { color:#ffe6a0; font-size:13px; }
+#tetNextName { margin-top:-3px; font-size:11px; color:#a9c9dd; }
+.tet-build { border:1px solid #2a4054; background:#07101c; padding:4px 6px 5px; }
+.tet-build-head { display:flex; justify-content:space-between; align-items:baseline; gap:6px; }
+.tet-build-head b { font-size:12px; color:#ffe6a0; }
+.tet-build-track { height:8px; margin-top:3px; border:1px solid #36516a; background:#020812; overflow:hidden; }
+.tet-build-track i { display:block; width:0; height:100%; background:linear-gradient(90deg,#38c37a,#ffe082); transition:width .25s ease; }
+.tet-build.done .tet-build-track i { background:linear-gradient(90deg,#65ffaf,#fff2a6); box-shadow:0 0 10px rgba(140,255,180,.55); }
 .tet-legend { display:flex; flex-direction:column; gap:4px; font-size:10.5px; color:#a9bfd0; }
 .tet-legend .sw { display:inline-block; width:12px; height:12px; margin-right:5px; vertical-align:middle; }
 .tet-legend .sw.blue { background:#45c3ff; box-shadow:0 0 8px #45c3ff; }
@@ -375,6 +386,19 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 .tet-controls button.on { border-color:#8bd7ff; color:#fff; background:#16405a; box-shadow:0 0 0 1px #4e7999, 0 0 14px rgba(120,210,255,.35); }
 .tet-keys { font-size:10px; color:#6f899b; line-height:1.7; }
 .tetris-foot { font-size:10px; color:#608197; border-top:1px solid #273b4d; margin-top:10px; padding-top:6px; }
+.tet-win { display:none; position:absolute; inset:0; z-index:20; align-items:center; justify-content:center; padding:18px; background:radial-gradient(circle at 50% 30%, rgba(20,44,33,.98), rgba(3,7,12,.98) 72%); }
+.tet-win.open { display:flex; }
+.tet-win-card { width:min(100%,460px); text-align:center; padding:26px 22px; border:2px solid #c9a44a; background:linear-gradient(180deg,#0e1e22,#06100d); box-shadow:0 0 0 3px #111c22,0 0 50px rgba(255,205,90,.28); }
+.tet-win-kicker { color:#8fd99a; font-size:11px; letter-spacing:.16em; }
+.tet-win-card h2 { margin:7px 0 4px; color:#ffe58a; font-size:30px; letter-spacing:.05em; text-shadow:0 0 18px rgba(255,200,80,.5); }
+.tet-win-repo { color:#cfeaff; font:700 16px/1.4 Consolas,monospace; overflow-wrap:anywhere; }
+.tet-win-stats { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 18px; margin:14px 0 16px; font-size:11px; color:#8faabd; letter-spacing:.06em; }
+.tet-win-stats b { display:block; color:#ffe6a0; font-size:20px; margin-top:2px; }
+.tet-win-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:stretch; }
+#tetWinCheck { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; padding:10px 20px; border:1px solid #f4d67a; background:linear-gradient(180deg,#ffe589,#f0b53c 60%,#c08b1b); color:#1c1302; font:800 15px/1.1 Consolas,monospace; letter-spacing:.1em; }
+#tetWinCheck:hover { box-shadow:0 0 22px rgba(255,210,100,.55); }
+#tetWinContinue { padding:10px 16px; border:1px solid #4e7999; background:#10253d; color:#cfeaff; font:700 12px Consolas,monospace; letter-spacing:.06em; cursor:pointer; }
+.tetris-panel .tetris-x { position:relative; z-index:30; }
 @media (max-width: 760px) { .tetris-main { flex-direction:column; align-items:center; } #tetrisBoard { width:240px; height:480px; } .tetris-side { width:100%; } }
 
 @media (max-width: 1100px) {
@@ -403,7 +427,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   .topnav { margin-left:0; width:100%; display:flex; justify-content:flex-end; gap:4px; }
   .topnav a { margin-left:0; padding:4px 6px; font-size:9px; white-space:nowrap; }
   .layout { padding:8px 8px 18px; gap:10px; }
-  .stage { height:auto; min-height:0; aspect-ratio:1160 / 900; width:100%; }
+  .stage { height:auto; min-height:0; aspect-ratio:1280 / 900; width:100%; }
   .legend { display:none; }
   .worldstats { top:6px; right:8px; font-size:9px; line-height:1.45; }
   body.deep .worldstats { display:none; }
@@ -601,10 +625,19 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       <div class="tetris-side">
         <div class="tet-label">NEXT PIECE</div>
         <canvas id="tetrisNext" width="120" height="120"></canvas>
+        <code class="tet-pkg-name" id="tetNextName">—</code>
         <div class="tet-stats">
           <div><span>SCORE</span><b id="tetScore">0</b></div>
           <div><span>LINES</span><b id="tetLines">0</b></div>
           <div><span>LEVEL</span><b id="tetLevel">1</b></div>
+        </div>
+        <div class="tet-now">
+          <span class="tet-label">CURRENT PIECE</span>
+          <code class="tet-pkg-name" id="tetCurName">—</code>
+        </div>
+        <div class="tet-build" id="tetBuild" role="progressbar" aria-label="Build progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="tet-build-head"><span class="tet-label">BUILD PROGRESS</span><b id="tetBuildPct">0%</b></div>
+          <div class="tet-build-track"><i id="tetBuildBar"></i></div>
         </div>
         <div class="tet-theme" id="tetSubject"></div>
         <div class="tet-mix" id="tetMix"></div>
@@ -621,6 +654,22 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       </div>
     </div>
     <div class="tetris-foot">Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks. A holey slice (vulnerable &gt; 0) → all blocks are red.<br><span id="tetSaveNote" style="color:#ffd57a">💾 autosave in this browser</span></div>
+    <div id="tetWin" class="tet-win" role="dialog" aria-modal="true" aria-labelledby="tetWinTitle" aria-hidden="true">
+      <div class="tet-win-card">
+        <div class="tet-win-kicker"><span>BUILD COMPLETE</span> · 100%</div>
+        <h2 id="tetWinTitle">PACKAGE BUILT!</h2>
+        <div class="tet-win-repo" id="tetWinRepo">—</div>
+        <div class="tet-win-stats">
+          <span>SCORE <b id="tetWinScore">0</b></span>
+          <span>LINES <b id="tetWinLines">0</b></span>
+          <span>LEVEL <b id="tetWinLevel">1</b></span>
+        </div>
+        <div class="tet-win-actions">
+          <a id="tetWinCheck" href="https://github.com/webxed/deps-watch/issues/new?template=tetris-run.yml" target="_blank" rel="noopener">CHECK IT !</a>
+          <button type="button" id="tetWinContinue">CONTINUE</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -667,15 +716,15 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
   var ECOS = ECOORDER.map(function (k) {
     var rs = projects.filter(function (p) { return p.eco === k; });
-    var deps = 0, outdated = 0, stars = 0, vulnerable = 0;
+    var deps = 0, outdated = 0, stars = 0, vulnerable = 0, critical = 0, high = 0;
     var tiers = { green: 0, amber: 0, red: 0 };
     rs.forEach(function (p) {
-      deps += p.deps; outdated += p.outdated; stars += p.stars; vulnerable += p.vulnerable;
+      deps += p.deps; outdated += p.outdated; stars += p.stars; vulnerable += p.vulnerable; critical += p.critical; high += p.high;
       tiers[p.tier]++;
     });
     return {
       key: k, color: ECOCOLOR[k] || '#d4a83f', count: rs.length, deps: deps, outdated: outdated,
-      stars: stars, vulnerable: vulnerable, tiers: tiers,
+      stars: stars, vulnerable: vulnerable, tiers: tiers, critical: critical, high: high,
       freshPct: deps ? Math.round(100 * (deps - outdated) / deps) : 0
     };
   }).filter(function (e) { return e.count > 0; });
@@ -696,6 +745,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     });
   }
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  // i18n helper for canvas text (i18n-runner sets window.__dwTr).
+  function T(s) { return typeof window.__dwTr === 'function' ? window.__dwTr(s) : s; }
   function plural(n, s) { return n + ' ' + s + (n === 1 ? '' : 's'); }
   function hideTip() { if (tip) tip.style.display = 'none'; }
 
@@ -782,7 +833,11 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   /* ---------- solar system: one planet per ecosystem ---------- */
   var orbits = ECOS.map(function (e, i) {
     var rx = 115 + i * 50.5;
-    return { e: e, rx: rx, ry: rx * 0.36, base: i * 0.73 + 0.25, speed: 0.38 / Math.pow(rx / 115, 1.1), g: null };
+    // Spread the planets with golden-angle phases and one shared angular speed:
+    // the old per-orbit speed differences periodically bunched them up and let
+    // one planet's invisible hit circle cover another's center. A slightly
+    // taller ellipse adds breathing room without growing the map.
+    return { e: e, rx: rx, ry: rx * 0.42, base: (i * 2.399963229728653 + 0.25) % (2 * Math.PI), speed: 0.16, g: null };
   });
 
   orbits.forEach(function (o) {
@@ -818,7 +873,12 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
         'style="paint-order:stroke;stroke:#030805;stroke-width:3px;font-family:Consolas,monospace">' +
         plural(e.count, 'project') + ' · ' + fmt(e.deps) + ' deps</text>';
     g.addEventListener('pointerdown', function (ev) {
-      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      // Mouse only: a touch pointerdown would replace the planet with the
+      // ecosystem view before finger-up, and the synthetic click could then
+      // hit a new control under the same point (e.g. the TETRIS button).
+      // Touch/pen enter through the regular click after pointerup instead.
+      if (ev.pointerType !== 'mouse') return;
+      if (ev.button !== 0) return;
       enterEco(e.key);
     });
     g.addEventListener('click', function (ev) { ev.stopPropagation(); enterEco(e.key); });
@@ -1228,7 +1288,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
   /* ---------- zoom ---------- */
   function applyViewBoxForWidth() {
-    if (window.matchMedia('(max-width: 760px)').matches) svg.setAttribute('viewBox', '120 0 1160 900');
+    if (window.matchMedia('(max-width: 760px)').matches) svg.setAttribute('viewBox', '60 0 1280 900');
     else svg.setAttribute('viewBox', '0 0 1400 900');
   }
   function zoomBy(f) {
@@ -1416,26 +1476,117 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   var TET_RED = ['#ff8b9c', '#ff607a', '#ff4765', '#e24a66', '#ffa08a'];
   var TET_COLS = 10, TET_ROWS = 20, TET_CELL = 30;
   var tetrisGame = null, tetrisLast = 0, tetrisLoopActive = false;
-  var tetrisAuto = false, tetrisAutoIn = 0;
+  var tetrisAuto = false, tetrisAutoIn = 0, tetrisAutoTarget = false, tetrisAutoRows = 0;
+  var tetrisWinOpen = false, tetrisWinDismissed = false, tetrisOriginKey = '';
+  var tetrisNamePool = [], tetrisNamePoolKey = '', tetrisNameBag = [];
   var TETRIS_SAVE_KEY = 'depsWatchWorld.tetris.v1';
 
+  function tetrisProjectBySlug(slug) {
+    if (!slug) return null;
+    for (var i = 0; i < projects.length; i++) if (projects[i].slug === slug) return projects[i];
+    return null;
+  }
+
+  function tetrisProjectForTheme() {
+    // history.state restores a project before the zoom animation ends;
+    // use its slug so opening TETRIS during that animation still has the right theme.
+    var slug = state.project;
+    if (!slug && history.state && history.state.dw && history.state.depth === 2) slug = history.state.slug;
+    return tetrisProjectBySlug(slug);
+  }
+
+  function tetrisThemeForProject(p) {
+    var vulnerable = p.vulnerable || 0;
+    return {
+      key: 'project:' + p.slug, label: p.slug,
+      good: Math.max(0, p.deps - p.outdated), bad: Math.max(0, p.outdated),
+      holey: vulnerable > 0, critical: p.critical || 0, high: p.high || 0, vulnerable: vulnerable
+    };
+  }
+
   function tetrisTheme() {
-    var label = '', good = 0, bad = 0, holey = false;
-    if (state.project && state.unit !== null && state.list && state.list[state.unit]) {
-      var p = state.list[state.unit];
-      label = p.slug;
-      good = Math.max(0, p.deps - p.outdated);
-      bad = Math.max(0, p.outdated);
-      holey = (p.vulnerable || 0) > 0;
-    } else if (state.eco) {
+    var p = tetrisProjectForTheme();
+    if (p) return tetrisThemeForProject(p);
+    var label = '', good = 0, bad = 0, holey = false, critical = 0, high = 0, vulnerable = 0, key = 'world';
+    if (state.eco) {
       var e = ECO[state.eco];
       label = 'planet ' + e.key + ' · ' + e.count + ' projects';
       good = Math.max(0, e.deps - e.outdated);
       bad = Math.max(0, e.outdated);
-      holey = (e.vulnerable || 0) > 0;
+      vulnerable = e.vulnerable || 0;
+      critical = e.critical || 0;
+      high = e.high || 0;
+      holey = vulnerable > 0;
+      key = 'eco:' + e.key;
     }
     if (!label) { label = 'deps-watch world'; good = 381; bad = 266; }
-    return { label: label, good: good, bad: bad, holey: holey };
+    return { key: key, label: label, good: good, bad: bad, holey: holey, critical: critical, high: high, vulnerable: vulnerable };
+  }
+
+  function tetrisNextPackageTheme() {
+    var theme = tetrisGame && tetrisGame.theme;
+    if (!theme) return null;
+    var curSlug = theme.key && theme.key.indexOf('project:') === 0 ? theme.key.slice(8) : '';
+    var cur = tetrisProjectBySlug(curSlug), eco = cur ? cur.eco : '';
+    if (!eco && theme.key && theme.key.indexOf('eco:') === 0) eco = theme.key.slice(4);
+    if (!eco && state.eco) eco = state.eco;
+    if (!eco) return null;
+    var list = projects.filter(function (p) { return p.eco === eco; });
+    if (!list.length) return null;
+    list.sort(function (a, b) { return b.q - a.q || b.deps - a.deps; });
+    var idx = -1;
+    if (cur) for (var i = 0; i < list.length; i++) if (list[i].slug === cur.slug) { idx = i; break; }
+    return tetrisThemeForProject(list[(idx + 1) % list.length]);
+  }
+
+  // The cubes are the application's packages: a project uses its direct
+  // dependencies; an ecosystem slice uses the union of its projects' deps.
+  function tetrisPackagePool() {
+    var theme = tetrisGame && tetrisGame.theme ? tetrisGame.theme : null;
+    var key = theme ? (theme.key || theme.label) : '';
+    if (tetrisNamePoolKey === key && tetrisNamePool.length) return tetrisNamePool;
+    var names = [], seen = {}, i, j;
+    var tp = null;
+    if (theme) {
+      if (theme.key && theme.key.indexOf('project:') === 0) tp = tetrisProjectBySlug(theme.key.slice(8));
+      else if (!theme.key) tp = tetrisProjectBySlug(theme.label);
+    }
+    if (tp) {
+      var dd = depsOf(tp);
+      for (i = 0; i < dd.items.length; i++) names.push(dd.items[i].n);
+      if (!names.length) names.push(tp.slug);
+    } else {
+      var ecoKey = '';
+      if (theme && theme.key && theme.key.indexOf('eco:') === 0) ecoKey = theme.key.slice(4);
+      else if (theme && !theme.key) {
+        var m = /^planet ([^ ]+) /.exec(theme.label || '');
+        if (m) ecoKey = m[1];
+      }
+      if (!ecoKey && state.eco) ecoKey = state.eco;
+      var list = ecoKey ? projects.filter(function (p) { return p.eco === ecoKey; }) : (state.list || []);
+      for (j = 0; j < list.length; j++) {
+        var dd2 = depsOf(list[j]);
+        for (i = 0; i < dd2.items.length; i++) {
+          var n = dd2.items[i].n;
+          if (n && !seen[n]) { seen[n] = 1; names.push(n); }
+        }
+      }
+      if (!names.length) for (j = 0; j < list.length; j++) names.push(list[j].slug);
+    }
+    if (!names.length) names.push('deps-watch');
+    tetrisNamePool = names; tetrisNamePoolKey = key;
+    return names;
+  }
+
+  function tetrisNextName() {
+    if (!tetrisNameBag.length) {
+      tetrisNameBag = tetrisPackagePool().slice();
+      for (var i = tetrisNameBag.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = tetrisNameBag[i]; tetrisNameBag[i] = tetrisNameBag[j]; tetrisNameBag[j] = tmp;
+      }
+    }
+    return tetrisNameBag.pop();
   }
 
   function tetrisColor() {
@@ -1452,7 +1603,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     var shape = src.map(function (row) { return row.slice(); });
     var colors = [];
     for (var i = 0; i < 4; i++) colors.push(tetrisColor());
-    return { shape: shape, colors: colors };
+    return { shape: shape, colors: colors, name: tetrisNextName() };
   }
 
   function tetrisAutoFeatures(b) {
@@ -1524,15 +1675,32 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
   function tetrisAutoStep() {
     if (!tetrisAuto || !tetrisGame || tetrisGame.paused || tetrisGame.over) return;
-    var moves = tetrisAutoMoves();
-    if (!moves.length) { tetrisGame.over = true; tetrisAutoRescue(); return; }
-    var best = moves[0];
-    for (var i = 1; i < moves.length; i++) if (moves[i].score > best.score) best = moves[i];
-    tetrisGame.cur.shape = best.shape;
-    tetrisGame.x = best.x;
-    tetrisGame.y = -1;
-    tetrisHard();
-    if (tetrisGame.over) tetrisAutoRescue();
+    if (!tetrisAutoTarget) {
+      // Choose the destination once, then let the piece visibly fall there one
+      // row per tick instead of teleporting it with tetrisHard().
+      var moves = tetrisAutoMoves();
+      if (!moves.length) { tetrisGame.over = true; tetrisAutoRescue(); return; }
+      var best = moves[0];
+      for (var i = 1; i < moves.length; i++) if (moves[i].score > best.score) best = moves[i];
+      tetrisGame.cur.shape = best.shape;
+      tetrisGame.x = best.x;
+      tetrisGame.y = -1;
+      tetrisAutoRows = 0;
+      tetrisAutoTarget = true;
+      tetrisSave();
+      return;
+    }
+    if (!tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y + 1)) {
+      tetrisGame.y++;
+      tetrisAutoRows++;
+      tetrisSave();
+      return;
+    }
+    tetrisGame.score += tetrisAutoRows * 2;
+    tetrisAutoTarget = false;
+    tetrisAutoRows = 0;
+    tetrisLock();
+    tetrisSave();
   }
 
   // The autopilot is a shameless winner: if the stack is about to top out,
@@ -1550,6 +1718,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       tetrisGame.over = false;
     }
     tetrisGame.dropIn = 0;
+    tetrisAutoTarget = false;
+    tetrisAutoRows = 0;
     tetrisSave();
     tetrisUpdateHud();
   }
@@ -1564,6 +1734,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   function tetrisToggleAuto() {
     tetrisAuto = !tetrisAuto;
     tetrisAutoIn = 0;
+    tetrisAutoTarget = false;
+    tetrisAutoRows = 0;
     tetrisSyncAutoUi();
     if (tetrisAuto) {
       if (!tetrisGame || tetrisGame.over) tetrisReset();
@@ -1587,15 +1759,20 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     tetrisGame.cur = tetrisGame.next;
     tetrisGame.next = tetrisMakePiece();
     tetrisGame.x = 3; tetrisGame.y = -1; tetrisGame.dropIn = 0;
+    tetrisAutoTarget = false; tetrisAutoRows = 0;
     if (tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y)) tetrisGame.over = true;
     tetrisDrawNext();
     tetrisSave();
   }
 
-  function tetrisReset() {
+  function tetrisReset(startTheme, originKey, startScore) {
     var board = [];
     for (var r = 0; r < TET_ROWS; r++) board.push(new Array(TET_COLS).fill(null));
-    tetrisGame = { board: board, cur: null, next: null, score: 0, lines: 0, level: 1, dropEvery: 800, dropIn: 0, paused: false, over: false, theme: tetrisTheme() };
+    tetrisNameBag = []; tetrisNamePool = []; tetrisNamePoolKey = '';
+    tetrisWinDismissed = false;
+    var start = startTheme || tetrisTheme();
+    tetrisOriginKey = originKey || start.key || start.label || '';
+    tetrisGame = { board: board, cur: null, next: null, score: +startScore || 0, lines: 0, level: 1, dropEvery: 800, dropIn: 0, paused: false, over: false, theme: start };
     tetrisSpawn();
     document.getElementById('tetrisPause').textContent = 'PAUSE';
     tetrisUpdateHud();
@@ -1604,18 +1781,68 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     tetrisSave();
   }
 
+  function tetrisContinueBuild() {
+    if (!tetrisGame) return;
+    var nextTheme = tetrisNextPackageTheme();
+    if (!nextTheme) {
+      tetrisWinDismissed = true; tetrisUpdateHud(); tetrisSave(); return;
+    }
+    var origin = tetrisOriginKey || tetrisGame.theme.key || tetrisGame.theme.label;
+    var score = tetrisGame.score;
+    tetrisReset(nextTheme, origin, score);
+  }
+
   function tetrisUpdateHud() {
     if (!tetrisGame) return;
     document.getElementById('tetScore').textContent = tetrisGame.score;
     document.getElementById('tetLines').textContent = tetrisGame.lines;
     document.getElementById('tetLevel').textContent = tetrisGame.level;
+    var curName = document.getElementById('tetCurName'); if (curName) curName.textContent = tetrisGame.cur && tetrisGame.cur.name ? tetrisGame.cur.name : '—';
+    var nextName = document.getElementById('tetNextName'); if (nextName) nextName.textContent = tetrisGame.next && tetrisGame.next.name ? tetrisGame.next.name : '—';
+    var pct = Math.min(100, Math.max(0, tetrisGame.lines || 0) * 10);
+    var buildBar = document.getElementById('tetBuildBar'); if (buildBar) buildBar.style.width = pct + '%';
+    var buildPct = document.getElementById('tetBuildPct'); if (buildPct) buildPct.textContent = pct + '%';
+    var build = document.getElementById('tetBuild');
+    if (build) { build.setAttribute('aria-valuenow', String(pct)); build.classList.toggle('done', pct >= 100); }
     document.getElementById('tetSubject').textContent = 'subject: ' + tetrisGame.theme.label;
     document.getElementById('tetMix').innerHTML =
       '<span style="color:#79d7ff">fresh: ' + fmt(tetrisGame.theme.good) + '</span> · ' +
       '<span style="color:#ff7a8c">stale: ' + fmt(tetrisGame.theme.bad) + '</span><br>' +
+      '<span style="color:#ff8b9c">critical: ' + fmt(tetrisGame.theme.critical || 0) + '</span> · ' +
+      '<span style="color:#ffc271">high: ' + fmt(tetrisGame.theme.high || 0) + '</span><br>' +
       (tetrisGame.theme.holey
         ? '<span style="color:#ff8b9c">HOLEY — all blocks are red</span>'
         : 'each block\'s colour follows this share');
+    tetrisSyncWin();
+  }
+
+  function tetrisFillWin() {
+    if (!tetrisGame) return;
+    document.getElementById('tetWinRepo').textContent = tetrisGame.theme.label;
+    document.getElementById('tetWinScore').textContent = fmt(tetrisGame.score);
+    document.getElementById('tetWinLines').textContent = fmt(tetrisGame.lines);
+    document.getElementById('tetWinLevel').textContent = fmt(tetrisGame.level);
+    var title = 'TETRIS build: ' + tetrisGame.theme.label + ' — ' + tetrisGame.score + ' pts';
+    document.getElementById('tetWinCheck').setAttribute('href',
+      'https://github.com/webxed/deps-watch/issues/new?template=tetris-run.yml' +
+      '&title=' + encodeURIComponent(title) +
+      '&repository=' + encodeURIComponent(tetrisGame.theme.label) +
+      '&score=' + encodeURIComponent(String(tetrisGame.score)) +
+      '&lines=' + encodeURIComponent(String(tetrisGame.lines)) +
+      '&level=' + encodeURIComponent(String(tetrisGame.level)));
+  }
+
+  function tetrisSyncWin() {
+    var win = document.getElementById('tetWin');
+    if (!win || !tetrisGame) return;
+    var show = tetrisGame.lines >= 10 && !tetrisWinDismissed && state.tetrisOpen;
+    if (show) tetrisFillWin();
+    if (show !== tetrisWinOpen) {
+      tetrisWinOpen = show;
+      win.classList.toggle('open', show);
+      win.setAttribute('aria-hidden', show ? 'false' : 'true');
+      if (show) { try { document.getElementById('tetWinCheck').focus(); } catch (e) {} }
+    }
   }
 
   function tetrisRotateMat(m) {
@@ -1661,8 +1888,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       tetrisGame.level = 1 + Math.floor(tetrisGame.lines / 10);
       tetrisGame.dropEvery = Math.max(120, 800 - (tetrisGame.level - 1) * 70);
     }
-    tetrisUpdateHud();
     tetrisSpawn();
+    tetrisUpdateHud();
   }
 
   function tetrisSoft() {
@@ -1695,7 +1922,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
         v: 1, board: tetrisGame.board, cur: tetrisGame.cur, next: tetrisGame.next,
         x: tetrisGame.x, y: tetrisGame.y, score: tetrisGame.score, lines: tetrisGame.lines,
         level: tetrisGame.level, dropEvery: tetrisGame.dropEvery, dropIn: tetrisGame.dropIn,
-        paused: tetrisGame.paused, auto: tetrisAuto, theme: tetrisGame.theme
+        paused: tetrisGame.paused, auto: tetrisAuto, theme: tetrisGame.theme, winSeen: tetrisWinDismissed, originKey: tetrisOriginKey
       }));
     } catch (e) {}
   }
@@ -1715,24 +1942,44 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   function tetrisRestore() {
     var s = tetrisLoad();
     if (!s) return false;
+    // On a project, a save belongs to that repository: switching to another
+    // repository starts a fresh game with its package names, palette share and
+    // criticality. On a planet there is no chosen repository, so the latest
+    // save is resumed as-is (with the theme it was saved under).
+    var currentTheme = tetrisTheme();
+    var sameTheme = !!s.theme && (s.theme.key ? s.theme.key === currentTheme.key : s.theme.label === currentTheme.label);
+    if (sameTheme) {
+      tetrisOriginKey = currentTheme.key || currentTheme.label || '';
+    } else {
+      if (!s.theme) return false;
+      var savedOrigin = s.originKey || s.theme.key || s.theme.label;
+      if (tetrisProjectForTheme()) {
+        // A chain continued from this repository keeps its origin key while its
+        // theme shows the next package. A different repository still resets.
+        if (savedOrigin !== (currentTheme.key || currentTheme.label)) return false;
+      } else {
+        savedOrigin = s.originKey || s.theme.key || s.theme.label || '';
+      }
+      currentTheme = s.theme;
+      tetrisOriginKey = savedOrigin;
+    }
     var rx = Number(s.x), ry = Number(s.y);
     if (s.x === null || s.x === undefined || !isFinite(rx)) rx = 3;
     if (s.y === null || s.y === undefined || !isFinite(ry)) ry = -1;
-    if (s.theme && s.theme.holey === undefined) {
-      var freshTheme = tetrisTheme();
-      if (freshTheme.label === s.theme.label) s.theme.holey = freshTheme.holey;
-    }
     tetrisGame = {
       board: s.board, cur: s.cur, next: s.next, x: rx, y: ry,
       score: +s.score || 0, lines: +s.lines || 0,
       level: +s.level || 1, dropEvery: +s.dropEvery || 800, dropIn: +s.dropIn || 0,
-      paused: false, over: false, theme: s.theme || tetrisTheme()
+      paused: false, over: false, theme: currentTheme
     };
     // Saves written by the earlier restore bug may have x/y missing or y:null.
     // Start that piece from the normal spawn cell instead of NaN.
     if (tetrisCollide(tetrisGame.cur.shape, tetrisGame.x, tetrisGame.y)) tetrisGame.over = true;
+    if (!tetrisGame.cur.name) tetrisGame.cur.name = tetrisNextName();
+    if (!tetrisGame.next.name) tetrisGame.next.name = tetrisNextName();
     document.getElementById('tetrisPause').textContent = 'PAUSE';
     tetrisAuto = !!s.auto;
+    tetrisWinDismissed = !!s.winSeen;
     tetrisAutoIn = 0;
     tetrisSyncAutoUi();
     tetrisUpdateHud();
@@ -1822,10 +2069,11 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     if (dt < 0) dt = 0;
     if (dt > 250) dt = 250;
     if (tetrisAuto && tetrisGame && tetrisGame.over) tetrisAutoRescue();
-    if (tetrisGame && !tetrisGame.paused && !tetrisGame.over) {
+    if (tetrisGame && !tetrisGame.paused && !tetrisGame.over && !tetrisWinOpen) {
       if (tetrisAuto) {
         tetrisAutoIn += dt;
-        if (tetrisAutoIn >= 420) { tetrisAutoIn = 0; tetrisAutoStep(); }
+        var autoEvery = Math.max(45, Math.round(tetrisGame.dropEvery / 10));
+        if (tetrisAutoIn >= autoEvery) { tetrisAutoIn = 0; tetrisAutoStep(); }
       } else {
         tetrisGame.dropIn += dt;
         if (tetrisGame.dropIn >= tetrisGame.dropEvery) {
@@ -1865,9 +2113,10 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   document.getElementById('tetrisRestart').addEventListener('click', function () { tetrisReset(); });
   document.getElementById('tetrisPause').addEventListener('click', tetrisTogglePause);
   document.getElementById('tetrisAuto').addEventListener('click', tetrisToggleAuto);
+  document.getElementById('tetWinContinue').addEventListener('click', tetrisContinueBuild);
   document.querySelectorAll('.tet-touch [data-tet]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      if (!state.tetrisOpen || !tetrisGame) return;
+      if (!state.tetrisOpen || !tetrisGame || tetrisWinOpen) return;
       var a = btn.getAttribute('data-tet');
       if (a === 'left') tetrisMove(-1);
       else if (a === 'right') tetrisMove(1);
@@ -1882,6 +2131,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     if (!state.tetrisOpen) return;
     var k = ev.key;
     if (k === 'Escape') { ev.preventDefault(); tetrisCloseModal(); return; }
+    if (tetrisWinOpen) return; // winner overlay owns Space/Enter for its buttons
     if (!tetrisGame) return;
     if (k === 'ArrowLeft') { ev.preventDefault(); tetrisMove(-1); }
     else if (k === 'ArrowRight') { ev.preventDefault(); tetrisMove(1); }
@@ -1920,6 +2170,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     if (state.eco === null) drawSolar();
     requestAnimationFrame(tick);
   }
+  window.__dwAnimating = function () { return !!anim; };
   requestAnimationFrame(tick);
 })();
 </script>

@@ -13,6 +13,7 @@
 ![binary size](https://img.shields.io/badge/binary-%3C10%20MB-informational)
 ![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
 ![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
+[![npm](https://img.shields.io/npm/v/deps-watch-mcp.svg)](https://www.npmjs.com/package/deps-watch-mcp)
 
 [![Deps Watch MCP server](https://mcprush.com/badge/deps-watch-mcp/card.svg)](https://mcprush.com/to/deps-watch-mcp?ref=badge)
 
@@ -27,17 +28,24 @@ Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 `cargo install deps-watch --locked`.
 
 - MCP Registry name: `mcp-name: io.github.webxed/deps-watch`
+- npm package: [`deps-watch-mcp`](https://www.npmjs.com/package/deps-watch-mcp) — `npx -y deps-watch-mcp` (the npm distribution used by MCP Registry browsers such as Zed)
 
 ### What it finds, measured on 950+ public repositories
 
 Live board: **<https://webxed.github.io/deps-watch/>** — the same numbers as a filterable table.
 
-**deps-watch world:** ten ecosystem planets with all 952 board projects — click a planet to freeze its orbit and see every project on quality threads (green — ≥50% fresh, amber — 25–49%, red — <25%). Zoom in for project labels; click a project to zoom into its first-level dependency star (back goes one level up); left-drag pans the view in any direction; browser Back/Forward walks the levels. **<https://webxed.github.io/deps-watch/world.html>**
+**deps-watch world:** ten ecosystem planets with all 952 board projects — click a planet to freeze its orbit and see every project on quality threads (green — ≥50% fresh, amber — 25–49%, red — <25%). Planet size is its dependency count and colour is its ecosystem; every dot is a project (dot size = dependencies). Zoom in for project labels; click a project to zoom into its first-level dependency star (back goes one level up); left-drag pans the view in any direction; browser Back/Forward walks the levels. Each level has a dossier: for a planet — projects, dependencies, outdated/vulnerable counts, stars and fresh share; for a project — dependencies, fresh/vulnerable/critical/high counts, risk and the direct-dependency list. **<https://webxed.github.io/deps-watch/world.html>**
 
 - **Mobile:** the map scales to the phone screen; `−` / `+` zoom buttons, touch panning and a touch D-pad in TETRIS make it playable without a mouse or keyboard.
-- **TETRIS:** open it from the top banner, or from the **TETRIS** button under the back button after you enter a planet or project. Blue blocks are fresh packages, red — stale; a holey slice (`vulnerable > 0`) makes every block red. Board, active and next piece, score, level and AUTO are autosaved in the browser; **AUTO** lets the machine play — it keeps the stack just above half-full, and clears just enough top rows to never lose. The board header also shows a small real-gameplay preview that links straight into the game — it is a 42 KB animated WebP, so no game JS is loaded on the board or clean pages.
+- **TETRIS:** open it from the top banner, or from the **TETRIS** button under the back button after you enter a planet or project. Blue blocks are fresh packages, red — stale; a holey slice (`vulnerable > 0`) makes every block red. Each tetromino is named after a package from the current slice (direct dependencies in a project, the ecosystem union on a planet); every cleared line moves the **BUILD PROGRESS** bar by 10% toward 100%. The theme follows the selected slice — fresh/stale share, the holey all-red rule and the critical/high counts shown in the HUD; choosing another repository starts a fresh game with its own palette and package names, not the old save. At planet level TETRIS instead picks up the latest save; pressing RESTART there starts a fresh game with the planet theme. At 100% a **PACKAGE BUILT!** screen pauses the board and shows **CHECK IT !**, which opens a prefilled TETRIS build result GitHub issue — self-reported, and labeled so the scan-request workflow also scans that repository — plus **CONTINUE**, which starts a fresh 0% build of the next package in the same ecosystem and keeps the total score. Board, active and next piece, score, level and AUTO are autosaved in the browser; **AUTO** lets the machine play: the chosen piece visibly falls row by row, while the autopilot keeps the stack just above half-full and clears just enough top rows to never lose. The board header also shows a small real-gameplay preview that links straight into the game — it is a 42 KB animated WebP, so no game JS is loaded on the board or clean pages.
 - **Languages:** all three pages have an **EN / RU / 中文** switcher in the header; the choice is remembered in the browser. The pages also share a multi-size `favicon.ico` and `favicon.svg`.
 
+
+<p align="center">
+  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-collage.png" alt="deps-watch world collage: solar map of ten ecosystem planets → npm planet with 342 projects on quality threads → react/react first-level dependency star (348 direct dependencies, 78 vulnerable, 17 critical)" width="1200"></a>
+</p>
+
+Site interaction tests: `node scripts/test-site.mjs` (Chrome/Chromium over CDP, after the two build scripts).
 **Check your repository:** paste a public GitHub URL into the [form on the board](https://webxed.github.io/deps-watch/#check) — it opens a `scan-request` issue and the workflow posts the deps-watch report in that issue. Alternatively summon the bot in any issue or pull request of this repository by commenting `/scan owner/repo`, or add the same bot to your own repository ([`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml), see [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)). No repository code is executed; only manifests and lockfiles are read.
 
 <p align="center">
@@ -135,7 +143,7 @@ Prebuilt binaries for Linux, macOS and Windows are on the
 From source, the self-checks and the pre-commit hook: [README/install.md](README/install.md).
 
 ```bash
-deps-watch --version           # ●→ deps-watch 1.129.2
+deps-watch --version           # ●→ deps-watch 1.130.1
 deps-watch --help              # every flag, exit code and integration target
 ```
 

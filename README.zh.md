@@ -13,6 +13,7 @@
 ![binary size](https://img.shields.io/badge/binary-%3C10%20MB-informational)
 ![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
 ![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
+[![npm](https://img.shields.io/npm/v/deps-watch-mcp.svg)](https://www.npmjs.com/package/deps-watch-mcp)
 
 [![Deps Watch MCP server](https://mcprush.com/badge/deps-watch-mcp/card.svg)](https://mcprush.com/to/deps-watch-mcp?ref=badge)
 
@@ -25,17 +26,24 @@
 在 crates.io 上发布为 [`deps-watch`](https://crates.io/crates/deps-watch)：`cargo install deps-watch --locked`。
 
 - MCP Registry 名称：`mcp-name: io.github.webxed/deps-watch`
+- npm 包：[`deps-watch-mcp`](https://www.npmjs.com/package/deps-watch-mcp) — `npx -y deps-watch-mcp`（Zed 等 MCP Registry 浏览器使用的 npm 分发版本）
 
 ### 它发现了什么：在 950+ 个公开仓库上的实测
 
 实时看板：**<https://webxed.github.io/deps-watch/>** — 同样的数字，可筛选的表格。
 
-**deps-watch world：** 十颗生态系统行星与看板全部 952 个项目 — 点击行星冻结轨道，以「质量线」显示其所有项目（绿色 ≥50% 新鲜，琥珀色 25–49%，红色 <25%）。放大后出现项目标签；点击项目拉近显示其第一层依赖星图（返回上一级）；按住左键拖动可上下左右平移视图；浏览器后退/前进按层级导航。**<https://webxed.github.io/deps-watch/world.html>**
+**deps-watch world：** 十颗生态系统行星与看板全部 952 个项目 — 点击行星冻结轨道，以「质量线」显示其所有项目（绿色 ≥50% 新鲜，琥珀色 25–49%，红色 <25%）。行星大小 = 依赖数量，颜色 = 生态系统；每个点是一个项目（点大小 = 依赖数量）。放大后出现项目标签；点击项目拉近显示其第一层依赖星图（返回上一级）；按住左键拖动可上下左右平移视图；浏览器后退/前进按层级导航。每一层都有档案：行星显示项目、依赖、过期/漏洞数量、stars 与新鲜比例；项目显示依赖、fresh/vulnerable/critical/high、风险值和直接依赖列表。**<https://webxed.github.io/deps-watch/world.html>**
 
 - **手机：** 地图会自适应手机屏幕；可用 `−` / `+` 缩放按钮、触摸平移和俄罗斯方块的触屏方向键，无需鼠标和键盘。
-- **俄罗斯方块：** 可从顶部滚动横幅或进入行星/项目后「返回」按钮下方的 **俄罗斯方块** 按钮打开。蓝色方块为新鲜包，红色为过期包；有漏洞（`vulnerable > 0`）的切片会让所有方块变红。棋盘、当前与下一块、分数、等级和 AUTO 都会自动保存在浏览器中；**自动** 按钮让电脑代玩 —— 它把堆叠维持在略高于一半的位置，并在即将溢出时清理顶部几行，所以永不失败。看板和 clean 页面的页眉还有一幅真实游戏画面的小预览，点击直接进入俄罗斯方块——它只是 42 KB 的动画 WebP，所以这些页面不会加载游戏 JS。
+- **俄罗斯方块：** 可从顶部滚动横幅或进入行星/项目后「返回」按钮下方的 **俄罗斯方块** 按钮打开。蓝色方块为新鲜包，红色为过期包；有漏洞（`vulnerable > 0`）的切片会让所有方块变红。每个方块都带有一个来自当前切片的包名（项目中是直接依赖，行星上是生态系统合并）；每消除一行，**构建进度** 条增加 10%，直到 100%。主题跟随所选切片：新鲜/过期占比、有漏洞全红的规则，以及 HUD 上的 critical/high 计数；切换到另一个仓库会开始一局带其调色板和包名的新游戏，而不是继续旧存档。在行星层级，俄罗斯方块会读取最后一份存档；在那里按 RESTART 会用行星主题开始新游戏。达到 100% 时会显示 **PACKAGE BUILT!** 胜利画面并暂停游戏，提供 **CHECK IT !** 按钮打开预填的 TETRIS build result GitHub issue（自行申报，带 scan-request 标签，扫描工作流也会检查该仓库），以及 **CONTINUE**——以 0% 进度开始同一生态系统中下一个包的新构建，并保留总分。棋盘、当前与下一块、分数、等级和 AUTO 都会自动保存在浏览器中；**自动** 按钮让电脑代玩：选好的方块会逐格可见地下落，同时自动程序把堆叠维持在略高于一半的位置，并在即将溢出时清理顶部几行，所以永不失败。看板和 clean 页面的页眉还有一幅真实游戏画面的小预览，点击直接进入俄罗斯方块——它只是 42 KB 的动画 WebP，所以这些页面不会加载游戏 JS。
 - **语言：** 三个页面页眉都有 **EN / RU / 中文** 切换器，选择会被记住。页面还共用多尺寸 `favicon.ico` 和 `favicon.svg`。
 
+
+<p align="center">
+  <a href="https://webxed.github.io/deps-watch/world.html"><img src="assets/world-collage.png" alt="deps-watch world 拼图：十颗生态系统行星的太阳系地图 → 质量线上 342 个项目的 npm 行星 → react/react 第一层依赖星图（348 个直接依赖、78 个 vulnerable、17 个 critical）" width="1200"></a>
+</p>
+
+站点交互测试：`node scripts/test-site.mjs`（通过 CDP 驱动 Chrome/Chromium，先运行两个构建脚本）。
 **检查你的仓库：** 把公开的 GitHub URL 粘贴到[看板上的表单](https://webxed.github.io/deps-watch/#check) — 它会打开一个 `scan-request` issue，workflow 会在该 issue 里发布 deps-watch 报告。也可以在本仓库的任意 issue 或 pull request 下评论 `/scan owner/repo` 召唤机器人，或者把同一个机器人加到自己的仓库（[`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml)，见 [CI-RECIPES.md](CI-RECIPES.md#add-the-bot-to-your-repository)）。不会执行仓库里的任何代码；只读取 manifest 和 lockfile。
 
 <p align="center">
@@ -113,7 +121,7 @@ cargo install deps-watch --locked      # crates.io — 需要 Rust 工具链
 预编译的 Linux、macOS 和 Windows 二进制在[发布页](https://github.com/webxed/deps-watch/releases) — 不需要 Rust 工具链。从源码构建、自检和 pre-commit hook 见：[README/zh/install.md](README/zh/install.md)。
 
 ```bash
-deps-watch --version           # ●→ deps-watch 1.129.2
+deps-watch --version           # ●→ deps-watch 1.130.1
 deps-watch --help              # 所有 flag、退出码和集成目标
 ```
 

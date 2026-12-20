@@ -5,9 +5,13 @@ name: scan request
 # the repository is parsed strictly, validated through the GitHub API, downloaded
 # as a tarball (never executed), and scanned by deps-watch.
 
+# Trigger on labeled, not opened: GitHub applies issue-form labels after the
+# opened event. Both the Scan request form and the TETRIS build result form
+# carry the scan-request label, so both start here via labeled. Plain issues
+# without that label (or a Scan request: title) do not create scan-request runs.
 on:
   issues:
-    types: [opened, labeled, edited]
+    types: [labeled, edited]
 
 permissions:
   contents: read

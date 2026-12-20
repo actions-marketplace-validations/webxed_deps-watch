@@ -139,6 +139,12 @@
    "✕ CLOSE": "✕ ЗАКРЫТЬ",
    "⤓ DROP": "⤓ СБРОС",
    "NEXT PIECE": "СЛЕДУЮЩАЯ ФИГУРА",
+   "CURRENT PIECE": "ТЕКУЩАЯ ФИГУРА",
+   "BUILD PROGRESS": "ПРОГРЕСС СБОРКИ",
+   "Build progress": "прогресс сборки",
+   "PACKAGE BUILT!": "ПАКЕТ СОБРАН!",
+   "BUILD COMPLETE": "СБОРКА ЗАВЕРШЕНА",
+   "CONTINUE": "ПРОДОЛЖИТЬ",
    "SCORE": "ОЧКИ",
    "LINES": "ЛИНИИ",
    "LEVEL": "УРОВЕНЬ",
@@ -212,6 +218,14 @@
    "PLAY →": "ИГРАТЬ →"
   },
   "rules": [
+   [
+    "^critical: ([\\d,]+)$",
+    "критичных: $1"
+   ],
+   [
+    "^high: ([\\d,]+)$",
+    "высоких: $1"
+   ],
    [
     "^★ fixed by our PRs \\((\\d+)\\)$",
     "★ исправлено нашими PR ($1)"
@@ -522,6 +536,12 @@
    "✕ CLOSE": "✕ 关闭",
    "⤓ DROP": "⤓ 速降",
    "NEXT PIECE": "下一块",
+   "CURRENT PIECE": "当前方块",
+   "BUILD PROGRESS": "构建进度",
+   "Build progress": "构建进度",
+   "PACKAGE BUILT!": "包已构建！",
+   "BUILD COMPLETE": "构建完成",
+   "CONTINUE": "继续",
    "SCORE": "得分",
    "LINES": "行数",
    "LEVEL": "等级",

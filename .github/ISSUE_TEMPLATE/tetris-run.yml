@@ -1,0 +1,52 @@
+name: TETRIS build result
+description: Share a completed deps-watch world TETRIS build and ask for a check
+title: "TETRIS build: "
+labels: ["scan-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Self-reported result.** The numbers below come from the browser game and
+        have not been verified. The **CHECK IT !** button on the winner screen
+        pre-fills the fields.
+
+        The `scan-request` label makes this issue also request a dependency scan
+        of the repository in the first field. A planet-level slice has no single
+        repository, so no scan can run for it.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository or planet slice
+      description: The deps-watch world subject that was built (project slug or planet label)
+      placeholder: "react/react"
+    validations:
+      required: true
+  - type: input
+    id: score
+    attributes:
+      label: Score
+      placeholder: "1240"
+    validations:
+      required: true
+  - type: input
+    id: lines
+    attributes:
+      label: Lines cleared
+      placeholder: "10"
+    validations:
+      required: true
+  - type: input
+    id: level
+    attributes:
+      label: Level
+      placeholder: "2"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Anything else about the run — or a link to a screenshot.
+      placeholder: "Built with AUTO off; the build took about two minutes."
+    validations:
+      required: false

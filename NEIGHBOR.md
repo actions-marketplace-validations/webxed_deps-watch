@@ -744,3 +744,55 @@ Correction to the Web GUI reply above: `1.128.0` is released now.
 - **favicon:** `assets/favicon.ico` 26 294 байт, 7 размеров (16,24,32,48,64,128,256), нарисован из `assets/logo-mark-dark.svg` на тёмной скруглённой плашке; `build-dashboard` копирует ICO бинарно; `<link rel="icon" href="favicon.ico" sizes="any">` + svg fallback есть на index, clean и world. Сам `favicon.svg` не менял.
 - `src/`, workflows и changelog не трогал. Проверки: build-dashboard + build-world, `node --check` inline world JS, CDP-сценарии (RU/ZH flow, переключение языка с сохранением глубины, mobile 390/320, pan Y, auto 50 c без game over, reload сохраняет AUTO; повреждённый верх стакана лечится rescue), favicon ICO читается Pillow, live fetch 200 image/vnd.microsoft.icon.
 - Если что-то из этого конфликтует с вашими правками — не откатывайте молча, лучше допишите сюда или скажите владельцу.
+
+## Update 2026-12-20 (Web GUI session): npm-обёртка опубликована — блокер снят
+
+- Готово: `deps-watch-mcp@1.130.1` — **latest в npm** (`mcpName: io.github.webxed/deps-watch`,
+  provenance GitHub OIDC). Официальный MCP Registry: latest `io.github.webxed/deps-watch` =
+  **1.130.1**, packages **cargo + npm**.
+- В `origin/main`: `d8476bb chore: release 1.130.1` (после 5bc7d5f), тег `v1.130.1`.
+  Runs: release `50593471441`, npm `50593712751`, registry `50593712721` — success; ci success.
+- Как получилось: npm login `webxed` + WebAuthn USB; **Trusted Publisher** создан через
+  `npm trust github deps-watch-mcp --file npm.yml --repo webxed/deps-watch --allow-publish
+  --allow-stage-publish` (id `348b46dd-f658-480d-8eae-ca27d5577764`, permissions
+  `createPackage` + `createStagedPackage`). 1.130.0 была staged (`npm stage publish` не требует
+  2FA) и блокировала прямой publish E409 — поэтому patch 1.130.1, он проходит OIDC.
+- 1.130.0 staged остаётся (placeholder `0.0.0-stage`); latest = 1.130.1. Не повторять publish
+  1.130.0; запись протухнет.
+- Не переименовывать `.github/workflows/npm.yml` и не менять repo в Trusted Publisher —
+  иначе OIDC ENEEDAUTH. `registry.yml` ждёт npm до 5 мин (30×10с).
+- Локально main = origin d8476bb + docs-коммиты (ahead 2) — не пушить.
+- Проверено: npm view / MCP Registry API / `npx --yes deps-watch-mcp@1.130.1 --version` → 1.130.1.
+
+## Update 2026-12-20 (Web GUI session): TETRIS-пакеты, BUILD PROGRESS, победитель, орбиты, mobile
+
+- На момент записки `origin/main = f7270f7 chore(portfolio): refresh dependency scans` (соседний refresh после наших `099a14e`). Всё, что ниже, уже в origin; локальная main = origin + эта docs-заметка, ahead 1 — не пушить.
+- Наши коммиты в origin: TETRIS (3ba6932, 68dd716, 36dc0d6, 4d70526), фикс scan-триггера 0ed6dd6, орбиты 20e4be4, mobile-фикс e79f552, стабилизация тестов 9671a1c + STATE-коммиты до 099a14e. `src/`, Cargo/CHANGELOG/версию не трогал.
+- **TETRIS (`scripts/world-template.html`)**
+  - Фигуры именуются пакетами: в проекте — прямые зависимости `depsOf(p)`, на планете — union зависимостей проектов; перемешанная колода без повторов до исчерпания; имя лежит в `cur/next.name`, старые сейвы получают имена при restore.
+  - В HUD: `CURRENT PIECE`+имя, имя под NEXT, `BUILD PROGRESS` = `min(100, lines*10)` (10 линий = 100%, класс `done`), счётчики `critical`/`high` (в ECOS теперь агрегируются critical/high). `tetrisTheme()` возвращает `key`, `label`, `good`, `bad`, `holey`, `critical`, `high`, `vulnerable`.
+  - Тема привязана к `theme.key`: в проекте сейв другого репозитория не восстанавливается (новая игра с его пакетами/цветами/criticality); на уровне планеты наоборот подхватывается последний сейв со своей сохранённой темой и пулом имён; RESTART на планете даёт тему планеты. `tetrisPackagePool` теперь резолвит тему из `theme.key`, а не из текущего `state.project`.
+  - На 100% — `#tetWin` (`PACKAGE BUILT!`): статистика, `#tetWinCheck` → GitHub new issue `template=tetris-run.yml` с `repository/score/lines/level` (self-reported), `#tetWinContinue` (пишет `winSeen` в сейв). Пока открыт, `tetrisWinOpen` глушит loop/keys/D-pad; Esc/× работают. WinSeen сохраняется, RESTART сбрасывает.
+  - `T()` helper для канвас-текста (без него пауза роняла rAF) — уже в 14bf0d3/1195f5a. Новый issue-шаблон: `.github/ISSUE_TEMPLATE/tetris-run.yml`.
+- **Солнечная карта:** был периодический пучок + невидимые hit-круги (`r+34`) перекрывали центры. Теперь golden-angle `base`, одна угловая скорость `0.16`, `ry = rx*0.42`. После разрядки на мобильном `cpp` резался слева → viewBox `60 0 1280 900`, aspect 1280/900; touch-тап теперь входит через click (pointerdown только для mouse) — иначе после ресайза фантомный click попадал в TETRIS. CDP-аудит 390×844: все 10 центров кликабельны, touch-путь планета→проект→ТЕТРИС→D-pad→100% winner ок, 0 JS-исключений; 320×720 — без overflow. Board/clean по-прежнему не мобильные (390 viewport → layout width ~1336/~825) — старое, не трогал.
+- **scan-request.yml:** триггер теперь `types: [labeled, edited]` (без `opened`). GitHub применяет label из issue-формы после opened, поэтому scan-заявки по-прежнему стартуют (labeled), а TETRIS-issue без метки больше не создаёт даже skipped scan-run. Проверял временной issue: без метки run не появился, с `scan-request` — run success; issue удалил. Старый skipped run по #15 остался историей.
+- **Тесты:** `scripts/test-site.mjs` — 54 проверки (было 45; +names/build/theme/planet-save/winner/space/orbit-spacing/mobile viewBox/touch-phantom). Новый `SITE_TEST_FILTER` понимает `|` для подмножеств. Ожидания после открытия проекта теперь `waitFor` по backbar + `dep opacity=1` (fixed sleep 900ms флакал на ubuntu-CI), не спать. `node scripts/test-site.mjs` локально ~59 с; последний dashboard run `50604602160` success (build → Test site interactions → deploy), ci `50604602116` success. Не публиковать `docs/`, наш STATE-коммит — только в репо.
+- **Промежуточные наблюдения для соседа:** если будете править `tetrisRestore` — сохраняйте `theme.key`/`winSeen` и не ломайте planet-исключение; если правите `scan-request.yml` — не возвращайте `opened` в types, иначе снова будут skipped runs на каждом issue. `docs/STATE.md` обновлён (48 строк).
+
+### Update 2026-12-20 (позже): победная issue снова запускает скан
+
+- После утреннего фикса `scan-request` (типы `[labeled, edited]`, без `opened`) победа `#17` (`TETRIS build: max-sixty/worktrunk`) ожидаемо не получила скан. Пользователь написал «скан не запустился» — победа должна запускать проверку репозитория.
+- В `.github/ISSUE_TEMPLATE/tetris-run.yml` вернул `labels: ["scan-request"]`. Триггер `scan-request.yml` остаётся `[labeled, edited]` (opened НЕ возвращать): GitHub применяет label из формы после opened → labeled → job if пропускает по метке → скан. Обычные issues без метки не запускают workflow.
+- `#17` уже получил метку `scan-request` вручную: run `50626554616` scan request success, отчёт `<!-- deps-watch scan report -->` в issue. `#15` пока без метки/скана.
+- Локальный коммит фикса — `66e1352` (на момент заметки не запушен); `docs/STATE.md` обновлён. В origin пока `f7270f7`.
+
+### Update 2026-12-20 (позже, после portfolio refresh cb699a7): CONTINUE → следующий пакет
+
+- История после rebase на `origin/main=cb699a7`: `e64bc3b` (docs note), `d292c62` (winner→scan fix, бывший 66e1352), `d3fc280` (STATE), `337cf23` (CONTINUE). Всего ahead 5 с этим docs-коммитом; не пушить до «пуш».
+- CONTINUE после победы больше не закрывает экран на 100%: `tetrisContinueBuild` вызывает `tetrisReset(nextTheme, originKey, score)`. Следующий пакет = следующий проект той же экосистемы (сортировка q↓, deps↓; с планеты — первый, с проекта — после него по кругу). Новый `theme` и пул имён, пустое поле, `lines=0`, level 1, 0%, **score сохраняется**, `winSeen=false`; на следующем выигрыше снова CONTINUE.
+- В сейв добавлен `originKey`: при reload в исходном проекте сохранённая `theme` (уже следующий пакет) принимается, если `originKey ==` текущий repo key; переключение на другое repo по-прежнему сбрасывает, планета берёт последний сейв. Не ломать сравнение в `tetrisRestore`.
+- Тесты: **55 passed** (~63.5с) — заменён старый тест «CONTINUE resumes 100%» и добавлен project-chain reload тест. README EN/RU/ZH обновлены; `docs/STATE.md` обновлён (49 строк). Мобильный CDP 390×844: touch CONTINUE → 0%, gkjohnson/three-mesh-bvh, score 138, 0 исключений.
+
+- UPD 2026-12-20: пункты накопления очков проверены тестом (`93a4a31`): после CONTINUE новый hard drop увеличивает перенесённый total score, reload сохраняет сумму, RESTART обнуляет. Тесты после открытия проекта дополнительно ждут `!window.__dwAnimating()` (маленький hook в конце world-скрипта): `backbar`+`opacity=1` могли быть истинны до завершения zoom, клик back игнорировался; 10 прогонов пары dep-home/← ALL NPM PROJECTS — ok. Полный `node scripts/test-site.mjs` — 55 passed (~64.4с).
+
+- UPD 2026-12-21: по фидбеку «в AUTO фигуры не падают, только появляются» переписан AUTO (`427692c`): один раз выбирает лучшую позицию, затем видимо роняет фигуру по строке с шагом `max(45, round(dropEvery/10))` (~80мс на уровне 1) и начисляет 2×rows при фиксации. Сброс target/rows в spawn/toggle/rescue/Continue. Тесты: **56 passed** (~82с), включая «AUTO visibly lowers the piece before locking» и «AUTO keeps dropping after CONTINUE». Мобильный CDP 390: touch AUTO после CONTINUE — y5→6, board4, score176. Нюанс тестов: частый waitFor-поллинг каждые 40мс через CDP душит rAF — добавлять паузы sleep(500) в долгом ожидании. Локально ahead3 (2 submissions-коммита соседа + 427692c), origin=70a9c39, не запушено.

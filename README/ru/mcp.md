@@ -26,6 +26,11 @@ deps-watch mcp-config --target zed   # печатает JSON ниже с абс�
 В Zed: **Settings → AI → MCP Servers → Add Local Server**, вставить блок, индикатор станет
 зелёным. В MCP-реестре сервер зарегистрирован как `io.github.webxed/deps-watch`.
 
+Тот же сервер есть в npm как [`deps-watch-mcp`](https://www.npmjs.com/package/deps-watch-mcp) — `npx -y deps-watch-mcp` скачивает
+релизный бинарник для текущей платформы (с проверкой SHA-256) и запускает `deps-watch mcp`.
+Официальный MCP Registry содержит `io.github.webxed/deps-watch` с пакетами cargo и npm;
+браузер MCP Registry в Zed (по состоянию на декабрь 2026 — за фича-флагом) ставит npm-вариант.
+
 Экспортирует семь инструментов:
 
 - `scan_dependencies` — аргументы `project`, `include_changelogs`,

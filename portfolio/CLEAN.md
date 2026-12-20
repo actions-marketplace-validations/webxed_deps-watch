@@ -9,7 +9,7 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-19T09:20Z · deps-watch 1.129.2 · catalog generated 2026-12-19T09:20Z
+- Snapshot: 2026-12-20T09:30Z · deps-watch 1.130.1 · catalog generated 2026-12-20T09:30Z
 - **182** of 952 scanned repositories have no known advisories
 - 18 of them are also fully up to date (no outdated dependencies)
 - By ecosystem: npm 67 · maven 39 · pypi 22 · composer 13 · pub 12 · rubygems 11 · go 8 · nuget 6 · cargo 4
@@ -30,17 +30,17 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [macrozheng/mall](https://github.com/macrozheng/mall) | maven | 1 | 1 | 85,110 | 2026-12-18 |
 | [coollabsio/coolify](https://github.com/coollabsio/coolify) | composer | 57 | 23 | 68,299 | 2026-12-18 |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 9 | 67,713 | 2026-12-19 |
-| [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | nuget | 78 | 46 | 60,495 | 2026-12-11 |
+| [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | nuget | 78 | 46 | 60,495 | 2026-12-20 |
 | [prettier/prettier](https://github.com/prettier/prettier) | npm | 183 | 16 | 52,808 | 2026-12-14 |
 | [MHSanaei/3x-ui](https://github.com/MHSanaei/3x-ui) | go | 182 | 33 | 51,649 | 2026-12-13 |
 | [justjavac/wechat-miniapp-radar](https://github.com/justjavac/wechat-miniapp-radar) | npm | 25 | 4 | 51,127 | 2026-12-13 |
 | [huginn/huginn](https://github.com/huginn/huginn) | rubygems | 31 | 4 | 50,772 | 2026-12-19 |
 | [mastodon/mastodon](https://github.com/mastodon/mastodon) | rubygems | 199 | 27 | 50,659 | 2026-12-19 |
 | [slidevjs/slidev](https://github.com/slidevjs/slidev) | npm | 4 | 1 | 49,847 | 2026-12-13 |
-| [files-community/Files](https://github.com/files-community/Files) | nuget | 47 | 21 | 47,264 | 2026-12-11 |
-| [Predidit/Kazumi](https://github.com/Predidit/Kazumi) | pub | 60 | 43 | 46,109 | 2026-12-11 |
+| [files-community/Files](https://github.com/files-community/Files) | nuget | 47 | 22 | 47,264 | 2026-12-20 |
+| [Predidit/Kazumi](https://github.com/Predidit/Kazumi) | pub | 61 | 44 | 46,109 | 2026-12-20 |
 | [fastlane/fastlane](https://github.com/fastlane/fastlane) | rubygems | 23 | 18 | 42,648 | 2026-12-19 |
-| [ShareX/ShareX](https://github.com/ShareX/ShareX) | nuget | 18 | 8 | 42,230 | 2026-12-11 |
+| [ShareX/ShareX](https://github.com/ShareX/ShareX) | nuget | 18 | 11 | 42,230 | 2026-12-20 |
 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | go | 108 | 51 | 41,158 | 2026-12-13 |
 | [YunaiV/ruoyi-vue-pro](https://github.com/YunaiV/ruoyi-vue-pro) | maven | 5 | 5 | 40,992 | 2026-12-15 |
 | [gofiber/fiber](https://github.com/gofiber/fiber) | go | 20 | 0 ✓ | 40,494 | 2026-12-13 |

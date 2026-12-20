@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.130.1 - 2026-12-20
+npm distribution via Trusted Publisher.
+
+- Publish `deps-watch-mcp@1.130.1` from the GitHub Actions workflow using OIDC
+  trusted publishing (with provenance). The 1.130.0 npm version was staged in
+  npm's approval queue and cannot be overwritten by a direct publish; this
+  patch supersedes it. No CLI/MCP behaviour changes.
+
 ## 1.130.0 - 2026-12-20
 npm distribution for the MCP server: registry-based clients such as Zed's MCP
 Registry browser can install deps-watch without a Rust toolchain.

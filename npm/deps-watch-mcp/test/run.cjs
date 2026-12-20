@@ -22,8 +22,8 @@ assert.equal(targetFor('linux', 'arm64', true).target, 'aarch64-unknown-linux-gn
 assert.equal(targetFor('linux', 'arm64', false), null);
 assert.equal(targetFor('win32', 'arm64', false), null);
 assert.equal(
-  assetName('1.130.0', targetFor('win32', 'x64', false)),
-  'deps-watch-v1.130.0-x86_64-pc-windows-msvc.zip',
+  assetName('1.130.1', targetFor('win32', 'x64', false)),
+  'deps-watch-v1.130.1-x86_64-pc-windows-msvc.zip',
 );
 
 function tarEntry(name, data) {

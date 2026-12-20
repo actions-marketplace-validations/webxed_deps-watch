@@ -1,6 +1,6 @@
 {
   "name": "deps-watch-mcp",
-  "version": "1.130.0",
+  "version": "1.130.1",
   "description": "deps-watch MCP server: dependency audit for 9 ecosystems — outdated versions, advisories, licenses and upgrade plans.",
   "license": "MIT",
   "homepage": "https://github.com/webxed/deps-watch#readme",

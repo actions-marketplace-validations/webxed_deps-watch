@@ -662,6 +662,9 @@ async function run() {
     assert.equal(await ev('document.getElementById("tetBuild").getAttribute("aria-label")'), 'прогресс сборки');
     assert.equal(await ev('window.__dwTr("critical: 17")'), 'критичных: 17');
     assert.equal(await ev('window.__dwTr("high: 79")'), 'высоких: 79');
+    assert.equal(await ev('window.__dwTr("PACKAGE BUILT!")'), 'ПАКЕТ СОБРАН!');
+    assert.equal(await ev('window.__dwTr("BUILD COMPLETE")'), 'СБОРКА ЗАВЕРШЕНА');
+    assert.equal(await ev('window.__dwTr("CONTINUE")'), 'ПРОДОЛЖИТЬ');
     assert.equal(await ev('history.state.depth'), 1);
     assert.equal(await ev('document.body.classList.contains("deep")'), true);
 
@@ -1327,6 +1330,109 @@ async function run() {
     assert.equal(planetFresh.theme.label, 'planet npm · ' + ROWS.filter((r) => r.eco === 'npm').length + ' projects');
     assert.equal(planetFresh.score, 0);
     assert.equal(planetFresh.lines, 0);
+    await click('#tetrisClose');
+  });
+
+  /* ------------------------------------------------------------------ */
+  section('TETRIS — winner screen and CHECK IT ! issue');
+
+  await openPage('world.html');
+  await ev('localStorage.removeItem("depsWatchWorld.tetris.v1")');
+  await clickPlanet('npm');
+  await click('#tetrisBtn');
+  await sleep(180);
+  await click('#tetrisRestart');
+  await sleep(60);
+  await click('#tetrisClose');
+
+  // lines=9 + a nearly full bottom row means one hard drop makes 10 lines / 100%.
+  let winSetup = await tstate();
+  const winBoard = Array.from({ length: 20 }, () => Array(10).fill(null));
+  for (let c = 0; c < 6; c++) winBoard[19][c] = '#ff8b9c';
+  winSetup.board = winBoard;
+  winSetup.cur = { shape: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], colors: ['#ff8b9c','#ff607a','#ff4765','#e24a66'], name: winSetup.cur.name };
+  winSetup.x = 6; winSetup.y = -1; winSetup.score = 0; winSetup.lines = 9; winSetup.level = 1;
+  winSetup.dropEvery = 800; winSetup.dropIn = 0; winSetup.paused = false; winSetup.auto = false; winSetup.winSeen = false;
+  await ev(`localStorage.setItem("depsWatchWorld.tetris.v1", ${JSON.stringify(JSON.stringify(winSetup))})`);
+  await reload();
+  await sleep(300);
+  await click('#tetrisBtn');
+  await sleep(180);
+
+  await test('winner screen opens on the 10th line with run stats and a prefilled CHECK IT ! issue link', async () => {
+    assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
+    assert.equal(await text('#tetBuildPct'), '90%');
+    assert.equal(await text('#tetLines'), '9');
+
+    await key(' ');
+    const won = await tstate();
+    assert.equal(won.lines, 10);
+    assert.equal(won.level, 2);
+    assert.equal(await text('#tetBuildPct'), '100%');
+    assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), true);
+    assert.equal(await ev('document.getElementById("tetWin").getAttribute("aria-hidden")'), 'false');
+    assert.equal(await text('#tetWinTitle'), 'PACKAGE BUILT!');
+    assert.equal(await text('#tetWinRepo'), won.theme.label);
+    assert.equal(await text('#tetWinScore'), String(won.score));
+    assert.equal(await text('#tetWinLines'), '10');
+    assert.equal(await text('#tetWinLevel'), '2');
+    assert.equal(await ev('document.activeElement && document.activeElement.id'), 'tetWinCheck');
+    assert.equal(await ev('document.getElementById("tetWinCheck").getAttribute("target")'), '_blank');
+    assert.equal(await ev('document.getElementById("tetWinContinue").textContent'), 'CONTINUE');
+
+    const href = await ev('document.getElementById("tetWinCheck").getAttribute("href")');
+    const u = new URL(href);
+    assert.equal(u.origin, 'https://github.com');
+    assert.equal(u.pathname, '/webxed/deps-watch/issues/new');
+    assert.equal(u.searchParams.get('template'), 'tetris-run.yml');
+    assert.equal(u.searchParams.get('repository'), won.theme.label);
+    assert.equal(u.searchParams.get('score'), String(won.score));
+    assert.equal(u.searchParams.get('lines'), '10');
+    assert.equal(u.searchParams.get('level'), '2');
+    assert.match(u.searchParams.get('title'), /^TETRIS build: /);
+
+    const form = readFileSync(path.join(ROOT, '.github', 'ISSUE_TEMPLATE', 'tetris-run.yml'), 'utf8');
+    for (const id of ['repository', 'score', 'lines', 'level']) assert.match(form, new RegExp('\\bid: ' + id + '\\b'));
+    assert.match(form, /Self-reported result/i);
+  });
+
+  await test('winner screen freezes the board and gameplay keys; CONTINUE resumes, winSeen persists and RESTART clears it', async () => {
+    const frozen = await tstate();
+    await key('ArrowLeft');
+    await key(' ');
+    await sleep(550);
+    const still = await tstate();
+    assert.equal(still.x, frozen.x);
+    assert.equal(still.y, frozen.y);
+    assert.equal(still.score, frozen.score);
+    assert.equal(still.dropIn, frozen.dropIn);
+    assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), true);
+
+    await click('#tetWinContinue');
+    await sleep(80);
+    assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
+    assert.equal(await ev('document.getElementById("tetWin").getAttribute("aria-hidden")'), 'true');
+    const afterContinue = await tstate();
+    assert.equal(afterContinue.winSeen, true);
+    assert.equal(afterContinue.lines, 10);
+    await waitFor('gravity resumes after CONTINUE', async () => (await tstate()).y > frozen.y, 2500);
+
+    await click('#tetrisClose');
+    await reload();
+    await sleep(300);
+    await click('#tetrisBtn');
+    await sleep(180);
+    assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false, 'winner is not shown again after reload once acknowledged');
+    assert.equal((await tstate()).winSeen, true);
+    assert.equal(await text('#tetBuildPct'), '100%');
+
+    await click('#tetrisRestart');
+    await sleep(80);
+    const restarted = await tstate();
+    assert.equal(restarted.lines, 0);
+    assert.equal(restarted.winSeen, false);
+    assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
+    assert.equal(await text('#tetBuildPct'), '0%');
     await click('#tetrisClose');
   });
 

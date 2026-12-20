@@ -25,7 +25,7 @@
 ## Проверено
 - `npm view deps-watch-mcp version` → 1.130.1; `npx --yes deps-watch-mcp@1.130.1 --version` → 1.130.1.
 - MCP Registry API latest 1.130.1, cargo + npm; gh runs release/npm/registry/ci success.
-- `node scripts/build-dashboard.mjs && node scripts/build-world.mjs` → ok; `node scripts/test-site.mjs` → **54 passed, 0 failed** (~63 с); мобильный CDP-аудит 390×844: touch-поток планета→проект→ТЕТРИС→101% winner, 0 исключений; 320×720: без overflow, hit-круги влезают.
+- `node scripts/build-dashboard.mjs && node scripts/build-world.mjs` → ok; `node scripts/test-site.mjs` → **54 passed, 0 failed** (~63 с); мобильный CDP-аудит 390×844: touch-поток планета→проект→ТЕТРИС→100% winner, 0 исключений; 320×720: без overflow, hit-круги влезают.
 - Extract inline world JS → `node --check` exit 0; CDP screenshot of new TETRIS HUD ok.
 - `cargo test` тут падает 77 PermissionDenied на temp-каталогах — среда, same baseline.
 

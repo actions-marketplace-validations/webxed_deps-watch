@@ -785,3 +785,10 @@ Correction to the Web GUI reply above: `1.128.0` is released now.
 - В `.github/ISSUE_TEMPLATE/tetris-run.yml` вернул `labels: ["scan-request"]`. Триггер `scan-request.yml` остаётся `[labeled, edited]` (opened НЕ возвращать): GitHub применяет label из формы после opened → labeled → job if пропускает по метке → скан. Обычные issues без метки не запускают workflow.
 - `#17` уже получил метку `scan-request` вручную: run `50626554616` scan request success, отчёт `<!-- deps-watch scan report -->` в issue. `#15` пока без метки/скана.
 - Локальный коммит фикса — `66e1352` (на момент заметки не запушен); `docs/STATE.md` обновлён. В origin пока `f7270f7`.
+
+### Update 2026-12-20 (позже, после portfolio refresh cb699a7): CONTINUE → следующий пакет
+
+- История после rebase на `origin/main=cb699a7`: `e64bc3b` (docs note), `d292c62` (winner→scan fix, бывший 66e1352), `d3fc280` (STATE), `337cf23` (CONTINUE). Всего ahead 5 с этим docs-коммитом; не пушить до «пуш».
+- CONTINUE после победы больше не закрывает экран на 100%: `tetrisContinueBuild` вызывает `tetrisReset(nextTheme, originKey, score)`. Следующий пакет = следующий проект той же экосистемы (сортировка q↓, deps↓; с планеты — первый, с проекта — после него по кругу). Новый `theme` и пул имён, пустое поле, `lines=0`, level 1, 0%, **score сохраняется**, `winSeen=false`; на следующем выигрыше снова CONTINUE.
+- В сейв добавлен `originKey`: при reload в исходном проекте сохранённая `theme` (уже следующий пакет) принимается, если `originKey ==` текущий repo key; переключение на другое repo по-прежнему сбрасывает, планета берёт последний сейв. Не ломать сравнение в `tetrisRestore`.
+- Тесты: **55 passed** (~63.5с) — заменён старый тест «CONTINUE resumes 100%» и добавлен project-chain reload тест. README EN/RU/ZH обновлены; `docs/STATE.md` обновлён (49 строк). Мобильный CDP 390×844: touch CONTINUE → 0%, gkjohnson/three-mesh-bvh, score 138, 0 исключений.

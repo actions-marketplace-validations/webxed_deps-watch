@@ -1394,6 +1394,10 @@ async function run() {
     const form = readFileSync(path.join(ROOT, '.github', 'ISSUE_TEMPLATE', 'tetris-run.yml'), 'utf8');
     for (const id of ['repository', 'score', 'lines', 'level']) assert.match(form, new RegExp('\\bid: ' + id + '\\b'));
     assert.match(form, /Self-reported result/i);
+    const scanWorkflow = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-request.yml'), 'utf8');
+    assert.match(scanWorkflow, /types: \[labeled, edited\]/);
+    assert.doesNotMatch(scanWorkflow, /types: \[[^\]]*opened/);
+    assert.doesNotMatch(form, /^\s*labels:/m, 'winner issue template must not opt into the scan-request label');
   });
 
   await test('winner screen freezes the board and gameplay keys; CONTINUE resumes, winSeen persists and RESTART clears it', async () => {

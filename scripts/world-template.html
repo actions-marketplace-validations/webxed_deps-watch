@@ -427,7 +427,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   .topnav { margin-left:0; width:100%; display:flex; justify-content:flex-end; gap:4px; }
   .topnav a { margin-left:0; padding:4px 6px; font-size:9px; white-space:nowrap; }
   .layout { padding:8px 8px 18px; gap:10px; }
-  .stage { height:auto; min-height:0; aspect-ratio:1160 / 900; width:100%; }
+  .stage { height:auto; min-height:0; aspect-ratio:1280 / 900; width:100%; }
   .legend { display:none; }
   .worldstats { top:6px; right:8px; font-size:9px; line-height:1.45; }
   body.deep .worldstats { display:none; }
@@ -873,7 +873,12 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
         'style="paint-order:stroke;stroke:#030805;stroke-width:3px;font-family:Consolas,monospace">' +
         plural(e.count, 'project') + ' · ' + fmt(e.deps) + ' deps</text>';
     g.addEventListener('pointerdown', function (ev) {
-      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      // Mouse only: a touch pointerdown would replace the planet with the
+      // ecosystem view before finger-up, and the synthetic click could then
+      // hit a new control under the same point (e.g. the TETRIS button).
+      // Touch/pen enter through the regular click after pointerup instead.
+      if (ev.pointerType !== 'mouse') return;
+      if (ev.button !== 0) return;
       enterEco(e.key);
     });
     g.addEventListener('click', function (ev) { ev.stopPropagation(); enterEco(e.key); });
@@ -1283,7 +1288,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
   /* ---------- zoom ---------- */
   function applyViewBoxForWidth() {
-    if (window.matchMedia('(max-width: 760px)').matches) svg.setAttribute('viewBox', '120 0 1160 900');
+    if (window.matchMedia('(max-width: 760px)').matches) svg.setAttribute('viewBox', '60 0 1280 900');
     else svg.setAttribute('viewBox', '0 0 1400 900');
   }
   function zoomBy(f) {

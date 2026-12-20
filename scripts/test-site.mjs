@@ -71,9 +71,9 @@ function section(name) {
   console.log(`\n${name}`);
 }
 
-const SITE_TEST_FILTER = (process.env.SITE_TEST_FILTER || '').toLowerCase();
+const SITE_TEST_FILTERS = (process.env.SITE_TEST_FILTER || '').toLowerCase().split('|').map(s => s.trim()).filter(Boolean);
 async function test(name, fn) {
-  if (SITE_TEST_FILTER && !name.toLowerCase().includes(SITE_TEST_FILTER)) return;
+  if (SITE_TEST_FILTERS.length && !SITE_TEST_FILTERS.some(f => name.toLowerCase().includes(f))) return;
   const before = stats.exceptions.length;
   try {
     await fn();
@@ -1005,7 +1005,9 @@ async function run() {
   await test('phone layout: 390px viewport, mobile viewBox, no horizontal page overflow', async () => {
     assert.equal(await ev('window.innerWidth'), 390);
     assert.equal(await ev('window.matchMedia("(max-width:760px)").matches'), true);
-    assert.equal(await ev('document.getElementById("world").getAttribute("viewBox")'), '120 0 1160 900');
+    assert.equal(await ev('document.getElementById("world").getAttribute("viewBox")'), '60 0 1280 900');
+    const fits = await ev(`(() => { const vb = document.getElementById('world').viewBox.baseVal; return [...document.querySelectorAll('#planets .planet')].every(g => { const m = g.transform.baseVal.consolidate().matrix; const hit = +g.querySelector('circle').getAttribute('r') * m.a; return m.e - hit >= vb.x && m.e + hit <= vb.x + vb.width && m.f - hit >= vb.y && m.f + hit <= vb.y + vb.height; }); })()`);
+    assert.equal(fits, true, 'every spread planet hit circle fits inside the mobile viewBox');
     assert.ok(await ev('document.documentElement.scrollWidth <= 390'));
     assert.equal(await ev('getComputedStyle(document.getElementById("world")).touchAction'), 'pan-y');
     assert.equal(await ev('getComputedStyle(document.querySelector(".tet-touch")).display'), 'grid');
@@ -1038,11 +1040,14 @@ async function run() {
   });
 
   await test('a real touch tap on the npm planet opens its ecosystem dossier', async () => {
+    await sleep(500); // RESET VIEW sets state.t=0; let the orbit redraw and the touch gesture settle (the post-pan click suppression is 350ms)
     const c = await centerOf('#planets .planet[data-eco="npm"]');
     await tapPoint(c);
     await waitFor('touch tap npm', async () => (await text('#dos-kicker')).startsWith('ECOSYSTEM DOSSIER'), 3000);
     assert.equal(await ev('document.body.classList.contains("deep")'), true);
     assert.equal(await ev('history.state.depth'), 1);
+    await sleep(250);
+    assert.equal(await ev('document.getElementById("tetrisModal").classList.contains("open")'), false, 'planet tap must not phantom-open TETRIS after the screen swaps');
   });
 
   await test('phone TETRIS: D-pad is gridded and visible; three real touch drops score', async () => {

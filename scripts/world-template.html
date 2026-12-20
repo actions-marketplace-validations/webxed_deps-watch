@@ -687,15 +687,15 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 
   var ECOS = ECOORDER.map(function (k) {
     var rs = projects.filter(function (p) { return p.eco === k; });
-    var deps = 0, outdated = 0, stars = 0, vulnerable = 0;
+    var deps = 0, outdated = 0, stars = 0, vulnerable = 0, critical = 0, high = 0;
     var tiers = { green: 0, amber: 0, red: 0 };
     rs.forEach(function (p) {
-      deps += p.deps; outdated += p.outdated; stars += p.stars; vulnerable += p.vulnerable;
+      deps += p.deps; outdated += p.outdated; stars += p.stars; vulnerable += p.vulnerable; critical += p.critical; high += p.high;
       tiers[p.tier]++;
     });
     return {
       key: k, color: ECOCOLOR[k] || '#d4a83f', count: rs.length, deps: deps, outdated: outdated,
-      stars: stars, vulnerable: vulnerable, tiers: tiers,
+      stars: stars, vulnerable: vulnerable, tiers: tiers, critical: critical, high: high,
       freshPct: deps ? Math.round(100 * (deps - outdated) / deps) : 0
     };
   }).filter(function (e) { return e.count > 0; });
@@ -1442,29 +1442,48 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   var tetrisNamePool = [], tetrisNamePoolKey = '', tetrisNameBag = [];
   var TETRIS_SAVE_KEY = 'depsWatchWorld.tetris.v1';
 
+  function tetrisProjectForTheme() {
+    if (!state.list) return null;
+    // history.state restores a project before the zoom animation ends;
+    // use its slug so opening TETRIS during that animation still has the right theme.
+    var slug = state.project;
+    if (!slug && history.state && history.state.dw && history.state.depth === 2) slug = history.state.slug;
+    if (!slug) return null;
+    for (var i = 0; i < state.list.length; i++) if (state.list[i].slug === slug) return state.list[i];
+    return null;
+  }
+
   function tetrisTheme() {
-    var label = '', good = 0, bad = 0, holey = false;
-    if (state.project && state.unit !== null && state.list && state.list[state.unit]) {
-      var p = state.list[state.unit];
+    var label = '', good = 0, bad = 0, holey = false, critical = 0, high = 0, vulnerable = 0, key = 'world';
+    var p = tetrisProjectForTheme();
+    if (p) {
       label = p.slug;
       good = Math.max(0, p.deps - p.outdated);
       bad = Math.max(0, p.outdated);
-      holey = (p.vulnerable || 0) > 0;
+      vulnerable = p.vulnerable || 0;
+      critical = p.critical || 0;
+      high = p.high || 0;
+      holey = vulnerable > 0;
+      key = 'project:' + p.slug;
     } else if (state.eco) {
       var e = ECO[state.eco];
       label = 'planet ' + e.key + ' · ' + e.count + ' projects';
       good = Math.max(0, e.deps - e.outdated);
       bad = Math.max(0, e.outdated);
-      holey = (e.vulnerable || 0) > 0;
+      vulnerable = e.vulnerable || 0;
+      critical = e.critical || 0;
+      high = e.high || 0;
+      holey = vulnerable > 0;
+      key = 'eco:' + e.key;
     }
     if (!label) { label = 'deps-watch world'; good = 381; bad = 266; }
-    return { label: label, good: good, bad: bad, holey: holey };
+    return { key: key, label: label, good: good, bad: bad, holey: holey, critical: critical, high: high, vulnerable: vulnerable };
   }
 
   // The cubes are the application's packages: a project uses its direct
   // dependencies; an ecosystem slice uses the union of its projects' deps.
   function tetrisPackagePool() {
-    var key = tetrisGame && tetrisGame.theme ? tetrisGame.theme.label : '';
+    var key = tetrisGame && tetrisGame.theme ? (tetrisGame.theme.key || tetrisGame.theme.label) : '';
     if (tetrisNamePoolKey === key && tetrisNamePool.length) return tetrisNamePool;
     var names = [], seen = {}, i, j;
     if (state.project && state.unit !== null && state.list && state.list[state.unit]) {
@@ -1680,6 +1699,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     document.getElementById('tetMix').innerHTML =
       '<span style="color:#79d7ff">fresh: ' + fmt(tetrisGame.theme.good) + '</span> · ' +
       '<span style="color:#ff7a8c">stale: ' + fmt(tetrisGame.theme.bad) + '</span><br>' +
+      '<span style="color:#ff8b9c">critical: ' + fmt(tetrisGame.theme.critical || 0) + '</span> · ' +
+      '<span style="color:#ffc271">high: ' + fmt(tetrisGame.theme.high || 0) + '</span><br>' +
       (tetrisGame.theme.holey
         ? '<span style="color:#ff8b9c">HOLEY — all blocks are red</span>'
         : 'each block\'s colour follows this share');
@@ -1782,18 +1803,20 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   function tetrisRestore() {
     var s = tetrisLoad();
     if (!s) return false;
+    // A save belongs to the slice that was selected when it was made. After
+    // switching repository/ecosystem TETRIS starts a fresh game with the new
+    // package names, palette share and criticality instead of carrying the old theme.
+    var currentTheme = tetrisTheme();
+    var sameTheme = !!s.theme && (s.theme.key ? s.theme.key === currentTheme.key : s.theme.label === currentTheme.label);
+    if (!sameTheme) return false;
     var rx = Number(s.x), ry = Number(s.y);
     if (s.x === null || s.x === undefined || !isFinite(rx)) rx = 3;
     if (s.y === null || s.y === undefined || !isFinite(ry)) ry = -1;
-    if (s.theme && s.theme.holey === undefined) {
-      var freshTheme = tetrisTheme();
-      if (freshTheme.label === s.theme.label) s.theme.holey = freshTheme.holey;
-    }
     tetrisGame = {
       board: s.board, cur: s.cur, next: s.next, x: rx, y: ry,
       score: +s.score || 0, lines: +s.lines || 0,
       level: +s.level || 1, dropEvery: +s.dropEvery || 800, dropIn: +s.dropIn || 0,
-      paused: false, over: false, theme: s.theme || tetrisTheme()
+      paused: false, over: false, theme: currentTheme
     };
     // Saves written by the earlier restore bug may have x/y missing or y:null.
     // Start that piece from the normal spawn cell instead of NaN.

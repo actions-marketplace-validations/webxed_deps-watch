@@ -660,6 +660,8 @@ async function run() {
     await waitFor('RU dossier', async () => (await text('#dos-kicker')) === 'ДОСЬЕ ЭКОСИСТЕМЫ // NPM', 3000);
     assert.equal(await text('#tetBuild .tet-label'), 'ПРОГРЕСС СБОРКИ');
     assert.equal(await ev('document.getElementById("tetBuild").getAttribute("aria-label")'), 'прогресс сборки');
+    assert.equal(await ev('window.__dwTr("critical: 17")'), 'критичных: 17');
+    assert.equal(await ev('window.__dwTr("high: 79")'), 'высоких: 79');
     assert.equal(await ev('history.state.depth'), 1);
     assert.equal(await ev('document.body.classList.contains("deep")'), true);
 
@@ -1201,6 +1203,78 @@ async function run() {
     assert.equal(await ev('document.getElementById("tetBuildBar").style.width'), '100%');
     assert.equal(await ev('document.getElementById("tetBuild").getAttribute("aria-valuenow")'), '100');
     assert.equal(await ev('document.getElementById("tetBuild").classList.contains("done")'), true);
+    await click('#tetrisClose');
+  });
+
+  /* ------------------------------------------------------------------ */
+  section('TETRIS — repository switch recolors the next game');
+
+  const TET_BLUES = ['#8eeaff', '#62d4ff', '#4bb7ff', '#6aa5ff', '#a6d8ff'];
+  await openPage('world.html');
+  await ev('localStorage.removeItem("depsWatchWorld.tetris.v1")');
+  await clickPlanet('npm');
+  await openReact();
+
+  await test('a react/react save does not leak into prettier/prettier: theme, criticality, names and fresh-blue blocks reset', async () => {
+    const reactRow = ROWS.find((r) => r.slug === 'react/react');
+    await click('#tetrisBtn');
+    await sleep(200);
+    const first = await tstate();
+    assert.equal(first.theme.key, 'project:react/react');
+    assert.equal(first.theme.label, 'react/react');
+    assert.equal(first.theme.holey, true);
+    assert.equal(first.theme.vulnerable, reactRow.vulnerable);
+    assert.equal(first.theme.critical, reactRow.critical);
+    assert.equal(first.theme.high, reactRow.high);
+    assert.equal(first.theme.good, reactRow.deps - reactRow.outdated);
+    assert.equal(first.theme.bad, reactRow.outdated);
+    assert.ok(first.theme.critical > 0 && first.theme.high > 0);
+    assert.ok((await text('#tetMix')).replace(/\s+/g, ' ').includes('critical: ' + reactRow.critical));
+    await key(' ');
+    assert.ok((await tstate()).score > 0, 'react game has progress to lose on the switch');
+    await click('#tetrisClose');
+
+    await click('#backbar');
+    await waitFor('back to npm after react', async () => (await text('#dos-kicker')) === 'ECOSYSTEM DOSSIER // NPM', 5000);
+    await sleep(250);
+    await setValue('#projfilter', 'prettier/prettier');
+    const clicked = await ev('(() => { const r = [...document.querySelectorAll("#projlist .projrow")].find(x => x.querySelector("span").textContent === "prettier/prettier"); if (!r) return false; r.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; })()');
+    assert.equal(clicked, true);
+    await waitFor('prettier dossier', async () => (await text('#dos-body h2')) === 'prettier/prettier', 5000);
+    await sleep(900);
+    const cleanPool = await ev('[...document.querySelectorAll("#dep .dnode")].map(n => n.getAttribute("aria-label").replace(/ — first-level dependency$/, ""))');
+    const cleanRow = ROWS.find((r) => r.slug === 'prettier/prettier');
+    assert.ok(cleanPool.length > 5);
+    await click('#tetrisBtn');
+    await sleep(300);
+
+    const clean = await tstate();
+    assert.equal(clean.theme.key, 'project:prettier/prettier');
+    assert.equal(clean.theme.label, 'prettier/prettier');
+    assert.equal(clean.theme.holey, false);
+    assert.equal(clean.theme.vulnerable, cleanRow.vulnerable);
+    assert.equal(clean.theme.critical, cleanRow.critical);
+    assert.equal(clean.theme.high, cleanRow.high);
+    assert.equal(clean.theme.good, cleanRow.deps - cleanRow.outdated);
+    assert.equal(clean.theme.bad, cleanRow.outdated);
+    assert.notEqual(clean.theme.key, first.theme.key);
+    assert.equal(clean.score, 0, 'old react score is not carried into the new repository');
+    assert.equal(clean.lines, 0);
+    assert.equal(clean.board.flat().filter(Boolean).length, 0);
+    assert.ok(cleanPool.includes(clean.cur.name), 'new repository pieces use its own package pool: ' + clean.cur.name);
+    assert.ok(cleanPool.includes(clean.next.name));
+    assert.match((await text('#tetMix')).replace(/\s+/g, ' '), /critical: 0 .* high: 0/);
+
+    // A clean slice (no advisories) uses the fresh/stale share instead of holey-red.
+    await key(' ');
+    await key(' ');
+    await key(' ');
+    const after = await tstate();
+    const painted = [...new Set(after.board.flat().filter(Boolean))];
+    assert.ok(painted.length > 0);
+    assert.ok(painted.some((c) => TET_BLUES.includes(c)), 'clean project produces fresh blue blocks: ' + painted.join(','));
+    assert.ok(painted.every((c) => TET_BLUES.includes(c) || TET_REDS.includes(c)));
+    assert.equal(after.theme.key, 'project:prettier/prettier');
     await click('#tetrisClose');
   });
 

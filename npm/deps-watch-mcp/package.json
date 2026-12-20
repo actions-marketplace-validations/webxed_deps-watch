@@ -1,0 +1,39 @@
+{
+  "name": "deps-watch-mcp",
+  "version": "1.130.0",
+  "description": "deps-watch MCP server: dependency audit for 9 ecosystems — outdated versions, advisories, licenses and upgrade plans.",
+  "license": "MIT",
+  "homepage": "https://github.com/webxed/deps-watch#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webxed/deps-watch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webxed/deps-watch/issues"
+  },
+  "mcpName": "io.github.webxed/deps-watch",
+  "bin": {
+    "deps-watch-mcp": "bin/deps-watch-mcp.js"
+  },
+  "files": [
+    "bin/deps-watch-mcp.js",
+    "lib/install.js",
+    "scripts/postinstall.js",
+    "checksums.json",
+    "README.md"
+  ],
+  "scripts": {
+    "postinstall": "node scripts/postinstall.js",
+    "test": "node test/run.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "dependencies",
+    "security",
+    "advisories",
+    "audit"
+  ]
+}

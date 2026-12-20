@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.130.0 - 2026-12-20
+npm distribution for the MCP server: registry-based clients such as Zed's MCP
+Registry browser can install deps-watch without a Rust toolchain.
+
+- New npm wrapper `deps-watch-mcp`: a pinned stdio launcher that downloads the
+  matching GitHub release binary for the current platform (verified against
+  SHA-256 checksums published at release time) and runs `deps-watch mcp`.
+- `server.json` now lists the npm package alongside the cargo package; the
+  registry workflow keeps every package version in sync.
+- No CLI/MCP behaviour changes.
+
 ## 1.129.2 - 2026-12-18
 `action.yml` is valid YAML again.
 

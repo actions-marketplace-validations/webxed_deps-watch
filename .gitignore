@@ -9,3 +9,8 @@
 portfolio/new-projects.txt
 dashboard/site/
 portfolio/scan-batch*.txt
+
+# npm wrapper build artifacts (checksums are generated from the release assets)
+/npm/deps-watch-mcp/checksums.json
+/npm/deps-watch-mcp/vendor/
+/npm/deps-watch-mcp/node_modules/

@@ -1,0 +1,54 @@
+name: npm
+
+on:
+  workflow_run:
+    workflows: ["release"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: publish deps-watch-mcp to npm
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      # No registry-url here: an empty NODE_AUTH_TOKEN from setup-node blocks
+      # npm's OIDC trusted publishing. Trusted publisher on npmjs.com must name
+      # this workflow (npm.yml) and repository (webxed/deps-watch).
+      - name: Test the npm wrapper
+        run: node npm/deps-watch-mcp/test/run.cjs
+
+      - name: Check MCP Registry metadata
+        run: node scripts/check-mcp-registry.mjs
+
+      - name: Build checksums from the release assets
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/prepare-npm-package.mjs
+
+      - name: Check whether this version is already on npm
+        id: published
+        run: |
+          set -euo pipefail
+          ver=$(node -p "require('./npm/deps-watch-mcp/package.json').version")
+          if npm view "deps-watch-mcp@$ver" version >/dev/null 2>&1; then
+            echo "deps-watch-mcp@$ver is already on npm; skipping publish"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish deps-watch-mcp
+        if: steps.published.outputs.skip == 'false'
+        working-directory: npm/deps-watch-mcp
+        run: npm publish --access public --provenance

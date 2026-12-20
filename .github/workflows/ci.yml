@@ -26,6 +26,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: MCP Registry metadata
         run: node scripts/check-mcp-registry.mjs
+      - name: npm wrapper unit tests
+        run: node npm/deps-watch-mcp/test/run.cjs
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:

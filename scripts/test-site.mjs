@@ -1278,6 +1278,58 @@ async function run() {
     await click('#tetrisClose');
   });
 
+  await test('planet level resumes the latest save even when it belongs to a project; RESTART then uses the planet theme', async () => {
+    await openPage('world.html');
+    await ev('localStorage.removeItem("depsWatchWorld.tetris.v1")');
+    await clickPlanet('npm');
+    await openReact();
+    const reactPool = await ev('(() => { const w = JSON.parse(document.getElementById("world-data").textContent); const u = (w.units || []).find(x => x.slug === "react/react"); return (u.direct || []).map(d => d.n); })()');
+    assert.ok(reactPool.length > 5);
+    await click('#tetrisBtn');
+    await sleep(200);
+    await click('#tetrisRestart');
+    await sleep(60);
+    await key(' ');
+    const saved = await tstate();
+    assert.ok(saved.score > 0);
+    assert.equal(saved.theme.key, 'project:react/react');
+    await click('#tetrisClose');
+
+    // Return from the project to its ecosystem (the planet section), then reload
+    // to make sure the resume path and package-name pool are built from scratch.
+    await click('#backbar');
+    await waitFor('back to npm planet', async () => (await text('#dos-kicker')) === 'ECOSYSTEM DOSSIER // NPM', 5000);
+    await sleep(250);
+    await reload();
+    await sleep(350);
+    assert.equal(await ev('history.state.depth'), 1);
+    await click('#tetrisBtn');
+    await sleep(120);
+
+    const resumed = await tstate();
+    assert.equal(resumed.theme.key, 'project:react/react', 'planet-level open uses the theme saved with the latest game');
+    assert.equal(resumed.theme.label, 'react/react');
+    assert.equal(resumed.score, saved.score);
+    assert.equal(resumed.lines, saved.lines);
+    assert.deepEqual(resumed.board, saved.board);
+    assert.equal(await text('#tetSubject'), 'subject: react/react');
+    assert.match(await text('#tetSaveNote'), /resumed from save/);
+    assert.match(await ev('document.getElementById("tetBuildPct").textContent'), /^\d+%$/);
+
+    await key(' ');
+    const continued = await tstate();
+    assert.ok(reactPool.includes(continued.cur.name), 'new pieces after planet-level resume still use the saved project pool: ' + continued.cur.name);
+
+    await click('#tetrisRestart');
+    await sleep(80);
+    const planetFresh = await tstate();
+    assert.equal(planetFresh.theme.key, 'eco:npm');
+    assert.equal(planetFresh.theme.label, 'planet npm · ' + ROWS.filter((r) => r.eco === 'npm').length + ' projects');
+    assert.equal(planetFresh.score, 0);
+    assert.equal(planetFresh.lines, 0);
+    await click('#tetrisClose');
+  });
+
   console.log(`\nSummary: ${stats.passed} passed, ${stats.failed} failed`);
   if (stats.failures.length) console.log(stats.failures.join('\n'));
 }

@@ -1442,15 +1442,18 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   var tetrisNamePool = [], tetrisNamePoolKey = '', tetrisNameBag = [];
   var TETRIS_SAVE_KEY = 'depsWatchWorld.tetris.v1';
 
+  function tetrisProjectBySlug(slug) {
+    if (!slug) return null;
+    for (var i = 0; i < projects.length; i++) if (projects[i].slug === slug) return projects[i];
+    return null;
+  }
+
   function tetrisProjectForTheme() {
-    if (!state.list) return null;
     // history.state restores a project before the zoom animation ends;
     // use its slug so opening TETRIS during that animation still has the right theme.
     var slug = state.project;
     if (!slug && history.state && history.state.dw && history.state.depth === 2) slug = history.state.slug;
-    if (!slug) return null;
-    for (var i = 0; i < state.list.length; i++) if (state.list[i].slug === slug) return state.list[i];
-    return null;
+    return tetrisProjectBySlug(slug);
   }
 
   function tetrisTheme() {
@@ -1483,22 +1486,36 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   // The cubes are the application's packages: a project uses its direct
   // dependencies; an ecosystem slice uses the union of its projects' deps.
   function tetrisPackagePool() {
-    var key = tetrisGame && tetrisGame.theme ? (tetrisGame.theme.key || tetrisGame.theme.label) : '';
+    var theme = tetrisGame && tetrisGame.theme ? tetrisGame.theme : null;
+    var key = theme ? (theme.key || theme.label) : '';
     if (tetrisNamePoolKey === key && tetrisNamePool.length) return tetrisNamePool;
     var names = [], seen = {}, i, j;
-    if (state.project && state.unit !== null && state.list && state.list[state.unit]) {
-      var p = state.list[state.unit], dd = depsOf(p);
+    var tp = null;
+    if (theme) {
+      if (theme.key && theme.key.indexOf('project:') === 0) tp = tetrisProjectBySlug(theme.key.slice(8));
+      else if (!theme.key) tp = tetrisProjectBySlug(theme.label);
+    }
+    if (tp) {
+      var dd = depsOf(tp);
       for (i = 0; i < dd.items.length; i++) names.push(dd.items[i].n);
-      if (!names.length) names.push(p.slug);
-    } else if (state.eco && state.list) {
-      for (j = 0; j < state.list.length; j++) {
-        var dd2 = depsOf(state.list[j]);
+      if (!names.length) names.push(tp.slug);
+    } else {
+      var ecoKey = '';
+      if (theme && theme.key && theme.key.indexOf('eco:') === 0) ecoKey = theme.key.slice(4);
+      else if (theme && !theme.key) {
+        var m = /^planet ([^ ]+) /.exec(theme.label || '');
+        if (m) ecoKey = m[1];
+      }
+      if (!ecoKey && state.eco) ecoKey = state.eco;
+      var list = ecoKey ? projects.filter(function (p) { return p.eco === ecoKey; }) : (state.list || []);
+      for (j = 0; j < list.length; j++) {
+        var dd2 = depsOf(list[j]);
         for (i = 0; i < dd2.items.length; i++) {
           var n = dd2.items[i].n;
           if (n && !seen[n]) { seen[n] = 1; names.push(n); }
         }
       }
-      if (!names.length) for (j = 0; j < state.list.length; j++) names.push(state.list[j].slug);
+      if (!names.length) for (j = 0; j < list.length; j++) names.push(list[j].slug);
     }
     if (!names.length) names.push('deps-watch');
     tetrisNamePool = names; tetrisNamePoolKey = key;
@@ -1803,12 +1820,16 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   function tetrisRestore() {
     var s = tetrisLoad();
     if (!s) return false;
-    // A save belongs to the slice that was selected when it was made. After
-    // switching repository/ecosystem TETRIS starts a fresh game with the new
-    // package names, palette share and criticality instead of carrying the old theme.
+    // On a project, a save belongs to that repository: switching to another
+    // repository starts a fresh game with its package names, palette share and
+    // criticality. On a planet there is no chosen repository, so the latest
+    // save is resumed as-is (with the theme it was saved under).
     var currentTheme = tetrisTheme();
     var sameTheme = !!s.theme && (s.theme.key ? s.theme.key === currentTheme.key : s.theme.label === currentTheme.label);
-    if (!sameTheme) return false;
+    if (!sameTheme) {
+      if (tetrisProjectForTheme() || !s.theme) return false;
+      currentTheme = s.theme;
+    }
     var rx = Number(s.x), ry = Number(s.y);
     if (s.x === null || s.x === undefined || !isFinite(rx)) rx = 3;
     if (s.y === null || s.y === undefined || !isFinite(ry)) ry = -1;

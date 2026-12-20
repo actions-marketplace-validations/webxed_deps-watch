@@ -4,11 +4,11 @@
 Поддерживать deps-watch 1.x (CLI/MCP), публичный сайт (доска, clean, world) и MCP-дистрибуцию для registry-клиентов.
 
 ## Текущая фаза
-- HEAD `b483351 fix(world): resume latest TETRIS save at planet level`; `origin/main = cc35ec5`.
+- HEAD `4d70526 feat(world): add PACKAGE BUILT winner screen with CHECK issue link`; `origin/main = cc35ec5`.
 - Релиз **1.130.1** (`v1.130.1`); `deps-watch-mcp@1.130.1` latest в npm, MCP Registry latest `io.github.webxed/deps-watch` = 1.130.1 (cargo + npm). OIDC Trusted Publisher.
 - `1.130.0` staged (placeholder `0.0.0-stage`) — не публиковать повторно.
-- TETRIS: фигуры получают имена пакетов (в проекте — прямые зависимости, в экосистеме — union), CURRENT/NEXT в HUD; **BUILD PROGRESS** +10% за каждую сгоревшую линию, 100% = done; прогресс и имена сохраняются, старые сейвы без имён бэкфиллятся; тема (fresh/stale, holey, critical/high) привязана к срезу — смена репозитория начинает новую игру с его палитрой; на уровне планеты подхватывается последний сейв (со своей темой), RESTART даёт новую игру с темой планеты.
-- Локально `main = origin/main + 7` (docs-заметка соседей + фичи TETRIS + STATE) — **не пушить**.
+- TETRIS: фигуры получают имена пакетов (в проекте — прямые зависимости, в экосистеме — union), CURRENT/NEXT в HUD; **BUILD PROGRESS** +10% за каждую сгоревшую линию, 100% = done; прогресс и имена сохраняются, старые сейвы без имён бэкфиллятся; тема (fresh/stale, holey, critical/high) привязана к срезу — смена репозитория начинает новую игру с его палитрой; на уровне планеты подхватывается последний сейв (со своей темой), RESTART даёт новую игру с темой планеты. На 100% (10 линий) — экран **PACKAGE BUILT!** со статистикой, CHECK IT ! → `tetris-run.yml` issue (self-reported) и CONTINUE; winSeen сохраняется.
+- Локально `main = origin/main + 8` (4 фичи TETRIS + 4 STATE) — готово к пушу после явного «пуш».
 - PR-кампания: 30 записей в submissions.json (16 open / 9 merged / 5 closed); свежая страница — portfolio/SUBMISSIONS.md.
 
 ## Принятые решения
@@ -22,7 +22,7 @@
 ## Проверено
 - `npm view deps-watch-mcp version` → 1.130.1; `npx --yes deps-watch-mcp@1.130.1 --version` → 1.130.1.
 - MCP Registry API latest 1.130.1, cargo + npm; gh runs release/npm/registry/ci success.
-- `node scripts/build-dashboard.mjs && node scripts/build-world.mjs` → ok; `node scripts/test-site.mjs` → **51 passed, 0 failed** (~57 с).
+- `node scripts/build-dashboard.mjs && node scripts/build-world.mjs` → ok; `node scripts/test-site.mjs` → **53 passed, 0 failed** (~60 с).
 - Extract inline world JS → `node --check` exit 0; CDP screenshot of new TETRIS HUD ok.
 - `cargo test` тут падает 77 PermissionDenied на temp-каталогах — среда, same baseline.
 

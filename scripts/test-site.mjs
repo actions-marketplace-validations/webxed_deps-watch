@@ -1427,7 +1427,7 @@ async function run() {
     assert.match(form, /^labels: \["scan-request"\]$/m, 'winner issue template also requests the dependency scan via scan-request label');
   });
 
-  await test('winner screen freezes the board and gameplay keys; CONTINUE resumes, winSeen persists and RESTART clears it', async () => {
+  await test('winner screen freezes input; CONTINUE starts the next package build with fresh progress and the same total score', async () => {
     const frozen = await tstate();
     await key('ArrowLeft');
     await key(' ');
@@ -1443,9 +1443,29 @@ async function run() {
     await sleep(80);
     assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
     assert.equal(await ev('document.getElementById("tetWin").getAttribute("aria-hidden")'), 'true');
-    const afterContinue = await tstate();
-    assert.equal(afterContinue.winSeen, true);
-    assert.equal(afterContinue.lines, 10);
+    const next = await tstate();
+    assert.ok(next.theme.key.startsWith('project:'), 'CONTINUE opens another package, not the old planet-level slice');
+    assert.notEqual(next.theme.key, frozen.theme.key);
+    assert.equal(next.originKey, frozen.theme.key, 'the chain remembers the slice it was started from');
+    assert.equal(next.score, frozen.score, 'the total score continues into the next package build');
+    assert.equal(next.lines, 0);
+    assert.equal(next.level, 1);
+    assert.equal(next.winSeen, false);
+    assert.equal(next.board.flat().filter(Boolean).length, 0);
+    assert.equal(await text('#tetBuildPct'), '0%');
+    assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
+
+    const nextRow = ROWS.find((r) => r.slug === next.theme.label);
+    assert.ok(nextRow && nextRow.eco === 'npm', 'the next package is another repository from the same ecosystem: ' + next.theme.label);
+    assert.equal(next.theme.critical, nextRow.critical);
+    assert.equal(next.theme.high, nextRow.high);
+    assert.equal(next.theme.vulnerable, nextRow.vulnerable);
+    assert.equal(next.theme.holey, nextRow.vulnerable > 0);
+    assert.equal(await text('#tetSubject'), 'subject: ' + next.theme.label);
+    assert.equal(await text('#tetCurName'), next.cur.name);
+    const nextPool = await ev(`(() => { const w = JSON.parse(document.getElementById("world-data").textContent); const slug = ${JSON.stringify(next.theme.label)}; const u = (w.units || []).find(x => x.slug === slug); return u && u.direct ? u.direct.map(d => d.n) : ((w.deps || {})[slug] || []); })()`);
+    assert.ok(nextPool.length > 0);
+    assert.ok(nextPool.includes(next.cur.name), 'new package uses its own dependency-name pool: ' + next.cur.name);
     await waitFor('gravity resumes after CONTINUE', async () => (await tstate()).y > frozen.y, 2500);
 
     await click('#tetrisClose');
@@ -1453,16 +1473,77 @@ async function run() {
     await sleep(300);
     await click('#tetrisBtn');
     await sleep(180);
-    assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false, 'winner is not shown again after reload once acknowledged');
-    assert.equal((await tstate()).winSeen, true);
-    assert.equal(await text('#tetBuildPct'), '100%');
+    const reopened = await tstate();
+    assert.equal(reopened.theme.key, next.theme.key, 'the next package build survives reload from the planet view');
+    assert.equal(reopened.originKey, frozen.theme.key);
+    assert.equal(reopened.lines, 0);
+    assert.equal(reopened.winSeen, false);
+    assert.equal(await text('#tetBuildPct'), '0%');
+    assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
 
     await click('#tetrisRestart');
     await sleep(80);
     const restarted = await tstate();
+    assert.equal(restarted.theme.key, frozen.theme.key, 'RESTART returns to the theme of the world slice');
     assert.equal(restarted.lines, 0);
     assert.equal(restarted.winSeen, false);
     assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
+    assert.equal(await text('#tetBuildPct'), '0%');
+    await click('#tetrisClose');
+  });
+
+  await test('CONTINUE from a project win opens the following package, and the chain still restores on that project', async () => {
+    await openPage('world.html');
+    await ev('localStorage.removeItem("depsWatchWorld.tetris.v1")');
+    await clickPlanet('npm');
+    await openReact();
+    await click('#tetrisBtn');
+    await sleep(180);
+    assert.equal((await tstate()).theme.key, 'project:react/react');
+    await click('#tetrisClose'); // stop the open game loop before staging the nearly-winning save
+
+    const winSetup = await tstate();
+    const winBoard = Array.from({ length: 20 }, () => Array(10).fill(null));
+    for (let c = 0; c < 6; c++) winBoard[19][c] = '#ff8b9c';
+    winSetup.board = winBoard;
+    winSetup.cur = { shape: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], colors: ['#ff8b9c','#ff607a','#ff4765','#e24a66'], name: winSetup.cur.name };
+    winSetup.x = 6; winSetup.y = -1; winSetup.score = 0; winSetup.lines = 9; winSetup.level = 1;
+    winSetup.dropEvery = 800; winSetup.dropIn = 0; winSetup.paused = false; winSetup.auto = false; winSetup.winSeen = false;
+    await ev(`localStorage.setItem("depsWatchWorld.tetris.v1", ${JSON.stringify(JSON.stringify(winSetup))})`);
+    await reload();
+    await waitFor('reloaded react dossier', async () => (await text('#dos-body h2')) === 'react/react', 5000);
+    await waitFor('reloaded react zoom', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1"'), 5000);
+    await click('#tetrisBtn');
+    await sleep(180);
+    await key(' ');
+    assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), true);
+    assert.equal(await text('#tetWinRepo'), 'react/react');
+
+    const npmOrder = ROWS.filter((r) => r.eco === 'npm')
+      .map((r) => ({ slug: r.slug, deps: r.deps, q: r.deps > 0 ? Math.max(0, Math.round(100 * (r.deps - r.outdated) / r.deps)) : 0 }))
+      .sort((a, b) => b.q - a.q || b.deps - a.deps)
+      .map((r) => r.slug);
+    const expectedNext = npmOrder[(npmOrder.indexOf('react/react') + 1) % npmOrder.length];
+
+    await click('#tetWinContinue');
+    await sleep(80);
+    const next = await tstate();
+    assert.equal(next.theme.key, 'project:' + expectedNext);
+    assert.equal(next.originKey, 'project:react/react', 'a project-start chain keeps react/react as its origin');
+    assert.equal(next.lines, 0);
+    assert.equal(next.winSeen, false);
+    assert.equal(await text('#tetSubject'), 'subject: ' + expectedNext);
+
+    await click('#tetrisClose');
+    await reload();
+    await waitFor('react dossier after continue reload', async () => (await text('#dos-body h2')) === 'react/react', 5000);
+    await waitFor('react zoom after continue reload', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1"'), 5000);
+    await click('#tetrisBtn');
+    await sleep(180);
+    const reopened = await tstate();
+    assert.equal(reopened.theme.key, 'project:' + expectedNext, 'reload at the origin repository restores the continued package');
+    assert.equal(reopened.originKey, 'project:react/react');
+    assert.equal(reopened.lines, 0);
     assert.equal(await text('#tetBuildPct'), '0%');
     await click('#tetrisClose');
   });

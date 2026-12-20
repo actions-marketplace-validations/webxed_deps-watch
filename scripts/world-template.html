@@ -1477,7 +1477,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   var TET_COLS = 10, TET_ROWS = 20, TET_CELL = 30;
   var tetrisGame = null, tetrisLast = 0, tetrisLoopActive = false;
   var tetrisAuto = false, tetrisAutoIn = 0;
-  var tetrisWinOpen = false, tetrisWinDismissed = false;
+  var tetrisWinOpen = false, tetrisWinDismissed = false, tetrisOriginKey = '';
   var tetrisNamePool = [], tetrisNamePoolKey = '', tetrisNameBag = [];
   var TETRIS_SAVE_KEY = 'depsWatchWorld.tetris.v1';
 
@@ -1495,19 +1495,20 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     return tetrisProjectBySlug(slug);
   }
 
+  function tetrisThemeForProject(p) {
+    var vulnerable = p.vulnerable || 0;
+    return {
+      key: 'project:' + p.slug, label: p.slug,
+      good: Math.max(0, p.deps - p.outdated), bad: Math.max(0, p.outdated),
+      holey: vulnerable > 0, critical: p.critical || 0, high: p.high || 0, vulnerable: vulnerable
+    };
+  }
+
   function tetrisTheme() {
-    var label = '', good = 0, bad = 0, holey = false, critical = 0, high = 0, vulnerable = 0, key = 'world';
     var p = tetrisProjectForTheme();
-    if (p) {
-      label = p.slug;
-      good = Math.max(0, p.deps - p.outdated);
-      bad = Math.max(0, p.outdated);
-      vulnerable = p.vulnerable || 0;
-      critical = p.critical || 0;
-      high = p.high || 0;
-      holey = vulnerable > 0;
-      key = 'project:' + p.slug;
-    } else if (state.eco) {
+    if (p) return tetrisThemeForProject(p);
+    var label = '', good = 0, bad = 0, holey = false, critical = 0, high = 0, vulnerable = 0, key = 'world';
+    if (state.eco) {
       var e = ECO[state.eco];
       label = 'planet ' + e.key + ' · ' + e.count + ' projects';
       good = Math.max(0, e.deps - e.outdated);
@@ -1520,6 +1521,22 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     }
     if (!label) { label = 'deps-watch world'; good = 381; bad = 266; }
     return { key: key, label: label, good: good, bad: bad, holey: holey, critical: critical, high: high, vulnerable: vulnerable };
+  }
+
+  function tetrisNextPackageTheme() {
+    var theme = tetrisGame && tetrisGame.theme;
+    if (!theme) return null;
+    var curSlug = theme.key && theme.key.indexOf('project:') === 0 ? theme.key.slice(8) : '';
+    var cur = tetrisProjectBySlug(curSlug), eco = cur ? cur.eco : '';
+    if (!eco && theme.key && theme.key.indexOf('eco:') === 0) eco = theme.key.slice(4);
+    if (!eco && state.eco) eco = state.eco;
+    if (!eco) return null;
+    var list = projects.filter(function (p) { return p.eco === eco; });
+    if (!list.length) return null;
+    list.sort(function (a, b) { return b.q - a.q || b.deps - a.deps; });
+    var idx = -1;
+    if (cur) for (var i = 0; i < list.length; i++) if (list[i].slug === cur.slug) { idx = i; break; }
+    return tetrisThemeForProject(list[(idx + 1) % list.length]);
   }
 
   // The cubes are the application's packages: a project uses its direct
@@ -1726,18 +1743,31 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     tetrisSave();
   }
 
-  function tetrisReset() {
+  function tetrisReset(startTheme, originKey, startScore) {
     var board = [];
     for (var r = 0; r < TET_ROWS; r++) board.push(new Array(TET_COLS).fill(null));
     tetrisNameBag = []; tetrisNamePool = []; tetrisNamePoolKey = '';
     tetrisWinDismissed = false;
-    tetrisGame = { board: board, cur: null, next: null, score: 0, lines: 0, level: 1, dropEvery: 800, dropIn: 0, paused: false, over: false, theme: tetrisTheme() };
+    var start = startTheme || tetrisTheme();
+    tetrisOriginKey = originKey || start.key || start.label || '';
+    tetrisGame = { board: board, cur: null, next: null, score: +startScore || 0, lines: 0, level: 1, dropEvery: 800, dropIn: 0, paused: false, over: false, theme: start };
     tetrisSpawn();
     document.getElementById('tetrisPause').textContent = 'PAUSE';
     tetrisUpdateHud();
     tetrisSaveNote(false);
     tetrisAutoIn = 0;
     tetrisSave();
+  }
+
+  function tetrisContinueBuild() {
+    if (!tetrisGame) return;
+    var nextTheme = tetrisNextPackageTheme();
+    if (!nextTheme) {
+      tetrisWinDismissed = true; tetrisUpdateHud(); tetrisSave(); return;
+    }
+    var origin = tetrisOriginKey || tetrisGame.theme.key || tetrisGame.theme.label;
+    var score = tetrisGame.score;
+    tetrisReset(nextTheme, origin, score);
   }
 
   function tetrisUpdateHud() {
@@ -1870,7 +1900,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
         v: 1, board: tetrisGame.board, cur: tetrisGame.cur, next: tetrisGame.next,
         x: tetrisGame.x, y: tetrisGame.y, score: tetrisGame.score, lines: tetrisGame.lines,
         level: tetrisGame.level, dropEvery: tetrisGame.dropEvery, dropIn: tetrisGame.dropIn,
-        paused: tetrisGame.paused, auto: tetrisAuto, theme: tetrisGame.theme, winSeen: tetrisWinDismissed
+        paused: tetrisGame.paused, auto: tetrisAuto, theme: tetrisGame.theme, winSeen: tetrisWinDismissed, originKey: tetrisOriginKey
       }));
     } catch (e) {}
   }
@@ -1896,9 +1926,20 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     // save is resumed as-is (with the theme it was saved under).
     var currentTheme = tetrisTheme();
     var sameTheme = !!s.theme && (s.theme.key ? s.theme.key === currentTheme.key : s.theme.label === currentTheme.label);
-    if (!sameTheme) {
-      if (tetrisProjectForTheme() || !s.theme) return false;
+    if (sameTheme) {
+      tetrisOriginKey = currentTheme.key || currentTheme.label || '';
+    } else {
+      if (!s.theme) return false;
+      var savedOrigin = s.originKey || s.theme.key || s.theme.label;
+      if (tetrisProjectForTheme()) {
+        // A chain continued from this repository keeps its origin key while its
+        // theme shows the next package. A different repository still resets.
+        if (savedOrigin !== (currentTheme.key || currentTheme.label)) return false;
+      } else {
+        savedOrigin = s.originKey || s.theme.key || s.theme.label || '';
+      }
       currentTheme = s.theme;
+      tetrisOriginKey = savedOrigin;
     }
     var rx = Number(s.x), ry = Number(s.y);
     if (s.x === null || s.x === undefined || !isFinite(rx)) rx = 3;
@@ -2049,11 +2090,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   document.getElementById('tetrisRestart').addEventListener('click', function () { tetrisReset(); });
   document.getElementById('tetrisPause').addEventListener('click', tetrisTogglePause);
   document.getElementById('tetrisAuto').addEventListener('click', tetrisToggleAuto);
-  document.getElementById('tetWinContinue').addEventListener('click', function () {
-    tetrisWinDismissed = true;
-    tetrisUpdateHud();
-    tetrisSave();
-  });
+  document.getElementById('tetWinContinue').addEventListener('click', tetrisContinueBuild);
   document.querySelectorAll('.tet-touch [data-tet]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       if (!state.tetrisOpen || !tetrisGame || tetrisWinOpen) return;

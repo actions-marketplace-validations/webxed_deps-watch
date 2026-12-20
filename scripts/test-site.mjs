@@ -82,7 +82,8 @@ async function test(name, fn) {
     console.log(`  ✓ ${name}`);
   } catch (e) {
     stats.failed++;
-    const first = String(e && e.message ? e.message : e).split('\n')[0];
+    const thrown = stats.exceptions.slice(before);
+    const first = String(e && e.message ? e.message : e).split('\n')[0] + (thrown.length ? ' | page JS exception(s): ' + thrown.join(' | ') : '');
     stats.failures.push(`${sectionName} / ${name}: ${first}`);
     console.log(`  ✗ ${name}\n      ${first}`);
   }
@@ -510,7 +511,7 @@ async function run() {
     const ok = await ev(`(() => { const n = [...document.querySelectorAll('#eco .pnode')].find(x => (x.getAttribute('aria-label') || '').startsWith('react/react')); if (!n) return false; n.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; })()`);
     assert.equal(ok, true, 'react/react node exists');
     await waitFor('project dossier', async () => (await text('#dos-kicker')).startsWith('PROJECT DOSSIER'), 5000);
-    await waitFor('project zoom animation', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1"'), 5000);
+    await waitFor('project zoom animation', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1" && !window.__dwAnimating()'), 5000);
   };
 
   await openPage('world.html');
@@ -592,7 +593,7 @@ async function run() {
   await test('browser Forward/Back re-enter the project star; btn-back returns to solar', async () => {
     await ev('history.forward()');
     await waitFor('history forward project', async () => (await text('#dos-kicker')).startsWith('PROJECT DOSSIER'), 5000);
-    await waitFor('project zoom animation after history forward', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1"'), 5000);
+    await waitFor('project zoom animation after history forward', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1" && !window.__dwAnimating()'), 5000);
     assert.equal(await ev('history.state.depth'), 2);
     await ev('history.back()');
     await waitFor('history back ecosystem', async () => (await text('#dos-kicker')).startsWith('ECOSYSTEM DOSSIER'), 5000);
@@ -649,7 +650,7 @@ async function run() {
     await clickPlanet('npm');
     await ev('document.querySelector("#projlist .projrow[data-proj]").dispatchEvent(new MouseEvent("click", { bubbles: true }))');
     await waitFor('project via dossier row', async () => (await text('#dos-kicker')).startsWith('PROJECT DOSSIER'), 5000);
-    await waitFor('project zoom animation after row click', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1"'), 5000);
+    await waitFor('project zoom animation after row click', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1" && !window.__dwAnimating()'), 5000);
     assert.match(await ev('document.querySelector("#dos-body h2").textContent'), /^\S+\/\S+$/);
     await ev('document.getElementById("dep-home").dispatchEvent(new MouseEvent("click", { bubbles: true }))');
     await waitFor('dep-home to ecosystem', async () => (await text('#dos-kicker')).startsWith('ECOSYSTEM DOSSIER'), 5000);
@@ -916,7 +917,7 @@ async function run() {
     const clicked = await ev('(() => { const r = [...document.querySelectorAll("#projlist .projrow")].find(x => x.querySelector("span").textContent === "prettier/prettier"); if (!r) return false; r.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; })()');
     assert.equal(clicked, true);
     await waitFor('prettier dossier', async () => (await text('#dos-body h2')) === 'prettier/prettier', 5000);
-    await waitFor('prettier zoom animation', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1"'), 5000);
+    await waitFor('prettier zoom animation', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1" && !window.__dwAnimating()'), 5000);
     assert.equal(ROWS.find((r) => r.slug === 'prettier/prettier').vulnerable, 0);
     await click('#tetrisBtn');
     await sleep(200);
@@ -1138,7 +1139,7 @@ async function run() {
     const kept = s.cur.name;
     await click('#tetrisClose');
     await reload();
-    await waitFor('history-restored project zoom animation', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1"'), 5000);
+    await waitFor('history-restored project zoom animation', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1" && !window.__dwAnimating()'), 5000);
     await click('#tetrisBtn');
     await sleep(350);
     assert.equal((await tstate()).cur.name, kept, 'package name survives autosave/reload');
@@ -1150,7 +1151,7 @@ async function run() {
     delete legacy.cur.name; delete legacy.next.name;
     await ev(`localStorage.setItem("depsWatchWorld.tetris.v1", ${JSON.stringify(JSON.stringify(legacy))})`);
     await reload();
-    await waitFor('reloaded project zoom animation', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1"'), 5000);
+    await waitFor('reloaded project zoom animation', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1" && !window.__dwAnimating()'), 5000);
     await click('#tetrisBtn');
     await sleep(300);
     const shownCur = await text('#tetCurName');
@@ -1271,7 +1272,7 @@ async function run() {
     const clicked = await ev('(() => { const r = [...document.querySelectorAll("#projlist .projrow")].find(x => x.querySelector("span").textContent === "prettier/prettier"); if (!r) return false; r.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; })()');
     assert.equal(clicked, true);
     await waitFor('prettier dossier', async () => (await text('#dos-body h2')) === 'prettier/prettier', 5000);
-    await waitFor('prettier zoom animation', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1"'), 5000);
+    await waitFor('prettier zoom animation', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1" && !window.__dwAnimating()'), 5000);
     const cleanPool = await ev('[...document.querySelectorAll("#dep .dnode")].map(n => n.getAttribute("aria-label").replace(/ — first-level dependency$/, ""))');
     const cleanRow = ROWS.find((r) => r.slug === 'prettier/prettier');
     assert.ok(cleanPool.length > 5);
@@ -1467,6 +1468,12 @@ async function run() {
     assert.ok(nextPool.length > 0);
     assert.ok(nextPool.includes(next.cur.name), 'new package uses its own dependency-name pool: ' + next.cur.name);
     await waitFor('gravity resumes after CONTINUE', async () => (await tstate()).y > frozen.y, 2500);
+    const beforeDrop = (await tstate()).score;
+    await key(' ');
+    await sleep(150);
+    const afterDrop = (await tstate()).score;
+    assert.ok(afterDrop > beforeDrop, `a hard drop in the next package adds to the carried total (${beforeDrop} → ${afterDrop})`);
+    assert.ok(afterDrop > frozen.score, 'points keep accumulating across package builds');
 
     await click('#tetrisClose');
     await reload();
@@ -1476,6 +1483,7 @@ async function run() {
     const reopened = await tstate();
     assert.equal(reopened.theme.key, next.theme.key, 'the next package build survives reload from the planet view');
     assert.equal(reopened.originKey, frozen.theme.key);
+    assert.equal(reopened.score, afterDrop, 'the accumulated score survives reload and resume');
     assert.equal(reopened.lines, 0);
     assert.equal(reopened.winSeen, false);
     assert.equal(await text('#tetBuildPct'), '0%');
@@ -1485,6 +1493,7 @@ async function run() {
     await sleep(80);
     const restarted = await tstate();
     assert.equal(restarted.theme.key, frozen.theme.key, 'RESTART returns to the theme of the world slice');
+    assert.equal(restarted.score, 0, 'RESTART explicitly starts a new score');
     assert.equal(restarted.lines, 0);
     assert.equal(restarted.winSeen, false);
     assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
@@ -1512,7 +1521,7 @@ async function run() {
     await ev(`localStorage.setItem("depsWatchWorld.tetris.v1", ${JSON.stringify(JSON.stringify(winSetup))})`);
     await reload();
     await waitFor('reloaded react dossier', async () => (await text('#dos-body h2')) === 'react/react', 5000);
-    await waitFor('reloaded react zoom', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1"'), 5000);
+    await waitFor('reloaded react zoom', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1" && !window.__dwAnimating()'), 5000);
     await click('#tetrisBtn');
     await sleep(180);
     await key(' ');
@@ -1537,7 +1546,7 @@ async function run() {
     await click('#tetrisClose');
     await reload();
     await waitFor('react dossier after continue reload', async () => (await text('#dos-body h2')) === 'react/react', 5000);
-    await waitFor('react zoom after continue reload', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1"'), 5000);
+    await waitFor('react zoom after continue reload', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1" && !window.__dwAnimating()'), 5000);
     await click('#tetrisBtn');
     await sleep(180);
     const reopened = await tstate();

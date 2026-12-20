@@ -2147,6 +2147,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     if (state.eco === null) drawSolar();
     requestAnimationFrame(tick);
   }
+  window.__dwAnimating = function () { return !!anim; };
   requestAnimationFrame(tick);
 })();
 </script>

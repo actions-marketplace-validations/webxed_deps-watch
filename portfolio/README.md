@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **953** · dependencies: **100,872** ·
-packages with advisories: **11328** · critical/high advisories:
-**1991/15267**.
+Projects: **968** · dependencies: **101,483** ·
+packages with advisories: **11472** · critical/high advisories:
+**2013/15435**.
 
-Last refresh: 2026-12-20T09:30Z · deps-watch: 1.130.1 ·
+Last refresh: 2026-12-21T10:43Z · deps-watch: 1.130.1 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -106,6 +106,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [perses/perses](https://github.com/perses/perses) | go | 375 | 156 | 47 | 2 | 63 | — |
 | [bluewave-labs/Checkmate](https://github.com/bluewave-labs/Checkmate) | npm | 77 | 55 | 35 | 2 | 62 | — |
 | [ant-design-blazor/ant-design-blazor](https://github.com/ant-design-blazor/ant-design-blazor) | nuget | 137 | 115 | 53 | 13 | 50 | — |
+| [async-library/react-async](https://github.com/async-library/react-async) | npm | 19 | 18 | 52 | 10 | 53 | — |
 | [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | pypi | 338 | 251 | 24 | 9 | 53 | — |
 | [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | npm | 113 | 85 | 18 | 7 | 54 | — |
 | [encoredev/encore](https://github.com/encoredev/encore) | cargo | 404 | 288 | 60 | 16 | 45 | — |
@@ -152,6 +153,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [navidrome/navidrome](https://github.com/navidrome/navidrome) | go | 218 | 87 | 32 | 1 | 41 | — |
 | [cordiverse/cordis](https://github.com/cordiverse/cordis) | npm | 67 | 34 | 12 | 1 | 41 | — |
 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | cargo | 111 | 102 | 26 | 13 | 29 | — |
+| [digitalsamba/agent-video-toolkit](https://github.com/digitalsamba/agent-video-toolkit) | pypi | 20 | 20 | 6 | 6 | 36 | — |
 | [maybe-finance/maybe](https://github.com/maybe-finance/maybe) | rubygems | 13 | 12 | 35 | 6 | 35 | — |
 | [pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat) | pypi | 24 | 18 | 3 | 5 | 36 | — |
 | [Christ9038/Ydisks-Xianyu-Helper](https://github.com/Christ9038/Ydisks-Xianyu-Helper) | go | 81 | 64 | 24 | 7 | 34 | — |
@@ -202,6 +204,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [CodebuffAI/freebuff](https://github.com/CodebuffAI/freebuff) | npm | 80 | 39 | 6 | 1 | 28 | — |
 | [elk-zone/elk](https://github.com/elk-zone/elk) | npm | 101 | 85 | 11 | 3 | 26 | — |
 | [inovector/mixpost](https://github.com/inovector/mixpost) | npm | 36 | 30 | 15 | 1 | 28 | — |
+| [ComputerUseAgent/AutoCua](https://github.com/ComputerUseAgent/AutoCua) | cargo | 69 | 54 | 4 | 5 | 24 | — |
 | [bannedbook/fanqiang](https://github.com/bannedbook/fanqiang) | maven | 140 | 101 | 21 | 10 | 18 | — |
 | [elastic/elasticsearch](https://github.com/elastic/elasticsearch) | maven | 259 | 205 | 23 | 8 | 20 | — |
 | [jekyll/jekyll](https://github.com/jekyll/jekyll) | rubygems | 16 | 15 | 4 | 4 | 24 | — |
@@ -230,6 +233,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [ccch1mneyyy/dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI) | npm | 140 | 56 | 3 | 0 | 24 | [#2244](https://github.com/ccch1mneyyy/dsh-TUI/pull/2244) |
 | [drizzle-team/drizzle-orm](https://github.com/drizzle-team/drizzle-orm) | npm | 181 | 163 | 24 | 1 | 23 | — |
 | [traceloop/openllmetry](https://github.com/traceloop/openllmetry) | pypi | 67 | 64 | 22 | 3 | 21 | — |
+| [aws/jsii](https://github.com/aws/jsii) | npm | 82 | 32 | 6 | 0 | 24 | — |
 | [floccusaddon/floccus](https://github.com/floccusaddon/floccus) | npm | 99 | 61 | 13 | 0 | 23 | — |
 | [kestra-io/kestra](https://github.com/kestra-io/kestra) | maven | 180 | 84 | 5 | 0 | 23 | — |
 | [zzet/gortex](https://github.com/zzet/gortex) | go | 358 | 35 | 9 | 4 | 19 | — |
@@ -324,6 +328,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [Minidoracat/mcp-feedback-enhanced](https://github.com/Minidoracat/mcp-feedback-enhanced) | npm | 19 | 18 | 3 | 0 | 12 | — |
 | [orval-labs/orval](https://github.com/orval-labs/orval) | npm | 56 | 49 | 7 | 5 | 7 | — |
 | [tranxuanthang/lrcget](https://github.com/tranxuanthang/lrcget) | npm | 55 | 43 | 45 | 0 | 12 | — |
+| [build-admin/buildadmin](https://github.com/build-admin/buildadmin) | npm | 29 | 16 | 3 | 0 | 12 | — |
+| [datachain-ai/datachain](https://github.com/datachain-ai/datachain) | pypi | 27 | 24 | 5 | 1 | 11 | — |
 | [langgenius/dify](https://github.com/langgenius/dify) | pypi | 113 | 81 | 7 | 2 | 9 | — |
 | [hotwired/turbo](https://github.com/hotwired/turbo) | npm | 13 | 0 | 4 | 0 | 11 | — |
 | [youlaitech/vue3-element-admin](https://github.com/youlaitech/vue3-element-admin) | npm | 74 | 18 | 3 | 0 | 11 | — |
@@ -427,6 +433,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [NomaDamas/k-skill](https://github.com/NomaDamas/k-skill) | npm | 7 | 3 | 1 | 0 | 5 | — |
 | [ranaroussi/yfinance](https://github.com/ranaroussi/yfinance) | pypi | 11 | 11 | 4 | 0 | 5 | — |
 | [unovue/inspira-ui](https://github.com/unovue/inspira-ui) | npm | 41 | 29 | 3 | 0 | 5 | — |
+| [aubepkg/aube](https://github.com/aubepkg/aube) | cargo | 97 | 56 | 5 | 0 | 5 | — |
 | [denoland/deno](https://github.com/denoland/deno) | cargo | 402 | 189 | 20 | 1 | 3 | — |
 | [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | go | 442 | 165 | 9 | 0 | 4 | — |
 | [fmhy/edit](https://github.com/fmhy/edit) | npm | 54 | 9 | 3 | 0 | 4 | — |
@@ -559,6 +566,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [react/metro](https://github.com/react/metro) | npm | 74 | 48 | 4 | 0 | 2 | — |
 | [storytold/deckcraft](https://github.com/storytold/deckcraft) | cargo | 39 | 26 | 13 | 1 | 1 | — |
 | [streamyfin/streamyfin](https://github.com/streamyfin/streamyfin) | npm | 98 | 63 | 1 | 0 | 2 | — |
+| [64bit/async-openai](https://github.com/64bit/async-openai) | cargo | 43 | 41 | 8 | 0 | 2 | — |
 | [flutter/flutter](https://github.com/flutter/flutter) | pub | 217 | 67 | 4 | 0 | 1 | — |
 | [microsoft/playwright](https://github.com/microsoft/playwright) | npm | 25 | 12 | 1 | 0 | 1 | — |
 | [nextcloud/server](https://github.com/nextcloud/server) | composer | 45 | 14 | 3 | 1 | 0 | — |
@@ -644,6 +652,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [sympy/sympy](https://github.com/sympy/sympy) | pypi | 1 | 1 | 1 | 0 | 1 | — |
 | [vectordotdev/vector](https://github.com/vectordotdev/vector) | cargo | 324 | 152 | 19 | 0 | 1 | — |
 | [vega/vega](https://github.com/vega/vega) | npm | 54 | 22 | 2 | 0 | 1 | — |
+| [eclipse-iceoryx/iceoryx2](https://github.com/eclipse-iceoryx/iceoryx2) | cargo | 50 | 35 | 13 | 0 | 1 | — |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 4 | 0 | 0 | 0 | — |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 9 | 0 | 0 | 0 | — |
 | [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 49 | 29 | 0 | 0 | 0 | — |
@@ -996,6 +1005,12 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [zotero/zotero](https://github.com/zotero/zotero) | npm | 12 | 9 | 2 | 0 | 0 | — |
 | [xpresstoparadise/coop-cli](https://github.com/xpresstoparadise/coop-cli) | go | 24 | 13 | 0 | 0 | 0 | [#18](https://github.com/xpresstoparadise/coop-cli/pull/18) |
 | [sammwyy/freespace](https://github.com/sammwyy/freespace) | cargo | 15 | 11 | 4 | 0 | 0 | — |
+| [66HEX/frame](https://github.com/66HEX/frame) | cargo | 39 | 16 | 6 | 0 | 0 | — |
+| [adileo/squirreldisk](https://github.com/adileo/squirreldisk) | cargo | 26 | 18 | 9 | 0 | 0 | — |
+| [beercss/beercss](https://github.com/beercss/beercss) | npm | 1 | 1 | 0 | 0 | 0 | — |
+| [billchurch/webssh2](https://github.com/billchurch/webssh2) | npm | 12 | 7 | 0 | 0 | 0 | — |
+| [chhoumann/quickadd](https://github.com/chhoumann/quickadd) | npm | 9 | 4 | 0 | 0 | 0 | — |
+| [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) | cargo | 88 | 35 | 27 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes

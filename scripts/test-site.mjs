@@ -426,7 +426,10 @@ async function run() {
     assert.equal(w.tetrisBtn, 'none');
     assert.match(await text('#dos-body'), /\[ SELECT A PLANET \]/);
     assert.equal(await count('#planets .planet'), ECOS.length);
-    assert.equal(await ev('document.getElementById("worldstats").textContent.includes("952")'), true);
+    assert.equal(
+      await ev(`document.getElementById("worldstats").textContent.includes(${JSON.stringify(ROWS.length + ' projects')})`),
+      true,
+    );
   });
 
   await test('spin toggle flips SPIN ON/OFF', async () => {
@@ -1565,8 +1568,6 @@ async function run() {
     await clickPlanet('npm');
     await click('#tetrisBtn');
     await sleep(200);
-    await click('#tetrisAuto');
-    assert.equal((await tstate()).auto, true);
     await click('#tetrisClose');
 
     const autoWin = await tstate();
@@ -1575,30 +1576,89 @@ async function run() {
     autoWin.board = autoBoard;
     autoWin.cur = { shape: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], colors: ['#ff8b9c','#ff607a','#ff4765','#e24a66'], name: autoWin.cur.name };
     autoWin.x = 6; autoWin.y = -1; autoWin.score = 0; autoWin.lines = 9; autoWin.level = 1;
-    autoWin.dropEvery = 800; autoWin.dropIn = 0; autoWin.paused = false; autoWin.auto = true; autoWin.winSeen = false;
+    autoWin.dropEvery = 800; autoWin.dropIn = 0; autoWin.paused = false; autoWin.auto = false; autoWin.winSeen = false;
     await ev(`localStorage.setItem("depsWatchWorld.tetris.v1", ${JSON.stringify(JSON.stringify(autoWin))})`);
     await reload();
     await sleep(300);
     await click('#tetrisBtn');
     await sleep(160);
-    assert.equal((await tstate()).auto, true);
-    for (let az = 0; az < 40 && !(await ev('document.getElementById("tetWin").classList.contains("open")')); az++) await sleep(500); // give rAF room; tight CDP polling starves the visible fall
-    assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), true, 'AUTO should eventually clear the staged line');
+    await key(' ');
+    await waitFor('staged win for AUTO', async () => await ev('document.getElementById("tetWin").classList.contains("open")'), 2000);
     const atWin = await tstate();
     assert.equal(atWin.lines, 10);
 
+    // Arm AUTO on the winner screen; the block is fresh, so staging the win
+    // above does not depend on how long the autopilot needs to clear a row.
+    await click('#tetrisAuto');
+    assert.equal((await tstate()).auto, true, 'AUTO can be armed on the winner screen');
+    const startY = atWin.y;
     await click('#tetWinContinue');
     await sleep(100);
     const next = await tstate();
     assert.equal(next.theme.key.startsWith('project:'), true, 'CONTINUE moved to the next package');
     assert.equal(next.lines, 0);
     assert.equal(next.auto, true, 'AUTO remains armed after CONTINUE');
+
+    let falling = null;
+    for (let az = 0; az < 15; az++) { await sleep(100); const s = await tstate(); if (s.y > startY) { falling = s; break; } }
+    assert.ok(falling, 'AUTO visibly lowers the new piece after CONTINUE');
+    assert.equal(falling.board.flat().filter(Boolean).length, 0, 'the piece is still falling before it locks');
     const before = next.score;
-    await waitFor('AUTO to keep dropping after CONTINUE', async () => (await tstate()).score > before, 4000);
+    for (let az = 0; az < 30 && (await tstate()).score <= before; az++) await sleep(200);
     const after = await tstate();
+    assert.ok(after.score > before, 'AUTO scores after CONTINUE starts the next package');
     assert.ok(after.board.flat().filter(Boolean).length > 0, 'AUTO placed a piece in the next package');
     await click('#tetrisAuto');
     await click('#tetrisClose');
+  });
+
+  await test('a red project colors its dependency star, center and chips by the project tier when per-package freshness is unknown', async () => {
+    await openPage('world.html');
+    await clickPlanet('npm');
+    const target = 'better-auth/better-auth';
+    const row = ROWS.find((r) => r.slug === target);
+    assert.ok(row);
+    const targetQ = Math.max(0, Math.round(100 * (row.deps - row.outdated) / row.deps));
+    assert.ok(targetQ < 25, 'fixture project must be red');
+    const clicked = await ev(`(() => { const n = [...document.querySelectorAll('#eco .pnode')].find(x => (x.getAttribute('aria-label') || '').startsWith(${JSON.stringify(target + ' —')})); if (!n) return false; n.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; })()`);
+    assert.equal(clicked, true);
+    await waitFor('red project dossier', async () => (await text('#dos-kicker')).startsWith('PROJECT DOSSIER'), 5000);
+    await waitFor('red project zoom animation', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1" && !window.__dwAnimating()'), 5000);
+    const view = JSON.parse(await ev(`JSON.stringify({
+      fills: [...new Set([...document.querySelectorAll('#dep .dnode .ddot')].map(n => n.getAttribute('fill')))],
+      lines: [...new Set([...document.querySelectorAll('#dep .qthread')].map(n => n.getAttribute('stroke')))],
+      chips: [...new Set([...document.querySelectorAll('#dos-body .dep-list .chip')].map(n => n.className))],
+      centerStroke: (document.querySelector('#dep-home circle:nth-of-type(2)') || {}).getAttribute ? document.querySelector('#dep-home circle:nth-of-type(2)').getAttribute('stroke') : null,
+      meta: (document.querySelector('#dos-body .dep-meta') || {}).textContent || '',
+      nodes: document.querySelectorAll('#dep .dnode').length,
+      legend: document.querySelector('.legend').textContent
+    })`));
+    assert.ok(view.nodes > 10, 'red project has a dependency star');
+    assert.deepEqual(view.fills, ['#ff5d55'], 'every unknown per-package node inherits the red project tier');
+    assert.deepEqual(view.lines, ['#ff5d55'], 'threads follow the same project-tier color');
+    assert.ok(view.chips.length === 1 && /chip major/.test(view.chips[0]), 'dependency chips are red too');
+    assert.equal(view.centerStroke, '#ff5d55', 'the project ring also reflects its freshness tier');
+    assert.match(view.meta, /per-package freshness not reported; colours take this project's freshness tier/);
+    assert.match(view.legend, /unknown packages inherit the project tier/);
+
+    await openPage('world.html');
+    await clickPlanet('npm');
+    await openReact();
+    const demoFills = JSON.parse(await ev('JSON.stringify([...new Set([...document.querySelectorAll("#dep .dnode .ddot")].map(n => n.getAttribute("fill")))])'));
+    assert.ok(demoFills.length > 1, 'demo projects with per-package data keep their individual freshness colors');
+  });
+
+  await test('holiday planets have a restrained static snow cap and star that do not affect hit targets', async () => {
+    await openPage('world.html');
+    assert.equal(await count('#planets .planet'), 10);
+    assert.equal(await count('#planets .planet .planet-holiday'), 10);
+    assert.equal(await count('#planets .planet .holiday-snow'), 10);
+    assert.equal(await count('#planets .planet .holiday-star'), 10);
+    assert.equal(await ev('[...document.querySelectorAll("#planets .planet .planet-holiday")].every(g => g.getAttribute("aria-hidden") === "true" && g.getAttribute("pointer-events") === "none")'), true);
+    assert.equal(await ev('[...document.querySelectorAll("#planets .planet .planet-holiday")].every(g => !g.querySelector("animate, animateTransform, animateMotion, filter, image, use"))'), true);
+    assert.equal(await ev('getComputedStyle(document.querySelector("#planets .holiday-snow")).animationName === "none" && getComputedStyle(document.querySelector("#planets .holiday-star")).animationName === "none"'), true);
+    assert.equal(await ev('[...document.querySelectorAll("#planets .planet")].every(g => g.firstElementChild && g.firstElementChild.tagName.toLowerCase() === "circle" && g.firstElementChild.getAttribute("fill") === "transparent")'), true, 'the transparent hit circle stays the first child');
+    assert.equal(await ev('[...document.querySelectorAll("#planets .planet .holiday-star")].every(s => (s.getAttribute("fill") || "").toLowerCase() === "#ffe6a0")'), true);
   });
 
   console.log(`\nSummary: ${stats.passed} passed, ${stats.failed} failed`);

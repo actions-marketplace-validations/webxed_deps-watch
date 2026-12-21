@@ -9,10 +9,10 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-20T09:30Z · deps-watch 1.130.1 · catalog generated 2026-12-20T09:30Z
-- **182** of 952 scanned repositories have no known advisories
+- Snapshot: 2026-12-21T10:43Z · deps-watch 1.130.1 · catalog generated 2026-12-21T10:43Z
+- **185** of 967 scanned repositories have no known advisories
 - 18 of them are also fully up to date (no outdated dependencies)
-- By ecosystem: npm 67 · maven 39 · pypi 22 · composer 13 · pub 12 · rubygems 11 · go 8 · nuget 6 · cargo 4
+- By ecosystem: npm 70 · maven 39 · pypi 22 · composer 13 · pub 12 · rubygems 11 · go 8 · nuget 6 · cargo 4
 
 Filter, sort and inspect: [the board · clean page](https://webxed.github.io/deps-watch/clean.html).
 The machine-readable form is [clean.json](clean.json). Corrections:
@@ -162,6 +162,9 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [Automattic/mongoose](https://github.com/Automattic/mongoose) | npm | 8 | 2 | — | 2026-12-16 |
 | [avajs/ava](https://github.com/avajs/ava) | npm | 41 | 12 | — | 2026-12-16 |
 | [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows) | npm | 2 | 2 | — | 2026-12-16 |
+| [beercss/beercss](https://github.com/beercss/beercss) | npm | 1 | 1 | — | 2026-12-21 |
+| [billchurch/webssh2](https://github.com/billchurch/webssh2) | npm | 12 | 7 | — | 2026-12-21 |
+| [chhoumann/quickadd](https://github.com/chhoumann/quickadd) | npm | 9 | 4 | — | 2026-12-21 |
 | [Choices-js/Choices](https://github.com/Choices-js/Choices) | npm | 1 | 1 | — | 2026-12-16 |
 | [cloudflare/cloudflare-os](https://github.com/cloudflare/cloudflare-os) | npm | 81 | 27 | — | 2026-12-16 |
 | [cloudflare/kumo](https://github.com/cloudflare/kumo) | npm | 25 | 19 | — | 2026-12-16 |

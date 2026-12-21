@@ -1648,6 +1648,19 @@ async function run() {
     assert.ok(demoFills.length > 1, 'demo projects with per-package data keep their individual freshness colors');
   });
 
+  await test('holiday planets have a restrained static snow cap and star that do not affect hit targets', async () => {
+    await openPage('world.html');
+    assert.equal(await count('#planets .planet'), 10);
+    assert.equal(await count('#planets .planet .planet-holiday'), 10);
+    assert.equal(await count('#planets .planet .holiday-snow'), 10);
+    assert.equal(await count('#planets .planet .holiday-star'), 10);
+    assert.equal(await ev('[...document.querySelectorAll("#planets .planet .planet-holiday")].every(g => g.getAttribute("aria-hidden") === "true" && g.getAttribute("pointer-events") === "none")'), true);
+    assert.equal(await ev('[...document.querySelectorAll("#planets .planet .planet-holiday")].every(g => !g.querySelector("animate, animateTransform, animateMotion, filter, image, use"))'), true);
+    assert.equal(await ev('getComputedStyle(document.querySelector("#planets .holiday-snow")).animationName === "none" && getComputedStyle(document.querySelector("#planets .holiday-star")).animationName === "none"'), true);
+    assert.equal(await ev('[...document.querySelectorAll("#planets .planet")].every(g => g.firstElementChild && g.firstElementChild.tagName.toLowerCase() === "circle" && g.firstElementChild.getAttribute("fill") === "transparent")'), true, 'the transparent hit circle stays the first child');
+    assert.equal(await ev('[...document.querySelectorAll("#planets .planet .holiday-star")].every(s => (s.getAttribute("fill") || "").toLowerCase() === "#ffe6a0")'), true);
+  });
+
   console.log(`\nSummary: ${stats.passed} passed, ${stats.failed} failed`);
   if (stats.failures.length) console.log(stats.failures.join('\n'));
 }

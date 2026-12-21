@@ -831,6 +831,24 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   })();
 
   /* ---------- solar system: one planet per ecosystem ---------- */
+  // Restrained holiday dressing: a soft snow cap and one small gold star.
+  // No animation, filters or pointer targets; it must not compete with labels.
+  function planetHolidayMarkup(r) {
+    var n = function (v) { return v.toFixed(2); };
+    var cap = 'M' + n(-0.925 * r) + ' ' + n(-0.38 * r) +
+      ' A' + n(r) + ' ' + n(r) + ' 0 0 1 ' + n(0.925 * r) + ' ' + n(-0.38 * r) +
+      ' C' + n(0.62 * r) + ' ' + n(-0.16 * r) + ' ' + n(0.42 * r) + ' ' + n(-0.56 * r) + ' ' + n(0.18 * r) + ' ' + n(-0.40 * r) +
+      ' C' + n(-0.08 * r) + ' ' + n(-0.24 * r) + ' ' + n(-0.34 * r) + ' ' + n(-0.53 * r) + ' ' + n(-0.61 * r) + ' ' + n(-0.32 * r) +
+      ' C' + n(-0.75 * r) + ' ' + n(-0.25 * r) + ' ' + n(-0.86 * r) + ' ' + n(-0.27 * r) + ' ' + n(-0.925 * r) + ' ' + n(-0.38 * r) + ' Z';
+    var s = Math.max(2.6, r * 0.17);
+    var star = 'M0 ' + n(-s) + ' L' + n(s * 0.26) + ' ' + n(-s * 0.26) + ' L' + n(s) + ' 0 L' + n(s * 0.26) + ' ' + n(s * 0.26) +
+      ' L0 ' + n(s) + ' L' + n(-s * 0.26) + ' ' + n(s * 0.26) + ' L' + n(-s) + ' 0 L' + n(-s * 0.26) + ' ' + n(-s * 0.26) + ' Z';
+    return '<g class="planet-holiday" aria-hidden="true" pointer-events="none">' +
+      '<path class="holiday-snow" d="' + cap + '" fill="#eaf6ff" fill-opacity=".62" stroke="#ffffff" stroke-opacity=".2" stroke-width=".6"/>' +
+      '<path class="holiday-star" d="' + star + '" transform="translate(' + n(r * 0.46) + ' ' + n(-r * 0.93) + ')" fill="#ffe6a0" stroke="#3a2a0b" stroke-width=".5"/>' +
+      '</g>';
+  }
+
   var orbits = ECOS.map(function (e, i) {
     var rx = 115 + i * 50.5;
     // Spread the planets with golden-angle phases and one shared angular speed:
@@ -871,7 +889,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
         'style="paint-order:stroke;stroke:#030805;stroke-width:3px;font-family:Consolas,monospace">' + esc(e.key) + '</text>' +
       '<text y="' + (r + 37) + '" text-anchor="middle" font-size="10" fill="#8fa588" ' +
         'style="paint-order:stroke;stroke:#030805;stroke-width:3px;font-family:Consolas,monospace">' +
-        plural(e.count, 'project') + ' · ' + fmt(e.deps) + ' deps</text>';
+        plural(e.count, 'project') + ' · ' + fmt(e.deps) + ' deps</text>' +
+      planetHolidayMarkup(r);
     g.addEventListener('pointerdown', function (ev) {
       // Mouse only: a touch pointerdown would replace the planet with the
       // ecosystem view before finger-up, and the synthetic click could then

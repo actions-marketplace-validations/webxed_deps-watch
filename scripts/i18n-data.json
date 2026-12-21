@@ -121,7 +121,6 @@
    "amber — 25–49% fresh": "янтарные — 25–49% свежих",
    "red — <25% fresh": "красные — <25% свежих",
    "line: planet → project · dot size = dependencies · click a dot → dependency star": "нить: планета → проект · размер точки = зависимости · клик по точке → звезда зависимостей",
-   "in a dependency star: slate threads = freshness not reported by GitHub graph": "в звезде зависимостей: сизые нити = свежесть не сообщается графом GitHub",
    "LEFT-DRAG — pan: left/right · up/down": "ТЯНИ ЛКМ — панорама: влево/вправо · вверх/вниз",
    "← PLANETS": "← К ПЛАНЕТАМ",
    "TETRIS": "ТЕТРИС",
@@ -215,7 +214,8 @@
    "Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks. A holey slice (vulnerable > 0) → all blocks are red.": "Блоки — это пакеты из выбранного среза: голубые = свежие, красные = протухшие. Оттенки — чтобы отличать блоки. Дырявый срез (уязвимые > 0) → все кубики красные.",
    "WANNA PLAY TETRIS?": "А СЛАБО СЫГРАТЬ В ТЕТРИС?",
    "Real autoplay preview · blue = fresh, red = stale · progress saves in your browser.": "Настоящая автоигра · голубые блоки — свежие, красные — протухшие · прогресс сохраняется в вашем браузере.",
-   "PLAY →": "ИГРАТЬ →"
+   "PLAY →": "ИГРАТЬ →",
+   "dependency star: green/amber/red = per-package freshness; unknown packages inherit the project tier": "в звезде зависимостей: зелёный/янтарный/красный = свежесть пакета; неизвестные пакеты наследуют уровень свежести проекта"
   },
   "rules": [
    [
@@ -307,8 +307,8 @@
     "$1 устаревших · $2 свежих — уникальные имена из демо-скана CycloneDX (могут отличаться от текущей строки доски)"
    ],
    [
-    "^GitHub Dependency Graph root edges · (\\d+) first-level packages · freshness per dependency is not reported by this source$",
-    "Исходные рёбра GitHub Dependency Graph · $1 пакетов первого уровня · свежесть по каждой зависимости этот источник не сообщает"
+    "^GitHub Dependency Graph root edges · (\\d+) first-level packages · per-package freshness not reported; colours take this project's freshness tier$",
+    "Исходные рёбра GitHub Dependency Graph · $1 пакетов первого уровня · свежесть пакетов не сообщается; цвета взяты из уровня свежести проекта"
    ],
    [
     "^← ALL (.+) PROJECTS$",
@@ -518,7 +518,6 @@
    "amber — 25–49% fresh": "琥珀色 — 25–49% 新鲜",
    "red — <25% fresh": "红色 — <25% 新鲜",
    "line: planet → project · dot size = dependencies · click a dot → dependency star": "线：行星 → 项目 · 点的大小 = 依赖数 · 点击点 → 依赖星图",
-   "in a dependency star: slate threads = freshness not reported by GitHub graph": "在依赖星图中：石板色线 = GitHub 图未提供新鲜度",
    "LEFT-DRAG — pan: left/right · up/down": "按住左键拖动 — 平移：左右 · 上下",
    "← PLANETS": "← 行星",
    "TETRIS": "俄罗斯方块",
@@ -612,7 +611,8 @@
    "Blocks are packages from the selected slice: blue = fresh, red = stale. Shades distinguish the blocks. A holey slice (vulnerable > 0) → all blocks are red.": "方块来自所选切片的包：蓝色 = 新鲜，红色 = 过期。不同深浅用于区分方块。有漏洞的切片（vulnerable > 0）→ 所有方块都是红色。",
    "WANNA PLAY TETRIS?": "想玩俄罗斯方块吗？",
    "Real autoplay preview · blue = fresh, red = stale · progress saves in your browser.": "真实自动游戏预览 · 蓝色 = 新鲜，红色 = 过期 · 进度自动保存在浏览器中。",
-   "PLAY →": "开始游戏 →"
+   "PLAY →": "开始游戏 →",
+   "dependency star: green/amber/red = per-package freshness; unknown packages inherit the project tier": "依赖星图：绿/黄/红 = 每个包的新鲜度；未知包沿用项目的新鲜度等级"
   },
   "rules": [
    [
@@ -696,8 +696,8 @@
     "$1 个过期 · $2 个新鲜 — 来自演示 CycloneDX 扫描的唯一名称（可能与当前看板行不同）"
    ],
    [
-    "^GitHub Dependency Graph root edges · (\\d+) first-level packages · freshness per dependency is not reported by this source$",
-    "GitHub Dependency Graph 根边 · $1 个第一层包 · 此来源不报告每个依赖的新鲜度"
+    "^GitHub Dependency Graph root edges · (\\d+) first-level packages · per-package freshness not reported; colours take this project's freshness tier$",
+    "GitHub Dependency Graph 根边 · $1 个第一层包 · 未提供每个包的新鲜度；颜色采用项目的新鲜度等级"
    ],
    [
     "^← ALL (.+) PROJECTS$",

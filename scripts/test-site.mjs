@@ -1601,6 +1601,42 @@ async function run() {
     await click('#tetrisClose');
   });
 
+  await test('a red project colors its dependency star, center and chips by the project tier when per-package freshness is unknown', async () => {
+    await openPage('world.html');
+    await clickPlanet('npm');
+    const target = 'better-auth/better-auth';
+    const row = ROWS.find((r) => r.slug === target);
+    assert.ok(row);
+    const targetQ = Math.max(0, Math.round(100 * (row.deps - row.outdated) / row.deps));
+    assert.ok(targetQ < 25, 'fixture project must be red');
+    const clicked = await ev(`(() => { const n = [...document.querySelectorAll('#eco .pnode')].find(x => (x.getAttribute('aria-label') || '').startsWith(${JSON.stringify(target + ' —')})); if (!n) return false; n.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; })()`);
+    assert.equal(clicked, true);
+    await waitFor('red project dossier', async () => (await text('#dos-kicker')).startsWith('PROJECT DOSSIER'), 5000);
+    await waitFor('red project zoom animation', async () => (await text('#backbar')).startsWith('← PROJECTS ') && await ev('document.getElementById("dep").style.opacity === "1" && !window.__dwAnimating()'), 5000);
+    const view = JSON.parse(await ev(`JSON.stringify({
+      fills: [...new Set([...document.querySelectorAll('#dep .dnode .ddot')].map(n => n.getAttribute('fill')))],
+      lines: [...new Set([...document.querySelectorAll('#dep .qthread')].map(n => n.getAttribute('stroke')))],
+      chips: [...new Set([...document.querySelectorAll('#dos-body .dep-list .chip')].map(n => n.className))],
+      centerStroke: (document.querySelector('#dep-home circle:nth-of-type(2)') || {}).getAttribute ? document.querySelector('#dep-home circle:nth-of-type(2)').getAttribute('stroke') : null,
+      meta: (document.querySelector('#dos-body .dep-meta') || {}).textContent || '',
+      nodes: document.querySelectorAll('#dep .dnode').length,
+      legend: document.querySelector('.legend').textContent
+    })`));
+    assert.ok(view.nodes > 10, 'red project has a dependency star');
+    assert.deepEqual(view.fills, ['#ff5d55'], 'every unknown per-package node inherits the red project tier');
+    assert.deepEqual(view.lines, ['#ff5d55'], 'threads follow the same project-tier color');
+    assert.ok(view.chips.length === 1 && /chip major/.test(view.chips[0]), 'dependency chips are red too');
+    assert.equal(view.centerStroke, '#ff5d55', 'the project ring also reflects its freshness tier');
+    assert.match(view.meta, /per-package freshness not reported; colours take this project's freshness tier/);
+    assert.match(view.legend, /unknown packages inherit the project tier/);
+
+    await openPage('world.html');
+    await clickPlanet('npm');
+    await openReact();
+    const demoFills = JSON.parse(await ev('JSON.stringify([...new Set([...document.querySelectorAll("#dep .dnode .ddot")].map(n => n.getAttribute("fill")))])'));
+    assert.ok(demoFills.length > 1, 'demo projects with per-package data keep their individual freshness colors');
+  });
+
   console.log(`\nSummary: ${stats.passed} passed, ${stats.failed} failed`);
   if (stats.failures.length) console.log(stats.failures.join('\n'));
 }

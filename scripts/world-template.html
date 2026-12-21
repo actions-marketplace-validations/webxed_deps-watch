@@ -568,7 +568,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       <div><span class="sw orange"></span>amber — 25–49% fresh</div>
       <div><span class="sw red"></span>red — &lt;25% fresh</div>
       <div class="tiny">line: planet → project · dot size = dependencies · click a dot → dependency star</div>
-      <div class="tiny">in a dependency star: slate threads = freshness not reported by GitHub graph</div>
+      <div class="tiny">dependency star: green/amber/red = per-package freshness; unknown packages inherit the project tier</div>
       <div class="tiny">LEFT-DRAG — pan: left/right · up/down</div>
     </div>
 
@@ -1069,14 +1069,15 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     var short = p.slug.split('/')[1] || p.slug;
     if (short.length > 16) short = short.slice(0, 15) + '…';
     var fsz = Math.max(12, Math.min(22, 190 / Math.max(5, short.length)));
+    var tierCol = TCOLOR[p.tier] || e.color;
     var parts = [];
     parts.push(
       '<g id="dep-home" style="cursor:pointer" role="button" tabindex="0" aria-label="Back to ' + esc(p.eco) + ' projects">' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="108" fill="' + e.color + '" opacity=".06"/>' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="' + pr + '" fill="#0a141c" stroke="' + e.color + '" stroke-width="2.5"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="108" fill="' + tierCol + '" opacity=".08"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + pr + '" fill="#0a141c" stroke="' + tierCol + '" stroke-width="2.5"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + pr + '" fill="url(#planetShine)" opacity=".9"/>' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (pr + 13) + '" fill="none" stroke="' + e.color + '" stroke-opacity=".3" stroke-dasharray="3 5"/>' +
-      '<text x="700" y="' + (cy + 3) + '" text-anchor="middle" font-size="' + fsz.toFixed(0) + '" font-weight="700" fill="' + e.color + '">' + esc(short) + '</text>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (pr + 13) + '" fill="none" stroke="' + tierCol + '" stroke-opacity=".3" stroke-dasharray="3 5"/>' +
+      '<text x="700" y="' + (cy + 3) + '" text-anchor="middle" font-size="' + fsz.toFixed(0) + '" font-weight="700" fill="' + tierCol + '">' + esc(short) + '</text>' +
       '<text x="700" y="' + (cy + 23) + '" text-anchor="middle" font-size="9.5" fill="#a9bfa1">PROJECT · FIRST-LEVEL DEPS ' + n + '</text>' +
       '<text x="700" y="' + (cy + 38) + '" text-anchor="middle" font-size="9.5" fill="#7e9579">' + esc(p.slug) + '</text>' +
       '</g>'
@@ -1092,7 +1093,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       var ang = i * 2.399963229728653;
       var x = cx + rr * Math.cos(ang);
       var y = cy + rr * Math.sin(ang) * 0.82;
-      var col = d.tier === 'slate' ? '#7f9bb5' : (TCOLOR[d.tier] || '#7f9bb5');
+      var col = d.tier === 'slate' ? tierCol : (TCOLOR[d.tier] || tierCol);
       var nr = n > 900 ? 1.9 : n > 400 ? 2.5 : 3.4;
       var lw = n > 900 ? 0.55 : n > 400 ? 0.7 : 0.9;
       parts.push('<line class="qthread" x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" ' +
@@ -1102,7 +1103,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       var shortn = d.n.length > 30 ? d.n.slice(0, 29) + '…' : d.n;
       var toRight = x < 1000;
       var tx = toRight ? x + nr + 4 : x - nr - 4;
-      parts.push('<text class="pnlabel" data-cx="' + x.toFixed(1) + '" data-cy="' + y.toFixed(1) + '" data-w="0" x="' + tx.toFixed(1) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="' + (toRight ? 'start' : 'end') + '" font-size="10" opacity="0" fill="' + (d.tier === 'slate' ? '#a9c0d0' : '#d9e5cc') + '" ' +
+      parts.push('<text class="pnlabel" data-cx="' + x.toFixed(1) + '" data-cy="' + y.toFixed(1) + '" data-w="0" x="' + tx.toFixed(1) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="' + (toRight ? 'start' : 'end') + '" font-size="10" opacity="0" fill="' + '#d9e5cc' + '" ' +
         'style="paint-order:stroke;stroke:#030805;stroke-width:3px;stroke-linejoin:round;font-family:Consolas,monospace;pointer-events:none">' + esc(shortn) + '</text>');
     }
     gDep.innerHTML = parts.join('');
@@ -1235,14 +1236,14 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     if (dd.source !== 'none') {
       var oldCount = 0, freshCount = 0;
       var chips = dd.items.map(function (d) {
-        if (d.tier === 'slate') return '<span class="chip unk">' + esc(d.n) + '</span>';
+        if (d.tier === 'slate') return '<span class="chip ' + (p.tier === 'green' ? 'fresh' : p.tier === 'red' ? 'major' : 'minor') + '">' + esc(d.n) + '</span>';
         if (d.tier === 'green') { freshCount++; return '<span class="chip fresh">' + esc(d.n) + '</span>'; }
         oldCount++;
         return '<span class="chip ' + (d.tier === 'red' ? 'major' : 'minor') + '">' + esc(d.n) + '</span>';
       }).join('');
       var dmeta;
       if (dd.source === 'demo') dmeta = oldCount + ' outdated · ' + freshCount + ' fresh — unique names from the demo CycloneDX scan (may differ from the current board row)';
-      else dmeta = 'GitHub Dependency Graph root edges · ' + dd.items.length + ' first-level packages · freshness per dependency is not reported by this source';
+      else dmeta = 'GitHub Dependency Graph root edges · ' + dd.items.length + ' first-level packages · per-package freshness not reported; colours take this project\'s freshness tier';
       directHtml = '<h3>DIRECT DEPENDENCIES · FIRST LEVEL · ' + dd.items.length + '</h3>' +
         '<div class="dep-meta">' + dmeta + '</div>' +
         '<div class="dep-list">' + chips + '</div>';

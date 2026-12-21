@@ -426,7 +426,10 @@ async function run() {
     assert.equal(w.tetrisBtn, 'none');
     assert.match(await text('#dos-body'), /\[ SELECT A PLANET \]/);
     assert.equal(await count('#planets .planet'), ECOS.length);
-    assert.equal(await ev('document.getElementById("worldstats").textContent.includes("952")'), true);
+    assert.equal(
+      await ev(`document.getElementById("worldstats").textContent.includes(${JSON.stringify(ROWS.length + ' projects')})`),
+      true,
+    );
   });
 
   await test('spin toggle flips SPIN ON/OFF', async () => {

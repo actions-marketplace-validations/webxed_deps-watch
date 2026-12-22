@@ -9,10 +9,10 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-21T10:43Z · deps-watch 1.130.1 · catalog generated 2026-12-21T10:43Z
-- **185** of 967 scanned repositories have no known advisories
+- Snapshot: 2026-12-22T10:21Z · deps-watch 1.130.1 · catalog generated 2026-12-22T10:21Z
+- **188** of 981 scanned repositories have no known advisories
 - 18 of them are also fully up to date (no outdated dependencies)
-- By ecosystem: npm 70 · maven 39 · pypi 22 · composer 13 · pub 12 · rubygems 11 · go 8 · nuget 6 · cargo 4
+- By ecosystem: npm 73 · maven 39 · pypi 22 · composer 13 · pub 12 · rubygems 11 · go 8 · nuget 6 · cargo 4
 
 Filter, sort and inspect: [the board · clean page](https://webxed.github.io/deps-watch/clean.html).
 The machine-readable form is [clean.json](clean.json). Corrections:
@@ -177,9 +177,12 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [hafrey1/LunaTV-config](https://github.com/hafrey1/LunaTV-config) | npm | 1 | 1 | — | 2026-12-16 |
 | [internetarchive/openlibrary](https://github.com/internetarchive/openlibrary) | pypi | 56 | 39 | — | 2026-12-16 |
 | [JetBrains/thinkrail](https://github.com/JetBrains/thinkrail) | npm | 41 | 21 | — | 2026-12-16 |
+| [keepassxreboot/keepassxc-browser](https://github.com/keepassxreboot/keepassxc-browser) | npm | 1 | 1 | — | 2026-12-22 |
 | [kelektiv/node-cron](https://github.com/kelektiv/node-cron) | npm | 2 | 0 ✓ | — | 2026-12-16 |
 | [kovidgoyal/kitty](https://github.com/kovidgoyal/kitty) | pypi | 34 | 7 | — | 2026-12-16 |
+| [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons) | npm | 34 | 12 | — | 2026-12-22 |
 | [liyupi/sql-generator](https://github.com/liyupi/sql-generator) | npm | 5 | 5 | — | 2026-12-16 |
+| [lklynet/aurral](https://github.com/lklynet/aurral) | npm | 45 | 8 | — | 2026-12-22 |
 | [lovell/sharp](https://github.com/lovell/sharp) | npm | 14 | 3 | — | 2026-12-16 |
 | [mattpocock/sandcastle](https://github.com/mattpocock/sandcastle) | npm | 3 | 1 | — | 2026-12-16 |
 | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | npm | 1 | 1 | — | 2026-12-16 |

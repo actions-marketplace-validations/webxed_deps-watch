@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **968** · dependencies: **101,483** ·
-packages with advisories: **11472** · critical/high advisories:
-**2013/15435**.
+Projects: **982** · dependencies: **102,563** ·
+packages with advisories: **11664** · critical/high advisories:
+**2025/15501**.
 
-Last refresh: 2026-12-21T10:43Z · deps-watch: 1.130.1 ·
+Last refresh: 2026-12-22T10:21Z · deps-watch: 1.130.1 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -166,6 +166,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | npm | 56 | 28 | 22 | 1 | 37 | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
 | [dylang/npm-check](https://github.com/dylang/npm-check) | npm | 33 | 2 | 32 | 9 | 29 | — |
 | [sinelaw/fresh](https://github.com/sinelaw/fresh) | cargo | 118 | 78 | 31 | 3 | 35 | — |
+| [greghesp/ha-bambulab](https://github.com/greghesp/ha-bambulab) | pypi | 8 | 7 | 3 | 5 | 33 | — |
 | [3441293738/creatorhub](https://github.com/3441293738/creatorhub) | pypi | 35 | 28 | 3 | 5 | 32 | [#65](https://github.com/3441293738/creatorhub/pull/65) |
 | [aandrew-me/ytDownloader](https://github.com/aandrew-me/ytDownloader) | npm | 7 | 6 | 10 | 1 | 36 | — |
 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | npm | 111 | 77 | 14 | 1 | 35 | — |
@@ -353,6 +354,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [agent-substrate/substrate](https://github.com/agent-substrate/substrate) | go | 841 | 493 | 25 | 1 | 9 | — |
 | [cloudflare/workers-sdk](https://github.com/cloudflare/workers-sdk) | npm | 117 | 94 | 8 | 1 | 9 | — |
 | [OhMyGuus/I-Still-Dont-Care-About-Cookies](https://github.com/OhMyGuus/I-Still-Dont-Care-About-Cookies) | npm | 3 | 2 | 10 | 0 | 10 | — |
+| [feldera/feldera](https://github.com/feldera/feldera) | cargo | 332 | 237 | 44 | 1 | 9 | — |
 | [rust-lang/rust](https://github.com/rust-lang/rust) | cargo | 417 | 239 | 42 | 1 | 8 | — |
 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | npm | 121 | 81 | 9 | 3 | 6 | — |
 | [bitwarden/android](https://github.com/bitwarden/android) | maven | 93 | 33 | 5 | 2 | 7 | — |
@@ -388,6 +390,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [illuspas/Node-Media-Server](https://github.com/illuspas/Node-Media-Server) | npm | 16 | 13 | 7 | 1 | 6 | — |
 | [meta/jscodeshift](https://github.com/meta/jscodeshift) | npm | 21 | 18 | 5 | 1 | 6 | — |
 | [radix-ui/primitives](https://github.com/radix-ui/primitives) | npm | 9 | 6 | 1 | 5 | 2 | — |
+| [Jamailar/Beav](https://github.com/Jamailar/Beav) | cargo | 103 | 88 | 48 | 2 | 5 | — |
 | [anomalyco/models.dev](https://github.com/anomalyco/models.dev) | npm | 8 | 5 | 2 | 0 | 6 | — |
 | [google/clusterfuzz](https://github.com/google/clusterfuzz) | pypi | 1 | 1 | 7 | 0 | 6 | — |
 | [gptme/gptme](https://github.com/gptme/gptme) | pypi | 151 | 68 | 27 | 1 | 5 | — |
@@ -409,6 +412,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [getzep/graphiti](https://github.com/getzep/graphiti) | pypi | 22 | 22 | 5 | 1 | 5 | — |
 | [software-mansion/argent](https://github.com/software-mansion/argent) | npm | 50 | 30 | 6 | 0 | 6 | — |
 | [tailscale/tailscale](https://github.com/tailscale/tailscale) | go | 398 | 182 | 16 | 0 | 6 | — |
+| [google-research/tabfm](https://github.com/google-research/tabfm) | pypi | 67 | 58 | 7 | 2 | 4 | — |
+| [GoogleCloudPlatform/PerfKitBenchmarker](https://github.com/GoogleCloudPlatform/PerfKitBenchmarker) | pypi | 46 | 46 | 12 | 0 | 6 | — |
 | [fatedier/frp](https://github.com/fatedier/frp) | go | 68 | 31 | 4 | 1 | 4 | — |
 | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | npm | 160 | 130 | 19 | 1 | 4 | — |
 | [tauri-apps/tauri](https://github.com/tauri-apps/tauri) | cargo | 181 | 105 | 13 | 0 | 5 | — |
@@ -513,6 +518,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [wevm/wagmi](https://github.com/wevm/wagmi) | npm | 41 | 34 | 1 | 1 | 2 | — |
 | [wotakumoe/wotaku](https://github.com/wotakumoe/wotaku) | npm | 43 | 32 | 2 | 0 | 3 | — |
 | [zloirock/core-js](https://github.com/zloirock/core-js) | npm | 15 | 9 | 6 | 0 | 3 | — |
+| [ekzhu/datasketch](https://github.com/ekzhu/datasketch) | pypi | 2 | 2 | 2 | 1 | 2 | — |
+| [microsoft/openvmm](https://github.com/microsoft/openvmm) | cargo | 172 | 143 | 24 | 0 | 3 | — |
 | [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) | npm | 124 | 18 | 15 | 0 | 2 | — |
 | [NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra) | maven | 91 | 47 | 1 | 0 | 2 | — |
 | [openai/codex](https://github.com/openai/codex) | cargo | 290 | 208 | 36 | 0 | 2 | — |
@@ -567,6 +574,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [storytold/deckcraft](https://github.com/storytold/deckcraft) | cargo | 39 | 26 | 13 | 1 | 1 | — |
 | [streamyfin/streamyfin](https://github.com/streamyfin/streamyfin) | npm | 98 | 63 | 1 | 0 | 2 | — |
 | [64bit/async-openai](https://github.com/64bit/async-openai) | cargo | 43 | 41 | 8 | 0 | 2 | — |
+| [edrlab/thorium-reader](https://github.com/edrlab/thorium-reader) | npm | 84 | 19 | 2 | 0 | 2 | — |
+| [Kopuz-org/kopuz](https://github.com/Kopuz-org/kopuz) | cargo | 155 | 94 | 47 | 1 | 1 | — |
 | [flutter/flutter](https://github.com/flutter/flutter) | pub | 217 | 67 | 4 | 0 | 1 | — |
 | [microsoft/playwright](https://github.com/microsoft/playwright) | npm | 25 | 12 | 1 | 0 | 1 | — |
 | [nextcloud/server](https://github.com/nextcloud/server) | composer | 45 | 14 | 3 | 1 | 0 | — |
@@ -653,6 +662,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [vectordotdev/vector](https://github.com/vectordotdev/vector) | cargo | 324 | 152 | 19 | 0 | 1 | — |
 | [vega/vega](https://github.com/vega/vega) | npm | 54 | 22 | 2 | 0 | 1 | — |
 | [eclipse-iceoryx/iceoryx2](https://github.com/eclipse-iceoryx/iceoryx2) | cargo | 50 | 35 | 13 | 0 | 1 | — |
+| [google-deepmind/mujoco_playground](https://github.com/google-deepmind/mujoco_playground) | pypi | 16 | 8 | 1 | 0 | 1 | — |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 4 | 0 | 0 | 0 | — |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 9 | 0 | 0 | 0 | — |
 | [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 49 | 29 | 0 | 0 | 0 | — |
@@ -1011,6 +1021,10 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [billchurch/webssh2](https://github.com/billchurch/webssh2) | npm | 12 | 7 | 0 | 0 | 0 | — |
 | [chhoumann/quickadd](https://github.com/chhoumann/quickadd) | npm | 9 | 4 | 0 | 0 | 0 | — |
 | [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) | cargo | 88 | 35 | 27 | 0 | 0 | — |
+| [erkamyaman/sleepytoken](https://github.com/erkamyaman/sleepytoken) | cargo | 15 | 0 | 2 | 0 | 0 | — |
+| [keepassxreboot/keepassxc-browser](https://github.com/keepassxreboot/keepassxc-browser) | npm | 1 | 1 | 0 | 0 | 0 | — |
+| [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons) | npm | 34 | 12 | 0 | 0 | 0 | — |
+| [lklynet/aurral](https://github.com/lklynet/aurral) | npm | 45 | 8 | 0 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes

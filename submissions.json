@@ -190,6 +190,26 @@
       "repo": "gkjohnson/three-mesh-bvh",
       "number": 1058,
       "note": "dev dependency refresh: 7 -> 2 vulnerable after ranged npm update (babel/runtime, ajv, fflate, semver, ws), then jsdom 26->31.3.0 + puppeteer 25->26.3.0 pulls parse5 8.1.1 and zod 4.6.7 -> 0; 31508 tests passed; package.json + package-lock"
+    },
+    {
+      "repo": "rokartur/rscode",
+      "number": 1648,
+      "note": "native Cargo.lock cargo update after deps-watch scan #21: compatible lock refresh only; 6 unmaintained advisories remain (no fixed releases), 26 outdated remain; cargo metadata --locked OK"
+    },
+    {
+      "repo": "longbridge/gpui-kit",
+      "number": 5106,
+      "note": "deps-watch scan #22: clear 18 advisories (62->44, 45->40 packages; outdated 91->67) via targeted Cargo bumps cookie/curve25519-dalek/p521, astro 7.5.3, Vite 8.4.5 in both Bun locks; 44 findings remain mostly unmaintained"
+    },
+    {
+      "repo": "zed-industries/gpui",
+      "number": 977,
+      "note": "deps-watch scan: Cargo.lock cargo update, 52 packages refreshed, outdated 42->25; five unmaintained advisories unchanged (paste, ttf-parser, zbus_names, zvariant, zvariant_derive); cargo metadata --locked OK"
+    },
+    {
+      "repo": "AlexsJones/llmfit",
+      "number": 1487,
+      "note": "deps-watch scan #23: 46->2 advisories, 24->2 affected packages; llmfit-web Vite5->8/Vitest2->5/jsdom26->31/testing libs + allowedHosts [] fix; targeted Cargo bumps incl plist->quick-xml0.42; 43 web tests passed, build passed, cargo check default members passed; chrono and curve25519 remain"
     }
   ],
   "issues": [

@@ -349,6 +349,10 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 
 | repository | eco | verdict | why |
 |---|---|---|---|
+| AlexsJones/llmfit | cargo | PR #1487 | deps-watch scan #23: 46->2 advisories; web toolchain majors + allowedHosts fix, targeted Cargo bumps; chrono and curve25519 remain |
+| zed-industries/gpui | cargo | PR #977 | deps-watch scan: Cargo.lock-only refresh, 42->25 outdated; 5 unmaintained advisories remain with no fixed releases |
+| longbridge/gpui-kit | cargo | PR #5106 | deps-watch scan #22: 18 advisories cleared (62->44), 45->40 packages, outdated 91->67; Astro/Vite/Cargo locks, 44 remain mostly unmaintained |
+| rokartur/rscode | cargo | PR #1648 | deps-watch scan #21: cargo update compatible lock refresh; 6 unmaintained advisories remain without fixed releases |
 | gkjohnson/three-mesh-bvh | npm | PR #1058 | dev advisory refresh 7 -> 2 by npm update, then jsdom 26->31.3.0 + puppeteer 25->26.3.0 clears parse5 and zod -> 0; tests 31508 passed |
 | hairyhenderson/gomplate | go | PR #3054 closed | owner hairyhenderson: brotli is not compiled into gomplate; govulncheck clean; closed as invalid — do not re-open |
 | JuliusBrussee/caveman | go | PR #1725 | gobwas/ws 1.5.0 -> 1.6.1 only (go.mod/go.sum); GO-2026-7150; 4 -> 3 vulnerable overall, rest already covered by #1692/#1691, #1700, #1701 |

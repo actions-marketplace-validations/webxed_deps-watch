@@ -190,6 +190,11 @@
       "repo": "gkjohnson/three-mesh-bvh",
       "number": 1058,
       "note": "dev dependency refresh: 7 -> 2 vulnerable after ranged npm update (babel/runtime, ajv, fflate, semver, ws), then jsdom 26->31.3.0 + puppeteer 25->26.3.0 pulls parse5 8.1.1 and zod 4.6.7 -> 0; 31508 tests passed; package.json + package-lock"
+    },
+    {
+      "repo": "rokartur/rscode",
+      "number": 1648,
+      "note": "native Cargo.lock cargo update after deps-watch scan #21: compatible lock refresh only; 6 unmaintained advisories remain (no fixed releases), 26 outdated remain; cargo metadata --locked OK"
     }
   ],
   "issues": [

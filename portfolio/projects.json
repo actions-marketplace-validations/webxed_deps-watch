@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T12:09Z",
+ "updatedAt": "2026-12-23T12:47Z",
  "projects": [
   {
    "slug": "0xPlaygrounds/rig",
@@ -3168,6 +3168,10 @@
   {
    "slug": "rohitg00/agentmemory",
    "eco": "npm"
+  },
+  {
+   "slug": "rokartur/rscode",
+   "eco": "cargo"
   },
   {
    "slug": "rolldown/rolldown",

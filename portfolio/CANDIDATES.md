@@ -349,6 +349,7 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 
 | repository | eco | verdict | why |
 |---|---|---|---|
+| zed-industries/gpui | cargo | PR #977 | deps-watch scan: Cargo.lock-only refresh, 42->25 outdated; 5 unmaintained advisories remain with no fixed releases |
 | longbridge/gpui-kit | cargo | PR #5106 | deps-watch scan #22: 18 advisories cleared (62->44), 45->40 packages, outdated 91->67; Astro/Vite/Cargo locks, 44 remain mostly unmaintained |
 | rokartur/rscode | cargo | PR #1648 | deps-watch scan #21: cargo update compatible lock refresh; 6 unmaintained advisories remain without fixed releases |
 | gkjohnson/three-mesh-bvh | npm | PR #1058 | dev advisory refresh 7 -> 2 by npm update, then jsdom 26->31.3.0 + puppeteer 25->26.3.0 clears parse5 and zod -> 0; tests 31508 passed |

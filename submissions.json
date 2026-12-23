@@ -200,6 +200,11 @@
       "repo": "longbridge/gpui-kit",
       "number": 5106,
       "note": "deps-watch scan #22: clear 18 advisories (62->44, 45->40 packages; outdated 91->67) via targeted Cargo bumps cookie/curve25519-dalek/p521, astro 7.5.3, Vite 8.4.5 in both Bun locks; 44 findings remain mostly unmaintained"
+    },
+    {
+      "repo": "zed-industries/gpui",
+      "number": 977,
+      "note": "deps-watch scan: Cargo.lock cargo update, 52 packages refreshed, outdated 42->25; five unmaintained advisories unchanged (paste, ttf-parser, zbus_names, zvariant, zvariant_derive); cargo metadata --locked OK"
     }
   ],
   "issues": [

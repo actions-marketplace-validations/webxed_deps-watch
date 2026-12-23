@@ -9,10 +9,10 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-22T10:21Z · deps-watch 1.130.1 · catalog generated 2026-12-22T10:21Z
-- **188** of 981 scanned repositories have no known advisories
+- Snapshot: 2026-12-23T10:13Z · deps-watch 1.130.1 · catalog generated 2026-12-23T10:13Z
+- **192** of 996 scanned repositories have no known advisories
 - 18 of them are also fully up to date (no outdated dependencies)
-- By ecosystem: npm 73 · maven 39 · pypi 22 · composer 13 · pub 12 · rubygems 11 · go 8 · nuget 6 · cargo 4
+- By ecosystem: npm 77 · maven 39 · pypi 22 · composer 13 · pub 12 · rubygems 11 · go 8 · nuget 6 · cargo 4
 
 Filter, sort and inspect: [the board · clean page](https://webxed.github.io/deps-watch/clean.html).
 The machine-readable form is [clean.json](clean.json). Corrections:
@@ -198,12 +198,16 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [processing/p5.js](https://github.com/processing/p5.js) | npm | 13 | 5 | — | 2026-12-16 |
 | [pydata/xarray](https://github.com/pydata/xarray) | pypi | 3 | 3 | — | 2026-12-16 |
 | [react-grid-layout/react-grid-layout](https://github.com/react-grid-layout/react-grid-layout) | npm | 2 | 0 ✓ | — | 2026-12-16 |
+| [saadkamal/opensky](https://github.com/saadkamal/opensky) | npm | 5 | 2 | — | 2026-12-23 |
+| [SabakiHQ/Sabaki](https://github.com/SabakiHQ/Sabaki) | npm | 24 | 3 | — | 2026-12-23 |
 | [shaka-project/shaka-player](https://github.com/shaka-project/shaka-player) | npm | 1 | 0 ✓ | — | 2026-12-16 |
 | [sindresorhus/file-type](https://github.com/sindresorhus/file-type) | npm | 4 | 3 | — | 2026-12-16 |
+| [solana-foundation/solana-web3.js](https://github.com/solana-foundation/solana-web3.js) | npm | 14 | 8 | — | 2026-12-23 |
 | [soxoj/maigret](https://github.com/soxoj/maigret) | pypi | 4 | 1 | — | 2026-12-16 |
 | [spencermountain/compromise](https://github.com/spencermountain/compromise) | npm | 10 | 7 | — | 2026-12-16 |
 | [spencermountain/spacetime](https://github.com/spencermountain/spacetime) | npm | 2 | 2 | — | 2026-12-16 |
 | [stumpy-dev/stumpy](https://github.com/stumpy-dev/stumpy) | pypi | 4 | 4 | — | 2026-12-17 |
+| [Sync-in/server](https://github.com/Sync-in/server) | npm | 88 | 37 | — | 2026-12-23 |
 | [timgit/pg-boss](https://github.com/timgit/pg-boss) | npm | 17 | 5 | — | 2026-12-17 |
 | [vercel-labs/ui](https://github.com/vercel-labs/ui) | npm | 26 | 21 | — | 2026-12-17 |
 | [vuetifyjs/vuetify](https://github.com/vuetifyjs/vuetify) | npm | 1 | 1 | — | 2026-12-17 |

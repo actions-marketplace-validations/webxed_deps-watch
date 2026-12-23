@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **982** · dependencies: **102,563** ·
-packages with advisories: **11664** · critical/high advisories:
-**2025/15501**.
+Projects: **997** · dependencies: **103,449** ·
+packages with advisories: **11838** · critical/high advisories:
+**2065/15751**.
 
-Last refresh: 2026-12-22T10:21Z · deps-watch: 1.130.1 ·
+Last refresh: 2026-12-23T10:13Z · deps-watch: 1.130.1 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -71,6 +71,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [alibaba/spring-ai-alibaba](https://github.com/alibaba/spring-ai-alibaba) | maven | 161 | 129 | 71 | 15 | 114 | — |
 | [firebase/firebase-tools](https://github.com/firebase/firebase-tools) | npm | 113 | 98 | 71 | 5 | 122 | — |
 | [dstackai/dstack](https://github.com/dstackai/dstack) | pypi | 206 | 155 | 75 | 16 | 107 | — |
+| [skyrl-project/SkyRL](https://github.com/skyrl-project/SkyRL) | pypi | 32 | 30 | 23 | 14 | 106 | — |
 | [phcode-dev/phoenix](https://github.com/phcode-dev/phoenix) | npm | 95 | 40 | 63 | 8 | 110 | [#3321](https://github.com/phcode-dev/phoenix/pull/3321) |
 | [rocketride-org/rocketride-server](https://github.com/rocketride-org/rocketride-server) | pypi | 264 | 227 | 39 | 13 | 103 | — |
 | [Figma-Linux/figma-linux](https://github.com/Figma-Linux/figma-linux) | npm | 39 | 33 | 47 | 7 | 106 | — |
@@ -137,10 +138,12 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [ArcReel/ArcReel](https://github.com/ArcReel/ArcReel) | pypi | 111 | 69 | 4 | 6 | 42 | — |
 | [codecentric/spring-boot-admin](https://github.com/codecentric/spring-boot-admin) | maven | 106 | 22 | 36 | 6 | 42 | — |
 | [shakacode/react_on_rails](https://github.com/shakacode/react_on_rails) | rubygems | 286 | 115 | 57 | 8 | 40 | — |
+| [nottelabs/notte](https://github.com/nottelabs/notte) | pypi | 143 | 113 | 16 | 6 | 42 | — |
 | [ginlix-ai/LangAlpha](https://github.com/ginlix-ai/LangAlpha) | pypi | 174 | 105 | 27 | 5 | 42 | — |
 | [primefaces/primevue](https://github.com/primefaces/primevue) | npm | 45 | 6 | 32 | 4 | 43 | — |
 | [netease-youdao/LobsterAI](https://github.com/netease-youdao/LobsterAI) | npm | 184 | 121 | 25 | 1 | 46 | — |
 | [Wei-Shaw/claude-relay-service](https://github.com/Wei-Shaw/claude-relay-service) | npm | 36 | 32 | 27 | 2 | 45 | — |
+| [NVIDIA-NeMo/RL](https://github.com/NVIDIA-NeMo/RL) | pypi | 79 | 73 | 11 | 8 | 39 | — |
 | [Zleap-AI/SAG-Wiki](https://github.com/Zleap-AI/SAG-Wiki) | cargo | 284 | 173 | 34 | 9 | 37 | — |
 | [usebruno/bruno](https://github.com/usebruno/bruno) | npm | 198 | 134 | 24 | 2 | 44 | — |
 | [mwilliamson/mammoth.js](https://github.com/mwilliamson/mammoth.js) | npm | 18 | 12 | 29 | 7 | 38 | — |
@@ -154,6 +157,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [cordiverse/cordis](https://github.com/cordiverse/cordis) | npm | 67 | 34 | 12 | 1 | 41 | — |
 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | cargo | 111 | 102 | 26 | 13 | 29 | — |
 | [digitalsamba/agent-video-toolkit](https://github.com/digitalsamba/agent-video-toolkit) | pypi | 20 | 20 | 6 | 6 | 36 | — |
+| [stacks-network/stacks-core](https://github.com/stacks-network/stacks-core) | cargo | 102 | 70 | 41 | 9 | 33 | — |
 | [maybe-finance/maybe](https://github.com/maybe-finance/maybe) | rubygems | 13 | 12 | 35 | 6 | 35 | — |
 | [pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat) | pypi | 24 | 18 | 3 | 5 | 36 | — |
 | [Christ9038/Ydisks-Xianyu-Helper](https://github.com/Christ9038/Ydisks-Xianyu-Helper) | go | 81 | 64 | 24 | 7 | 34 | — |
@@ -240,6 +244,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [zzet/gortex](https://github.com/zzet/gortex) | go | 358 | 35 | 9 | 4 | 19 | — |
 | [lancedb/lancedb](https://github.com/lancedb/lancedb) | cargo | 144 | 94 | 35 | 0 | 23 | — |
 | [vortex-data/vortex](https://github.com/vortex-data/vortex) | cargo | 226 | 71 | 13 | 1 | 22 | — |
+| [nightscout/cgm-remote-monitor](https://github.com/nightscout/cgm-remote-monitor) | npm | 66 | 38 | 19 | 2 | 21 | — |
 | [laravel/framework](https://github.com/laravel/framework) | composer | 71 | 69 | 11 | 0 | 22 | — |
 | [cartography-cncf/cartography](https://github.com/cartography-cncf/cartography) | pypi | 72 | 63 | 10 | 2 | 20 | — |
 | [ikuaitu/vue-fabric-editor](https://github.com/ikuaitu/vue-fabric-editor) | npm | 59 | 20 | 8 | 2 | 20 | — |
@@ -439,6 +444,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [ranaroussi/yfinance](https://github.com/ranaroussi/yfinance) | pypi | 11 | 11 | 4 | 0 | 5 | — |
 | [unovue/inspira-ui](https://github.com/unovue/inspira-ui) | npm | 41 | 29 | 3 | 0 | 5 | — |
 | [aubepkg/aube](https://github.com/aubepkg/aube) | cargo | 97 | 56 | 5 | 0 | 5 | — |
+| [rust-lang/this-week-in-rust](https://github.com/rust-lang/this-week-in-rust) | pypi | 46 | 33 | 22 | 1 | 4 | — |
 | [denoland/deno](https://github.com/denoland/deno) | cargo | 402 | 189 | 20 | 1 | 3 | — |
 | [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | go | 442 | 165 | 9 | 0 | 4 | — |
 | [fmhy/edit](https://github.com/fmhy/edit) | npm | 54 | 9 | 3 | 0 | 4 | — |
@@ -480,6 +486,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [miroslavpejic85/mirotalksfu](https://github.com/miroslavpejic85/mirotalksfu) | npm | 49 | 9 | 8 | 1 | 3 | — |
 | [plotly/dash](https://github.com/plotly/dash) | pypi | 58 | 35 | 11 | 2 | 2 | — |
 | [usesend/useSend](https://github.com/usesend/useSend) | npm | 112 | 99 | 4 | 0 | 4 | — |
+| [rust-lang-nursery/rust-cookbook](https://github.com/rust-lang-nursery/rust-cookbook) | cargo | 113 | 95 | 17 | 0 | 4 | — |
 | [discourse/discourse](https://github.com/discourse/discourse) | rubygems | 137 | 52 | 3 | 0 | 3 | — |
 | [symfony/symfony](https://github.com/symfony/symfony) | composer | 110 | 94 | 9 | 0 | 3 | — |
 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | npm | 21 | 7 | 1 | 1 | 2 | — |
@@ -663,6 +670,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [vega/vega](https://github.com/vega/vega) | npm | 54 | 22 | 2 | 0 | 1 | — |
 | [eclipse-iceoryx/iceoryx2](https://github.com/eclipse-iceoryx/iceoryx2) | cargo | 50 | 35 | 13 | 0 | 1 | — |
 | [google-deepmind/mujoco_playground](https://github.com/google-deepmind/mujoco_playground) | pypi | 16 | 8 | 1 | 0 | 1 | — |
+| [static-web-server/static-web-server](https://github.com/static-web-server/static-web-server) | cargo | 55 | 12 | 4 | 0 | 1 | — |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 4 | 0 | 0 | 0 | — |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 9 | 0 | 0 | 0 | — |
 | [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 49 | 29 | 0 | 0 | 0 | — |
@@ -1025,6 +1033,13 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [keepassxreboot/keepassxc-browser](https://github.com/keepassxreboot/keepassxc-browser) | npm | 1 | 1 | 0 | 0 | 0 | — |
 | [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons) | npm | 34 | 12 | 0 | 0 | 0 | — |
 | [lklynet/aurral](https://github.com/lklynet/aurral) | npm | 45 | 8 | 0 | 0 | 0 | — |
+| [nklmilojevic/sofka](https://github.com/nklmilojevic/sofka) | cargo | 50 | 10 | 1 | 0 | 0 | — |
+| [ovis-sh/ovis](https://github.com/ovis-sh/ovis) | npm | 38 | 22 | 1 | 0 | 0 | — |
+| [qingchencloud/clawpanel](https://github.com/qingchencloud/clawpanel) | npm | 31 | 27 | 19 | 0 | 0 | — |
+| [saadkamal/opensky](https://github.com/saadkamal/opensky) | npm | 5 | 2 | 0 | 0 | 0 | — |
+| [SabakiHQ/Sabaki](https://github.com/SabakiHQ/Sabaki) | npm | 24 | 3 | 0 | 0 | 0 | — |
+| [solana-foundation/solana-web3.js](https://github.com/solana-foundation/solana-web3.js) | npm | 14 | 8 | 0 | 0 | 0 | — |
+| [Sync-in/server](https://github.com/Sync-in/server) | npm | 88 | 37 | 0 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes

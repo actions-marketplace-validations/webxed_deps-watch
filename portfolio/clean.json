@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-22T10:21Z",
- "snapshot": "2026-12-22T10:21Z",
+ "generatedAt": "2026-12-23T10:13Z",
+ "snapshot": "2026-12-23T10:13Z",
  "appVersion": "1.130.1",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
- "totalScanned": 981,
- "totalClean": 188,
+ "totalScanned": 996,
+ "totalClean": 192,
  "byEco": {
-  "npm": 73,
+  "npm": 77,
   "pypi": 22,
   "nuget": 6,
   "maven": 39,
@@ -1954,6 +1954,28 @@
    "upToDate": true
   },
   {
+   "slug": "saadkamal/opensky",
+   "url": "https://github.com/saadkamal/opensky",
+   "eco": "npm",
+   "deps": 5,
+   "outdated": 2,
+   "stars": null,
+   "archived": false,
+   "scannedAt": "2026-12-23T10:12Z",
+   "upToDate": false
+  },
+  {
+   "slug": "SabakiHQ/Sabaki",
+   "url": "https://github.com/SabakiHQ/Sabaki",
+   "eco": "npm",
+   "deps": 24,
+   "outdated": 3,
+   "stars": null,
+   "archived": false,
+   "scannedAt": "2026-12-23T10:12Z",
+   "upToDate": false
+  },
+  {
    "slug": "shaka-project/shaka-player",
    "url": "https://github.com/shaka-project/shaka-player",
    "eco": "npm",
@@ -1973,6 +1995,17 @@
    "stars": null,
    "archived": false,
    "scannedAt": "2026-12-16T23:58Z",
+   "upToDate": false
+  },
+  {
+   "slug": "solana-foundation/solana-web3.js",
+   "url": "https://github.com/solana-foundation/solana-web3.js",
+   "eco": "npm",
+   "deps": 14,
+   "outdated": 8,
+   "stars": null,
+   "archived": false,
+   "scannedAt": "2026-12-23T10:13Z",
    "upToDate": false
   },
   {
@@ -2017,6 +2050,17 @@
    "stars": null,
    "archived": false,
    "scannedAt": "2026-12-17T00:00Z",
+   "upToDate": false
+  },
+  {
+   "slug": "Sync-in/server",
+   "url": "https://github.com/Sync-in/server",
+   "eco": "npm",
+   "deps": 88,
+   "outdated": 37,
+   "stars": null,
+   "archived": false,
+   "scannedAt": "2026-12-23T10:13Z",
    "upToDate": false
   },
   {

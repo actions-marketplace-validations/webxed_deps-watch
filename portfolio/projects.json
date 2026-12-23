@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T17:24Z",
+ "updatedAt": "2026-12-23T12:47Z",
  "projects": [
   {
    "slug": "0xPlaygrounds/rig",
@@ -2162,6 +2162,10 @@
    "eco": "pub"
   },
   {
+   "slug": "longbridge/gpui-kit",
+   "eco": "cargo"
+  },
+  {
    "slug": "longbridge/nsh",
    "eco": "cargo"
   },
@@ -3166,6 +3170,10 @@
    "eco": "npm"
   },
   {
+   "slug": "rokartur/rscode",
+   "eco": "cargo"
+  },
+  {
    "slug": "rolldown/rolldown",
    "eco": "cargo"
   },
@@ -3936,6 +3944,10 @@
   {
    "slug": "vimeo/psalm",
    "eco": "composer"
+  },
+  {
+   "slug": "vipmax/aera",
+   "eco": "cargo"
   },
   {
    "slug": "vladmihalcea/hypersistence-utils",

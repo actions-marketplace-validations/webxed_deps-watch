@@ -349,6 +349,7 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 
 | repository | eco | verdict | why |
 |---|---|---|---|
+| AlexsJones/llmfit | cargo | PR #1487 | deps-watch scan #23: 46->2 advisories; web toolchain majors + allowedHosts fix, targeted Cargo bumps; chrono and curve25519 remain |
 | zed-industries/gpui | cargo | PR #977 | deps-watch scan: Cargo.lock-only refresh, 42->25 outdated; 5 unmaintained advisories remain with no fixed releases |
 | longbridge/gpui-kit | cargo | PR #5106 | deps-watch scan #22: 18 advisories cleared (62->44), 45->40 packages, outdated 91->67; Astro/Vite/Cargo locks, 44 remain mostly unmaintained |
 | rokartur/rscode | cargo | PR #1648 | deps-watch scan #21: cargo update compatible lock refresh; 6 unmaintained advisories remain without fixed releases |

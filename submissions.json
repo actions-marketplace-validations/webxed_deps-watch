@@ -205,6 +205,11 @@
       "repo": "zed-industries/gpui",
       "number": 977,
       "note": "deps-watch scan: Cargo.lock cargo update, 52 packages refreshed, outdated 42->25; five unmaintained advisories unchanged (paste, ttf-parser, zbus_names, zvariant, zvariant_derive); cargo metadata --locked OK"
+    },
+    {
+      "repo": "AlexsJones/llmfit",
+      "number": 1487,
+      "note": "deps-watch scan #23: 46->2 advisories, 24->2 affected packages; llmfit-web Vite5->8/Vitest2->5/jsdom26->31/testing libs + allowedHosts [] fix; targeted Cargo bumps incl plist->quick-xml0.42; 43 web tests passed, build passed, cargo check default members passed; chrono and curve25519 remain"
     }
   ],
   "issues": [

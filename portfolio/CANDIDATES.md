@@ -349,7 +349,7 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 
 | repository | eco | verdict | why |
 |---|---|---|---|
-| hairyhenderson/gomplate | go | PR #3054 | brotli v1.2.2 -> v1.3.0 only (go.mod/go.sum); GO-2026-6888/CVE-2026-111497; vulnerable 2 -> 1 (remaining aws-sdk-go v1 advisories need v2 migration) |
+| hairyhenderson/gomplate | go | PR #3054 closed | owner hairyhenderson: brotli is not compiled into gomplate; govulncheck clean; closed as invalid — do not re-open |
 | JuliusBrussee/caveman | go | PR #1725 | gobwas/ws 1.5.0 -> 1.6.1 only (go.mod/go.sum); GO-2026-7150; 4 -> 3 vulnerable overall, rest already covered by #1692/#1691, #1700, #1701 |
 | NASA-AMMOS/3DTilesRendererJS | npm | PR #1844 | semver 6.3.1 -> 6.3.2 and colord 2.9.3 -> 2.14.1 (lockfile only); GHSA-rfgr-cjwv-66j6, GHSA-2wm5-q62r-hmrv; vulnerable 2 -> 0; npm test 787 passed |
 | physicsdolphin/nv-uefi-unlocker | cargo | PR #353 | rustix 1.1.5 -> 1.1.6 (Cargo.lock only); RUSTSEC-2026-0486; vulnerable 1 -> 0; cargo xt passes |

@@ -185,6 +185,11 @@
       "repo": "hairyhenderson/gomplate",
       "number": 3054,
       "note": "brotli v1.2.2 -> v1.3.0 only (go.mod/go.sum); GO-2026-6888/CVE-2026-111497; vulnerable packages 2 -> 1 (remaining aws-sdk-go v1 advisories need v2 migration); go build OK"
+    },
+    {
+      "repo": "gkjohnson/three-mesh-bvh",
+      "number": 1058,
+      "note": "dev dependency refresh: 7 -> 2 vulnerable after ranged npm update (babel/runtime, ajv, fflate, semver, ws), then jsdom 26->31.3.0 + puppeteer 25->26.3.0 pulls parse5 8.1.1 and zod 4.6.7 -> 0; 31508 tests passed; package.json + package-lock"
     }
   ],
   "issues": [

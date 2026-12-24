@@ -9,10 +9,10 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-23T10:13Z · deps-watch 1.130.1 · catalog generated 2026-12-23T10:13Z
-- **192** of 996 scanned repositories have no known advisories
+- Snapshot: 2026-12-24T10:30Z · deps-watch 1.130.1 · catalog generated 2026-12-24T10:30Z
+- **194** of 1009 scanned repositories have no known advisories
 - 18 of them are also fully up to date (no outdated dependencies)
-- By ecosystem: npm 77 · maven 39 · pypi 22 · composer 13 · pub 12 · rubygems 11 · go 8 · nuget 6 · cargo 4
+- By ecosystem: npm 79 · maven 39 · pypi 22 · composer 13 · rubygems 11 · pub 11 · go 8 · nuget 6 · cargo 5
 
 Filter, sort and inspect: [the board · clean page](https://webxed.github.io/deps-watch/clean.html).
 The machine-readable form is [clean.json](clean.json). Corrections:
@@ -45,7 +45,6 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [YunaiV/ruoyi-vue-pro](https://github.com/YunaiV/ruoyi-vue-pro) | maven | 5 | 5 | 40,992 | 2026-12-15 |
 | [gofiber/fiber](https://github.com/gofiber/fiber) | go | 20 | 0 ✓ | 40,494 | 2026-12-13 |
 | [freeCodeCamp/devdocs](https://github.com/freeCodeCamp/devdocs) | rubygems | 5 | 2 | 39,717 | 2026-12-13 |
-| [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | pub | 88 | 60 | 35,060 | 2026-12-11 |
 | [composer/composer](https://github.com/composer/composer) | composer | 21 | 9 | 29,595 | 2026-12-18 |
 | [postcss/postcss](https://github.com/postcss/postcss) | npm | 20 | 6 | 28,979 | 2026-12-14 |
 | [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 49 | 29 | 28,542 | 2026-12-18 |
@@ -211,8 +210,11 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [timgit/pg-boss](https://github.com/timgit/pg-boss) | npm | 17 | 5 | — | 2026-12-17 |
 | [vercel-labs/ui](https://github.com/vercel-labs/ui) | npm | 26 | 21 | — | 2026-12-17 |
 | [vuetifyjs/vuetify](https://github.com/vuetifyjs/vuetify) | npm | 1 | 1 | — | 2026-12-17 |
+| [wasmi-labs/wasmi](https://github.com/wasmi-labs/wasmi) | cargo | 20 | 8 | — | 2026-12-24 |
 | [webpack/webpack-dev-server](https://github.com/webpack/webpack-dev-server) | npm | 20 | 2 | — | 2026-12-17 |
+| [wickenico/WailBrew](https://github.com/wickenico/WailBrew) | npm | 17 | 4 | — | 2026-12-24 |
 | [xpresstoparadise/coop-cli](https://github.com/xpresstoparadise/coop-cli) | go | 24 | 13 | — | 2026-12-17 |
+| [Yurii0307/yurikey](https://github.com/Yurii0307/yurikey) | npm | 1 | 1 | — | 2026-12-24 |
 | [zcreativelabs/react-simple-maps](https://github.com/zcreativelabs/react-simple-maps) | npm | 8 | 4 | — | 2026-12-17 |
 
 ## Also fully up to date

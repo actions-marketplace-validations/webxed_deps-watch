@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T10:13Z",
+ "updatedAt": "2026-12-24T10:30Z",
  "appVersion": "1.130.1",
  "summaries": {
   "2dust/v2rayN": {
@@ -592,13 +592,15 @@
   },
   "hiddify/hiddify-app": {
    "eco": "pub",
-   "deps": 88,
-   "outdated": 60,
-   "vulnerable": 0,
+   "deps": 93,
+   "outdated": 63,
+   "vulnerable": 1,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:56Z"
+   "scannedAt": "2026-12-24T10:30Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "Homebrew/brew": {
    "eco": "rubygems",
@@ -1176,13 +1178,15 @@
   },
   "qier222/YesPlayMusic": {
    "eco": "pub",
-   "deps": 26,
-   "outdated": 14,
-   "vulnerable": 2,
+   "deps": 29,
+   "outdated": 16,
+   "vulnerable": 5,
    "critical": 0,
-   "high": 1,
+   "high": 2,
    "errors": 0,
-   "scannedAt": "2026-12-11T11:57Z"
+   "scannedAt": "2026-12-24T10:30Z",
+   "appVersion": "1.130.1",
+   "commit": null
   },
   "rails/rails": {
    "eco": "rubygems",
@@ -11647,6 +11651,162 @@
    "high": 0,
    "errors": 0,
    "scannedAt": "2026-12-23T10:13Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "longbridge/gpui-kit": {
+   "eco": "cargo",
+   "deps": 167,
+   "outdated": 83,
+   "vulnerable": 40,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:29Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "rokartur/rscode": {
+   "eco": "cargo",
+   "deps": 82,
+   "outdated": 19,
+   "vulnerable": 6,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:29Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "tc39/test262": {
+   "eco": "npm",
+   "deps": 2,
+   "outdated": 2,
+   "vulnerable": 1,
+   "critical": 3,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:29Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "tediousjs/node-mssql": {
+   "eco": "npm",
+   "deps": 5,
+   "outdated": 2,
+   "vulnerable": 1,
+   "critical": 0,
+   "high": 1,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:29Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "the-open-engine/zeroshot": {
+   "eco": "cargo",
+   "deps": 88,
+   "outdated": 61,
+   "vulnerable": 16,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:29Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "uiua-lang/uiua": {
+   "eco": "cargo",
+   "deps": 88,
+   "outdated": 61,
+   "vulnerable": 22,
+   "critical": 2,
+   "high": 3,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:29Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "ukrbublik/react-awesome-query-builder": {
+   "eco": "npm",
+   "deps": 58,
+   "outdated": 48,
+   "vulnerable": 5,
+   "critical": 0,
+   "high": 8,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:29Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "vercel-labs/emulate": {
+   "eco": "npm",
+   "deps": 42,
+   "outdated": 37,
+   "vulnerable": 4,
+   "critical": 8,
+   "high": 22,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:29Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "vercel/workflow": {
+   "eco": "npm",
+   "deps": 137,
+   "outdated": 92,
+   "vulnerable": 4,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:30Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "vipmax/aera": {
+   "eco": "cargo",
+   "deps": 35,
+   "outdated": 18,
+   "vulnerable": 9,
+   "critical": 1,
+   "high": 1,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:30Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "wasmi-labs/wasmi": {
+   "eco": "cargo",
+   "deps": 20,
+   "outdated": 8,
+   "vulnerable": 0,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:30Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "wickenico/WailBrew": {
+   "eco": "npm",
+   "deps": 17,
+   "outdated": 4,
+   "vulnerable": 0,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:30Z",
+   "appVersion": "1.130.1",
+   "commit": null
+  },
+  "Yurii0307/yurikey": {
+   "eco": "npm",
+   "deps": 1,
+   "outdated": 1,
+   "vulnerable": 0,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-24T10:30Z",
    "appVersion": "1.130.1",
    "commit": null
   }

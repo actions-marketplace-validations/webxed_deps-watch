@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **997** · dependencies: **103,449** ·
-packages with advisories: **11838** · critical/high advisories:
-**2065/15751**.
+Projects: **1010** · dependencies: **104,199** ·
+packages with advisories: **11950** · critical/high advisories:
+**2079/15787**.
 
-Last refresh: 2026-12-23T10:13Z · deps-watch: 1.130.1 ·
+Last refresh: 2026-12-24T10:30Z · deps-watch: 1.130.1 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -206,6 +206,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [microsoft/apm](https://github.com/microsoft/apm) | pypi | 35 | 30 | 6 | 1 | 29 | — |
 | [puma/puma](https://github.com/puma/puma) | rubygems | 14 | 13 | 4 | 1 | 29 | — |
 | [AIEraDev/Clypra](https://github.com/AIEraDev/Clypra) | npm | 134 | 90 | 32 | 2 | 28 | — |
+| [vercel-labs/emulate](https://github.com/vercel-labs/emulate) | npm | 42 | 37 | 4 | 8 | 22 | — |
 | [CodebuffAI/freebuff](https://github.com/CodebuffAI/freebuff) | npm | 80 | 39 | 6 | 1 | 28 | — |
 | [elk-zone/elk](https://github.com/elk-zone/elk) | npm | 101 | 85 | 11 | 3 | 26 | — |
 | [inovector/mixpost](https://github.com/inovector/mixpost) | npm | 36 | 30 | 15 | 1 | 28 | — |
@@ -381,6 +382,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [kata-containers/kata-containers](https://github.com/kata-containers/kata-containers) | cargo | 364 | 233 | 18 | 0 | 8 | — |
 | [mochajs/mocha](https://github.com/mochajs/mocha) | npm | 23 | 15 | 13 | 1 | 7 | — |
 | [un-pany/v3-admin-vite](https://github.com/un-pany/v3-admin-vite) | npm | 15 | 8 | 2 | 0 | 8 | — |
+| [ukrbublik/react-awesome-query-builder](https://github.com/ukrbublik/react-awesome-query-builder) | npm | 58 | 48 | 5 | 0 | 8 | — |
 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | pypi | 209 | 138 | 13 | 1 | 6 | — |
 | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) | cargo | 182 | 144 | 65 | 0 | 7 | — |
 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | pypi | 5 | 4 | 2 | 0 | 7 | — |
@@ -445,6 +447,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [unovue/inspira-ui](https://github.com/unovue/inspira-ui) | npm | 41 | 29 | 3 | 0 | 5 | — |
 | [aubepkg/aube](https://github.com/aubepkg/aube) | cargo | 97 | 56 | 5 | 0 | 5 | — |
 | [rust-lang/this-week-in-rust](https://github.com/rust-lang/this-week-in-rust) | pypi | 46 | 33 | 22 | 1 | 4 | — |
+| [uiua-lang/uiua](https://github.com/uiua-lang/uiua) | cargo | 88 | 61 | 22 | 2 | 3 | — |
 | [denoland/deno](https://github.com/denoland/deno) | cargo | 402 | 189 | 20 | 1 | 3 | — |
 | [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | go | 442 | 165 | 9 | 0 | 4 | — |
 | [fmhy/edit](https://github.com/fmhy/edit) | npm | 54 | 9 | 3 | 0 | 4 | — |
@@ -527,9 +530,11 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [zloirock/core-js](https://github.com/zloirock/core-js) | npm | 15 | 9 | 6 | 0 | 3 | — |
 | [ekzhu/datasketch](https://github.com/ekzhu/datasketch) | pypi | 2 | 2 | 2 | 1 | 2 | — |
 | [microsoft/openvmm](https://github.com/microsoft/openvmm) | cargo | 172 | 143 | 24 | 0 | 3 | — |
+| [tc39/test262](https://github.com/tc39/test262) | npm | 2 | 2 | 1 | 3 | 0 | — |
 | [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) | npm | 124 | 18 | 15 | 0 | 2 | — |
 | [NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra) | maven | 91 | 47 | 1 | 0 | 2 | — |
 | [openai/codex](https://github.com/openai/codex) | cargo | 290 | 208 | 36 | 0 | 2 | — |
+| [qier222/YesPlayMusic](https://github.com/qier222/YesPlayMusic) | pub | 29 | 16 | 5 | 0 | 2 | — |
 | [termux/termux-app](https://github.com/termux/termux-app) | maven | 17 | 12 | 2 | 0 | 2 | — |
 | [zed-industries/zed](https://github.com/zed-industries/zed) | cargo | 289 | 193 | 35 | 0 | 2 | — |
 | [ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) | pypi | 48 | 34 | 5 | 1 | 1 | — |
@@ -583,10 +588,10 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [64bit/async-openai](https://github.com/64bit/async-openai) | cargo | 43 | 41 | 8 | 0 | 2 | — |
 | [edrlab/thorium-reader](https://github.com/edrlab/thorium-reader) | npm | 84 | 19 | 2 | 0 | 2 | — |
 | [Kopuz-org/kopuz](https://github.com/Kopuz-org/kopuz) | cargo | 155 | 94 | 47 | 1 | 1 | — |
+| [vipmax/aera](https://github.com/vipmax/aera) | cargo | 35 | 18 | 9 | 1 | 1 | — |
 | [flutter/flutter](https://github.com/flutter/flutter) | pub | 217 | 67 | 4 | 0 | 1 | — |
 | [microsoft/playwright](https://github.com/microsoft/playwright) | npm | 25 | 12 | 1 | 0 | 1 | — |
 | [nextcloud/server](https://github.com/nextcloud/server) | composer | 45 | 14 | 3 | 1 | 0 | — |
-| [qier222/YesPlayMusic](https://github.com/qier222/YesPlayMusic) | pub | 26 | 14 | 2 | 0 | 1 | — |
 | [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | pypi | 202 | 107 | 4 | 0 | 1 | — |
 | [stablyai/orca](https://github.com/stablyai/orca) | npm | 101 | 43 | 3 | 0 | 1 | — |
 | [syncthing/syncthing](https://github.com/syncthing/syncthing) | go | 108 | 46 | 2 | 0 | 1 | — |
@@ -671,6 +676,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [eclipse-iceoryx/iceoryx2](https://github.com/eclipse-iceoryx/iceoryx2) | cargo | 50 | 35 | 13 | 0 | 1 | — |
 | [google-deepmind/mujoco_playground](https://github.com/google-deepmind/mujoco_playground) | pypi | 16 | 8 | 1 | 0 | 1 | — |
 | [static-web-server/static-web-server](https://github.com/static-web-server/static-web-server) | cargo | 55 | 12 | 4 | 0 | 1 | — |
+| [tediousjs/node-mssql](https://github.com/tediousjs/node-mssql) | npm | 5 | 2 | 1 | 0 | 1 | — |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 4 | 0 | 0 | 0 | — |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 9 | 0 | 0 | 0 | — |
 | [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 49 | 29 | 0 | 0 | 0 | — |
@@ -690,7 +696,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [golang/go](https://github.com/golang/go) | go | 37 | 27 | 4 | 0 | 0 | — |
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | pypi | 35 | 34 | 1 | 0 | 0 | — |
 | [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | pypi | 37 | 27 | 4 | 0 | 0 | — |
-| [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | pub | 88 | 60 | 0 | 0 | 0 | — |
+| [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | pub | 93 | 63 | 1 | 0 | 0 | — |
 | [huginn/huginn](https://github.com/huginn/huginn) | rubygems | 31 | 4 | 0 | 0 | 0 | — |
 | [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | nuget | 78 | 46 | 0 | 0 | 0 | — |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | go | 37 | 24 | 1 | 0 | 0 | — |
@@ -1040,6 +1046,13 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [SabakiHQ/Sabaki](https://github.com/SabakiHQ/Sabaki) | npm | 24 | 3 | 0 | 0 | 0 | — |
 | [solana-foundation/solana-web3.js](https://github.com/solana-foundation/solana-web3.js) | npm | 14 | 8 | 0 | 0 | 0 | — |
 | [Sync-in/server](https://github.com/Sync-in/server) | npm | 88 | 37 | 0 | 0 | 0 | — |
+| [longbridge/gpui-kit](https://github.com/longbridge/gpui-kit) | cargo | 167 | 83 | 40 | 0 | 0 | — |
+| [rokartur/rscode](https://github.com/rokartur/rscode) | cargo | 82 | 19 | 6 | 0 | 0 | — |
+| [the-open-engine/zeroshot](https://github.com/the-open-engine/zeroshot) | cargo | 88 | 61 | 16 | 0 | 0 | — |
+| [vercel/workflow](https://github.com/vercel/workflow) | npm | 137 | 92 | 4 | 0 | 0 | — |
+| [wasmi-labs/wasmi](https://github.com/wasmi-labs/wasmi) | cargo | 20 | 8 | 0 | 0 | 0 | — |
+| [wickenico/WailBrew](https://github.com/wickenico/WailBrew) | npm | 17 | 4 | 0 | 0 | 0 | — |
+| [Yurii0307/yurikey](https://github.com/Yurii0307/yurikey) | npm | 1 | 1 | 0 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes

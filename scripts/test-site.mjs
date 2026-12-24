@@ -1474,8 +1474,11 @@ async function run() {
     assert.notEqual(next.theme.key, frozen.theme.key);
     assert.equal(next.originKey, frozen.theme.key, 'the chain remembers the slice it was started from');
     assert.equal(next.score, frozen.score, 'the total score continues into the next package build');
-    assert.equal(next.lines, 0);
-    assert.equal(next.level, 1);
+    assert.equal(next.lines, 0, 'BUILD PROGRESS restarts for the new package');
+    assert.equal(next.totalLines, 10, 'cumulative lines keep the run level');
+    assert.equal(next.level, frozen.level, 'LEVEL does not reset on CONTINUE');
+    assert.equal(next.dropEvery, frozen.dropEvery, 'fall cadence follows the carried level');
+    assert.equal(await text('#tetLevel'), String(frozen.level), 'the level shown above the board is preserved');
     assert.equal(next.winSeen, false);
     assert.equal(next.board.flat().filter(Boolean).length, 0);
     assert.equal(await text('#tetBuildPct'), '0%');
@@ -1510,6 +1513,8 @@ async function run() {
     assert.equal(reopened.originKey, frozen.theme.key);
     assert.equal(reopened.score, afterDrop, 'the accumulated score survives reload and resume');
     assert.equal(reopened.lines, 0);
+    assert.equal(reopened.totalLines, 10, 'cumulative lines survive reload');
+    assert.equal(reopened.level, frozen.level, 'LEVEL survives reload after CONTINUE');
     assert.equal(reopened.winSeen, false);
     assert.equal(await text('#tetBuildPct'), '0%');
     assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
@@ -1520,6 +1525,8 @@ async function run() {
     assert.equal(restarted.theme.key, frozen.theme.key, 'RESTART returns to the theme of the world slice');
     assert.equal(restarted.score, 0, 'RESTART explicitly starts a new score');
     assert.equal(restarted.lines, 0);
+    assert.equal(restarted.totalLines, 0, 'RESTART resets cumulative level progress');
+    assert.equal(restarted.level, 1, 'RESTART returns to level 1');
     assert.equal(restarted.winSeen, false);
     assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
     assert.equal(await text('#tetBuildPct'), '0%');

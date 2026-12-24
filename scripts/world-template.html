@@ -1785,14 +1785,16 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     tetrisSave();
   }
 
-  function tetrisReset(startTheme, originKey, startScore) {
+  function tetrisReset(startTheme, originKey, startScore, startTotalLines) {
     var board = [];
     for (var r = 0; r < TET_ROWS; r++) board.push(new Array(TET_COLS).fill(null));
     tetrisNameBag = []; tetrisNamePool = []; tetrisNamePoolKey = '';
     tetrisWinDismissed = false;
     var start = startTheme || tetrisTheme();
     tetrisOriginKey = originKey || start.key || start.label || '';
-    tetrisGame = { board: board, cur: null, next: null, score: +startScore || 0, lines: 0, level: 1, dropEvery: 800, dropIn: 0, paused: false, over: false, theme: start };
+    var totalLines = Math.max(0, Math.floor(+startTotalLines || 0));
+    var startLevel = 1 + Math.floor(totalLines / 10);
+    tetrisGame = { board: board, cur: null, next: null, score: +startScore || 0, lines: 0, totalLines: totalLines, level: startLevel, dropEvery: Math.max(120, 800 - (startLevel - 1) * 70), dropIn: 0, paused: false, over: false, theme: start };
     tetrisSpawn();
     document.getElementById('tetrisPause').textContent = 'PAUSE';
     tetrisUpdateHud();
@@ -1809,7 +1811,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     }
     var origin = tetrisOriginKey || tetrisGame.theme.key || tetrisGame.theme.label;
     var score = tetrisGame.score;
-    tetrisReset(nextTheme, origin, score);
+    var totalLines = +tetrisGame.totalLines || 0;
+    tetrisReset(nextTheme, origin, score, totalLines);
   }
 
   function tetrisUpdateHud() {
@@ -1905,7 +1908,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       var pts = [0, 100, 300, 500, 800][cleared] || 800;
       tetrisGame.score += pts * tetrisGame.level;
       tetrisGame.lines += cleared;
-      tetrisGame.level = 1 + Math.floor(tetrisGame.lines / 10);
+      tetrisGame.totalLines = (+tetrisGame.totalLines || 0) + cleared;
+      tetrisGame.level = 1 + Math.floor(tetrisGame.totalLines / 10);
       tetrisGame.dropEvery = Math.max(120, 800 - (tetrisGame.level - 1) * 70);
     }
     tetrisSpawn();
@@ -1941,7 +1945,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       localStorage.setItem(TETRIS_SAVE_KEY, JSON.stringify({
         v: 1, board: tetrisGame.board, cur: tetrisGame.cur, next: tetrisGame.next,
         x: tetrisGame.x, y: tetrisGame.y, score: tetrisGame.score, lines: tetrisGame.lines,
-        level: tetrisGame.level, dropEvery: tetrisGame.dropEvery, dropIn: tetrisGame.dropIn,
+        totalLines: tetrisGame.totalLines, level: tetrisGame.level, dropEvery: tetrisGame.dropEvery, dropIn: tetrisGame.dropIn,
         paused: tetrisGame.paused, auto: tetrisAuto, theme: tetrisGame.theme, winSeen: tetrisWinDismissed, originKey: tetrisOriginKey
       }));
     } catch (e) {}
@@ -1986,10 +1990,17 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     var rx = Number(s.x), ry = Number(s.y);
     if (s.x === null || s.x === undefined || !isFinite(rx)) rx = 3;
     if (s.y === null || s.y === undefined || !isFinite(ry)) ry = -1;
+    var savedLines = +s.lines || 0;
+    var savedLevel = +s.level || 1;
+    // LEVEL is cumulative across the CONTINUE chain (totalLines), while the
+    // BUILD PROGRESS bar is the current package only (lines). Older saves do
+    // not have totalLines: infer it from the level/lines they already have.
+    var savedTotalLines = Math.max(+s.totalLines || 0, savedLines, (savedLevel - 1) * 10);
+    var restoredLevel = Math.max(savedLevel, 1 + Math.floor(savedTotalLines / 10));
     tetrisGame = {
       board: s.board, cur: s.cur, next: s.next, x: rx, y: ry,
-      score: +s.score || 0, lines: +s.lines || 0,
-      level: +s.level || 1, dropEvery: +s.dropEvery || 800, dropIn: +s.dropIn || 0,
+      score: +s.score || 0, lines: savedLines, totalLines: savedTotalLines,
+      level: restoredLevel, dropEvery: Math.max(120, 800 - (restoredLevel - 1) * 70), dropIn: +s.dropIn || 0,
       paused: false, over: false, theme: currentTheme
     };
     // Saves written by the earlier restore bug may have x/y missing or y:null.

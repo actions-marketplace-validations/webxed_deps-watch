@@ -225,6 +225,11 @@ async function run() {
     assert.match(await ev('document.querySelector("footer").textContent'), /© 2026 markovskiy\.pavel/);
   });
 
+  await test('dashboard escapes HTML in dynamic table and detail fields', async () => {
+    const raw = 'a<b>&"\'';
+    assert.equal(await ev(`escHtml(${JSON.stringify(raw)})`), 'a&lt;b&gt;&amp;&quot;&#39;');
+    assert.equal(await ev('typeof escHtml'), 'function');
+  });
 
   await test('search input filters rows by slug and clears back', async () => {
     const expected = ROWS.filter((r) => r.slug.toLowerCase().includes('react') || r.eco.includes('react')).length;

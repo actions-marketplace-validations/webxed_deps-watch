@@ -9,6 +9,11 @@ name: scan request
 # opened event. Both the Scan request form and the TETRIS build result form
 # carry the scan-request label, so both start here via labeled. Plain issues
 # without that label (or a Scan request: title) do not create scan-request runs.
+#
+# Only issues opened by a trusted author (OWNER, MEMBER or COLLABORATOR) start
+# a scan. Issue-form labels are applied by GitHub for any user, so the label
+# alone cannot gate the Actions cost; a maintainer can still run a scan of an
+# external request from their own `/scan` comment.
 on:
   issues:
     types: [labeled, edited]
@@ -24,7 +29,10 @@ concurrency:
 jobs:
   request:
     name: parse the scan request
-    if: github.event.issue.state == 'open' && (contains(github.event.issue.labels.*.name, 'scan-request') || startsWith(github.event.issue.title, 'Scan request'))
+    if: >
+      github.event.issue.state == 'open' &&
+      (contains(github.event.issue.labels.*.name, 'scan-request') || startsWith(github.event.issue.title, 'Scan request')) &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
     runs-on: ubuntu-latest
     outputs:
       repo: ${{ steps.parse.outputs.repo }}

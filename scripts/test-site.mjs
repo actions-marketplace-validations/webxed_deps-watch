@@ -225,6 +225,7 @@ async function run() {
     assert.match(await ev('document.querySelector("footer").textContent'), /© 2026 markovskiy\.pavel/);
   });
 
+
   await test('search input filters rows by slug and clears back', async () => {
     const expected = ROWS.filter((r) => r.slug.toLowerCase().includes('react') || r.eco.includes('react')).length;
     await setValue('#q', 'react');
@@ -1431,6 +1432,15 @@ async function run() {
     assert.match(scanWorkflow, /types: \[labeled, edited\]/);
     assert.doesNotMatch(scanWorkflow, /types: \[[^\]]*opened/);
     assert.match(form, /^labels: \["scan-request"\]$/m, 'winner issue template also requests the dependency scan via scan-request label');
+    const scanCommand = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-command.yml'), 'utf8');
+    const scanBot = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-bot.yml'), 'utf8');
+    const botTemplate = readFileSync(path.join(ROOT, 'templates', 'deps-watch-bot.yml'), 'utf8');
+    assert.match(scanWorkflow, /github\.event\.issue\.author_association/);
+    assert.match(scanCommand, /github\.event\.comment\.author_association/);
+    assert.match(scanBot, /github\.event\.comment\.author_association/);
+    assert.match(botTemplate, /github\.event\.comment\.author_association/);
+    assert.match(scanCommand, /concurrency:/);
+    assert.match(botTemplate, /concurrency:/);
   });
 
   await test('winner screen freezes input; CONTINUE starts the next package build with fresh progress and the same total score', async () => {

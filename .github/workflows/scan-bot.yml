@@ -29,7 +29,9 @@ permissions:
 jobs:
   request:
     name: parse the /scan command
-    if: github.event.comment.user.type != 'Bot'
+    if: >
+      github.event.comment.user.type != 'Bot' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
     runs-on: ubuntu-latest
     outputs:
       repo: ${{ steps.parse.outputs.repo }}

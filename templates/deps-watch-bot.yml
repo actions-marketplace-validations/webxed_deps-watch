@@ -28,14 +28,13 @@ permissions:
   issues: write
   pull-requests: write
 
-concurrency:
-  group: deps-watch-bot-${{ github.event.issue.number }}
-  cancel-in-progress: true
-
 jobs:
   deps-watch:
     if: >
       github.event.comment.user.type != 'Bot' &&
       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
       (contains(github.event.comment.body, '/scan') || contains(github.event.comment.body, '/deps-watch') || contains(github.event.comment.body, '@deps-watch'))
+    concurrency:
+      group: deps-watch-bot-${{ github.event.issue.number }}
+      cancel-in-progress: true
     uses: webxed/deps-watch/.github/workflows/scan-bot.yml@main

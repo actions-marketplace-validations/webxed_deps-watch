@@ -20,10 +20,6 @@ permissions:
   issues: write
   pull-requests: write
 
-concurrency:
-  group: scan-command-${{ github.event.issue.number }}
-  cancel-in-progress: true
-
 jobs:
   command:
     name: /scan
@@ -31,4 +27,7 @@ jobs:
       github.event.comment.user.type != 'Bot' &&
       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
       (contains(github.event.comment.body, '/scan') || contains(github.event.comment.body, '/deps-watch') || contains(github.event.comment.body, '@deps-watch'))
+    concurrency:
+      group: scan-command-${{ github.event.issue.number }}
+      cancel-in-progress: true
     uses: ./.github/workflows/scan-bot.yml

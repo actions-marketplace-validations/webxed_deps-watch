@@ -1433,19 +1433,24 @@ async function run() {
     const form = readFileSync(path.join(ROOT, '.github', 'ISSUE_TEMPLATE', 'tetris-run.yml'), 'utf8');
     for (const id of ['repository', 'score', 'lines', 'level']) assert.match(form, new RegExp('\\bid: ' + id + '\\b'));
     assert.match(form, /Self-reported result/i);
-    const scanWorkflow = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-request.yml'), 'utf8');
+    const scanWorkflow = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-request.yml'), 'utf8').replace(/\r\n/g, '\n');
     assert.match(scanWorkflow, /types: \[labeled, edited\]/);
     assert.doesNotMatch(scanWorkflow, /types: \[[^\]]*opened/);
     assert.match(form, /^labels: \["scan-request"\]$/m, 'winner issue template also requests the dependency scan via scan-request label');
-    const scanCommand = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-command.yml'), 'utf8');
-    const scanBot = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-bot.yml'), 'utf8');
-    const botTemplate = readFileSync(path.join(ROOT, 'templates', 'deps-watch-bot.yml'), 'utf8');
-    assert.match(scanWorkflow, /github\.event\.issue\.author_association/);
+    const scanCommand = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-command.yml'), 'utf8').replace(/\r\n/g, '\n');
+    const scanBot = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-bot.yml'), 'utf8').replace(/\r\n/g, '\n');
+    const botTemplate = readFileSync(path.join(ROOT, 'templates', 'deps-watch-bot.yml'), 'utf8').replace(/\r\n/g, '\n');
+    assert.doesNotMatch(scanWorkflow, /author_association/, 'issue-form scans are open to any GitHub author');
     assert.match(scanCommand, /github\.event\.comment\.author_association/);
     assert.match(scanBot, /github\.event\.comment\.author_association/);
     assert.match(botTemplate, /github\.event\.comment\.author_association/);
-    assert.match(scanCommand, /concurrency:/);
-    assert.match(botTemplate, /concurrency:/);
+    assert.doesNotMatch(scanWorkflow, /^concurrency:/m, 'workflow-level concurrency would cancel scans on skipped edits');
+    assert.equal((scanWorkflow.match(/^    concurrency:$/gm) || []).length, 2, 'scan-request and scan jobs each gate concurrency');
+    assert.equal((scanWorkflow.match(/group: scan-request-\$\{\{ github\.event\.issue\.number \}\}/g) || []).length, 2);
+    assert.doesNotMatch(scanCommand, /^concurrency:/m);
+    assert.match(scanCommand, /\n  command:\n[\s\S]*?\n    concurrency:\n      group: scan-command-\$\{\{ github\.event\.issue\.number \}\}\n      cancel-in-progress: true/);
+    assert.doesNotMatch(botTemplate, /^concurrency:/m);
+    assert.match(botTemplate, /\n  deps-watch:\n[\s\S]*?\n    concurrency:\n      group: deps-watch-bot-\$\{\{ github\.event\.issue\.number \}\}\n      cancel-in-progress: true/);
   });
 
   await test('winner screen freezes input; CONTINUE starts the next package build with fresh progress and the same total score', async () => {

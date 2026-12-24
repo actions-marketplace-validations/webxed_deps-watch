@@ -1,20 +1,20 @@
 {
- "generatedAt": "2026-12-23T10:13Z",
- "snapshot": "2026-12-23T10:13Z",
+ "generatedAt": "2026-12-24T10:30Z",
+ "snapshot": "2026-12-24T10:30Z",
  "appVersion": "1.130.1",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
- "totalScanned": 996,
- "totalClean": 192,
+ "totalScanned": 1009,
+ "totalClean": 194,
  "byEco": {
-  "npm": 77,
+  "npm": 79,
   "pypi": 22,
   "nuget": 6,
   "maven": 39,
   "composer": 13,
   "go": 8,
   "rubygems": 11,
-  "pub": 12,
-  "cargo": 4
+  "pub": 11,
+  "cargo": 5
  },
  "entries": [
   {
@@ -268,17 +268,6 @@
    "stars": 39717,
    "archived": false,
    "scannedAt": "2026-12-13T09:36Z",
-   "upToDate": false
-  },
-  {
-   "slug": "hiddify/hiddify-app",
-   "url": "https://github.com/hiddify/hiddify-app",
-   "eco": "pub",
-   "deps": 88,
-   "outdated": 60,
-   "stars": 35060,
-   "archived": false,
-   "scannedAt": "2026-12-11T11:56Z",
    "upToDate": false
   },
   {
@@ -2097,6 +2086,17 @@
    "upToDate": false
   },
   {
+   "slug": "wasmi-labs/wasmi",
+   "url": "https://github.com/wasmi-labs/wasmi",
+   "eco": "cargo",
+   "deps": 20,
+   "outdated": 8,
+   "stars": null,
+   "archived": false,
+   "scannedAt": "2026-12-24T10:30Z",
+   "upToDate": false
+  },
+  {
    "slug": "webpack/webpack-dev-server",
    "url": "https://github.com/webpack/webpack-dev-server",
    "eco": "npm",
@@ -2108,6 +2108,17 @@
    "upToDate": false
   },
   {
+   "slug": "wickenico/WailBrew",
+   "url": "https://github.com/wickenico/WailBrew",
+   "eco": "npm",
+   "deps": 17,
+   "outdated": 4,
+   "stars": null,
+   "archived": false,
+   "scannedAt": "2026-12-24T10:30Z",
+   "upToDate": false
+  },
+  {
    "slug": "xpresstoparadise/coop-cli",
    "url": "https://github.com/xpresstoparadise/coop-cli",
    "eco": "go",
@@ -2116,6 +2127,17 @@
    "stars": null,
    "archived": false,
    "scannedAt": "2026-12-17T00:34Z",
+   "upToDate": false
+  },
+  {
+   "slug": "Yurii0307/yurikey",
+   "url": "https://github.com/Yurii0307/yurikey",
+   "eco": "npm",
+   "deps": 1,
+   "outdated": 1,
+   "stars": null,
+   "archived": false,
+   "scannedAt": "2026-12-24T10:30Z",
    "upToDate": false
   },
   {

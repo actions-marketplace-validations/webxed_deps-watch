@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T12:47Z",
+ "updatedAt": "2026-12-24T13:58Z",
  "projects": [
   {
    "slug": "0xPlaygrounds/rig",
@@ -760,6 +760,10 @@
   {
    "slug": "CYQawa/YunX",
    "eco": "maven"
+  },
+  {
+   "slug": "D-Robotics/moss",
+   "eco": "npm"
   },
   {
    "slug": "danbooru/danbooru",
@@ -1664,6 +1668,10 @@
   {
    "slug": "huginn/huginn",
    "eco": "rubygems"
+  },
+  {
+   "slug": "HuhDept/WinRust",
+   "eco": "cargo"
   },
   {
    "slug": "huiyadanli/RevokeMsgPatcher",
@@ -2610,6 +2618,10 @@
    "eco": "pypi"
   },
   {
+   "slug": "NVIDIA/NOCA",
+   "eco": "go"
+  },
+  {
    "slug": "NVIDIA/TransformerEngine",
    "eco": "pypi"
   },
@@ -3092,6 +3104,10 @@
   {
    "slug": "RaspAP/raspap-webgui",
    "eco": "composer"
+  },
+  {
+   "slug": "Ray-lea/Argus",
+   "eco": "cargo"
   },
   {
    "slug": "react-grid-layout/react-grid-layout",

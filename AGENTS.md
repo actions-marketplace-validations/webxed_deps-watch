@@ -83,5 +83,5 @@ target основного worktree:
 
 - Без `tokio`/`reqwest`: синхронные потоки + ручной `rustls`/`TcpStream` (`src/http.rs`).
 - OSV `querybatch` отдаёт только `id` + `modified`; детали — `GET /v1/vulns/{id}`.
-- `docs/` в `.gitignore`: AUDIT/HANDOFF/PLAN/STATE — локальные. Уже добавленные
-  в git файлы остаются tracked, но новые файлы в `docs/` требуют явного `git add -f`.
+- `docs/` в `.gitignore`: AUDIT/HANDOFF/PLAN/STATE — локальные и не публикуются
+  в git (не добавлять их через `git add -f` и не пушить; остаются только на диске).

@@ -82,7 +82,7 @@ target основного worktree:
 ## После merge и пополнения портфолио
 
 - `verify.yml` не находит новые merged PR: он проходит только по записям `portfolio-links.json`. После нового merge добавить запись (`status: "merged"`, `verify`), запустить `node scripts/verify-merged.mjs --slug <owner/repo>`, затем `node scripts/portfolio.mjs`.
-- Baseline-скан `verify-merged` идёт без `--transitive`: direct advisories проверяются, а transitive могут дать `not in baseline`. Не выдавать их за verified: в `verify.advisories` оставлять проверяемые, а транзитивные отмечать отдельно.
+- `verify-merged` сканирует с `--transitive` и baseline, и HEAD; без этого флага транзитивные advisory (например curve25519-dalek) дают `not in baseline`. Не убирать `--transitive` из обеих команд; в `verify.advisories` перечислять все закрытые advisory IDs.
 - После добавления проекта в `portfolio/projects.json` в закоммиченном `portfolio/repo-meta.json` звёзды сами не появятся: его пополняет только `node scripts/fetch-repo-meta.mjs --stars-only` (нужен `GITHUB_TOKEN`). CI обновляет метаданные внутри своего build, но не коммитит их. Проверить, что missing = 0, затем пересобрать dashboard/world и прогнать `test-site`.
 
 ## TETRIS / world — закреплённые продуктовые инварианты

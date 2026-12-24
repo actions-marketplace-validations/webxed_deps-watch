@@ -93,7 +93,7 @@ const fetchTarball = (slug, ref, dir) => {
 const scanTo = (dir, reportFile) => {
   const raw = run(
     BIN,
-    [forward(dir), '--json', '--security', '--scope', 'all', '--timeout', '20', '--max-time', '900'],
+    [forward(dir), '--json', '--security', '--transitive', '--scope', 'all', '--timeout', '20', '--max-time', '900'],
     { stdio: ['ignore', 'pipe', 'ignore'] }
   );
   JSON.parse(raw);
@@ -103,7 +103,7 @@ const scanTo = (dir, reportFile) => {
 const verifyAt = (dir, baselineFile, advisories) => {
   const result = spawnSync(
     BIN,
-    ['verify', forward(dir), '--against', forward(baselineFile), '--expect-closed', advisories.join(','), '--json', '--timeout', '20', '--max-time', '900'],
+    ['verify', forward(dir), '--against', forward(baselineFile), '--expect-closed', advisories.join(','), '--transitive', '--json', '--timeout', '20', '--max-time', '900'],
     { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], timeout: 1500000 }
   );
   let outcome = null;

@@ -39,6 +39,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | longbridge/nsh | 12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466 | [#6467](https://github.com/longbridge/nsh/pull/6467) | merged · verified |
 | xpresstoparadise/coop-cli | 13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advisories at scan; go build + go test pass | [#18](https://github.com/xpresstoparadise/coop-cli/pull/18) | open |
 | longbridge/gpui-kit | 18 advisories cleared: Astro 7.3.1->7.5.3, Vite 8->8.4.5 (two Bun locks), Cookie 0.18.2->0.18.4, curve25519-dalek 5.0.0->5.1.0, p521 0.14.0->0.14.1; 62->44 advisories,45->40 packages | [#5106](https://github.com/longbridge/gpui-kit/pull/5106) | merged · verified |
+| HuhDept/WinRust | ed25519-dalek 2.2.0 -> 3.0.0 pulls curve25519-dalek 4.1.3 -> 5.1.0 and clears RUSTSEC-2026-0620; 5 -> 4 advisories (remaining unmaintained) | [#2173](https://github.com/HuhDept/WinRust/pull/2173) | merged · verified |
 | chojs23/concord | rustls 0.23.44 -> 0.23.49: clears TLS 1.3 encryption-level boundary (GHSA-2mjx-qc3c-rqvc), session Debug secret leak (GHSA-c8m5-c952-6cm4) and brotli decompression DoS (GHSA-h2v8-394m-p7vv) | [#453](https://github.com/chojs23/concord/pull/453) | open |
 
 ## Scanned projects
@@ -1056,7 +1057,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [wasmi-labs/wasmi](https://github.com/wasmi-labs/wasmi) | cargo | 20 | 8 | 0 | 0 | 0 | — |
 | [wickenico/WailBrew](https://github.com/wickenico/WailBrew) | npm | 17 | 4 | 0 | 0 | 0 | — |
 | [Yurii0307/yurikey](https://github.com/Yurii0307/yurikey) | npm | 1 | 1 | 0 | 0 | 0 | — |
-| [HuhDept/WinRust](https://github.com/HuhDept/WinRust) | cargo | 17 | 8 | 4 | 0 | 0 | — |
+| [HuhDept/WinRust](https://github.com/HuhDept/WinRust) | cargo | 17 | 8 | 4 | 0 | 0 | [#2173](https://github.com/HuhDept/WinRust/pull/2173) |
 | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) | cargo | 34 | 2 | 5 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 

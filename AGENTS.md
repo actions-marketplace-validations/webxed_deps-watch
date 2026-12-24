@@ -85,6 +85,13 @@ target основного worktree:
 - Baseline-скан `verify-merged` идёт без `--transitive`: direct advisories проверяются, а transitive могут дать `not in baseline`. Не выдавать их за verified: в `verify.advisories` оставлять проверяемые, а транзитивные отмечать отдельно.
 - После добавления проекта в `portfolio/projects.json` в закоммиченном `portfolio/repo-meta.json` звёзды сами не появятся: его пополняет только `node scripts/fetch-repo-meta.mjs --stars-only` (нужен `GITHUB_TOKEN`). CI обновляет метаданные внутри своего build, но не коммитит их. Проверить, что missing = 0, затем пересобрать dashboard/world и прогнать `test-site`.
 
+## TETRIS / world — закреплённые продуктовые инварианты
+
+- Продуктовый контракт: [`TETRIS.md`](TETRIS.md). Читать перед правками `scripts/world-template.html`, TETRIS-формы или scan workflow.
+- Скан из TETRIS-победы и Scan request формы доступен любому GitHub-пользователю, который может открыть issue в этом репо: **не добавлять `author_association`-гейт в `scan-request.yml`**. `/scan`-комментарии — отдельный путь, они остаются только для OWNER/MEMBER/COLLABORATOR.
+- `concurrency` у `scan-request`, `scan-command` и шаблона бота — на уровне job’а после `if`; workflow-level конкуренция отменяет идущий скан от постороннего комментария/edit.
+- CONTINUE начинает следующий пакет, а не оставляет 100%; общий score сохраняется; AUTO видимо роняет фигуру по строкам, а не телепортирует. Детали и все остальные правила — в `TETRIS.md`.
+
 ## Заметки
 
 - Без `tokio`/`reqwest`: синхронные потоки + ручной `rustls`/`TcpStream` (`src/http.rs`).

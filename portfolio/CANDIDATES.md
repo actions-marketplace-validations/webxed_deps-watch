@@ -349,6 +349,10 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 
 | repository | eco | verdict | why |
 |---|---|---|---|
+| NVIDIA/NOCA | go | no PR — blocked | deps-watch scan #26: 232 advisories / 103 packages; repo policy collaborators_only; needs separate scoped work |
+| Ray-lea/Argus | cargo | no PR — blocked | deps-watch scan #24: 5 unmaintained advisories remain after gpui-kit 1.1.0; repo policy collaborators_only blocks PR creation |
+| HuhDept/WinRust | cargo | PR #2173 | deps-watch scan #25: ed25519-dalek 3.0/curve25519-dalek 5.1.0 clears RUSTSEC-2026-0620; 5->4 advisories, rest unmaintained |
+| D-Robotics/moss | npm | PR #203 | deps-watch scan #27: 16->0 advisories; eslint/typescript-eslint bump pulls minimatch 11; typecheck/lint pass |
 | AlexsJones/llmfit | cargo | PR #1487 | deps-watch scan #23: 46->2 advisories; web toolchain majors + allowedHosts fix, targeted Cargo bumps; chrono and curve25519 remain |
 | zed-industries/gpui | cargo | PR #977 | deps-watch scan: Cargo.lock-only refresh, 42->25 outdated; 5 unmaintained advisories remain with no fixed releases |
 | longbridge/gpui-kit | cargo | PR #5106 | deps-watch scan #22: 18 advisories cleared (62->44), 45->40 packages, outdated 91->67; Astro/Vite/Cargo locks, 44 remain mostly unmaintained |

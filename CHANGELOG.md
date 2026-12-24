@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.131.0 - 2026-12-25
+Python: `uv.lock` support.
+
+- `pyproject.toml` and `requirements*.txt` dependencies now take their exact
+  version from the nearest `uv.lock`, the way the Cargo, npm, composer and Ruby
+  lockfiles resolve their manifests.
+- `--transitive` includes every external package from `uv.lock`; local
+  workspace members (`editable`/`virtual`/`directory`/`path` sources) are
+  skipped, and multiple locked versions of one package stay distinct.
+- `uv.lock` is part of the state fingerprint, so a lockfile-only change
+  invalidates cached reports.
+
 ## 1.130.1 - 2026-12-20
 npm distribution via Trusted Publisher.
 

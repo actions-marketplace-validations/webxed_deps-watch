@@ -58,6 +58,7 @@ const FINGERPRINT_FILES: &[&str] = &[
     "Cargo.toml",
     "Cargo.lock",
     "pyproject.toml",
+    "uv.lock",
     "poetry.lock",
     "Pipfile",
     "Pipfile.lock",

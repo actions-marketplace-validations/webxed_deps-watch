@@ -1,6 +1,6 @@
 //! Manifest discovery and parsing for nine ecosystems.
 
-use crate::model::Dep;
+use crate::model::{Dep, normalize_pypi};
 use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
 
@@ -29,6 +29,11 @@ type LockMap = HashMap<PathBuf, HashMap<String, String>>;
 /// Cargo lockfiles can list several versions of one crate (a project that pins
 /// two majors), so the cargo map keeps every version per name.
 type CargoLockMap = HashMap<PathBuf, HashMap<String, Vec<String>>>;
+
+/// uv.lock packages keyed by their PEP 503 name. Each key keeps every locked
+/// `(name, version)` entry: resolution markers can lock more than one version
+/// of the same package for different environments.
+type UvLockMap = HashMap<PathBuf, HashMap<String, Vec<(String, String)>>>;
 
 fn skipped(p: &Path) -> bool {
     p.components().any(|c| match c {
@@ -554,6 +559,68 @@ fn collect_gem_locks(files: &[PathBuf]) -> LockMap {
     map
 }
 
+/// Parse `uv.lock` files into their external packages.
+///
+/// The local project and workspace members are marked with a local source
+/// (`editable`, `virtual`, `directory` or `path`) and are not PyPI packages,
+/// so they never become scan targets or transitive edges.
+fn collect_uv_locks(files: &[PathBuf]) -> UvLockMap {
+    let mut map = UvLockMap::new();
+    for f in files {
+        if f.file_name().map(|n| n != "uv.lock").unwrap_or(true) {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
+        let Ok(v) = toml::from_str::<toml::Value>(&text) else {
+            continue;
+        };
+        let Some(pkgs) = v.get("package").and_then(|p| p.as_array()) else {
+            continue;
+        };
+        let mut packages: HashMap<String, Vec<(String, String)>> = HashMap::new();
+        for pkg in pkgs {
+            if uv_local_package(pkg) {
+                continue;
+            }
+            let Some(name) = pkg.get("name").and_then(|n| n.as_str()) else {
+                continue;
+            };
+            let Some(version) = pkg.get("version").and_then(|n| n.as_str()) else {
+                continue;
+            };
+            if name.is_empty() || version.is_empty() {
+                continue;
+            }
+            packages
+                .entry(normalize_pypi(name))
+                .or_default()
+                .push((name.to_string(), version.to_string()));
+        }
+        if !packages.is_empty() {
+            map.insert(f.clone(), packages);
+        }
+    }
+    map
+}
+
+fn uv_local_package(pkg: &toml::Value) -> bool {
+    pkg.get("source")
+        .and_then(|s| s.as_table())
+        .is_some_and(|source| {
+            ["path", "directory", "editable", "virtual"]
+                .iter()
+                .any(|key| source.contains_key(*key))
+        })
+}
+
+/// Pick the locked version of `name` from the `uv.lock` that owns `lock`.
+fn uv_locked_version(lock: Option<&PathBuf>, locks: &UvLockMap, name: &str) -> Option<String> {
+    let versions = locks.get(lock?)?.get(&normalize_pypi(name))?;
+    versions.first().map(|(_, version)| version.clone())
+}
+
 fn collect_props(files: &[PathBuf]) -> LockMap {
     let mut map = LockMap::new();
     for f in files {
@@ -718,10 +785,11 @@ fn cargo_deps(f: &Path, locks: &CargoLockMap) -> Vec<Dep> {
     deps
 }
 
-fn requirements_deps(f: &Path) -> Vec<Dep> {
+fn requirements_deps(f: &Path, locks: &UvLockMap) -> Vec<Dep> {
     let Ok(text) = std::fs::read_to_string(f) else {
         return vec![];
     };
+    let lock = owner_lock(f, "uv.lock", locks);
     let mut deps = Vec::new();
     for line in text.lines() {
         let s = line.trim();
@@ -729,10 +797,11 @@ fn requirements_deps(f: &Path) -> Vec<Dep> {
             continue;
         }
         if let Some((name, ver)) = parse_req(s) {
+            let current = uv_locked_version(lock.as_ref(), locks, &name).unwrap_or(ver);
             deps.push(Dep {
                 ecosystem: "pypi",
                 name,
-                current: ver,
+                current,
                 file: f.display().to_string(),
                 indirect: false,
                 dev: None,
@@ -743,7 +812,7 @@ fn requirements_deps(f: &Path) -> Vec<Dep> {
     deps
 }
 
-fn pyproject_deps(f: &Path) -> Vec<Dep> {
+fn pyproject_deps(f: &Path, locks: &UvLockMap) -> Vec<Dep> {
     let Ok(text) = std::fs::read_to_string(f) else {
         return vec![];
     };
@@ -753,6 +822,7 @@ fn pyproject_deps(f: &Path) -> Vec<Dep> {
     let Some(project) = v.get("project") else {
         return vec![];
     };
+    let lock = owner_lock(f, "uv.lock", locks);
     let mut deps = Vec::new();
     let mut seen = std::collections::HashSet::new();
     let sections = [
@@ -774,10 +844,11 @@ fn pyproject_deps(f: &Path) -> Vec<Dep> {
             if let Some((name, ver)) = parse_req(s)
                 && seen.insert(name.to_ascii_lowercase())
             {
+                let current = uv_locked_version(lock.as_ref(), locks, &name).unwrap_or(ver);
                 deps.push(Dep {
                     ecosystem: "pypi",
                     name,
-                    current: ver,
+                    current,
                     file: f.display().to_string(),
                     indirect: false,
                     dev,
@@ -1955,6 +2026,7 @@ pub fn scan_with_walk<F: FnMut(&Dep) -> bool>(
 ) -> Vec<Dep> {
     let files = discover_with(root, filter);
     let cargo_locks = collect_cargo_locks(&files);
+    let uv_locks = collect_uv_locks(&files);
     let npm_locks = collect_npm_locks(&files);
     let composer_locks = collect_composer_locks(&files);
     let nuget_locks = collect_nuget_locks(&files);
@@ -1971,9 +2043,9 @@ pub fn scan_with_walk<F: FnMut(&Dep) -> bool>(
         if name == "Cargo.toml" {
             deps.extend(cargo_deps(f, &cargo_locks));
         } else if name == "pyproject.toml" {
-            deps.extend(pyproject_deps(f));
+            deps.extend(pyproject_deps(f, &uv_locks));
         } else if name.starts_with("requirements") && name.ends_with(".txt") {
-            deps.extend(requirements_deps(f));
+            deps.extend(requirements_deps(f, &uv_locks));
         } else if name == "pubspec.yaml" {
             deps.extend(pubspec_deps(f));
         } else if name == "package.json" {
@@ -2082,6 +2154,20 @@ pub fn transitive_with<F: FnMut(&TransDep) -> bool>(root: &Path, mut keep: F) ->
                     ecosystem: "cargo",
                     name: name.clone(),
                     version,
+                    dev: None,
+                    file: file.clone(),
+                });
+            }
+        }
+    }
+    for (lock, packages) in collect_uv_locks(&files) {
+        let file = lock.display().to_string();
+        for entries in packages.values() {
+            for (name, version) in entries {
+                out.push(TransDep {
+                    ecosystem: "pypi",
+                    name: name.clone(),
+                    version: version.clone(),
                     dev: None,
                     file: file.clone(),
                 });
@@ -2724,7 +2810,7 @@ mod tests {
             "requirements.txt",
             "requests==2.31.0\nflask~=3.0.0\nrich>=14.0\n# comment\n-e .\n",
         );
-        let deps = requirements_deps(&p);
+        let deps = requirements_deps(&p, &UvLockMap::new());
         assert_eq!(deps.len(), 3, "deps: {deps:?}");
         assert_eq!(deps[0].name, "requests");
         assert_eq!(deps[0].current, "2.31.0");
@@ -2739,7 +2825,7 @@ mod tests {
             "pyproject.toml",
             "[project]\ndependencies = [\"rich==14.3.0\", \"textual~=7.0.0\"]\n",
         );
-        let deps = pyproject_deps(&p);
+        let deps = pyproject_deps(&p, &UvLockMap::new());
         assert_eq!(deps.len(), 2, "deps: {deps:?}");
         assert_eq!(deps[0].name, "rich");
         assert_eq!(deps[0].current, "14.3.0");
@@ -2751,7 +2837,7 @@ mod tests {
             "pyproject-ranges.toml",
             "[project]\ndependencies = [\n  \"requests[socks]>=2.31,<3\",\n  \"certifi==2024.2.*\",\n  \"bare-name\",\n  \"pkg ; python_version < '3.9'\",\n]\n[project.optional-dependencies]\ndefault = [\"websockets>=13.0\", \"requests>=2.31\"]\n",
         );
-        let deps = pyproject_deps(&p);
+        let deps = pyproject_deps(&p, &UvLockMap::new());
         let got: Vec<(&str, &str)> = deps
             .iter()
             .map(|d| (d.name.as_str(), d.current.as_str()))
@@ -2765,6 +2851,151 @@ mod tests {
             ],
             "deps: {deps:?}"
         );
+    }
+
+    #[test]
+    fn uv_lock_resolves_pyproject_and_feeds_transitive_graph() {
+        let dir =
+            std::env::temp_dir().join(format!("deps-watch-uv-lock-py-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join("pyproject.toml"),
+            "[project]\nname = \"demo\"\ndependencies = [\"Requests[socks]>=2.31,<3\", \"flask>=3.0\"]\n",
+        )
+        .unwrap();
+        std::fs::write(
+            dir.join("uv.lock"),
+            r#"version = 1
+revision = 3
+requires-python = ">=3.11"
+
+[[package]]
+name = "demo"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "requests" },
+    { name = "flask" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+]
+
+[[package]]
+name = "requests"
+version = "2.32.3"
+source = { registry = "https://pypi.org/simple" }
+
+[[package]]
+name = "flask"
+version = "3.1.0"
+source = { registry = "https://pypi.org/simple" }
+
+[[package]]
+name = "pytest"
+version = "8.3.4"
+source = { registry = "https://pypi.org/simple" }
+
+[[package]]
+name = "typing-extensions"
+version = "4.12.0"
+source = { registry = "https://pypi.org/simple" }
+
+[[package]]
+name = "typing-extensions"
+version = "4.13.0"
+source = { registry = "https://pypi.org/simple" }
+
+[[package]]
+name = "local-lib"
+version = "0.2.0"
+source = { editable = "libs/local-lib" }
+
+[[package]]
+name = "local-dir"
+version = "0.3.0"
+source = { directory = "libs/local-dir" }
+"#,
+        )
+        .unwrap();
+
+        let deps = scan(&dir);
+        let requests = deps
+            .iter()
+            .find(|d| d.name == "Requests")
+            .expect("Requests");
+        assert_eq!(
+            requests.current, "2.32.3",
+            "uv.lock resolves the direct version"
+        );
+        let flask = deps.iter().find(|d| d.name == "flask").expect("flask");
+        assert_eq!(flask.current, "3.1.0");
+        assert!(
+            deps.iter()
+                .all(|d| !["demo", "local-lib", "local-dir"].contains(&d.name.as_str())),
+            "local uv packages are not direct dependencies: {deps:?}"
+        );
+
+        let trans = transitive(&dir);
+        let got: Vec<(&str, &str)> = trans
+            .iter()
+            .filter(|t| t.ecosystem == "pypi")
+            .map(|t| (t.name.as_str(), t.version.as_str()))
+            .collect();
+        for expected in [
+            ("requests", "2.32.3"),
+            ("flask", "3.1.0"),
+            ("pytest", "8.3.4"),
+            ("typing-extensions", "4.12.0"),
+            ("typing-extensions", "4.13.0"),
+        ] {
+            assert!(got.contains(&expected), "missing {expected:?} in {got:?}");
+        }
+        assert!(
+            trans
+                .iter()
+                .all(|t| !["demo", "local-lib", "local-dir"].contains(&t.name.as_str())),
+            "local uv packages must not enter the graph: {got:?}"
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn uv_lock_resolves_requirements_from_an_ancestor_directory() {
+        let dir =
+            std::env::temp_dir().join(format!("deps-watch-uv-lock-req-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("app")).unwrap();
+        std::fs::write(
+            dir.join("uv.lock"),
+            r#"version = 1
+
+[[package]]
+name = "httpx"
+version = "0.28.1"
+source = { registry = "https://pypi.org/simple" }
+
+[[package]]
+name = "click"
+version = "8.1.7"
+source = { registry = "https://pypi.org/simple" }
+"#,
+        )
+        .unwrap();
+        std::fs::write(
+            dir.join("app").join("requirements.txt"),
+            "httpx>=0.27\nclick==8.1.7\n",
+        )
+        .unwrap();
+        let deps = scan(&dir);
+        let httpx = deps.iter().find(|d| d.name == "httpx").expect("httpx");
+        assert_eq!(httpx.current, "0.28.1");
+        let click = deps.iter().find(|d| d.name == "click").expect("click");
+        assert_eq!(click.current, "8.1.7");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

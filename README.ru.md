@@ -139,7 +139,7 @@ cargo install deps-watch --locked      # crates.io — нужен Rust-тулч�
 Сборка из исходников, self-checks и pre-commit-хук: [README/ru/install.md](README/ru/install.md).
 
 ```bash
-deps-watch --version           # ●→ deps-watch 1.130.1
+deps-watch --version           # ●→ deps-watch 1.131.0
 deps-watch --help              # все флаги, коды выхода и цели интеграции
 ```
 

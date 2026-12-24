@@ -398,6 +398,16 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
 #tetWinCheck { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; padding:10px 20px; border:1px solid #f4d67a; background:linear-gradient(180deg,#ffe589,#f0b53c 60%,#c08b1b); color:#1c1302; font:800 15px/1.1 Consolas,monospace; letter-spacing:.1em; }
 #tetWinCheck:hover { box-shadow:0 0 22px rgba(255,210,100,.55); }
 #tetWinContinue { padding:10px 16px; border:1px solid #4e7999; background:#10253d; color:#cfeaff; font:700 12px Consolas,monospace; letter-spacing:.06em; cursor:pointer; }
+
+#tetLose { position:fixed; background:radial-gradient(circle at 50% 30%, rgba(49,24,26,.98), rgba(3,7,12,.98) 72%); }
+.tet-lose-card { border-color:#a35a51; box-shadow:0 0 0 3px #1b1211,0 0 50px rgba(255,100,85,.22); }
+.tet-lose-card .tet-win-kicker { color:#ffb09f; }
+.tet-lose-card h2 { color:#ffb09f; text-shadow:0 0 18px rgba(255,95,85,.35); }
+#tetLoseShot { display:block; max-width:min(130px,42vw); max-height:30vh; width:auto; height:auto; margin:0 auto 12px; border:1px solid #4b6075; background:#030812; }
+#tetLoseIssue { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; padding:10px 16px; border:1px solid #f2a18e; background:linear-gradient(180deg,#ffb19d,#dd7160 60%,#9b4139); color:#1c0907; font:800 13px/1.1 Consolas,monospace; letter-spacing:.05em; }
+#tetLoseIssue:hover { box-shadow:0 0 20px rgba(255,120,100,.45); }
+#tetLoseRestart, #tetLoseDownload { display:inline-flex; align-items:center; justify-content:center; padding:10px 12px; border:1px solid #4e7999; background:#10253d; color:#cfeaff; font:700 12px Consolas,monospace; letter-spacing:.04em; cursor:pointer; text-decoration:none; }
+.tet-loss-note { margin:10px 0 0; color:#9eb6c8; font-size:10.5px; line-height:1.5; }
 .tetris-panel .tetris-x { position:relative; z-index:30; }
 @media (max-width: 760px) { .tetris-main { flex-direction:column; align-items:center; } #tetrisBoard { width:240px; height:480px; } .tetris-side { width:100%; } }
 
@@ -668,6 +678,25 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
           <a id="tetWinCheck" href="https://github.com/webxed/deps-watch/issues/new?template=tetris-run.yml" target="_blank" rel="noopener">CHECK IT !</a>
           <button type="button" id="tetWinContinue">CONTINUE</button>
         </div>
+      </div>
+    </div>
+    <div id="tetLose" class="tet-win tet-lose" role="dialog" aria-modal="true" aria-labelledby="tetLoseTitle" aria-hidden="true">
+      <div class="tet-win-card tet-lose-card">
+        <div class="tet-win-kicker">TETRIS</div>
+        <h2 id="tetLoseTitle">GAME OVER</h2>
+        <div class="tet-win-repo" id="tetLoseRepo">—</div>
+        <div class="tet-win-stats">
+          <span>SCORE <b id="tetLoseScore">0</b></span>
+          <span>LINES <b id="tetLoseLines">0</b></span>
+          <span>LEVEL <b id="tetLoseLevel">1</b></span>
+        </div>
+        <img id="tetLoseShot" alt="Screenshot of the game-over TETRIS board">
+        <div class="tet-win-actions">
+          <a id="tetLoseIssue" href="https://github.com/webxed/deps-watch/issues/new?template=tetris-loss.yml" target="_blank" rel="noopener">SCREENSHOT + ISSUE</a>
+          <button type="button" id="tetLoseRestart">RESTART</button>
+          <a id="tetLoseDownload" download="deps-watch-tetris-loss.png">DOWNLOAD PNG</a>
+        </div>
+        <div class="tet-loss-note" id="tetLoseNote">SCREENSHOT + ISSUE copies this board image to the clipboard and opens a prefilled GitHub issue. Paste with Ctrl+V / Cmd+V — no dependency scan is requested.</div>
       </div>
     </div>
   </div>
@@ -1498,6 +1527,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   var tetrisGame = null, tetrisLast = 0, tetrisLoopActive = false;
   var tetrisAuto = false, tetrisAutoIn = 0, tetrisAutoTarget = false, tetrisAutoRows = 0;
   var tetrisWinOpen = false, tetrisWinDismissed = false, tetrisOriginKey = '';
+  var tetrisLossOpen = false, tetrisLossShot = null;
   var tetrisNamePool = [], tetrisNamePoolKey = '', tetrisNameBag = [];
   var TETRIS_SAVE_KEY = 'depsWatchWorld.tetris.v1';
 
@@ -1785,14 +1815,16 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     tetrisSave();
   }
 
-  function tetrisReset(startTheme, originKey, startScore) {
+  function tetrisReset(startTheme, originKey, startScore, startTotalLines) {
     var board = [];
     for (var r = 0; r < TET_ROWS; r++) board.push(new Array(TET_COLS).fill(null));
     tetrisNameBag = []; tetrisNamePool = []; tetrisNamePoolKey = '';
     tetrisWinDismissed = false;
     var start = startTheme || tetrisTheme();
     tetrisOriginKey = originKey || start.key || start.label || '';
-    tetrisGame = { board: board, cur: null, next: null, score: +startScore || 0, lines: 0, level: 1, dropEvery: 800, dropIn: 0, paused: false, over: false, theme: start };
+    var totalLines = Math.max(0, Math.floor(+startTotalLines || 0));
+    var startLevel = 1 + Math.floor(totalLines / 10);
+    tetrisGame = { board: board, cur: null, next: null, score: +startScore || 0, lines: 0, totalLines: totalLines, level: startLevel, dropEvery: Math.max(120, 800 - (startLevel - 1) * 70), dropIn: 0, paused: false, over: false, theme: start };
     tetrisSpawn();
     document.getElementById('tetrisPause').textContent = 'PAUSE';
     tetrisUpdateHud();
@@ -1809,7 +1841,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     }
     var origin = tetrisOriginKey || tetrisGame.theme.key || tetrisGame.theme.label;
     var score = tetrisGame.score;
-    tetrisReset(nextTheme, origin, score);
+    var totalLines = +tetrisGame.totalLines || 0;
+    tetrisReset(nextTheme, origin, score, totalLines);
   }
 
   function tetrisUpdateHud() {
@@ -1834,6 +1867,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
         ? '<span style="color:#ff8b9c">HOLEY — all blocks are red</span>'
         : 'each block\'s colour follows this share');
     tetrisSyncWin();
+    tetrisSyncLoss();
   }
 
   function tetrisFillWin() {
@@ -1861,8 +1895,63 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       tetrisWinOpen = show;
       win.classList.toggle('open', show);
       win.setAttribute('aria-hidden', show ? 'false' : 'true');
-      if (show) { try { document.getElementById('tetWinCheck').focus(); } catch (e) {} }
+      // Enter is the fast path for the next package; the issue link is still
+      // reachable by click or Tab. Focus ORDER: CONTINUE is the default.
+      if (show) { try { document.getElementById('tetWinContinue').focus(); } catch (e) {} }
     }
+  }
+
+  function tetrisLossIssueUrl() {
+    var title = 'TETRIS loss: ' + tetrisGame.theme.label + ' — ' + tetrisGame.score + ' pts';
+    return 'https://github.com/webxed/deps-watch/issues/new?template=tetris-loss.yml' +
+      '&title=' + encodeURIComponent(title) +
+      '&repository=' + encodeURIComponent(tetrisGame.theme.label) +
+      '&score=' + encodeURIComponent(String(tetrisGame.score)) +
+      '&lines=' + encodeURIComponent(String(tetrisGame.lines)) +
+      '&level=' + encodeURIComponent(String(tetrisGame.level));
+  }
+
+  function tetrisFillLoss() {
+    var g = tetrisGame;
+    document.getElementById('tetLoseRepo').textContent = g.theme.label;
+    document.getElementById('tetLoseScore').textContent = fmt(g.score);
+    document.getElementById('tetLoseLines').textContent = fmt(g.lines);
+    document.getElementById('tetLoseLevel').textContent = fmt(g.level);
+    document.getElementById('tetLoseIssue').setAttribute('href', tetrisLossIssueUrl());
+    var dl = document.getElementById('tetLoseDownload');
+    dl.setAttribute('download', 'deps-watch-tetris-loss-' + String(g.theme.label).replace(/[^A-Za-z0-9._-]+/g, '-') + '-' + g.score + '.png');
+    document.getElementById('tetLoseNote').textContent = T('SCREENSHOT + ISSUE copies this board image to the clipboard and opens a prefilled GitHub issue. Paste with Ctrl+V / Cmd+V — no dependency scan is requested.');
+    try {
+      tetrisDraw(); // ensure the GAME OVER frame is in the captured canvas
+      var url = document.getElementById('tetrisBoard').toDataURL('image/png');
+      document.getElementById('tetLoseShot').setAttribute('src', url);
+      dl.setAttribute('href', url);
+      var bin = atob(url.slice(url.indexOf(',') + 1));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      tetrisLossShot = new Blob([bytes], { type: 'image/png' });
+    } catch (e) { tetrisLossShot = null; }
+  }
+
+  function tetrisSyncLoss() {
+    var dialog = document.getElementById('tetLose');
+    if (!dialog || !tetrisGame) return;
+    var show = !!(tetrisGame.over && !tetrisWinOpen && state.tetrisOpen);
+    if (show === tetrisLossOpen) return;
+    tetrisLossOpen = show;
+    dialog.classList.toggle('open', show);
+    dialog.setAttribute('aria-hidden', show ? 'false' : 'true');
+    if (!show) { tetrisLossShot = null; return; }
+    tetrisFillLoss();
+    try { document.getElementById('tetLoseRestart').focus(); } catch (e) {}
+  }
+
+  function tetrisCopyLossShot() {
+    if (!tetrisLossShot) return Promise.resolve(false);
+    if (!navigator.clipboard || typeof ClipboardItem === 'undefined') return Promise.resolve(false);
+    try {
+      return navigator.clipboard.write([new ClipboardItem({ 'image/png': tetrisLossShot })]).then(function () { return true; }, function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
   }
 
   function tetrisRotateMat(m) {
@@ -1905,7 +1994,8 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       var pts = [0, 100, 300, 500, 800][cleared] || 800;
       tetrisGame.score += pts * tetrisGame.level;
       tetrisGame.lines += cleared;
-      tetrisGame.level = 1 + Math.floor(tetrisGame.lines / 10);
+      tetrisGame.totalLines = (+tetrisGame.totalLines || 0) + cleared;
+      tetrisGame.level = 1 + Math.floor(tetrisGame.totalLines / 10);
       tetrisGame.dropEvery = Math.max(120, 800 - (tetrisGame.level - 1) * 70);
     }
     tetrisSpawn();
@@ -1941,7 +2031,7 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       localStorage.setItem(TETRIS_SAVE_KEY, JSON.stringify({
         v: 1, board: tetrisGame.board, cur: tetrisGame.cur, next: tetrisGame.next,
         x: tetrisGame.x, y: tetrisGame.y, score: tetrisGame.score, lines: tetrisGame.lines,
-        level: tetrisGame.level, dropEvery: tetrisGame.dropEvery, dropIn: tetrisGame.dropIn,
+        totalLines: tetrisGame.totalLines, level: tetrisGame.level, dropEvery: tetrisGame.dropEvery, dropIn: tetrisGame.dropIn,
         paused: tetrisGame.paused, auto: tetrisAuto, theme: tetrisGame.theme, winSeen: tetrisWinDismissed, originKey: tetrisOriginKey
       }));
     } catch (e) {}
@@ -1986,10 +2076,17 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     var rx = Number(s.x), ry = Number(s.y);
     if (s.x === null || s.x === undefined || !isFinite(rx)) rx = 3;
     if (s.y === null || s.y === undefined || !isFinite(ry)) ry = -1;
+    var savedLines = +s.lines || 0;
+    var savedLevel = +s.level || 1;
+    // LEVEL is cumulative across the CONTINUE chain (totalLines), while the
+    // BUILD PROGRESS bar is the current package only (lines). Older saves do
+    // not have totalLines: infer it from the level/lines they already have.
+    var savedTotalLines = Math.max(+s.totalLines || 0, savedLines, (savedLevel - 1) * 10);
+    var restoredLevel = Math.max(savedLevel, 1 + Math.floor(savedTotalLines / 10));
     tetrisGame = {
       board: s.board, cur: s.cur, next: s.next, x: rx, y: ry,
-      score: +s.score || 0, lines: +s.lines || 0,
-      level: +s.level || 1, dropEvery: +s.dropEvery || 800, dropIn: +s.dropIn || 0,
+      score: +s.score || 0, lines: savedLines, totalLines: savedTotalLines,
+      level: restoredLevel, dropEvery: Math.max(120, 800 - (restoredLevel - 1) * 70), dropIn: +s.dropIn || 0,
       paused: false, over: false, theme: currentTheme
     };
     // Saves written by the earlier restore bug may have x/y missing or y:null.
@@ -2134,6 +2231,13 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
   document.getElementById('tetrisPause').addEventListener('click', tetrisTogglePause);
   document.getElementById('tetrisAuto').addEventListener('click', tetrisToggleAuto);
   document.getElementById('tetWinContinue').addEventListener('click', tetrisContinueBuild);
+  document.getElementById('tetLoseRestart').addEventListener('click', function () { tetrisReset(); });
+  document.getElementById('tetLoseIssue').addEventListener('click', function () {
+    tetrisCopyLossShot().then(function (ok) {
+      var note = document.getElementById('tetLoseNote');
+      if (note) note.textContent = T(ok ? 'Screenshot copied — paste it into the issue with Ctrl+V / Cmd+V.' : 'Clipboard unavailable — use DOWNLOAD PNG and attach it to the issue.');
+    });
+  });
   document.querySelectorAll('.tet-touch [data-tet]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       if (!state.tetrisOpen || !tetrisGame || tetrisWinOpen) return;
@@ -2151,7 +2255,15 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     if (!state.tetrisOpen) return;
     var k = ev.key;
     if (k === 'Escape') { ev.preventDefault(); tetrisCloseModal(); return; }
-    if (tetrisWinOpen) return; // winner overlay owns Space/Enter for its buttons
+    if (tetrisWinOpen) {
+      // On the winner screen Enter continues with the next package. The CHECK
+      // IT! link still opens from its own focused control (click / Tab + Enter).
+      if (k === 'Enter' && document.activeElement !== document.getElementById('tetWinCheck')) {
+        ev.preventDefault();
+        tetrisContinueBuild();
+      }
+      return;
+    }
     if (!tetrisGame) return;
     if (k === 'ArrowLeft') { ev.preventDefault(); tetrisMove(-1); }
     else if (k === 'ArrowRight') { ev.preventDefault(); tetrisMove(1); }

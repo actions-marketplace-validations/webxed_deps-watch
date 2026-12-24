@@ -1,7 +1,7 @@
 name: scan command
 
-# The deps-watch "bot" for this repository: anyone can summon a scan with a
-# comment on any issue or pull request.
+# The deps-watch "bot" for this repository: a maintainer or trusted
+# collaborator can summon a scan with a comment on any issue or pull request.
 #
 #   /scan                 scans this repository
 #   /scan owner/repo      scans any public GitHub repository
@@ -23,5 +23,11 @@ permissions:
 jobs:
   command:
     name: /scan
-    if: github.event.comment.user.type != 'Bot' && (contains(github.event.comment.body, '/scan') || contains(github.event.comment.body, '/deps-watch') || contains(github.event.comment.body, '@deps-watch'))
+    if: >
+      github.event.comment.user.type != 'Bot' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
+      (contains(github.event.comment.body, '/scan') || contains(github.event.comment.body, '/deps-watch') || contains(github.event.comment.body, '@deps-watch'))
+    concurrency:
+      group: scan-command-${{ github.event.issue.number }}
+      cancel-in-progress: true
     uses: ./.github/workflows/scan-bot.yml

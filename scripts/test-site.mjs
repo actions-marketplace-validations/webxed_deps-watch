@@ -225,6 +225,12 @@ async function run() {
     assert.match(await ev('document.querySelector("footer").textContent'), /© 2026 markovskiy\.pavel/);
   });
 
+  await test('dashboard escapes HTML in dynamic table and detail fields', async () => {
+    const raw = 'a<b>&"\'';
+    assert.equal(await ev(`escHtml(${JSON.stringify(raw)})`), 'a&lt;b&gt;&amp;&quot;&#39;');
+    assert.equal(await ev('typeof escHtml'), 'function');
+  });
+
   await test('search input filters rows by slug and clears back', async () => {
     const expected = ROWS.filter((r) => r.slug.toLowerCase().includes('react') || r.eco.includes('react')).length;
     await setValue('#q', 'react');
@@ -968,7 +974,7 @@ async function run() {
     await click('#tetrisClose');
   });
 
-  await test('GAME OVER → RESTART: RESTART unfreezes a topped-out game', async () => {
+  await test('GAME OVER opens the loss report: screenshot + no-scan issue, RESTART unfreezes', async () => {
     await openPage('world.html');
     await ev('localStorage.removeItem("depsWatchWorld.tetris.v1")');
     await clickPlanet('npm');
@@ -980,8 +986,55 @@ async function run() {
       over = (await tstate()) === null;
     }
     assert.ok(over, 'hard drops reached GAME OVER');
-    await click('#tetrisRestart');
+    assert.equal(await ev('document.getElementById("tetLose").classList.contains("open")'), true, 'loss dialog opens');
+    assert.equal(await ev('document.getElementById("tetLose").getAttribute("aria-hidden")'), 'false');
+    assert.equal(await ev('document.activeElement && document.activeElement.id'), 'tetLoseRestart', 'RESTART is the default loss-screen action');
+
+    const lossHref = await ev('document.getElementById("tetLoseIssue").getAttribute("href")');
+    const lossUrl = new URL(lossHref);
+    assert.equal(lossUrl.origin, 'https://github.com');
+    assert.equal(lossUrl.pathname, '/webxed/deps-watch/issues/new');
+    assert.equal(lossUrl.searchParams.get('template'), 'tetris-loss.yml');
+    assert.equal(lossUrl.searchParams.has('labels'), false, 'loss issue must not carry the scan-request label');
+    assert.equal(lossUrl.searchParams.get('repository'), await text('#tetLoseRepo'));
+    assert.match(lossUrl.searchParams.get('title'), /^TETRIS loss: /);
+    const lossForm = readFileSync(path.join(ROOT, '.github', 'ISSUE_TEMPLATE', 'tetris-loss.yml'), 'utf8');
+    assert.match(lossForm, /^name: TETRIS loss report$/m);
+    assert.doesNotMatch(lossForm, /^labels:/m, 'loss template must not opt into the scan-request label');
+    assert.match(lossForm, /does not trigger a dependency\s+scan/i);
+    for (const id of ['repository', 'score', 'lines', 'level', 'screenshot']) assert.match(lossForm, new RegExp('\\bid: ' + id + '\\b'));
+
+    const loss = JSON.parse(await ev(`JSON.stringify({
+      img: document.getElementById('tetLoseShot').getAttribute('src') || '',
+      dl: document.getElementById('tetLoseDownload').getAttribute('href') || '',
+      download: document.getElementById('tetLoseDownload').getAttribute('download') || '',
+      score: document.getElementById('tetLoseScore').textContent,
+      lines: document.getElementById('tetLoseLines').textContent,
+      level: document.getElementById('tetLoseLevel').textContent
+    })`));
+    assert.match(loss.img, /^data:image\/png;base64,/);
+    assert.ok(loss.img.length > 5000, 'board screenshot is captured');
+    assert.equal(loss.dl, loss.img, 'DOWNLOAD PNG exposes the captured board');
+    assert.match(loss.download, /^deps-watch-tetris-loss-.*\.png$/);
+    assert.equal(lossUrl.searchParams.get('score'), loss.score.replace(/,/g, ''));
+    assert.equal(lossUrl.searchParams.get('lines'), loss.lines.replace(/,/g, ''));
+    assert.equal(lossUrl.searchParams.get('level'), loss.level.replace(/,/g, ''));
+
+    // Stub clipboard write and cancel the anchor's navigation; the actual click
+    // still runs the production handler and the note's success state.
+    const stubbed = await ev(`(() => { window.__clipInfo = null; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { write: function (items) { return (async function () { const t = Array.from(items[0].types || []); const b = await items[0].getType('image/png'); window.__clipInfo = { count: items.length, types: t, size: b.size }; })(); } } }); document.getElementById('tetLoseIssue').addEventListener('click', function (ev) { ev.preventDefault(); }, { capture: true, once: true }); return true; })()`);
+    assert.equal(stubbed, true);
+    await ev('document.getElementById("tetLoseIssue").click()');
+    await sleep(150);
+    const clip = JSON.parse(await ev('JSON.stringify(window.__clipInfo)'));
+    assert.equal(clip.count, 1);
+    assert.ok(clip.types.includes('image/png'));
+    assert.ok(clip.size > 5000);
+    assert.match(await ev('document.getElementById("tetLoseNote").textContent'), /Screenshot copied/);
+
+    await click('#tetLoseRestart');
     await sleep(80);
+    assert.equal(await ev('document.getElementById("tetLose").classList.contains("open")'), false, 'RESTART closes the loss dialog');
     const s = await tstate();
     assert.ok(s, 'a fresh save exists after RESTART');
     assert.equal(s.score, 0);
@@ -1409,7 +1462,7 @@ async function run() {
     assert.equal(await text('#tetWinScore'), String(won.score));
     assert.equal(await text('#tetWinLines'), '10');
     assert.equal(await text('#tetWinLevel'), '2');
-    assert.equal(await ev('document.activeElement && document.activeElement.id'), 'tetWinCheck');
+    assert.equal(await ev('document.activeElement && document.activeElement.id'), 'tetWinContinue', 'CONTINUE is the default winner-screen action');
     assert.equal(await ev('document.getElementById("tetWinCheck").getAttribute("target")'), '_blank');
     assert.equal(await ev('document.getElementById("tetWinContinue").textContent'), 'CONTINUE');
 
@@ -1427,13 +1480,27 @@ async function run() {
     const form = readFileSync(path.join(ROOT, '.github', 'ISSUE_TEMPLATE', 'tetris-run.yml'), 'utf8');
     for (const id of ['repository', 'score', 'lines', 'level']) assert.match(form, new RegExp('\\bid: ' + id + '\\b'));
     assert.match(form, /Self-reported result/i);
-    const scanWorkflow = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-request.yml'), 'utf8');
+    const scanWorkflow = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-request.yml'), 'utf8').replace(/\r\n/g, '\n');
     assert.match(scanWorkflow, /types: \[labeled, edited\]/);
     assert.doesNotMatch(scanWorkflow, /types: \[[^\]]*opened/);
     assert.match(form, /^labels: \["scan-request"\]$/m, 'winner issue template also requests the dependency scan via scan-request label');
+    const scanCommand = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-command.yml'), 'utf8').replace(/\r\n/g, '\n');
+    const scanBot = readFileSync(path.join(ROOT, '.github', 'workflows', 'scan-bot.yml'), 'utf8').replace(/\r\n/g, '\n');
+    const botTemplate = readFileSync(path.join(ROOT, 'templates', 'deps-watch-bot.yml'), 'utf8').replace(/\r\n/g, '\n');
+    assert.doesNotMatch(scanWorkflow, /author_association/, 'issue-form scans are open to any GitHub author');
+    assert.match(scanCommand, /github\.event\.comment\.author_association/);
+    assert.match(scanBot, /github\.event\.comment\.author_association/);
+    assert.match(botTemplate, /github\.event\.comment\.author_association/);
+    assert.doesNotMatch(scanWorkflow, /^concurrency:/m, 'workflow-level concurrency would cancel scans on skipped edits');
+    assert.equal((scanWorkflow.match(/^    concurrency:$/gm) || []).length, 2, 'scan-request and scan jobs each gate concurrency');
+    assert.equal((scanWorkflow.match(/group: scan-request-\$\{\{ github\.event\.issue\.number \}\}/g) || []).length, 2);
+    assert.doesNotMatch(scanCommand, /^concurrency:/m);
+    assert.match(scanCommand, /\n  command:\n[\s\S]*?\n    concurrency:\n      group: scan-command-\$\{\{ github\.event\.issue\.number \}\}\n      cancel-in-progress: true/);
+    assert.doesNotMatch(botTemplate, /^concurrency:/m);
+    assert.match(botTemplate, /\n  deps-watch:\n[\s\S]*?\n    concurrency:\n      group: deps-watch-bot-\$\{\{ github\.event\.issue\.number \}\}\n      cancel-in-progress: true/);
   });
 
-  await test('winner screen freezes input; CONTINUE starts the next package build with fresh progress and the same total score', async () => {
+  await test('winner screen freezes input; Enter (CONTINUE) starts the next package build with fresh progress and the same total score', async () => {
     const frozen = await tstate();
     await key('ArrowLeft');
     await key(' ');
@@ -1445,7 +1512,7 @@ async function run() {
     assert.equal(still.dropIn, frozen.dropIn);
     assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), true);
 
-    await click('#tetWinContinue');
+    await key('Enter');
     await sleep(80);
     assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
     assert.equal(await ev('document.getElementById("tetWin").getAttribute("aria-hidden")'), 'true');
@@ -1454,8 +1521,11 @@ async function run() {
     assert.notEqual(next.theme.key, frozen.theme.key);
     assert.equal(next.originKey, frozen.theme.key, 'the chain remembers the slice it was started from');
     assert.equal(next.score, frozen.score, 'the total score continues into the next package build');
-    assert.equal(next.lines, 0);
-    assert.equal(next.level, 1);
+    assert.equal(next.lines, 0, 'BUILD PROGRESS restarts for the new package');
+    assert.equal(next.totalLines, 10, 'cumulative lines keep the run level');
+    assert.equal(next.level, frozen.level, 'LEVEL does not reset on CONTINUE');
+    assert.equal(next.dropEvery, frozen.dropEvery, 'fall cadence follows the carried level');
+    assert.equal(await text('#tetLevel'), String(frozen.level), 'the level shown above the board is preserved');
     assert.equal(next.winSeen, false);
     assert.equal(next.board.flat().filter(Boolean).length, 0);
     assert.equal(await text('#tetBuildPct'), '0%');
@@ -1490,6 +1560,8 @@ async function run() {
     assert.equal(reopened.originKey, frozen.theme.key);
     assert.equal(reopened.score, afterDrop, 'the accumulated score survives reload and resume');
     assert.equal(reopened.lines, 0);
+    assert.equal(reopened.totalLines, 10, 'cumulative lines survive reload');
+    assert.equal(reopened.level, frozen.level, 'LEVEL survives reload after CONTINUE');
     assert.equal(reopened.winSeen, false);
     assert.equal(await text('#tetBuildPct'), '0%');
     assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
@@ -1500,6 +1572,8 @@ async function run() {
     assert.equal(restarted.theme.key, frozen.theme.key, 'RESTART returns to the theme of the world slice');
     assert.equal(restarted.score, 0, 'RESTART explicitly starts a new score');
     assert.equal(restarted.lines, 0);
+    assert.equal(restarted.totalLines, 0, 'RESTART resets cumulative level progress');
+    assert.equal(restarted.level, 1, 'RESTART returns to level 1');
     assert.equal(restarted.winSeen, false);
     assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
     assert.equal(await text('#tetBuildPct'), '0%');

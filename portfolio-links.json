@@ -212,5 +212,39 @@
     },
     "verifiedAt": "2026-12-17T11:04Z",
     "verifiedNote": "deps-watch verify at HEAD: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659, RUSTSEC-2026-0592, GHSA-98hj-9722-w3j8, GHSA-mh32-jxcr-mh9f, GHSA-mpr7-6m5w-76rw, GHSA-r3h5-4585-7x3w closed (was cargo:serde_json@1.0.154, cargo:url@2.5.8, npm:astro@7.3.1)"
+  },
+  "longbridge/gpui-kit": {
+    "pr": 5106,
+    "url": "https://github.com/longbridge/gpui-kit/pull/5106",
+    "finding": "18 advisories cleared: Astro 7.3.1->7.5.3, Vite 8->8.4.5 (two Bun locks), Cookie 0.18.2->0.18.4, curve25519-dalek 5.0.0->5.1.0, p521 0.14.0->0.14.1; 62->44 advisories,45->40 packages",
+    "status": "merged",
+    "verify": {
+      "packages": [
+        "astro",
+        "vite",
+        "cookie",
+        "curve25519-dalek",
+        "p521"
+      ],
+      "advisories": [
+        "GHSA-98hj-9722-w3j8",
+        "GHSA-mh32-jxcr-mh9f",
+        "GHSA-mpr7-6m5w-76rw",
+        "GHSA-r3h5-4585-7x3w",
+        "GHSA-4w7w-66w2-5vf9",
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
+        "GHSA-p9ff-h696-f583",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22",
+        "GHSA-v2wj-q39q-566r",
+        "GHSA-v6wh-96g9-6wx3"
+      ]
+    },
+    "verifiedAt": "2026-12-24T17:38Z",
+    "verifiedNote": "deps-watch verify at HEAD: GHSA-98hj-9722-w3j8, GHSA-mh32-jxcr-mh9f, GHSA-mpr7-6m5w-76rw, GHSA-r3h5-4585-7x3w, GHSA-4w7w-66w2-5vf9, GHSA-587h-7wmj-h5pm, GHSA-698v-4r3x-3vcv, GHSA-9jrq-w75r-8gcw, GHSA-fx2h-pf6j-xcff, GHSA-p4f5-76q4-ffq7, GHSA-p9ff-h696-f583, GHSA-r825-w8mm-5pxw, GHSA-rq7h-c2jc-7f22, GHSA-v2wj-q39q-566r, GHSA-v6wh-96g9-6wx3 closed (was npm:astro@7.3.1, npm:vite@8)"
   }
 }

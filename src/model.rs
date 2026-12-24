@@ -66,7 +66,7 @@ pub fn purl(ecosystem: &str, name: &str, version: &str) -> String {
 
 /// PEP 503 name normalisation: lowercase and collapse `-`, `_`, `.` runs to one
 /// `-`.
-fn normalize_pypi(name: &str) -> String {
+pub(crate) fn normalize_pypi(name: &str) -> String {
     let mut out = String::with_capacity(name.len());
     let mut pending_dash = false;
     for c in name.chars() {

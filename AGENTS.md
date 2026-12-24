@@ -71,9 +71,30 @@ target основного worktree:
 - В портфолио/на доске версии языков держать отдельным сигналом, не смешивать
   с advisory пакетов.
 
+## PR через Scan request
+
+- Начинать с issue в этом репозитории по шаблону Scan request (метка `scan-request`); бот публикует отчёт там же.
+- В PR в целевом репозитории указывать полную ссылку `Scan source: https://github.com/webxed/deps-watch/issues/<N>`. Голый `#<N>` резолвится в issue целевого репозитория — не использовать.
+- После открытия PR оставить обратную ссылку на него в своём Scan request issue: URL PR и короткий статус. Не @-пингать мейнтейнеров.
+- Записать PR в `submissions.json` и `portfolio/CANDIDATES.md`.
+- Issue в нашем репозитории сам владельца не уведомляет; уведомление даёт публичный PR или комментарий в целевом репозитории.
+
+## После merge и пополнения портфолио
+
+- `verify.yml` не находит новые merged PR: он проходит только по записям `portfolio-links.json`. После нового merge добавить запись (`status: "merged"`, `verify`), запустить `node scripts/verify-merged.mjs --slug <owner/repo>`, затем `node scripts/portfolio.mjs`.
+- Baseline-скан `verify-merged` идёт без `--transitive`: direct advisories проверяются, а transitive могут дать `not in baseline`. Не выдавать их за verified: в `verify.advisories` оставлять проверяемые, а транзитивные отмечать отдельно.
+- После добавления проекта в `portfolio/projects.json` в закоммиченном `portfolio/repo-meta.json` звёзды сами не появятся: его пополняет только `node scripts/fetch-repo-meta.mjs --stars-only` (нужен `GITHUB_TOKEN`). CI обновляет метаданные внутри своего build, но не коммитит их. Проверить, что missing = 0, затем пересобрать dashboard/world и прогнать `test-site`.
+
+## TETRIS / world — закреплённые продуктовые инварианты
+
+- Продуктовый контракт: [`TETRIS.md`](TETRIS.md). Читать перед правками `scripts/world-template.html`, TETRIS-формы или scan workflow.
+- Скан из TETRIS-победы и Scan request формы доступен любому GitHub-пользователю, который может открыть issue в этом репо: **не добавлять `author_association`-гейт в `scan-request.yml`**. `/scan`-комментарии — отдельный путь, они остаются только для OWNER/MEMBER/COLLABORATOR.
+- `concurrency` у `scan-request`, `scan-command` и шаблона бота — на уровне job’а после `if`; workflow-level конкуренция отменяет идущий скан от постороннего комментария/edit.
+- CONTINUE начинает следующий пакет, а не оставляет 100%; общий score сохраняется; AUTO видимо роняет фигуру по строкам, а не телепортирует. Детали и все остальные правила — в `TETRIS.md`.
+
 ## Заметки
 
 - Без `tokio`/`reqwest`: синхронные потоки + ручной `rustls`/`TcpStream` (`src/http.rs`).
 - OSV `querybatch` отдаёт только `id` + `modified`; детали — `GET /v1/vulns/{id}`.
-- `docs/` в `.gitignore`: AUDIT/HANDOFF/PLAN/STATE — локальные. Уже добавленные
-  в git файлы остаются tracked, но новые файлы в `docs/` требуют явного `git add -f`.
+- `docs/` в `.gitignore`: AUDIT/HANDOFF/PLAN/STATE — локальные и не публикуются
+  в git (не добавлять их через `git add -f` и не пушить; остаются только на диске).

@@ -3,11 +3,11 @@
 Persistent working table for the dependency-advisory PR campaign: repositories from the
 portfolio scan that still have a small advisory footprint and no PR/issue from us yet.
 
-- source: `portfolio/summaries.json` (updatedAt 2026-12-18T10:40Z, deps-watch 1.128.0) and `submissions.json` (25 PRs, 7 issues)
+- source: `portfolio/summaries.json` (updatedAt 2026-12-24T10:30Z, deps-watch 1.130.1) and `submissions.json` (44 PRs, 7 issues)
 - filter: `errors = 0`, `1 <= vulnerable <= 5`, repo not in `submissions.json`
 - `vulnerable` = packages with at least one advisory; `critical` / `high` = advisory counts (can exceed vulnerable)
 - sorted by vulnerable asc, high desc, critical desc, outdated asc; stars from `portfolio/repo-meta.json` (2026-12-14)
-- 325 candidates. Refresh this file after a portfolio refresh.
+- 747 current untriaged candidates with vulnerable > 0; the 325-row table below is the original 2026-12-18 screen. Refresh this file after a portfolio refresh.
 
 How to pick the next one: prefer a repository that is open to outside PRs (run
 `node repo-openness.mjs <owner/repo> --json` first), has a supported lockfile
@@ -349,6 +349,10 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 
 | repository | eco | verdict | why |
 |---|---|---|---|
+| NVIDIA/NOCA | go | no PR — blocked | deps-watch scan #26: 232 advisories / 103 packages; repo policy collaborators_only; needs separate scoped work |
+| Ray-lea/Argus | cargo | no PR — blocked | deps-watch scan #24: 5 unmaintained advisories remain after gpui-kit 1.1.0; repo policy collaborators_only blocks PR creation |
+| HuhDept/WinRust | cargo | PR #2173 | deps-watch scan #25: ed25519-dalek 3.0/curve25519-dalek 5.1.0 clears RUSTSEC-2026-0620; 5->4 advisories, rest unmaintained |
+| D-Robotics/moss | npm | PR #203 | deps-watch scan #27: 16->0 advisories; eslint/typescript-eslint bump pulls minimatch 11; typecheck/lint pass |
 | AlexsJones/llmfit | cargo | PR #1487 | deps-watch scan #23: 46->2 advisories; web toolchain majors + allowedHosts fix, targeted Cargo bumps; chrono and curve25519 remain |
 | zed-industries/gpui | cargo | PR #977 | deps-watch scan: Cargo.lock-only refresh, 42->25 outdated; 5 unmaintained advisories remain with no fixed releases |
 | longbridge/gpui-kit | cargo | PR #5106 | deps-watch scan #22: 18 advisories cleared (62->44), 45->40 packages, outdated 91->67; Astro/Vite/Cargo locks, 44 remain mostly unmaintained |
@@ -389,6 +393,18 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 | buefy/buefy | npm | skip | issue-link-required + base-branch |
 | microsoft/playwright | npm | skip | gated: cla-required, external-merged-ratio |
 | google/adk-go | go | skip | gated: base-branch, cla-required |
+
+## Next scan shortlist — 2026-12-24
+
+Fresh deps-watch checks of untriaged candidates; all are marked open by repo-openness.
+
+| repository | eco | fresh scan | repo-openness caveats | note |
+|---|---|---|---|---|
+| [onlook-dev/onlook](https://github.com/onlook-dev/onlook) | npm | 62 deps; 3 vulnerable packages / 8 advisories (parse5, semver, vite) | external-merged-ratio | primary next target; active app |
+| [n8n-io/nod](https://github.com/n8n-io/nod) | npm | 112 deps; 1 vulnerable package / 23 advisories (tar 7.5.23) | issue-link-required, external-merged-ratio | big advisory count in one package; open an issue first |
+| [downshift-js/downshift](https://github.com/downshift-js/downshift) | npm | 51 deps; 1 vulnerable package / 1 advisory (rollup 4.57.1) | external-merged-ratio | small backup; broad npm update surfaced more advisories, so use targeted bumps |
+
+FreeTubeApp/FreeTube was fresh-scanned at 0 advisories and removed from consideration.
 
 ## Openness spot-checks — open, not attempted yet
 

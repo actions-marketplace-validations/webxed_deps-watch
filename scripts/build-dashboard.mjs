@@ -287,7 +287,7 @@ ${TETRIS_INVITE}
     <div>
       <div class="fixed-head"><span class="star" aria-hidden="true">★</span><h2>Fixed by our pull requests</h2><span class="count">${fixed.length}</span></div>
       <p class="fixed-sub">Repositories where a pull request from <a href="https://github.com/webxed/deps-watch">deps-watch</a> closed the advisory and a rescan confirmed it. Click a chip to open the merged PR, or use the button to show only these rows in the table.</p>
-      <div class="fixed-chips">${fixed.map((r) => `<a class="fixed-chip" href="${r.pr}" target="_blank" rel="noopener">${r.slug} ↗</a>`).join('')}</div>
+      <div class="fixed-chips">${fixed.map((r) => `<a class="fixed-chip" href="${esc(r.pr)}" target="_blank" rel="noopener">${esc(r.slug)} ↗</a>`).join('')}</div>
     </div>
     <button class="fixed-btn" id="onlyFixed" type="button" aria-pressed="false">★ Show only these ${fixed.length}</button>
   </div>
@@ -406,6 +406,7 @@ for (const eco of [...new Set(rows.map(r => r.eco))].sort()) {
 
 let state = { k: 'verified', dir: -1 };
 const fmt = (n) => Number(n).toLocaleString('en-US');
+const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const keyOf = (r) => ({
   risk: r.risk, abs: r.critical * 3 + r.high, crit: r.critical, high: r.high,
   out: r.deps ? r.outdated / r.deps : 0, deps: r.deps, name: r.slug, eco: r.eco, idx: 0, vuln: r.vulnerable,
@@ -431,10 +432,10 @@ function render() {
     const outShare = r.deps ? Math.round(r.outdated / r.deps * 100) : 0;
     const crit = r.critical ? '<span class="num-crit">' + r.critical + '</span>' : '<span class="num-ok">0</span>';
     const high = r.high ? '<span class="num-high">' + r.high + '</span>' : '<span class="num-ok">0</span>';
-    return '<tr data-slug="' + r.slug + '">' +
+    return '<tr data-slug="' + escHtml(r.slug) + '">' +
       '<td>' + (i + 1) + '</td>' +
-      '<td>' + (r.verifiedAt ? '<span class="star-inline" title="fix merged and verified">★</span> ' : '') + '<a class="slug" href="' + r.url + '" target="_blank" rel="noopener">' + r.slug + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
-      '<td><span class="tag">' + r.eco + '</span></td>' +
+      '<td>' + (r.verifiedAt ? '<span class="star-inline" title="fix merged and verified">★</span> ' : '') + '<a class="slug" href="' + escHtml(r.url) + '" target="_blank" rel="noopener">' + escHtml(r.slug) + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
+      '<td><span class="tag">' + escHtml(r.eco) + '</span></td>' +
       '<td>' + r.deps + '</td>' +
       '<td>' + (r.stars === null ? '—' : fmt(r.stars)) + '</td>' +
       '<td>' + (r.downloads === null ? '—' : fmt(r.downloads)) + '</td>' +
@@ -443,8 +444,8 @@ function render() {
       '<td>' + crit + '</td>' +
       '<td>' + high + '</td>' +
       '<td class="risk"><span class="num-' + (r.risk >= 30 ? 'crit' : r.risk >= 10 ? 'high' : 'ok') + '">' + r.risk.toFixed(1) + '</span></td>' +
-      '<td>' + (r.scannedAt ? r.scannedAt.slice(0, 10) : '—') + '</td>' +
-      '<td>' + (r.pr ? '<a href="' + r.pr + '" target="_blank" rel="noopener">' + (r.verifiedAt ? '✓ verified' : 'PR') + ' ↗</a>' : '—') + '</td>' +
+      '<td>' + (r.scannedAt ? escHtml(r.scannedAt.slice(0, 10)) : '—') + '</td>' +
+      '<td>' + (r.pr ? '<a href="' + escHtml(r.pr) + '" target="_blank" rel="noopener">' + (r.verifiedAt ? '✓ verified' : 'PR') + ' ↗</a>' : '—') + '</td>' +
       '</tr>';
   }).join('');
 }
@@ -456,7 +457,7 @@ tbody.addEventListener('click', (e) => {
   document.getElementById('d-name').textContent = r.slug;
   document.getElementById('d-body').innerHTML =
     '<dl>' +
-    '<dt>ecosystem</dt><dd>' + r.eco + '</dd>' +
+    '<dt>ecosystem</dt><dd>' + escHtml(r.eco) + '</dd>' +
     '<dt>stars</dt><dd>' + (r.stars === null ? '—' : fmt(r.stars)) + '</dd>' +
     '<dt>release downloads</dt><dd>' + (r.downloads === null ? '—' : fmt(r.downloads)) + '</dd>' +
     '<dt>dependencies</dt><dd>' + r.deps + '</dd>' +
@@ -464,14 +465,14 @@ tbody.addEventListener('click', (e) => {
     '<dt>packages with advisories</dt><dd>' + r.vulnerable + '</dd>' +
     '<dt>critical / high</dt><dd>' + r.critical + ' / ' + r.high + '</dd>' +
     '<dt>risk per 100 deps</dt><dd>' + r.risk.toFixed(1) + '</dd>' +
-    '<dt>scanned</dt><dd>' + (r.scannedAt || '—') + '</dd>' +
+    '<dt>scanned</dt><dd>' + (r.scannedAt ? escHtml(r.scannedAt) : '—') + '</dd>' +
     '</dl>' +
-    (r.finding ? '<p><b>Pull request sent:</b> ' + r.finding.replace(/</g, '&lt;') + '</p>' : '') +
-    (r.verifiedAt ? '<p><b>Fix confirmed by scan</b> (' + r.verifiedAt.slice(0, 10) + '): ' + (r.verifiedNote ?? 'the advisory is gone at HEAD') + '</p>' : '') +
-    '<p><a href="https://github.com/' + r.slug + '" target="_blank" rel="noopener">open repository ↗</a> · ' +
+    (r.finding ? '<p><b>Pull request sent:</b> ' + escHtml(r.finding) + '</p>' : '') +
+    (r.verifiedAt ? '<p><b>Fix confirmed by scan</b> (' + escHtml(r.verifiedAt.slice(0, 10)) + '): ' + escHtml(r.verifiedNote ?? 'the advisory is gone at HEAD') + '</p>' : '') +
+    '<p><a href="' + escHtml('https://github.com/' + r.slug) + '" target="_blank" rel="noopener">open repository ↗</a> · ' +
     '<a href="https://github.com/webxed/deps-watch/tree/main/portfolio" target="_blank" rel="noopener">portfolio data ↗</a> · ' +
-    '<a href="https://github.com/webxed/deps-watch/issues/new?template=data-correction.yml&labels=data-correction&title=' +
-      encodeURIComponent('Data correction: ' + r.slug) + '&project=' + encodeURIComponent(r.slug) +
+    '<a href="' + escHtml('https://github.com/webxed/deps-watch/issues/new?template=data-correction.yml&labels=data-correction&title=' +
+      encodeURIComponent('Data correction: ' + r.slug) + '&project=' + encodeURIComponent(r.slug)) +
       '" target="_blank" rel="noopener">report an error ↗</a></p>';
   detail.classList.add('open');
 });
@@ -544,13 +545,13 @@ writeFileSync(join(OUT, 'data.json'), JSON.stringify(payload, null, 2), 'utf8');
 const cleanRowsHtml = clean
   .map(
     (r) =>
-      '<tr data-slug="' + r.slug + '" data-name="' + r.slug.toLowerCase() + '" data-eco="' + r.eco + '" data-deps="' + r.deps + '" data-outdated="' + r.outdated + '" data-stars="' + (r.stars === null ? -1 : r.stars) + '" data-scan="' + r.scannedAt + '">' +
-      '<td><a class="slug" href="' + r.url + '" target="_blank" rel="noopener">' + r.slug + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
-      '<td><span class="tag">' + r.eco + '</span></td>' +
+      '<tr data-slug="' + esc(r.slug) + '" data-name="' + esc(r.slug.toLowerCase()) + '" data-eco="' + esc(r.eco) + '" data-deps="' + r.deps + '" data-outdated="' + r.outdated + '" data-stars="' + (r.stars === null ? -1 : r.stars) + '" data-scan="' + esc(r.scannedAt) + '">' +
+      '<td><a class="slug" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.slug) + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
+      '<td><span class="tag">' + esc(r.eco) + '</span></td>' +
       '<td>' + r.deps + '</td>' +
       '<td>' + r.outdated + (r.outdated === 0 ? ' <span class="tag">up to date</span>' : '') + '</td>' +
       '<td>' + (r.stars === null ? '—' : r.stars.toLocaleString('en-US')) + '</td>' +
-      '<td>' + (r.scannedAt ? r.scannedAt.slice(0, 10) : '—') + '</td>' +
+      '<td>' + (r.scannedAt ? esc(r.scannedAt.slice(0, 10)) : '—') + '</td>' +
       '</tr>',
   )
   .join('\n');

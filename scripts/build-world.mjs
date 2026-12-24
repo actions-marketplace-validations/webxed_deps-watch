@@ -16,7 +16,7 @@ const OUT = join(ROOT, 'dashboard', 'site');
 const world = JSON.parse(readFileSync(join(ROOT, 'dashboard', 'world-data.json'), 'utf8'));
 const template = readFileSync(join(HERE, 'world-template.html'), 'utf8');
 
-// The full board list (953 rows) is embedded as compact arrays:
+// The current board rows are embedded as compact arrays:
 // [slug, eco, deps, outdated, vulnerable, critical, high, risk, stars, scannedAt]
 const site = JSON.parse(readFileSync(join(OUT, 'data.json'), 'utf8'));
 const FIELDS = ['slug', 'eco', 'deps', 'outdated', 'vulnerable', 'critical', 'high', 'risk', 'stars', 'scannedAt'];

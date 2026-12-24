@@ -9,6 +9,10 @@ name: scan request
 # opened event. Both the Scan request form and the TETRIS build result form
 # carry the scan-request label, so both start here via labeled. Plain issues
 # without that label (or a Scan request: title) do not create scan-request runs.
+#
+# Any GitHub user who can open an issue here may start a scan through the issue
+# forms (Scan request or TETRIS build result): the label is the opt-in. Comment
+# `/scan` commands keep their own maintainer-only gate in scan-command.yml.
 on:
   issues:
     types: [labeled, edited]
@@ -17,15 +21,16 @@ permissions:
   contents: read
   issues: write
 
-concurrency:
-  group: scan-request-${{ github.event.issue.number }}
-  cancel-in-progress: true
-
 jobs:
   request:
     name: parse the scan request
-    if: github.event.issue.state == 'open' && (contains(github.event.issue.labels.*.name, 'scan-request') || startsWith(github.event.issue.title, 'Scan request'))
+    if: >
+      github.event.issue.state == 'open' &&
+      (contains(github.event.issue.labels.*.name, 'scan-request') || startsWith(github.event.issue.title, 'Scan request'))
     runs-on: ubuntu-latest
+    concurrency:
+      group: scan-request-${{ github.event.issue.number }}
+      cancel-in-progress: true
     outputs:
       repo: ${{ steps.parse.outputs.repo }}
     steps:
@@ -94,6 +99,9 @@ jobs:
     name: scan the requested repository
     needs: request
     if: needs.request.outputs.repo != ''
+    concurrency:
+      group: scan-request-${{ github.event.issue.number }}
+      cancel-in-progress: true
     uses: ./.github/workflows/scan-repo.yml
     with:
       repo: ${{ needs.request.outputs.repo }}

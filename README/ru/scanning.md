@@ -7,7 +7,7 @@
 | Экосистема | Манифесты | Реестр |
 |---|---|---|
 | Rust | `Cargo.toml` (+ `Cargo.lock`) | crates.io |
-| Python | `requirements*.txt`, `pyproject.toml` | PyPI |
+| Python | `requirements*.txt`, `pyproject.toml` (+ `uv.lock`) | PyPI |
 | Dart | `pubspec.yaml` | pub.dev |
 | Node | `package.json` (+ `package-lock.json`) | npm |
 | Go | `go.mod` | proxy.golang.org |

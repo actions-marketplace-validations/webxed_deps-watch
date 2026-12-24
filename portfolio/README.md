@@ -38,6 +38,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged · verified |
 | longbridge/nsh | 12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466 | [#6467](https://github.com/longbridge/nsh/pull/6467) | merged · verified |
 | xpresstoparadise/coop-cli | 13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advisories at scan; go build + go test pass | [#18](https://github.com/xpresstoparadise/coop-cli/pull/18) | open |
+| longbridge/gpui-kit | 18 advisories cleared: Astro 7.3.1->7.5.3, Vite 8->8.4.5 (two Bun locks), Cookie 0.18.2->0.18.4, curve25519-dalek 5.0.0->5.1.0, p521 0.14.0->0.14.1; 62->44 advisories,45->40 packages | [#5106](https://github.com/longbridge/gpui-kit/pull/5106) | merged · verified |
 | chojs23/concord | rustls 0.23.44 -> 0.23.49: clears TLS 1.3 encryption-level boundary (GHSA-2mjx-qc3c-rqvc), session Debug secret leak (GHSA-c8m5-c952-6cm4) and brotli decompression DoS (GHSA-h2v8-394m-p7vv) | [#453](https://github.com/chojs23/concord/pull/453) | open |
 
 ## Scanned projects
@@ -1046,7 +1047,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [SabakiHQ/Sabaki](https://github.com/SabakiHQ/Sabaki) | npm | 24 | 3 | 0 | 0 | 0 | — |
 | [solana-foundation/solana-web3.js](https://github.com/solana-foundation/solana-web3.js) | npm | 14 | 8 | 0 | 0 | 0 | — |
 | [Sync-in/server](https://github.com/Sync-in/server) | npm | 88 | 37 | 0 | 0 | 0 | — |
-| [longbridge/gpui-kit](https://github.com/longbridge/gpui-kit) | cargo | 167 | 83 | 40 | 0 | 0 | — |
+| [longbridge/gpui-kit](https://github.com/longbridge/gpui-kit) | cargo | 167 | 83 | 40 | 0 | 0 | [#5106](https://github.com/longbridge/gpui-kit/pull/5106) |
 | [rokartur/rscode](https://github.com/rokartur/rscode) | cargo | 82 | 19 | 6 | 0 | 0 | — |
 | [the-open-engine/zeroshot](https://github.com/the-open-engine/zeroshot) | cargo | 88 | 61 | 16 | 0 | 0 | — |
 | [vercel/workflow](https://github.com/vercel/workflow) | npm | 137 | 92 | 4 | 0 | 0 | — |

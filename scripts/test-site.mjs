@@ -974,7 +974,7 @@ async function run() {
     await click('#tetrisClose');
   });
 
-  await test('GAME OVER → RESTART: RESTART unfreezes a topped-out game', async () => {
+  await test('GAME OVER opens the loss report: screenshot + no-scan issue, RESTART unfreezes', async () => {
     await openPage('world.html');
     await ev('localStorage.removeItem("depsWatchWorld.tetris.v1")');
     await clickPlanet('npm');
@@ -986,8 +986,55 @@ async function run() {
       over = (await tstate()) === null;
     }
     assert.ok(over, 'hard drops reached GAME OVER');
-    await click('#tetrisRestart');
+    assert.equal(await ev('document.getElementById("tetLose").classList.contains("open")'), true, 'loss dialog opens');
+    assert.equal(await ev('document.getElementById("tetLose").getAttribute("aria-hidden")'), 'false');
+    assert.equal(await ev('document.activeElement && document.activeElement.id'), 'tetLoseRestart', 'RESTART is the default loss-screen action');
+
+    const lossHref = await ev('document.getElementById("tetLoseIssue").getAttribute("href")');
+    const lossUrl = new URL(lossHref);
+    assert.equal(lossUrl.origin, 'https://github.com');
+    assert.equal(lossUrl.pathname, '/webxed/deps-watch/issues/new');
+    assert.equal(lossUrl.searchParams.get('template'), 'tetris-loss.yml');
+    assert.equal(lossUrl.searchParams.has('labels'), false, 'loss issue must not carry the scan-request label');
+    assert.equal(lossUrl.searchParams.get('repository'), await text('#tetLoseRepo'));
+    assert.match(lossUrl.searchParams.get('title'), /^TETRIS loss: /);
+    const lossForm = readFileSync(path.join(ROOT, '.github', 'ISSUE_TEMPLATE', 'tetris-loss.yml'), 'utf8');
+    assert.match(lossForm, /^name: TETRIS loss report$/m);
+    assert.doesNotMatch(lossForm, /^labels:/m, 'loss template must not opt into the scan-request label');
+    assert.match(lossForm, /does not trigger a dependency\s+scan/i);
+    for (const id of ['repository', 'score', 'lines', 'level', 'screenshot']) assert.match(lossForm, new RegExp('\\bid: ' + id + '\\b'));
+
+    const loss = JSON.parse(await ev(`JSON.stringify({
+      img: document.getElementById('tetLoseShot').getAttribute('src') || '',
+      dl: document.getElementById('tetLoseDownload').getAttribute('href') || '',
+      download: document.getElementById('tetLoseDownload').getAttribute('download') || '',
+      score: document.getElementById('tetLoseScore').textContent,
+      lines: document.getElementById('tetLoseLines').textContent,
+      level: document.getElementById('tetLoseLevel').textContent
+    })`));
+    assert.match(loss.img, /^data:image\/png;base64,/);
+    assert.ok(loss.img.length > 5000, 'board screenshot is captured');
+    assert.equal(loss.dl, loss.img, 'DOWNLOAD PNG exposes the captured board');
+    assert.match(loss.download, /^deps-watch-tetris-loss-.*\.png$/);
+    assert.equal(lossUrl.searchParams.get('score'), loss.score.replace(/,/g, ''));
+    assert.equal(lossUrl.searchParams.get('lines'), loss.lines.replace(/,/g, ''));
+    assert.equal(lossUrl.searchParams.get('level'), loss.level.replace(/,/g, ''));
+
+    // Stub clipboard write and cancel the anchor's navigation; the actual click
+    // still runs the production handler and the note's success state.
+    const stubbed = await ev(`(() => { window.__clipInfo = null; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { write: function (items) { return (async function () { const t = Array.from(items[0].types || []); const b = await items[0].getType('image/png'); window.__clipInfo = { count: items.length, types: t, size: b.size }; })(); } } }); document.getElementById('tetLoseIssue').addEventListener('click', function (ev) { ev.preventDefault(); }, { capture: true, once: true }); return true; })()`);
+    assert.equal(stubbed, true);
+    await ev('document.getElementById("tetLoseIssue").click()');
+    await sleep(150);
+    const clip = JSON.parse(await ev('JSON.stringify(window.__clipInfo)'));
+    assert.equal(clip.count, 1);
+    assert.ok(clip.types.includes('image/png'));
+    assert.ok(clip.size > 5000);
+    assert.match(await ev('document.getElementById("tetLoseNote").textContent'), /Screenshot copied/);
+
+    await click('#tetLoseRestart');
     await sleep(80);
+    assert.equal(await ev('document.getElementById("tetLose").classList.contains("open")'), false, 'RESTART closes the loss dialog');
     const s = await tstate();
     assert.ok(s, 'a fresh save exists after RESTART');
     assert.equal(s.score, 0);

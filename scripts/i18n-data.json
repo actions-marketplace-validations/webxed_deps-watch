@@ -215,7 +215,12 @@
    "WANNA PLAY TETRIS?": "А СЛАБО СЫГРАТЬ В ТЕТРИС?",
    "Real autoplay preview · blue = fresh, red = stale · progress saves in your browser.": "Настоящая автоигра · голубые блоки — свежие, красные — протухшие · прогресс сохраняется в вашем браузере.",
    "PLAY →": "ИГРАТЬ →",
-   "dependency star: green/amber/red = per-package freshness; unknown packages inherit the project tier": "в звезде зависимостей: зелёный/янтарный/красный = свежесть пакета; неизвестные пакеты наследуют уровень свежести проекта"
+   "dependency star: green/amber/red = per-package freshness; unknown packages inherit the project tier": "в звезде зависимостей: зелёный/янтарный/красный = свежесть пакета; неизвестные пакеты наследуют уровень свежести проекта",
+   "SCREENSHOT + ISSUE": "СКРИНШОТ + ISSUE",
+   "DOWNLOAD PNG": "СКАЧАТЬ PNG",
+   "SCREENSHOT + ISSUE copies this board image to the clipboard and opens a prefilled GitHub issue. Paste with Ctrl+V / Cmd+V — no dependency scan is requested.": "SCREENSHOT + ISSUE копирует скриншот поля в буфер обмена и открывает заполненную GitHub-ишью. Вставьте его через Ctrl+V / Cmd+V — скан зависимостей не запускается.",
+   "Screenshot copied — paste it into the issue with Ctrl+V / Cmd+V.": "Скриншот скопирован — вставьте его в ишью через Ctrl+V / Cmd+V.",
+   "Clipboard unavailable — use DOWNLOAD PNG and attach it to the issue.": "Буфер обмена недоступен — нажмите DOWNLOAD PNG и прикрепите файл к ишью."
   },
   "rules": [
    [
@@ -612,7 +617,12 @@
    "WANNA PLAY TETRIS?": "想玩俄罗斯方块吗？",
    "Real autoplay preview · blue = fresh, red = stale · progress saves in your browser.": "真实自动游戏预览 · 蓝色 = 新鲜，红色 = 过期 · 进度自动保存在浏览器中。",
    "PLAY →": "开始游戏 →",
-   "dependency star: green/amber/red = per-package freshness; unknown packages inherit the project tier": "依赖星图：绿/黄/红 = 每个包的新鲜度；未知包沿用项目的新鲜度等级"
+   "dependency star: green/amber/red = per-package freshness; unknown packages inherit the project tier": "依赖星图：绿/黄/红 = 每个包的新鲜度；未知包沿用项目的新鲜度等级",
+   "SCREENSHOT + ISSUE": "截图 + ISSUE",
+   "DOWNLOAD PNG": "下载 PNG",
+   "SCREENSHOT + ISSUE copies this board image to the clipboard and opens a prefilled GitHub issue. Paste with Ctrl+V / Cmd+V — no dependency scan is requested.": "SCREENSHOT + ISSUE 会把这张棋盘截图复制到剪贴板，并打开预填的 GitHub issue。用 Ctrl+V / Cmd+V 粘贴——不会触发依赖扫描。",
+   "Screenshot copied — paste it into the issue with Ctrl+V / Cmd+V.": "截图已复制——请用 Ctrl+V / Cmd+V 粘贴到 issue 中。",
+   "Clipboard unavailable — use DOWNLOAD PNG and attach it to the issue.": "剪贴板不可用——请使用 DOWNLOAD PNG，并将文件附加到 issue。"
   },
   "rules": [
    [

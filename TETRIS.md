@@ -54,6 +54,22 @@
   `tetrisAutoRescue` (и, значит, после CONTINUE/RESTART). После CONTINUE AUTO
   остаётся включённым и продолжает играть.
 
+## Проигрыш → скриншот и issue без скана
+
+- На GAME OVER появляется loss-диалог со статистикой, превью и кнопками:
+  `SCREENSHOT + ISSUE`, `DOWNLOAD PNG`, `RESTART`; фокус по умолчанию — `RESTART`.
+- Скриншот — это canvas поля (`tetrisBoard`), снятый с кадром `GAME OVER`; он доступен
+  как PNG для скачивания и кладётся в буфер обмена через Clipboard API.
+- `SCREENSHOT + ISSUE` открывает GitHub-форму `tetris-loss.yml` с prefill
+  `repository`, `score`, `lines`, `level`. Пользователь вставляет скриншот
+  (Ctrl+V / Cmd+V) в поле Screenshot. Если clipboard недоступен — `DOWNLOAD PNG`
+  и прикрепить вручную.
+- **Loss-форма НЕ должна запускать скан:** у `tetris-loss.yml` нет `labels`
+  (`scan-request` тоже), title начинается с `TETRIS loss:`, а URL не передаёт
+  `labels`. Это отдельный отчёт об игре, не запрос зависимостей.
+- `RESTART` (кнопка loss-экрана или клавиша R) закрывает loss-диалог и начинает
+  новую игру; сейв после GAME OVER удалён.
+
 ## Скан по победе — важный продуктовый инвариант
 
 - Шаблон `tetris-run.yml` ставит `labels: ["scan-request"]`; метка из формы
@@ -95,7 +111,7 @@
 - `scripts/world-template.html` — весь world + TETRIS.
 - `scripts/test-site.mjs` — CDP-тесты: имена/прогресс, темы/сейвы, победитель,
   CONTINUE, score, AUTO, tier-цвета, winter-декор, mobile.
-- `.github/ISSUE_TEMPLATE/tetris-run.yml`, `.github/workflows/scan-request.yml`,
+- `.github/ISSUE_TEMPLATE/tetris-run.yml`, `.github/ISSUE_TEMPLATE/tetris-loss.yml`, `.github/workflows/scan-request.yml`,
   `scan-command.yml`, `scan-bot.yml`, `templates/deps-watch-bot.yml`.
 - Сборка и проверка: `node scripts/build-dashboard.mjs && node scripts/build-world.mjs && node scripts/test-site.mjs`.
   На 2026-12-25 — **59 passed**.

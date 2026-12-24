@@ -390,6 +390,18 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 | microsoft/playwright | npm | skip | gated: cla-required, external-merged-ratio |
 | google/adk-go | go | skip | gated: base-branch, cla-required |
 
+## Next scan shortlist — 2026-12-24
+
+Fresh deps-watch checks of untriaged candidates; all are marked open by repo-openness.
+
+| repository | eco | fresh scan | repo-openness caveats | note |
+|---|---|---|---|---|
+| [onlook-dev/onlook](https://github.com/onlook-dev/onlook) | npm | 62 deps; 3 vulnerable packages / 8 advisories (parse5, semver, vite) | external-merged-ratio | primary next target; active app |
+| [n8n-io/nod](https://github.com/n8n-io/nod) | npm | 112 deps; 1 vulnerable package / 23 advisories (tar 7.5.23) | issue-link-required, external-merged-ratio | big advisory count in one package; open an issue first |
+| [downshift-js/downshift](https://github.com/downshift-js/downshift) | npm | 51 deps; 1 vulnerable package / 1 advisory (rollup 4.57.1) | external-merged-ratio | small backup; broad npm update surfaced more advisories, so use targeted bumps |
+
+FreeTubeApp/FreeTube was fresh-scanned at 0 advisories and removed from consideration.
+
 ## Openness spot-checks — open, not attempted yet
 
 From `repo-openness.mjs <owner/repo> --json` (2026-12-18). `open` is not a guarantee,

@@ -1864,7 +1864,9 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
       tetrisWinOpen = show;
       win.classList.toggle('open', show);
       win.setAttribute('aria-hidden', show ? 'false' : 'true');
-      if (show) { try { document.getElementById('tetWinCheck').focus(); } catch (e) {} }
+      // Enter is the fast path for the next package; the issue link is still
+      // reachable by click or Tab. Focus ORDER: CONTINUE is the default.
+      if (show) { try { document.getElementById('tetWinContinue').focus(); } catch (e) {} }
     }
   }
 
@@ -2162,7 +2164,15 @@ body.deep .layout { height:calc(100vh - 72px - 44px); }
     if (!state.tetrisOpen) return;
     var k = ev.key;
     if (k === 'Escape') { ev.preventDefault(); tetrisCloseModal(); return; }
-    if (tetrisWinOpen) return; // winner overlay owns Space/Enter for its buttons
+    if (tetrisWinOpen) {
+      // On the winner screen Enter continues with the next package. The CHECK
+      // IT! link still opens from its own focused control (click / Tab + Enter).
+      if (k === 'Enter' && document.activeElement !== document.getElementById('tetWinCheck')) {
+        ev.preventDefault();
+        tetrisContinueBuild();
+      }
+      return;
+    }
     if (!tetrisGame) return;
     if (k === 'ArrowLeft') { ev.preventDefault(); tetrisMove(-1); }
     else if (k === 'ArrowRight') { ev.preventDefault(); tetrisMove(1); }

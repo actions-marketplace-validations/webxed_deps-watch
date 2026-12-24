@@ -1415,7 +1415,7 @@ async function run() {
     assert.equal(await text('#tetWinScore'), String(won.score));
     assert.equal(await text('#tetWinLines'), '10');
     assert.equal(await text('#tetWinLevel'), '2');
-    assert.equal(await ev('document.activeElement && document.activeElement.id'), 'tetWinCheck');
+    assert.equal(await ev('document.activeElement && document.activeElement.id'), 'tetWinContinue', 'CONTINUE is the default winner-screen action');
     assert.equal(await ev('document.getElementById("tetWinCheck").getAttribute("target")'), '_blank');
     assert.equal(await ev('document.getElementById("tetWinContinue").textContent'), 'CONTINUE');
 
@@ -1453,7 +1453,7 @@ async function run() {
     assert.match(botTemplate, /\n  deps-watch:\n[\s\S]*?\n    concurrency:\n      group: deps-watch-bot-\$\{\{ github\.event\.issue\.number \}\}\n      cancel-in-progress: true/);
   });
 
-  await test('winner screen freezes input; CONTINUE starts the next package build with fresh progress and the same total score', async () => {
+  await test('winner screen freezes input; Enter (CONTINUE) starts the next package build with fresh progress and the same total score', async () => {
     const frozen = await tstate();
     await key('ArrowLeft');
     await key(' ');
@@ -1465,7 +1465,7 @@ async function run() {
     assert.equal(still.dropIn, frozen.dropIn);
     assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), true);
 
-    await click('#tetWinContinue');
+    await key('Enter');
     await sleep(80);
     assert.equal(await ev('document.getElementById("tetWin").classList.contains("open")'), false);
     assert.equal(await ev('document.getElementById("tetWin").getAttribute("aria-hidden")'), 'true');

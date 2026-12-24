@@ -50,8 +50,13 @@ runs:
       run: |
         set -euo pipefail
         if command -v deps-watch >/dev/null 2>&1; then
-          deps-watch --version
-          exit 0
+          current=$(deps-watch --version | grep -o '[0-9][0-9.]*' | head -n1)
+          current=${current#v}
+          wanted=${INPUT_VERSION#v}
+          if [ -z "$INPUT_VERSION" ] || [ "$INPUT_VERSION" = "latest" ] || [ "$current" = "$wanted" ]; then
+            deps-watch --version
+            exit 0
+          fi
         fi
         if [ -z "$INPUT_VERSION" ] || [ "$INPUT_VERSION" = "latest" ]; then
           cargo install deps-watch --locked

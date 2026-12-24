@@ -79,6 +79,12 @@ target основного worktree:
 - Записать PR в `submissions.json` и `portfolio/CANDIDATES.md`.
 - Issue в нашем репозитории сам владельца не уведомляет; уведомление даёт публичный PR или комментарий в целевом репозитории.
 
+## После merge и пополнения портфолио
+
+- `verify.yml` не находит новые merged PR: он проходит только по записям `portfolio-links.json`. После нового merge добавить запись (`status: "merged"`, `verify`), запустить `node scripts/verify-merged.mjs --slug <owner/repo>`, затем `node scripts/portfolio.mjs`.
+- Baseline-скан `verify-merged` идёт без `--transitive`: direct advisories проверяются, а transitive могут дать `not in baseline`. Не выдавать их за verified: в `verify.advisories` оставлять проверяемые, а транзитивные отмечать отдельно.
+- После добавления проекта в `portfolio/projects.json` в закоммиченном `portfolio/repo-meta.json` звёзды сами не появятся: его пополняет только `node scripts/fetch-repo-meta.mjs --stars-only` (нужен `GITHUB_TOKEN`). CI обновляет метаданные внутри своего build, но не коммитит их. Проверить, что missing = 0, затем пересобрать dashboard/world и прогнать `test-site`.
+
 ## Заметки
 
 - Без `tokio`/`reqwest`: синхронные потоки + ручной `rustls`/`TcpStream` (`src/http.rs`).

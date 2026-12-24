@@ -186,8 +186,8 @@ The action exposes `exit-code` (`0` ok, `1` lookup error, `2` usage, `3` truncat
 Two copy-paste files live in [`templates/`](templates/):
 
 - **[`templates/deps-watch-bot.yml`](templates/deps-watch-bot.yml)** — copy to
-  `.github/workflows/deps-watch-bot.yml`. A `/scan` comment on any issue or pull request of your
-  repository summons a scan:
+  `.github/workflows/deps-watch-bot.yml`. A `/scan` comment from a repository owner, member, or
+  collaborator on any issue or pull request of your repository summons a scan:
 
   | Comment | What it scans |
   |---|---|

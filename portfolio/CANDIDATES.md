@@ -3,11 +3,11 @@
 Persistent working table for the dependency-advisory PR campaign: repositories from the
 portfolio scan that still have a small advisory footprint and no PR/issue from us yet.
 
-- source: `portfolio/summaries.json` (updatedAt 2026-12-18T10:40Z, deps-watch 1.128.0) and `submissions.json` (25 PRs, 7 issues)
+- source: `portfolio/summaries.json` (updatedAt 2026-12-24T10:30Z, deps-watch 1.130.1) and `submissions.json` (44 PRs, 7 issues)
 - filter: `errors = 0`, `1 <= vulnerable <= 5`, repo not in `submissions.json`
 - `vulnerable` = packages with at least one advisory; `critical` / `high` = advisory counts (can exceed vulnerable)
 - sorted by vulnerable asc, high desc, critical desc, outdated asc; stars from `portfolio/repo-meta.json` (2026-12-14)
-- 325 candidates. Refresh this file after a portfolio refresh.
+- 747 current untriaged candidates with vulnerable > 0; the 325-row table below is the original 2026-12-18 screen. Refresh this file after a portfolio refresh.
 
 How to pick the next one: prefer a repository that is open to outside PRs (run
 `node repo-openness.mjs <owner/repo> --json` first), has a supported lockfile

@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **1010** · dependencies: **104,199** ·
-packages with advisories: **11950** · critical/high advisories:
-**2079/15787**.
+Projects: **1014** · dependencies: **104,585** ·
+packages with advisories: **12003** · critical/high advisories:
+**2089/15809**.
 
-Last refresh: 2026-12-24T10:30Z · deps-watch: 1.130.1 ·
+Last refresh: 2026-12-25T15:28Z · deps-watch: 1.131.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -25,20 +25,23 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | converge-ai-labs/agent-foundation | next 16.3.6 -> 16.4.1 (two critical RCE), PyJWT floor 2.14.0, anyio floor 4.14.2; closes issue #2317 | [#2318](https://github.com/converge-ai-labs/agent-foundation/pull/2318) | merged · verified |
 | open-webui/open-webui | two critical advisories on the auth path: PyJWT 2.13.0 (GHSA-ffc3-869f-jxw9) and authlib 1.7.2 (GHSA-6v38-4h7w-rj9h); chromadb has no patched release. PR closed by the project bot: contributions need a maintainer invitation, base branch dev, a linked issue and CLA text | [#36168](https://github.com/open-webui/open-webui/pull/36168) | closed by project policy |
 | apache/pouchdb | body-parser 1.20.3 -> 1.20.9: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828) | [#9306](https://github.com/apache/pouchdb/pull/9306) | open |
-| colbymchenry/codegraph | no dependency automation: 39 of 53 direct deps outdated, one critical advisory (astro 6.3.7), no .github/dependabot.yml | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) | open |
 | 3441293738/creatorhub | Pillow >=12.3.0 -> >=13.0.0: five critical advisories (heap overflows in TIFF/JPEG/FlashPix, stale buffers, Ghostscript argument injection) | [#65](https://github.com/3441293738/creatorhub/pull/65) | open |
 | getmaxun/maxun | sequelize ^6.37.3 -> ^6.37.4 (critical Oracle SQLi, GHSA-v8fg-2rw7-q452) and MCP SDK ^1.12.1 -> ^1.26.0 (client data leak, memory exhaustion, OAuth credential leak) | [#1340](https://github.com/getmaxun/maxun/pull/1340) | merged · verified |
 | dbgate/dbgate | body-parser ^2.3.0 -> ^2.4.0: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828); yarn.lock refreshed | [#1664](https://github.com/dbgate/dbgate/pull/1664) | open |
 | ccch1mneyyy/dsh-TUI | tar 7.5.22 -> 8.1.8 and semver ^7.0.0 -> ^7.8.6; PR auto-closed: repo accepts PRs only from .github/APPROVED_CONTRIBUTORS (linking an issue does not authorize) | [#2244](https://github.com/ccch1mneyyy/dsh-TUI/pull/2244) | closed by project policy |
+| colbymchenry/codegraph | no dependency automation: 39 of 53 direct deps outdated, one critical advisory (astro 6.3.7), no .github/dependabot.yml | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) | open |
 | flowsint/flowsint | maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed | [#260](https://github.com/flowsint/flowsint/pull/260) | merged · verified |
+| AlexsJones/llmfit | deps-watch scan #23: 46->2 advisories, 24->2 affected packages; llmfit-web Vite 5->8 / Vitest 2->5 / jsdom 26->31 / testing libs + allowedHosts [] fix; targeted Cargo bumps; 43 web tests passed; chrono and curve25519 remain | [#1487](https://github.com/AlexsJones/llmfit/pull/1487) | open |
 | t8y2/motty | website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed | [#3191](https://github.com/t8y2/motty/pull/3191) | merged · verified |
 | acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | closed (superseded) |
 | esp-rs/esp-hal | optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check) | [#7114](https://github.com/esp-rs/esp-hal/pull/7114) | merged · verified |
 | prisma/studio | vitest 4.0.17 -> 4.1.0 (critical UI server file read/exec), happy-dom 20.8.9 -> 21.0.4 (high import alias RCE); pnpm-lock refreshed | [#1668](https://github.com/prisma/studio/pull/1668) | open |
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged · verified |
 | longbridge/nsh | 12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466 | [#6467](https://github.com/longbridge/nsh/pull/6467) | merged · verified |
-| xpresstoparadise/coop-cli | 13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advisories at scan; go build + go test pass | [#18](https://github.com/xpresstoparadise/coop-cli/pull/18) | open |
+| physicsdolphin/nv-uefi-unlocker | rustix 1.1.5 -> 1.1.6 (Cargo.lock only) clears RUSTSEC-2026-0486; vulnerable 1 -> 0; cargo xt passes | [#353](https://github.com/physicsdolphin/nv-uefi-unlocker/pull/353) | merged · verified |
+| xpresstoparadise/coop-cli | 13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advisories at scan; go build + go test pass | [#18](https://github.com/xpresstoparadise/coop-cli/pull/18) | merged |
 | longbridge/gpui-kit | 18 advisories cleared: Astro 7.3.1->7.5.3, Vite 8->8.4.5 (two Bun locks), Cookie 0.18.2->0.18.4, curve25519-dalek 5.0.0->5.1.0, p521 0.14.0->0.14.1; 62->44 advisories,45->40 packages | [#5106](https://github.com/longbridge/gpui-kit/pull/5106) | merged · verified |
+| HuhDept/WinRust | ed25519-dalek 2.2.0 -> 3.0.0 pulls curve25519-dalek 4.1.3 -> 5.1.0 and clears RUSTSEC-2026-0620; 5 -> 4 advisories (remaining unmaintained) | [#2173](https://github.com/HuhDept/WinRust/pull/2173) | merged · verified |
 | chojs23/concord | rustls 0.23.44 -> 0.23.49: clears TLS 1.3 encryption-level boundary (GHSA-2mjx-qc3c-rqvc), session Debug secret leak (GHSA-c8m5-c952-6cm4) and brotli decompression DoS (GHSA-h2v8-394m-p7vv) | [#453](https://github.com/chojs23/concord/pull/453) | open |
 
 ## Scanned projects
@@ -116,6 +119,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [pipipi-pikachu/PPTist](https://github.com/pipipi-pikachu/PPTist) | npm | 57 | 21 | 28 | 3 | 56 | — |
 | [airyland/vux](https://github.com/airyland/vux) | npm | 207 | 56 | 34 | 4 | 54 | — |
 | [KoljaB/RealtimeTTS](https://github.com/KoljaB/RealtimeTTS) | pypi | 89 | 64 | 14 | 8 | 50 | — |
+| [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) | go | 687 | 605 | 61 | 8 | 50 | — |
 | [GopeedLab/gopeed](https://github.com/GopeedLab/gopeed) | go | 212 | 141 | 16 | 6 | 51 | — |
 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | pypi | 20 | 16 | 6 | 5 | 50 | — |
 | [simplexai-labs/linger](https://github.com/simplexai-labs/linger) | npm | 260 | 151 | 26 | 2 | 53 | — |
@@ -134,7 +138,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [andrewyng/openworker](https://github.com/andrewyng/openworker) | cargo | 138 | 97 | 55 | 3 | 47 | — |
 | [NVIDIA/TransformerEngine](https://github.com/NVIDIA/TransformerEngine) | pypi | 16 | 15 | 9 | 4 | 46 | — |
 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | npm | 306 | 167 | 23 | 2 | 47 | — |
-| [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | npm | 240 | 127 | 17 | 5 | 43 | — |
 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | pypi | 492 | 322 | 33 | 1 | 47 | — |
 | [ArcReel/ArcReel](https://github.com/ArcReel/ArcReel) | pypi | 111 | 69 | 4 | 6 | 42 | — |
 | [codecentric/spring-boot-admin](https://github.com/codecentric/spring-boot-admin) | maven | 106 | 22 | 36 | 6 | 42 | — |
@@ -142,11 +145,11 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [nottelabs/notte](https://github.com/nottelabs/notte) | pypi | 143 | 113 | 16 | 6 | 42 | — |
 | [ginlix-ai/LangAlpha](https://github.com/ginlix-ai/LangAlpha) | pypi | 174 | 105 | 27 | 5 | 42 | — |
 | [primefaces/primevue](https://github.com/primefaces/primevue) | npm | 45 | 6 | 32 | 4 | 43 | — |
-| [netease-youdao/LobsterAI](https://github.com/netease-youdao/LobsterAI) | npm | 184 | 121 | 25 | 1 | 46 | — |
 | [Wei-Shaw/claude-relay-service](https://github.com/Wei-Shaw/claude-relay-service) | npm | 36 | 32 | 27 | 2 | 45 | — |
 | [NVIDIA-NeMo/RL](https://github.com/NVIDIA-NeMo/RL) | pypi | 79 | 73 | 11 | 8 | 39 | — |
 | [Zleap-AI/SAG-Wiki](https://github.com/Zleap-AI/SAG-Wiki) | cargo | 284 | 173 | 34 | 9 | 37 | — |
 | [usebruno/bruno](https://github.com/usebruno/bruno) | npm | 198 | 134 | 24 | 2 | 44 | — |
+| [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | npm | 177 | 109 | 14 | 5 | 40 | — |
 | [mwilliamson/mammoth.js](https://github.com/mwilliamson/mammoth.js) | npm | 18 | 12 | 29 | 7 | 38 | — |
 | [OpenSignLabs/OpenSign](https://github.com/OpenSignLabs/OpenSign) | npm | 147 | 72 | 21 | 2 | 43 | — |
 | [micro/go-micro](https://github.com/micro/go-micro) | go | 156 | 109 | 31 | 14 | 31 | — |
@@ -163,16 +166,16 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat) | pypi | 24 | 18 | 3 | 5 | 36 | — |
 | [Christ9038/Ydisks-Xianyu-Helper](https://github.com/Christ9038/Ydisks-Xianyu-Helper) | go | 81 | 64 | 24 | 7 | 34 | — |
 | [miso-belica/sumy](https://github.com/miso-belica/sumy) | pypi | 6 | 5 | 3 | 4 | 37 | — |
+| [netease-youdao/LobsterAI](https://github.com/netease-youdao/LobsterAI) | npm | 49 | 29 | 18 | 1 | 40 | — |
 | [redpanda-data/connect](https://github.com/redpanda-data/connect) | go | 676 | 399 | 33 | 9 | 31 | — |
 | [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | pypi | 24 | 24 | 3 | 5 | 35 | — |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | cargo | 57 | 48 | 10 | 12 | 27 | — |
 | [Simon-He95/markstream-vue](https://github.com/Simon-He95/markstream-vue) | npm | 134 | 36 | 22 | 6 | 33 | — |
 | [zyronon/TypeWords](https://github.com/zyronon/TypeWords) | npm | 29 | 25 | 5 | 0 | 39 | — |
-| [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | npm | 56 | 28 | 22 | 1 | 37 | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
 | [dylang/npm-check](https://github.com/dylang/npm-check) | npm | 33 | 2 | 32 | 9 | 29 | — |
 | [sinelaw/fresh](https://github.com/sinelaw/fresh) | cargo | 118 | 78 | 31 | 3 | 35 | — |
 | [greghesp/ha-bambulab](https://github.com/greghesp/ha-bambulab) | pypi | 8 | 7 | 3 | 5 | 33 | — |
-| [3441293738/creatorhub](https://github.com/3441293738/creatorhub) | pypi | 35 | 28 | 3 | 5 | 32 | [#65](https://github.com/3441293738/creatorhub/pull/65) |
+| [3441293738/creatorhub](https://github.com/3441293738/creatorhub) | pypi | 33 | 27 | 3 | 5 | 32 | [#65](https://github.com/3441293738/creatorhub/pull/65) |
 | [aandrew-me/ytDownloader](https://github.com/aandrew-me/ytDownloader) | npm | 7 | 6 | 10 | 1 | 36 | — |
 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | npm | 111 | 77 | 14 | 1 | 35 | — |
 | [intlify/vue-i18n](https://github.com/intlify/vue-i18n) | npm | 112 | 82 | 14 | 1 | 35 | — |
@@ -205,7 +208,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [vybenetwork/solana-swap-api](https://github.com/vybenetwork/solana-swap-api) | npm | 10 | 6 | 13 | 1 | 30 | — |
 | [mvschwarz/openrig](https://github.com/mvschwarz/openrig) | npm | 59 | 46 | 17 | 3 | 28 | — |
 | [microsoft/apm](https://github.com/microsoft/apm) | pypi | 35 | 30 | 6 | 1 | 29 | — |
-| [puma/puma](https://github.com/puma/puma) | rubygems | 14 | 13 | 4 | 1 | 29 | — |
+| [puma/puma](https://github.com/puma/puma) | rubygems | 14 | 14 | 4 | 1 | 29 | — |
 | [AIEraDev/Clypra](https://github.com/AIEraDev/Clypra) | npm | 134 | 90 | 32 | 2 | 28 | — |
 | [vercel-labs/emulate](https://github.com/vercel-labs/emulate) | npm | 42 | 37 | 4 | 8 | 22 | — |
 | [CodebuffAI/freebuff](https://github.com/CodebuffAI/freebuff) | npm | 80 | 39 | 6 | 1 | 28 | — |
@@ -276,6 +279,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [keplergl/kepler.gl](https://github.com/keplergl/kepler.gl) | npm | 487 | 375 | 19 | 3 | 16 | — |
 | [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) | cargo | 315 | 252 | 52 | 5 | 14 | — |
 | [anomalyco/opencode](https://github.com/anomalyco/opencode) | npm | 219 | 122 | 24 | 1 | 17 | — |
+| [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | npm | 42 | 29 | 16 | 2 | 16 | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | pypi | 13 | 11 | 6 | 3 | 15 | — |
 | [epicmaxco/vuestic-ui](https://github.com/epicmaxco/vuestic-ui) | npm | 128 | 30 | 12 | 1 | 17 | — |
 | [looplj/axonhub](https://github.com/looplj/axonhub) | go | 379 | 182 | 14 | 8 | 10 | — |
@@ -309,8 +313,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [wechatsync/Wechatsync](https://github.com/wechatsync/Wechatsync) | npm | 69 | 32 | 10 | 4 | 10 | — |
 | [xingpingcn/enhanced-FaaS-in-China](https://github.com/xingpingcn/enhanced-FaaS-in-China) | pypi | 2 | 2 | 1 | 0 | 14 | — |
 | [Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio) | npm | 17 | 7 | 2 | 0 | 14 | — |
-| [ThinkInAIXYZ/deepchat](https://github.com/ThinkInAIXYZ/deepchat) | npm | 145 | 94 | 10 | 1 | 13 | — |
-| [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) | cargo | 41 | 20 | 24 | 3 | 11 | — |
+| [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) | cargo | 41 | 20 | 24 | 3 | 11 | [#1487](https://github.com/AlexsJones/llmfit/pull/1487) |
 | [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) | cargo | 294 | 207 | 67 | 0 | 14 | — |
 | [apple/embedding-atlas](https://github.com/apple/embedding-atlas) | npm | 38 | 33 | 9 | 4 | 10 | — |
 | [Automattic/harper](https://github.com/Automattic/harper) | cargo | 158 | 83 | 39 | 3 | 11 | — |
@@ -341,6 +344,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [langgenius/dify](https://github.com/langgenius/dify) | pypi | 113 | 81 | 7 | 2 | 9 | — |
 | [hotwired/turbo](https://github.com/hotwired/turbo) | npm | 13 | 0 | 4 | 0 | 11 | — |
 | [youlaitech/vue3-element-admin](https://github.com/youlaitech/vue3-element-admin) | npm | 74 | 18 | 3 | 0 | 11 | — |
+| [ThinkInAIXYZ/deepchat](https://github.com/ThinkInAIXYZ/deepchat) | npm | 67 | 44 | 11 | 1 | 10 | — |
 | [t8y2/motty](https://github.com/t8y2/motty) | go | 53 | 34 | 9 | 7 | 4 | [#3191](https://github.com/t8y2/motty/pull/3191) |
 | [agentgateway/agentgateway](https://github.com/agentgateway/agentgateway) | cargo | 702 | 236 | 27 | 0 | 11 | — |
 | [blacklanternsecurity/bbot](https://github.com/blacklanternsecurity/bbot) | pypi | 33 | 29 | 7 | 0 | 11 | — |
@@ -370,6 +374,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [reflex-dev/reflex](https://github.com/reflex-dev/reflex) | pypi | 137 | 81 | 5 | 1 | 8 | — |
 | [remix-run/react-router](https://github.com/remix-run/react-router) | npm | 104 | 71 | 10 | 2 | 7 | — |
 | [wechaty/wechaty](https://github.com/wechaty/wechaty) | npm | 48 | 26 | 6 | 1 | 8 | — |
+| [D-Robotics/moss](https://github.com/D-Robotics/moss) | npm | 16 | 7 | 4 | 1 | 8 | — |
 | [GUI-for-Cores/GUI.for.SingBox](https://github.com/GUI-for-Cores/GUI.for.SingBox) | npm | 83 | 18 | 5 | 1 | 7 | — |
 | [kanriapp/kanri](https://github.com/kanriapp/kanri) | npm | 65 | 40 | 26 | 0 | 8 | — |
 | [envoyproxy/gateway](https://github.com/envoyproxy/gateway) | go | 668 | 213 | 8 | 2 | 6 | — |
@@ -556,7 +561,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [Nwflower/Reims-Go](https://github.com/Nwflower/Reims-Go) | go | 48 | 29 | 4 | 0 | 2 | — |
 | [Querz/mcaselector](https://github.com/Querz/mcaselector) | maven | 16 | 9 | 1 | 0 | 2 | — |
 | [quic-go/quic-go](https://github.com/quic-go/quic-go) | go | 15 | 11 | 1 | 0 | 2 | — |
-| [realidkroo/Mochy-Music](https://github.com/realidkroo/Mochy-Music) | maven | 76 | 63 | 2 | 0 | 2 | — |
 | [rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next) | maven | 47 | 28 | 3 | 1 | 1 | — |
 | [apache/datafusion-ballista](https://github.com/apache/datafusion-ballista) | cargo | 115 | 39 | 27 | 0 | 2 | — |
 | [cloudnative-pg/cloudnative-pg](https://github.com/cloudnative-pg/cloudnative-pg) | go | 138 | 52 | 2 | 1 | 1 | — |
@@ -614,12 +618,10 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [dsh-tauri/deepseek-harness-desktop](https://github.com/dsh-tauri/deepseek-harness-desktop) | cargo | 49 | 28 | 15 | 1 | 0 | — |
 | [elie222/rakazo](https://github.com/elie222/rakazo) | npm | 233 | 127 | 2 | 0 | 1 | — |
 | [EthanYoQ/Pagekin](https://github.com/EthanYoQ/Pagekin) | npm | 125 | 71 | 4 | 1 | 0 | — |
-| [evcc-io/evcc](https://github.com/evcc-io/evcc) | go | 303 | 78 | 5 | 0 | 1 | — |
 | [rustfs/rustfs](https://github.com/rustfs/rustfs) | cargo | 261 | 55 | 6 | 0 | 1 | — |
 | [sqlpxc/airhand](https://github.com/sqlpxc/airhand) | cargo | 97 | 39 | 12 | 0 | 1 | — |
 | [stalwartlabs/stalwart](https://github.com/stalwartlabs/stalwart) | cargo | 166 | 29 | 8 | 0 | 1 | — |
 | [storytold/filmcraft](https://github.com/storytold/filmcraft) | cargo | 64 | 24 | 15 | 0 | 1 | — |
-| [brookhong/Surfingkeys](https://github.com/brookhong/Surfingkeys) | npm | 35 | 19 | 1 | 0 | 1 | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) |
 | [angr/angr](https://github.com/angr/angr) | pypi | 43 | 15 | 5 | 0 | 1 | — |
 | [apache/iceberg](https://github.com/apache/iceberg) | maven | 104 | 47 | 1 | 1 | 0 | — |
 | [apache/nullaway](https://github.com/apache/nullaway) | maven | 63 | 25 | 3 | 0 | 1 | — |
@@ -638,6 +640,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [onetimesecret/onetimesecret](https://github.com/onetimesecret/onetimesecret) | rubygems | 191 | 115 | 3 | 0 | 1 | — |
 | [openai-php/client](https://github.com/openai-php/client) | composer | 15 | 9 | 2 | 0 | 1 | — |
 | [RaspAP/raspap-webgui](https://github.com/RaspAP/raspap-webgui) | composer | 23 | 19 | 1 | 0 | 1 | — |
+| [realidkroo/Mochy-Music](https://github.com/realidkroo/Mochy-Music) | maven | 76 | 64 | 1 | 0 | 1 | — |
 | [datamodel-code-generator/datamodel-code-generator](https://github.com/datamodel-code-generator/datamodel-code-generator) | pypi | 10 | 9 | 2 | 0 | 1 | — |
 | [GitTools/GitVersion](https://github.com/GitTools/GitVersion) | nuget | 120 | 10 | 2 | 0 | 1 | — |
 | [halo-dev/halo](https://github.com/halo-dev/halo) | maven | 185 | 106 | 1 | 0 | 1 | — |
@@ -708,7 +711,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [macrozheng/mall](https://github.com/macrozheng/mall) | maven | 1 | 1 | 0 | 0 | 0 | — |
 | [mastodon/mastodon](https://github.com/mastodon/mastodon) | rubygems | 199 | 27 | 0 | 0 | 0 | — |
 | [microsoft/TypeScript](https://github.com/microsoft/TypeScript) | go | 43 | 20 | 1 | 0 | 0 | — |
-| [morluto/rea](https://github.com/morluto/rea) | npm | 89 | 15 | 2 | 0 | 0 | — |
+| [morluto/rea](https://github.com/morluto/rea) | npm | 76 | 27 | 1 | 0 | 0 | — |
 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | pypi | 4 | 4 | 1 | 0 | 0 | — |
 | [PowerShell/PowerShell](https://github.com/PowerShell/PowerShell) | nuget | 81 | 34 | 0 | 0 | 0 | — |
 | [Predidit/Kazumi](https://github.com/Predidit/Kazumi) | pub | 61 | 44 | 0 | 0 | 0 | — |
@@ -756,6 +759,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [DEEIX-AI/cpui](https://github.com/DEEIX-AI/cpui) | cargo | 47 | 11 | 4 | 0 | 0 | — |
 | [DEEIX-AI/Winc](https://github.com/DEEIX-AI/Winc) | cargo | 50 | 26 | 8 | 0 | 0 | — |
 | [ELY-Open-Source/ElyOffice](https://github.com/ELY-Open-Source/ElyOffice) | cargo | 93 | 48 | 5 | 0 | 0 | — |
+| [evcc-io/evcc](https://github.com/evcc-io/evcc) | go | 267 | 68 | 3 | 0 | 0 | — |
 | [getsops/sops](https://github.com/getsops/sops) | go | 153 | 87 | 8 | 0 | 0 | — |
 | [go-musicfox/go-musicfox](https://github.com/go-musicfox/go-musicfox) | go | 117 | 57 | 5 | 0 | 0 | — |
 | [hairyhenderson/gomplate](https://github.com/hairyhenderson/gomplate) | go | 189 | 101 | 2 | 0 | 0 | — |
@@ -784,6 +788,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [xevrion/hatchzip](https://github.com/xevrion/hatchzip) | cargo | 65 | 19 | 8 | 0 | 0 | — |
 | [xmanrui/dsh-im](https://github.com/xmanrui/dsh-im) | npm | 19 | 15 | 0 | 0 | 0 | — |
 | [zed-industries/gpui](https://github.com/zed-industries/gpui) | cargo | 159 | 30 | 5 | 0 | 0 | — |
+| [brookhong/Surfingkeys](https://github.com/brookhong/Surfingkeys) | npm | 8 | 5 | 0 | 0 | 0 | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) |
 | [0xPlaygrounds/rig](https://github.com/0xPlaygrounds/rig) | cargo | 151 | 82 | 47 | 0 | 0 | — |
 | [Aliothmoon/MAA-Meow](https://github.com/Aliothmoon/MAA-Meow) | maven | 53 | 12 | 0 | 0 | 0 | — |
 | [apache/pdfbox](https://github.com/apache/pdfbox) | maven | 13 | 0 | 0 | 0 | 0 | — |
@@ -992,7 +997,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [paperjs/paper.js](https://github.com/paperjs/paper.js) | npm | 1 | 1 | 0 | 0 | 0 | — |
 | [paradedb/paradedb](https://github.com/paradedb/paradedb) | cargo | 93 | 39 | 12 | 0 | 0 | — |
 | [php/frankenphp](https://github.com/php/frankenphp) | go | 195 | 2 | 1 | 0 | 0 | — |
-| [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | cargo | 9 | 7 | 1 | 0 | 0 | — |
+| [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | cargo | 9 | 7 | 0 | 0 | 0 | [#353](https://github.com/physicsdolphin/nv-uefi-unlocker/pull/353) |
 | [pixlcore/xyops](https://github.com/pixlcore/xyops) | npm | 46 | 14 | 0 | 0 | 0 | — |
 | [podman-container-tools/podman](https://github.com/podman-container-tools/podman) | go | 251 | 60 | 1 | 0 | 0 | — |
 | [processing/p5.js](https://github.com/processing/p5.js) | npm | 13 | 5 | 0 | 0 | 0 | — |
@@ -1054,6 +1059,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [wasmi-labs/wasmi](https://github.com/wasmi-labs/wasmi) | cargo | 20 | 8 | 0 | 0 | 0 | — |
 | [wickenico/WailBrew](https://github.com/wickenico/WailBrew) | npm | 17 | 4 | 0 | 0 | 0 | — |
 | [Yurii0307/yurikey](https://github.com/Yurii0307/yurikey) | npm | 1 | 1 | 0 | 0 | 0 | — |
+| [HuhDept/WinRust](https://github.com/HuhDept/WinRust) | cargo | 17 | 8 | 4 | 0 | 0 | [#2173](https://github.com/HuhDept/WinRust/pull/2173) |
+| [Ray-lea/Argus](https://github.com/Ray-lea/Argus) | cargo | 34 | 2 | 5 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes

@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-24T10:30Z",
- "appVersion": "1.130.1",
+ "updatedAt": "2026-12-25T15:28Z",
+ "appVersion": "1.131.0",
  "summaries": {
   "2dust/v2rayN": {
    "eco": "nuget",
@@ -208,14 +208,14 @@
   },
   "colbymchenry/codegraph": {
    "eco": "npm",
-   "deps": 56,
-   "outdated": 28,
-   "vulnerable": 22,
-   "critical": 1,
-   "high": 37,
+   "deps": 42,
+   "outdated": 29,
+   "vulnerable": 16,
+   "critical": 2,
+   "high": 16,
    "errors": 0,
-   "scannedAt": "2026-12-12T01:40Z",
-   "appVersion": "1.113.0",
+   "scannedAt": "2026-12-25T10:42Z",
+   "appVersion": "1.131.0",
    "commit": null
   },
   "Comfy-Org/ComfyUI": {
@@ -310,8 +310,8 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-12T01:45Z",
-   "appVersion": "1.114.0",
+   "scannedAt": "2026-12-25T10:42Z",
+   "appVersion": "1.131.0",
    "commit": null
   },
   "discourse/discourse": {
@@ -436,14 +436,14 @@
   },
   "firecrawl/firecrawl": {
    "eco": "npm",
-   "deps": 240,
-   "outdated": 127,
-   "vulnerable": 17,
+   "deps": 177,
+   "outdated": 109,
+   "vulnerable": 14,
    "critical": 5,
-   "high": 43,
-   "errors": 6,
-   "scannedAt": "2026-12-12T01:45Z",
-   "appVersion": "1.114.0",
+   "high": 40,
+   "errors": 0,
+   "scannedAt": "2026-12-25T10:43Z",
+   "appVersion": "1.131.0",
    "commit": null
   },
   "flutter/flutter": {
@@ -951,14 +951,14 @@
   },
   "morluto/rea": {
    "eco": "npm",
-   "deps": 89,
-   "outdated": 15,
-   "vulnerable": 2,
+   "deps": 76,
+   "outdated": 27,
+   "vulnerable": 1,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-12T01:41Z",
-   "appVersion": "1.114.0",
+   "scannedAt": "2026-12-25T10:42Z",
+   "appVersion": "1.131.0",
    "commit": null
   },
   "mrdoob/three.js": {
@@ -1574,13 +1574,15 @@
   },
   "3441293738/creatorhub": {
    "eco": "pypi",
-   "deps": 35,
-   "outdated": 28,
+   "deps": 33,
+   "outdated": 27,
    "vulnerable": 3,
    "critical": 5,
    "high": 32,
    "errors": 0,
-   "scannedAt": "2026-12-12T01:40Z"
+   "scannedAt": "2026-12-25T10:42Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "4xmen/anubias": {
    "eco": "npm",
@@ -3178,13 +3180,15 @@
   },
   "evcc-io/evcc": {
    "eco": "go",
-   "deps": 303,
-   "outdated": 78,
-   "vulnerable": 5,
+   "deps": 267,
+   "outdated": 68,
+   "vulnerable": 3,
    "critical": 0,
-   "high": 1,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-12T01:37Z"
+   "scannedAt": "2026-12-25T10:42Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "fastify/fastify": {
    "eco": "npm",
@@ -3828,13 +3832,15 @@
   },
   "ThinkInAIXYZ/deepchat": {
    "eco": "npm",
-   "deps": 145,
-   "outdated": 94,
-   "vulnerable": 10,
+   "deps": 67,
+   "outdated": 44,
+   "vulnerable": 11,
    "critical": 1,
-   "high": 13,
+   "high": 10,
    "errors": 0,
-   "scannedAt": "2026-12-11T15:36Z"
+   "scannedAt": "2026-12-25T10:42Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "thtbee/nectarlink": {
    "eco": "cargo",
@@ -4032,13 +4038,15 @@
   },
   "brookhong/Surfingkeys": {
    "eco": "npm",
-   "deps": 35,
-   "outdated": 19,
-   "vulnerable": 1,
+   "deps": 8,
+   "outdated": 5,
+   "vulnerable": 0,
    "critical": 0,
-   "high": 1,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-11T15:36Z"
+   "scannedAt": "2026-12-25T10:42Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "0xPlaygrounds/rig": {
    "eco": "cargo",
@@ -5615,12 +5623,14 @@
   "puma/puma": {
    "eco": "rubygems",
    "deps": 14,
-   "outdated": 13,
+   "outdated": 14,
    "vulnerable": 4,
    "critical": 1,
    "high": 29,
    "errors": 0,
-   "scannedAt": "2026-12-11T15:34Z"
+   "scannedAt": "2026-12-25T10:41Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "pypa/pipenv": {
    "eco": "pypi",
@@ -5675,12 +5685,14 @@
   "realidkroo/Mochy-Music": {
    "eco": "maven",
    "deps": 76,
-   "outdated": 63,
-   "vulnerable": 2,
+   "outdated": 64,
+   "vulnerable": 1,
    "critical": 0,
-   "high": 2,
-   "errors": 0,
-   "scannedAt": "2026-12-11T15:36Z"
+   "high": 1,
+   "errors": 1,
+   "scannedAt": "2026-12-25T10:42Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "Renhuai123/ziwei-doushu": {
    "eco": "npm",
@@ -6864,13 +6876,15 @@
   },
   "netease-youdao/LobsterAI": {
    "eco": "npm",
-   "deps": 184,
-   "outdated": 121,
-   "vulnerable": 25,
+   "deps": 49,
+   "outdated": 29,
+   "vulnerable": 18,
    "critical": 1,
-   "high": 46,
-   "errors": 0,
-   "scannedAt": "2026-12-11T15:35Z"
+   "high": 40,
+   "errors": 2,
+   "scannedAt": "2026-12-25T10:42Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "node-red/node-red": {
    "eco": "npm",
@@ -10074,12 +10088,12 @@
    "eco": "cargo",
    "deps": 9,
    "outdated": 7,
-   "vulnerable": 1,
+   "vulnerable": 0,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-16T23:55Z",
-   "appVersion": "1.125.0",
+   "scannedAt": "2026-12-25T15:28Z",
+   "appVersion": "1.131.0",
    "commit": null
   },
   "pixlcore/xyops": {
@@ -11808,6 +11822,54 @@
    "errors": 0,
    "scannedAt": "2026-12-24T10:30Z",
    "appVersion": "1.130.1",
+   "commit": null
+  },
+  "D-Robotics/moss": {
+   "eco": "npm",
+   "deps": 16,
+   "outdated": 7,
+   "vulnerable": 4,
+   "critical": 1,
+   "high": 8,
+   "errors": 6,
+   "scannedAt": "2026-12-25T10:40Z",
+   "appVersion": "1.131.0",
+   "commit": null
+  },
+  "HuhDept/WinRust": {
+   "eco": "cargo",
+   "deps": 17,
+   "outdated": 8,
+   "vulnerable": 4,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-25T10:40Z",
+   "appVersion": "1.131.0",
+   "commit": null
+  },
+  "NVIDIA/NOCA": {
+   "eco": "go",
+   "deps": 687,
+   "outdated": 605,
+   "vulnerable": 61,
+   "critical": 8,
+   "high": 50,
+   "errors": 1,
+   "scannedAt": "2026-12-25T10:41Z",
+   "appVersion": "1.131.0",
+   "commit": null
+  },
+  "Ray-lea/Argus": {
+   "eco": "cargo",
+   "deps": 34,
+   "outdated": 2,
+   "vulnerable": 5,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2026-12-25T10:41Z",
+   "appVersion": "1.131.0",
    "commit": null
   }
  }

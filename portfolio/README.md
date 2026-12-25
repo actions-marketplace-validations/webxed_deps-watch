@@ -5,10 +5,10 @@ every run installs the latest published `deps-watch`, scans the next batch of pr
 their current default branch, and rewrites this file. No development session is involved.
 
 Projects: **1014** · dependencies: **104,585** ·
-packages with advisories: **12004** · critical/high advisories:
+packages with advisories: **12003** · critical/high advisories:
 **2089/15809**.
 
-Last refresh: 2026-12-25T10:43Z · deps-watch: 1.131.0 ·
+Last refresh: 2026-12-25T15:28Z · deps-watch: 1.131.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -31,13 +31,15 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | ccch1mneyyy/dsh-TUI | tar 7.5.22 -> 8.1.8 and semver ^7.0.0 -> ^7.8.6; PR auto-closed: repo accepts PRs only from .github/APPROVED_CONTRIBUTORS (linking an issue does not authorize) | [#2244](https://github.com/ccch1mneyyy/dsh-TUI/pull/2244) | closed by project policy |
 | colbymchenry/codegraph | no dependency automation: 39 of 53 direct deps outdated, one critical advisory (astro 6.3.7), no .github/dependabot.yml | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) | open |
 | flowsint/flowsint | maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed | [#260](https://github.com/flowsint/flowsint/pull/260) | merged · verified |
+| AlexsJones/llmfit | deps-watch scan #23: 46->2 advisories, 24->2 affected packages; llmfit-web Vite 5->8 / Vitest 2->5 / jsdom 26->31 / testing libs + allowedHosts [] fix; targeted Cargo bumps; 43 web tests passed; chrono and curve25519 remain | [#1487](https://github.com/AlexsJones/llmfit/pull/1487) | open |
 | t8y2/motty | website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed | [#3191](https://github.com/t8y2/motty/pull/3191) | merged · verified |
 | acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | closed (superseded) |
 | esp-rs/esp-hal | optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check) | [#7114](https://github.com/esp-rs/esp-hal/pull/7114) | merged · verified |
 | prisma/studio | vitest 4.0.17 -> 4.1.0 (critical UI server file read/exec), happy-dom 20.8.9 -> 21.0.4 (high import alias RCE); pnpm-lock refreshed | [#1668](https://github.com/prisma/studio/pull/1668) | open |
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged · verified |
 | longbridge/nsh | 12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466 | [#6467](https://github.com/longbridge/nsh/pull/6467) | merged · verified |
-| xpresstoparadise/coop-cli | 13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advisories at scan; go build + go test pass | [#18](https://github.com/xpresstoparadise/coop-cli/pull/18) | open |
+| physicsdolphin/nv-uefi-unlocker | rustix 1.1.5 -> 1.1.6 (Cargo.lock only) clears RUSTSEC-2026-0486; vulnerable 1 -> 0; cargo xt passes | [#353](https://github.com/physicsdolphin/nv-uefi-unlocker/pull/353) | merged · verified |
+| xpresstoparadise/coop-cli | 13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advisories at scan; go build + go test pass | [#18](https://github.com/xpresstoparadise/coop-cli/pull/18) | merged |
 | longbridge/gpui-kit | 18 advisories cleared: Astro 7.3.1->7.5.3, Vite 8->8.4.5 (two Bun locks), Cookie 0.18.2->0.18.4, curve25519-dalek 5.0.0->5.1.0, p521 0.14.0->0.14.1; 62->44 advisories,45->40 packages | [#5106](https://github.com/longbridge/gpui-kit/pull/5106) | merged · verified |
 | HuhDept/WinRust | ed25519-dalek 2.2.0 -> 3.0.0 pulls curve25519-dalek 4.1.3 -> 5.1.0 and clears RUSTSEC-2026-0620; 5 -> 4 advisories (remaining unmaintained) | [#2173](https://github.com/HuhDept/WinRust/pull/2173) | merged · verified |
 | chojs23/concord | rustls 0.23.44 -> 0.23.49: clears TLS 1.3 encryption-level boundary (GHSA-2mjx-qc3c-rqvc), session Debug secret leak (GHSA-c8m5-c952-6cm4) and brotli decompression DoS (GHSA-h2v8-394m-p7vv) | [#453](https://github.com/chojs23/concord/pull/453) | open |
@@ -311,7 +313,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [wechatsync/Wechatsync](https://github.com/wechatsync/Wechatsync) | npm | 69 | 32 | 10 | 4 | 10 | — |
 | [xingpingcn/enhanced-FaaS-in-China](https://github.com/xingpingcn/enhanced-FaaS-in-China) | pypi | 2 | 2 | 1 | 0 | 14 | — |
 | [Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio) | npm | 17 | 7 | 2 | 0 | 14 | — |
-| [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) | cargo | 41 | 20 | 24 | 3 | 11 | — |
+| [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) | cargo | 41 | 20 | 24 | 3 | 11 | [#1487](https://github.com/AlexsJones/llmfit/pull/1487) |
 | [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) | cargo | 294 | 207 | 67 | 0 | 14 | — |
 | [apple/embedding-atlas](https://github.com/apple/embedding-atlas) | npm | 38 | 33 | 9 | 4 | 10 | — |
 | [Automattic/harper](https://github.com/Automattic/harper) | cargo | 158 | 83 | 39 | 3 | 11 | — |
@@ -995,7 +997,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [paperjs/paper.js](https://github.com/paperjs/paper.js) | npm | 1 | 1 | 0 | 0 | 0 | — |
 | [paradedb/paradedb](https://github.com/paradedb/paradedb) | cargo | 93 | 39 | 12 | 0 | 0 | — |
 | [php/frankenphp](https://github.com/php/frankenphp) | go | 195 | 2 | 1 | 0 | 0 | — |
-| [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | cargo | 9 | 7 | 1 | 0 | 0 | — |
+| [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | cargo | 9 | 7 | 0 | 0 | 0 | [#353](https://github.com/physicsdolphin/nv-uefi-unlocker/pull/353) |
 | [pixlcore/xyops](https://github.com/pixlcore/xyops) | npm | 46 | 14 | 0 | 0 | 0 | — |
 | [podman-container-tools/podman](https://github.com/podman-container-tools/podman) | go | 251 | 60 | 1 | 0 | 0 | — |
 | [processing/p5.js](https://github.com/processing/p5.js) | npm | 13 | 5 | 0 | 0 | 0 | — |

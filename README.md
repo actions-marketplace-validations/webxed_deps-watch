@@ -56,7 +56,7 @@ Site interaction tests: `node scripts/test-site.mjs` (Chrome/Chromium over CDP, 
   <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-table.png" alt="deps-watch board table — repositories ranked by critical and high advisories, with stars, outdated %, risk and verified PRs" width="900"></a>
 </p>
 
-**1013 repositories on the board · 104 585 dependencies · 12 004 packages with advisories · 2 089 critical and 15 809 high · 56% outdated.** The snapshot is refreshed from CI by the published binary, and every entry in
+**1013 repositories on the board · 104 585 dependencies · 12 003 packages with advisories · 2 089 critical and 15 809 high · 56% outdated.** The snapshot is refreshed from CI by the published binary, and every entry in
 [`portfolio/`](portfolio/README.md) carries the date it was scanned.
 
 Also a catalog of repositories with no known advisories at scan time: [`portfolio/CLEAN.md`](portfolio/CLEAN.md) · [the clean page on the board](https://webxed.github.io/deps-watch/clean.html).

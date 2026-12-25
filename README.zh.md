@@ -54,7 +54,7 @@
   <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-table.png" alt="deps-watch 看板表格 — 按 critical 和 high 安全公告排名的仓库，含 stars、过时比例、风险与已验证 PR" width="900"></a>
 </p>
 
-**看板上 1013 个仓库 · 104 585 个依赖 · 12 004 个有安全公告的包 · 2 089 个 critical、15 809 个 high · 56% 过时。** 快照由已发布的二进制程序在 CI 中刷新，[`portfolio/`](portfolio/README.md) 里的每条记录都带有扫描日期。
+**看板上 1013 个仓库 · 104 585 个依赖 · 12 003 个有安全公告的包 · 2 089 个 critical、15 809 个 high · 56% 过时。** 快照由已发布的二进制程序在 CI 中刷新，[`portfolio/`](portfolio/README.md) 里的每条记录都带有扫描日期。
 
 还有一个在扫描时没有已知安全公告的仓库目录：[`portfolio/CLEAN.md`](portfolio/CLEAN.md) · [看板上的 clean 页面](https://webxed.github.io/deps-watch/clean.html)。
 

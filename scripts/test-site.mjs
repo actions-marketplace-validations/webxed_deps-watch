@@ -287,11 +287,16 @@ async function run() {
     assert.match(await text('#onlyFixed'), /^★ Show only these \d+$/);
   });
 
-  await test('Antares release thanks is visible on the board', async () => {
+  await test('author thanks from PRs and the Antares release are visible on the board', async () => {
     await openPage('index.html');
-    assert.match(await text('#fixed .fixed-thanks'), /Thanks to @webxed!/);
-    assert.equal(await ev('document.querySelector("#fixed .fixed-thanks a").href'), 'https://github.com/orgs/antares-sql/discussions/1100');
-    assert.equal(await ev('Array.from(document.querySelectorAll("#fixed .fixed-chip")).some(a => a.href.includes("antares-sql/antares"))'), true);
+    const thanks = await ev('Array.from(document.querySelectorAll("#fixed .fixed-thanks")).map(e => e.textContent).join(" | ")');
+    assert.match(thanks, /Fabio286.*v1\.1\.0-beta\.0.*Thanks to @webxed!/);
+    assert.match(thanks, /dextmorgn.*PR #260.*Thanks! Merging\./);
+    assert.match(thanks, /madcodelife.*PR #5106.*Thank you!/);
+    assert.match(thanks, /physicsdolphin.*PR #353.*CI is green/);
+    const hrefs = await ev('Array.from(document.querySelectorAll("#fixed .fixed-thanks a")).map(a => a.href)');
+    assert.equal(hrefs.includes('https://github.com/flowsint/flowsint/pull/260#issuecomment-7657626584'), true);
+    assert.equal(hrefs.includes('https://github.com/orgs/antares-sql/discussions/1100'), true);
   });
 
   await test('row click opens detail; × and backdrop close it', async () => {

@@ -291,7 +291,7 @@ ${TETRIS_INVITE}
       <div class="fixed-head"><span class="star" aria-hidden="true">★</span><h2>Fixed by our pull requests</h2><span class="count">${fixed.length}</span></div>
       <p class="fixed-sub">Repositories where a pull request from <a href="https://github.com/webxed/deps-watch">deps-watch</a> closed the advisory and a rescan confirmed it. Click a chip to open the merged PR, or use the button to show only these rows in the table.</p>
       <div class="fixed-chips">${fixed.map((r) => `<a class="fixed-chip" href="${esc(r.pr)}" target="_blank" rel="noopener">${esc(r.slug)} ↗</a>`).join('')}</div>
-      ${fixed.filter((r) => r.thanks).map((r) => `<p class="fixed-thanks">🎉 ${esc(r.thanks.by)} thanked us in the <a href="${esc(r.thanks.url)}" target="_blank" rel="noopener">${esc(r.thanks.release)}</a> release: “${esc(r.thanks.quote)}”</p>`).join('\n      ')}
+      ${fixed.filter((r) => r.thanks).map((r) => `<p class="fixed-thanks">🎉 ${esc(r.thanks.by)} thanked us in ${r.thanks.kind === 'release' ? 'the ' : ''}<a href="${esc(r.thanks.url)}" target="_blank" rel="noopener">${esc(r.thanks.label || r.thanks.release)}</a>${r.thanks.kind === 'release' ? ' release' : ''}: “${esc(r.thanks.quote)}”</p>`).join('\n      ')}
 
     </div>
     <button class="fixed-btn" id="onlyFixed" type="button" aria-pressed="false">★ Show only these ${fixed.length}</button>
@@ -439,7 +439,7 @@ function render() {
     const high = r.high ? '<span class="num-high">' + r.high + '</span>' : '<span class="num-ok">0</span>';
     return '<tr data-slug="' + escHtml(r.slug) + '">' +
       '<td>' + (i + 1) + '</td>' +
-      '<td>' + (r.verifiedAt ? '<span class="star-inline" title="fix merged and verified">★</span> ' : '') + (r.thanks ? '<span title="Author thanked us in the release">🎉</span> ' : '') + '<a class="slug" href="' + escHtml(r.url) + '" target="_blank" rel="noopener">' + escHtml(r.slug) + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
+      '<td>' + (r.verifiedAt ? '<span class="star-inline" title="fix merged and verified">★</span> ' : '') + (r.thanks ? '<span title="Author thanked us">🎉</span> ' : '') + '<a class="slug" href="' + escHtml(r.url) + '" target="_blank" rel="noopener">' + escHtml(r.slug) + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
       '<td><span class="tag">' + escHtml(r.eco) + '</span></td>' +
       '<td>' + r.deps + '</td>' +
       '<td>' + (r.stars === null ? '—' : fmt(r.stars)) + '</td>' +
@@ -474,7 +474,7 @@ tbody.addEventListener('click', (e) => {
     '</dl>' +
     (r.finding ? '<p><b>Pull request sent:</b> ' + escHtml(r.finding) + '</p>' : '') +
     (r.verifiedAt ? '<p><b>Fix confirmed by scan</b> (' + escHtml(r.verifiedAt.slice(0, 10)) + '): ' + escHtml(r.verifiedNote ?? 'the advisory is gone at HEAD') + '</p>' : '') +
-    (r.thanks ? '<p><b>Thanked in release:</b> <a href="' + escHtml(r.thanks.url) + '" target="_blank" rel="noopener">' + escHtml(r.thanks.release) + ' ↗</a> — “' + escHtml(r.thanks.quote) + '”</p>' : '') +
+    (r.thanks ? '<p><b>Thanked by ' + escHtml(r.thanks.by) + ':</b> <a href="' + escHtml(r.thanks.url) + '" target="_blank" rel="noopener">' + escHtml(r.thanks.label || r.thanks.release) + ' ↗</a> — “' + escHtml(r.thanks.quote) + '”</p>' : '') +
     '<p><a href="' + escHtml('https://github.com/' + r.slug) + '" target="_blank" rel="noopener">open repository ↗</a> · ' +
     '<a href="https://github.com/webxed/deps-watch/tree/main/portfolio" target="_blank" rel="noopener">portfolio data ↗</a> · ' +
     '<a href="' + escHtml('https://github.com/webxed/deps-watch/issues/new?template=data-correction.yml&labels=data-correction&title=' +

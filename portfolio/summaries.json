@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T10:43Z",
+ "updatedAt": "2026-12-25T15:28Z",
  "appVersion": "1.131.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -10088,12 +10088,12 @@
    "eco": "cargo",
    "deps": 9,
    "outdated": 7,
-   "vulnerable": 1,
+   "vulnerable": 0,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-16T23:55Z",
-   "appVersion": "1.125.0",
+   "scannedAt": "2026-12-25T15:28Z",
+   "appVersion": "1.131.0",
    "commit": null
   },
   "pixlcore/xyops": {

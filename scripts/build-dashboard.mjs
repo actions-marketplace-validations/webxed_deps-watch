@@ -106,6 +106,7 @@ const rows = projects
       verifiedAt: links[p.slug]?.verifiedAt ?? null,
       verifiedNote: links[p.slug]?.verifiedNote ?? null,
       finding: links[p.slug]?.finding ?? null,
+      beforeFix: links[p.slug]?.beforeFix ?? null,
       thanks: links[p.slug]?.thanks ?? null,
     };
   })
@@ -229,6 +230,11 @@ a.brand:hover h1 span { text-decoration:underline; }
   .num-crit { color:var(--red); font-weight:600; }
   .num-high { color:var(--accent); }
   .num-ok { color:var(--dim); }
+  .fix-was { color:var(--red); opacity:.8; text-decoration:line-through; }
+  .fix-sep { color:var(--dim); }
+  .fix-now { color:var(--blue); font-weight:600; }
+  .fix-now.better { color:var(--green); }
+  .fix-now.worse { color:var(--red); }
   .risk { font-weight:600; }
   .bar { height:4px; background:var(--line); border-radius:2px; overflow:hidden; margin-top:4px; min-width:70px; }
   .bar i { display:block; height:100%; background:var(--accent); }
@@ -357,6 +363,7 @@ ${TETRIS_INVITE}
       <p><b>stars</b> and <b>downloads</b> come from the GitHub API at build time; downloads count
       release assets only, so a library published to npm or PyPI can honestly show 0 here.</p>
       <p><b>scanned</b> is the date of the snapshot. Projects fix things daily; a row can be stale the next day.</p>
+      <p><b>was / now</b> on ★ verified rows: the red, struck number is the last snapshot before the PR; the number after the / is the latest scan. Green means lower, red means higher. Between the two dates upstream code, advisories and counts can also change, so this is not a causal measurement.</p>
     </div>
     <div>
       <h2>What this is not</h2>
@@ -412,6 +419,15 @@ for (const eco of [...new Set(rows.map(r => r.eco))].sort()) {
 let state = { k: 'verified', dir: -1 };
 const fmt = (n) => Number(n).toLocaleString('en-US');
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fixDelta = (r, key) => {
+  const was = r.beforeFix && r.beforeFix[key];
+  const now = r[key];
+  if (!r.verifiedAt || was == null || was === now) return null;
+  const cls = now < was ? 'better' : now > was ? 'worse' : '';
+  const wasWhen = r.beforeFix.scannedAt ? ' (' + escHtml(r.beforeFix.scannedAt.slice(0, 10)) + ')' : '';
+  const nowWhen = r.scannedAt ? ' (' + escHtml(r.scannedAt.slice(0, 10)) + ')' : '';
+  return '<span class="fix-was" title="before the PR' + wasWhen + '">' + was + '</span><span class="fix-sep"> / </span><span class="fix-now ' + cls + '" title="latest scan' + nowWhen + '">' + now + '</span>';
+};
 const keyOf = (r) => ({
   risk: r.risk, abs: r.critical * 3 + r.high, crit: r.critical, high: r.high,
   out: r.deps ? r.outdated / r.deps : 0, deps: r.deps, name: r.slug, eco: r.eco, idx: 0, vuln: r.vulnerable,
@@ -435,8 +451,10 @@ function render() {
   });
   tbody.innerHTML = list.map((r, i) => {
     const outShare = r.deps ? Math.round(r.outdated / r.deps * 100) : 0;
-    const crit = r.critical ? '<span class="num-crit">' + r.critical + '</span>' : '<span class="num-ok">0</span>';
-    const high = r.high ? '<span class="num-high">' + r.high + '</span>' : '<span class="num-ok">0</span>';
+    const outFix = fixDelta(r, 'outdated');
+    const vulnFix = fixDelta(r, 'vulnerable');
+    const crit = fixDelta(r, 'critical') || (r.critical ? '<span class="num-crit">' + r.critical + '</span>' : '<span class="num-ok">0</span>');
+    const high = fixDelta(r, 'high') || (r.high ? '<span class="num-high">' + r.high + '</span>' : '<span class="num-ok">0</span>');
     return '<tr data-slug="' + escHtml(r.slug) + '">' +
       '<td>' + (i + 1) + '</td>' +
       '<td>' + (r.verifiedAt ? '<span class="star-inline" title="fix merged and verified">★</span> ' : '') + (r.thanks ? '<span title="Author thanked us">🎉</span> ' : '') + '<a class="slug" href="' + escHtml(r.url) + '" target="_blank" rel="noopener">' + escHtml(r.slug) + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
@@ -444,8 +462,8 @@ function render() {
       '<td>' + r.deps + '</td>' +
       '<td>' + (r.stars === null ? '—' : fmt(r.stars)) + '</td>' +
       '<td>' + (r.downloads === null ? '—' : fmt(r.downloads)) + '</td>' +
-      '<td>' + outShare + '%<div class="bar"><i style="width:' + Math.min(outShare, 100) + '%"></i></div></td>' +
-      '<td>' + r.vulnerable + '</td>' +
+      '<td>' + (outFix || outShare + '%') + '<div class="bar"><i style="width:' + Math.min(outShare, 100) + '%"></i></div></td>' +
+      '<td>' + (vulnFix || r.vulnerable) + '</td>' +
       '<td>' + crit + '</td>' +
       '<td>' + high + '</td>' +
       '<td class="risk"><span class="num-' + (r.risk >= 30 ? 'crit' : r.risk >= 10 ? 'high' : 'ok') + '">' + r.risk.toFixed(1) + '</span></td>' +
@@ -474,6 +492,7 @@ tbody.addEventListener('click', (e) => {
     '</dl>' +
     (r.finding ? '<p><b>Pull request sent:</b> ' + escHtml(r.finding) + '</p>' : '') +
     (r.verifiedAt ? '<p><b>Fix confirmed by scan</b> (' + escHtml(r.verifiedAt.slice(0, 10)) + '): ' + escHtml(r.verifiedNote ?? 'the advisory is gone at HEAD') + '</p>' : '') +
+    (r.beforeFix ? '<p><b>Snapshot before PR → latest scan</b> (' + escHtml((r.beforeFix.scannedAt ?? '?').slice(0, 10)) + ' → ' + escHtml((r.scannedAt ?? '?').slice(0, 10)) + '): deps ' + r.beforeFix.deps + ' → ' + r.deps + '; outdated ' + r.beforeFix.outdated + ' → ' + r.outdated + '; vulnerable ' + r.beforeFix.vulnerable + ' → ' + r.vulnerable + '; critical ' + r.beforeFix.critical + ' → ' + r.critical + '; high ' + r.beforeFix.high + ' → ' + r.high + '</p>' : '') +
     (r.thanks ? '<p><b>Thanked by ' + escHtml(r.thanks.by) + ':</b> <a href="' + escHtml(r.thanks.url) + '" target="_blank" rel="noopener">' + escHtml(r.thanks.label || r.thanks.release) + ' ↗</a> — “' + escHtml(r.thanks.quote) + '”</p>' : '') +
     '<p><a href="' + escHtml('https://github.com/' + r.slug) + '" target="_blank" rel="noopener">open repository ↗</a> · ' +
     '<a href="https://github.com/webxed/deps-watch/tree/main/portfolio" target="_blank" rel="noopener">portfolio data ↗</a> · ' +

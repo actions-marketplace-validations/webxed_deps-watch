@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T15:28Z",
+ "updatedAt": "2026-12-25T15:52Z",
  "appVersion": "1.131.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -1634,14 +1634,14 @@
   },
   "antares-sql/antares": {
    "eco": "npm",
-   "deps": 93,
-   "outdated": 45,
-   "vulnerable": 58,
-   "critical": 9,
-   "high": 129,
+   "deps": 51,
+   "outdated": 23,
+   "vulnerable": 7,
+   "critical": 0,
+   "high": 4,
    "errors": 0,
-   "scannedAt": "2026-12-12T02:04Z",
-   "appVersion": "1.114.0",
+   "scannedAt": "2026-12-25T15:45Z",
+   "appVersion": "1.131.0",
    "commit": null
   },
   "ArchiveBox/ArchiveBox": {
@@ -3242,13 +3242,15 @@
   },
   "flowsint/flowsint": {
    "eco": "npm",
-   "deps": 176,
-   "outdated": 154,
-   "vulnerable": 17,
-   "critical": 4,
-   "high": 11,
+   "deps": 137,
+   "outdated": 118,
+   "vulnerable": 23,
+   "critical": 9,
+   "high": 71,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:26Z"
+   "scannedAt": "2026-12-25T15:50Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "fontsource/fontsource": {
    "eco": "npm",
@@ -3262,13 +3264,15 @@
   },
   "getmaxun/maxun": {
    "eco": "npm",
-   "deps": 123,
-   "outdated": 97,
-   "vulnerable": 16,
-   "critical": 1,
-   "high": 33,
+   "deps": 92,
+   "outdated": 74,
+   "vulnerable": 12,
+   "critical": 0,
+   "high": 25,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:27Z"
+   "scannedAt": "2026-12-25T15:46Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "getpaseo/paseo": {
    "eco": "npm",
@@ -5160,14 +5164,14 @@
   },
   "longbridge/nsh": {
    "eco": "cargo",
-   "deps": 175,
-   "outdated": 96,
-   "vulnerable": 24,
+   "deps": 176,
+   "outdated": 100,
+   "vulnerable": 12,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-17T05:10Z",
-   "appVersion": "1.125.0",
+   "scannedAt": "2026-12-25T15:44Z",
+   "appVersion": "1.131.0",
    "commit": null
   },
   "lusingander/serie": {
@@ -6206,13 +6210,15 @@
   },
   "converge-ai-labs/agent-foundation": {
    "eco": "pypi",
-   "deps": 276,
-   "outdated": 192,
-   "vulnerable": 51,
-   "critical": 6,
-   "high": 76,
+   "deps": 233,
+   "outdated": 133,
+   "vulnerable": 57,
+   "critical": 3,
+   "high": 36,
    "errors": 0,
-   "scannedAt": "2026-12-14T14:17Z"
+   "scannedAt": "2026-12-25T15:48Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "cozystack/cozystack": {
    "eco": "go",
@@ -6386,13 +6392,15 @@
   },
   "esp-rs/esp-hal": {
    "eco": "cargo",
-   "deps": 249,
-   "outdated": 120,
-   "vulnerable": 13,
-   "critical": 2,
+   "deps": 242,
+   "outdated": 169,
+   "vulnerable": 12,
+   "critical": 1,
    "high": 4,
    "errors": 0,
-   "scannedAt": "2026-12-14T14:23Z"
+   "scannedAt": "2026-12-25T15:45Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "euvl/vue-js-modal": {
    "eco": "npm",
@@ -7458,13 +7466,15 @@
   },
   "t8y2/motty": {
    "eco": "go",
-   "deps": 53,
-   "outdated": 34,
-   "vulnerable": 9,
-   "critical": 7,
-   "high": 4,
+   "deps": 41,
+   "outdated": 24,
+   "vulnerable": 5,
+   "critical": 0,
+   "high": 2,
    "errors": 0,
-   "scannedAt": "2026-12-14T14:48Z"
+   "scannedAt": "2026-12-25T15:45Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "ta4j/ta4j": {
    "eco": "maven",
@@ -11676,8 +11686,8 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-24T10:29Z",
-   "appVersion": "1.130.1",
+   "scannedAt": "2026-12-25T15:52Z",
+   "appVersion": "1.131.0",
    "commit": null
   },
   "rokartur/rscode": {

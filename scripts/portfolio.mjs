@@ -65,6 +65,11 @@ const STATUS_TEXT = { merged: 'merged', closed: 'closed (superseded)', 'closed-b
 const statusOf = (link) =>
   link.status === 'merged' && link.verifiedAt ? 'merged · verified' : (STATUS_TEXT[link.status] ?? 'open');
 const prCell = (r) => (r.link ? `[#${r.link.pr}](${r.link.url})` : '—');
+const delta = (r, key) => {
+  const before = r.link?.beforeFix?.[key];
+  if (before == null || before === r[key]) return String(r[key]);
+  return `🔴 ~~${before}~~ / ${r[key] < before ? '🟢' : '🔴'} **${r[key]}**`;
+};
 
 const readme = `# Portfolio: dependency scans and the PRs they produced
 
@@ -93,7 +98,9 @@ ${withPr.length
 
 | Project | Ecosystem | Dependencies | Outdated | Packages with advisories | critical | high | PR |
 |---|---|---:|---:|---:|---:|---:|---|
-${rows.map((r) => `| [${r.slug}](https://github.com/${r.slug}) | ${r.eco} | ${r.deps} | ${r.outdated} | ${r.vulnerable} | ${r.critical} | ${r.high} | ${prCell(r)} |`).join('\n')}
+${rows.map((r) => `| [${r.slug}](https://github.com/${r.slug}) | ${r.eco} | ${r.deps} | ${delta(r, 'outdated')} | ${delta(r, 'vulnerable')} | ${delta(r, 'critical')} | ${delta(r, 'high')} | ${prCell(r)} |`).join('\n')}
+
+For ★ verified rows a changed counter is shown as “🔴 before / 🟢 after” (🔴 after when it went up): the last snapshot before the PR and the latest scan. Counts can also move from unrelated upstream or advisory-database changes between snapshots, so this is not a causal measurement.
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes
 production from development dependencies, but the portfolio counts both, so a high number is not

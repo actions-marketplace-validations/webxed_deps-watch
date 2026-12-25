@@ -9,7 +9,8 @@
  * commit the PR started from, scans the baseline into prev.json and asks
  * `deps-watch verify <HEAD> --against prev.json --expect-closed ID...`. Every
  * expected advisory must be present in the baseline and gone at HEAD.
- * On success it records `verifiedAt` and `verifiedNote` in the links file.
+ * On success it records `verifiedAt` and `verifiedNote` in the links file, plus
+ * `beforeFix` counts from the baseline scan (when absent) for the was/now display.
  *
  * Set GH_TOKEN (or GITHUB_TOKEN) to lift the GitHub API rate limit.
  */
@@ -96,9 +97,19 @@ const scanTo = (dir, reportFile) => {
     [forward(dir), '--json', '--security', '--transitive', '--scope', 'all', '--timeout', '20', '--max-time', '900'],
     { stdio: ['ignore', 'pipe', 'ignore'] }
   );
-  JSON.parse(raw);
+  const report = JSON.parse(raw);
   writeFileSync(reportFile, raw, 'utf8');
+  return report;
 };
+
+// Same counting rules as portfolio-scan.mjs so the board's before value is comparable.
+const countsFromReport = (report) => ({
+  deps: report.total ?? 0,
+  outdated: (report.outdated ?? []).filter((o) => o.dev !== true).length,
+  vulnerable: report.security_summary?.vulnerable ?? 0,
+  critical: (report.security ?? []).flatMap((e) => e.vulns ?? []).filter((v) => /crit/i.test(String(v.severity))).length,
+  high: (report.security ?? []).flatMap((e) => e.vulns ?? []).filter((v) => /high/i.test(String(v.severity))).length,
+});
 
 const verifyAt = (dir, baselineFile, advisories) => {
   const result = spawnSync(
@@ -147,12 +158,13 @@ for (const [slug, link] of Object.entries(links)) {
 
   let verdict = null;
   let lastFailure = null;
+  let baselineStats = null;
   for (const sha of baselineShas) {
     const baseDir = join(work, `${key}-base-${sha.slice(0, 8)}`);
     const baselineFile = join(work, `${key}-${sha.slice(0, 8)}.prev.json`);
     try {
       fetchTarball(slug, sha, baseDir);
-      scanTo(baseDir, baselineFile);
+      baselineStats = countsFromReport(scanTo(baseDir, baselineFile));
     } catch (error) {
       lastFailure = `baseline scan failed: ${String(error.message).slice(0, 120)}`;
       continue;
@@ -186,6 +198,7 @@ for (const [slug, link] of Object.entries(links)) {
     const closed = outcome.closed.map((c) => c.id).join(', ');
     const origins = [...new Set(outcome.closed.flatMap((c) => c.baseline_packages ?? []))].join(', ');
     link.verifiedAt = now();
+    if (!link.beforeFix && baselineStats) link.beforeFix = { ...baselineStats, scannedAt: now() };
     link.verifiedNote = `deps-watch verify at HEAD: ${closed} closed${origins ? ` (was ${origins})` : ''}`;
     verified += 1;
     console.log(`${slug}: verified — ${link.verifiedNote}`);

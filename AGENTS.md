@@ -25,9 +25,8 @@
 ## Сборка и тесты (Windows / MSVC)
 
 Прямой `cargo build` падает на C-коде `ring` (cl.exe, exit 2). Собирать через общий
-target основного worktree:
-
-    CARGO_TARGET_DIR="C:/Users/exed/Documents/WibeCoding/deps-watch-rs/target" cargo test
+`target` основного worktree: задать `CARGO_TARGET_DIR` на его каталог `target`
+(там уже собран `ring`) и запустить `cargo test`.
 
 Если смена тулчеейна инвалидирует собранный `ring` (сборка падает на `cl.exe` с
 `D8050` / `c1.dll`), поставить LLVM и задать `CC`/`AR` на `clang-cl`/`llvm-lib`

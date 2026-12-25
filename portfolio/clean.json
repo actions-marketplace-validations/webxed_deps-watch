@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-24T10:30Z",
- "snapshot": "2026-12-24T10:30Z",
- "appVersion": "1.130.1",
+ "generatedAt": "2026-12-25T10:43Z",
+ "snapshot": "2026-12-25T10:43Z",
+ "appVersion": "1.131.0",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
- "totalScanned": 1009,
- "totalClean": 194,
+ "totalScanned": 1013,
+ "totalClean": 195,
  "byEco": {
-  "npm": 79,
+  "npm": 80,
   "pypi": 22,
   "nuget": 6,
   "maven": 39,
@@ -23,7 +23,7 @@
    "eco": "npm",
    "deps": 13,
    "outdated": 4,
-   "stars": 159880,
+   "stars": 159989,
    "archived": false,
    "scannedAt": "2026-12-17T00:24Z",
    "upToDate": false
@@ -34,7 +34,7 @@
    "eco": "pypi",
    "deps": 9,
    "outdated": 8,
-   "stars": 155525,
+   "stars": 156772,
    "archived": false,
    "scannedAt": "2026-12-12T18:22Z",
    "upToDate": false
@@ -45,7 +45,7 @@
    "eco": "npm",
    "deps": 23,
    "outdated": 9,
-   "stars": 143981,
+   "stars": 145645,
    "archived": false,
    "scannedAt": "2026-12-12T18:25Z",
    "upToDate": false
@@ -56,7 +56,7 @@
    "eco": "pypi",
    "deps": 10,
    "outdated": 5,
-   "stars": 123452,
+   "stars": 124271,
    "archived": false,
    "scannedAt": "2026-12-17T00:09Z",
    "upToDate": false
@@ -67,7 +67,7 @@
    "eco": "nuget",
    "deps": 26,
    "outdated": 4,
-   "stars": 122803,
+   "stars": 123647,
    "archived": false,
    "scannedAt": "2026-12-19T09:20Z",
    "upToDate": false
@@ -78,7 +78,7 @@
    "eco": "maven",
    "deps": 1,
    "outdated": 1,
-   "stars": 85110,
+   "stars": 85122,
    "archived": false,
    "scannedAt": "2026-12-18T09:42Z",
    "upToDate": false
@@ -89,7 +89,7 @@
    "eco": "composer",
    "deps": 57,
    "outdated": 23,
-   "stars": 68299,
+   "stars": 68641,
    "archived": false,
    "scannedAt": "2026-12-18T09:43Z",
    "upToDate": false
@@ -100,7 +100,7 @@
    "eco": "maven",
    "deps": 34,
    "outdated": 9,
-   "stars": 67713,
+   "stars": 68414,
    "archived": false,
    "scannedAt": "2026-12-19T09:19Z",
    "upToDate": false
@@ -111,7 +111,7 @@
    "eco": "nuget",
    "deps": 78,
    "outdated": 46,
-   "stars": 60495,
+   "stars": 60880,
    "archived": false,
    "scannedAt": "2026-12-20T09:28Z",
    "upToDate": false
@@ -122,7 +122,7 @@
    "eco": "npm",
    "deps": 183,
    "outdated": 16,
-   "stars": 52808,
+   "stars": 52852,
    "archived": false,
    "scannedAt": "2026-12-14T14:34Z",
    "upToDate": false
@@ -133,9 +133,20 @@
    "eco": "go",
    "deps": 182,
    "outdated": 33,
-   "stars": 51649,
+   "stars": 52165,
    "archived": false,
    "scannedAt": "2026-12-13T09:43Z",
+   "upToDate": false
+  },
+  {
+   "slug": "BaaRai/ARTEX",
+   "url": "https://github.com/BaaRai/ARTEX",
+   "eco": "go",
+   "deps": 108,
+   "outdated": 51,
+   "stars": 51451,
+   "archived": false,
+   "scannedAt": "2026-12-13T09:27Z",
    "upToDate": false
   },
   {
@@ -144,7 +155,7 @@
    "eco": "npm",
    "deps": 25,
    "outdated": 4,
-   "stars": 51127,
+   "stars": 51120,
    "archived": false,
    "scannedAt": "2026-12-13T09:35Z",
    "upToDate": false
@@ -155,7 +166,7 @@
    "eco": "rubygems",
    "deps": 31,
    "outdated": 4,
-   "stars": 50772,
+   "stars": 50897,
    "archived": false,
    "scannedAt": "2026-12-19T09:18Z",
    "upToDate": false
@@ -166,7 +177,7 @@
    "eco": "rubygems",
    "deps": 199,
    "outdated": 27,
-   "stars": 50659,
+   "stars": 50856,
    "archived": false,
    "scannedAt": "2026-12-19T09:19Z",
    "upToDate": false
@@ -177,7 +188,7 @@
    "eco": "npm",
    "deps": 4,
    "outdated": 1,
-   "stars": 49847,
+   "stars": 49921,
    "archived": false,
    "scannedAt": "2026-12-13T17:54Z",
    "upToDate": false
@@ -188,7 +199,7 @@
    "eco": "nuget",
    "deps": 47,
    "outdated": 22,
-   "stars": 47264,
+   "stars": 47513,
    "archived": false,
    "scannedAt": "2026-12-20T09:28Z",
    "upToDate": false
@@ -199,7 +210,7 @@
    "eco": "pub",
    "deps": 61,
    "outdated": 44,
-   "stars": 46109,
+   "stars": 46903,
    "archived": false,
    "scannedAt": "2026-12-20T09:29Z",
    "upToDate": false
@@ -210,7 +221,7 @@
    "eco": "rubygems",
    "deps": 23,
    "outdated": 18,
-   "stars": 42648,
+   "stars": 42697,
    "archived": false,
    "scannedAt": "2026-12-19T09:19Z",
    "upToDate": false
@@ -221,31 +232,20 @@
    "eco": "nuget",
    "deps": 18,
    "outdated": 11,
-   "stars": 42230,
+   "stars": 42646,
    "archived": false,
    "scannedAt": "2026-12-20T09:28Z",
    "upToDate": false
   },
   {
-   "slug": "BaaRai/ARTEX",
-   "url": "https://github.com/BaaRai/ARTEX",
-   "eco": "go",
-   "deps": 108,
-   "outdated": 51,
-   "stars": 41158,
+   "slug": "soxoj/maigret",
+   "url": "https://github.com/soxoj/maigret",
+   "eco": "pypi",
+   "deps": 4,
+   "outdated": 1,
+   "stars": 42202,
    "archived": false,
-   "scannedAt": "2026-12-13T09:27Z",
-   "upToDate": false
-  },
-  {
-   "slug": "YunaiV/ruoyi-vue-pro",
-   "url": "https://github.com/YunaiV/ruoyi-vue-pro",
-   "eco": "maven",
-   "deps": 5,
-   "outdated": 5,
-   "stars": 40992,
-   "archived": false,
-   "scannedAt": "2026-12-15T23:16Z",
+   "scannedAt": "2026-12-16T23:58Z",
    "upToDate": false
   },
   {
@@ -254,10 +254,32 @@
    "eco": "go",
    "deps": 20,
    "outdated": 0,
-   "stars": 40494,
+   "stars": 41189,
    "archived": false,
    "scannedAt": "2026-12-13T09:38Z",
    "upToDate": true
+  },
+  {
+   "slug": "YunaiV/ruoyi-vue-pro",
+   "url": "https://github.com/YunaiV/ruoyi-vue-pro",
+   "eco": "maven",
+   "deps": 5,
+   "outdated": 5,
+   "stars": 41152,
+   "archived": false,
+   "scannedAt": "2026-12-15T23:16Z",
+   "upToDate": false
+  },
+  {
+   "slug": "vuetifyjs/vuetify",
+   "url": "https://github.com/vuetifyjs/vuetify",
+   "eco": "npm",
+   "deps": 1,
+   "outdated": 1,
+   "stars": 41058,
+   "archived": false,
+   "scannedAt": "2026-12-17T00:02Z",
+   "upToDate": false
   },
   {
    "slug": "freeCodeCamp/devdocs",
@@ -265,9 +287,42 @@
    "eco": "rubygems",
    "deps": 5,
    "outdated": 2,
-   "stars": 39717,
+   "stars": 39751,
    "archived": false,
    "scannedAt": "2026-12-13T09:36Z",
+   "upToDate": false
+  },
+  {
+   "slug": "kovidgoyal/kitty",
+   "url": "https://github.com/kovidgoyal/kitty",
+   "eco": "pypi",
+   "deps": 34,
+   "outdated": 7,
+   "stars": 36227,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:45Z",
+   "upToDate": false
+  },
+  {
+   "slug": "lovell/sharp",
+   "url": "https://github.com/lovell/sharp",
+   "eco": "npm",
+   "deps": 14,
+   "outdated": 3,
+   "stars": 32953,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:47Z",
+   "upToDate": false
+  },
+  {
+   "slug": "521xueweihan/GitHub520",
+   "url": "https://github.com/521xueweihan/GitHub520",
+   "eco": "pypi",
+   "deps": 4,
+   "outdated": 1,
+   "stars": 30831,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:16Z",
    "upToDate": false
   },
   {
@@ -276,7 +331,7 @@
    "eco": "composer",
    "deps": 21,
    "outdated": 9,
-   "stars": 29595,
+   "stars": 29601,
    "archived": false,
    "scannedAt": "2026-12-18T09:44Z",
    "upToDate": false
@@ -287,7 +342,7 @@
    "eco": "npm",
    "deps": 20,
    "outdated": 6,
-   "stars": 28979,
+   "stars": 29011,
    "archived": false,
    "scannedAt": "2026-12-14T14:35Z",
    "upToDate": false
@@ -298,9 +353,20 @@
    "eco": "composer",
    "deps": 49,
    "outdated": 29,
-   "stars": 28542,
+   "stars": 28623,
    "archived": false,
    "scannedAt": "2026-12-18T09:44Z",
+   "upToDate": false
+  },
+  {
+   "slug": "Automattic/mongoose",
+   "url": "https://github.com/Automattic/mongoose",
+   "eco": "npm",
+   "deps": 8,
+   "outdated": 2,
+   "stars": 27442,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:21Z",
    "upToDate": false
   },
   {
@@ -309,7 +375,7 @@
    "eco": "maven",
    "deps": 121,
    "outdated": 11,
-   "stars": 26188,
+   "stars": 26501,
    "archived": false,
    "scannedAt": "2026-12-13T09:44Z",
    "upToDate": false
@@ -320,9 +386,20 @@
    "eco": "composer",
    "deps": 64,
    "outdated": 8,
-   "stars": 26034,
+   "stars": 26144,
    "archived": false,
    "scannedAt": "2026-12-13T09:44Z",
+   "upToDate": false
+  },
+  {
+   "slug": "processing/p5.js",
+   "url": "https://github.com/processing/p5.js",
+   "eco": "npm",
+   "deps": 13,
+   "outdated": 5,
+   "stars": 24603,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:56Z",
    "upToDate": false
   },
   {
@@ -331,7 +408,7 @@
    "eco": "pypi",
    "deps": 2,
    "outdated": 1,
-   "stars": 24057,
+   "stars": 24093,
    "archived": false,
    "scannedAt": "2026-12-12T13:39Z",
    "upToDate": false
@@ -342,7 +419,7 @@
    "eco": "composer",
    "deps": 13,
    "outdated": 8,
-   "stars": 23441,
+   "stars": 23445,
    "archived": false,
    "scannedAt": "2026-12-13T09:32Z",
    "upToDate": false
@@ -353,10 +430,43 @@
    "eco": "pub",
    "deps": 45,
    "outdated": 17,
-   "stars": 22619,
+   "stars": 23023,
    "archived": false,
    "scannedAt": "2026-12-13T09:38Z",
    "upToDate": false
+  },
+  {
+   "slug": "react-grid-layout/react-grid-layout",
+   "url": "https://github.com/react-grid-layout/react-grid-layout",
+   "eco": "npm",
+   "deps": 2,
+   "outdated": 0,
+   "stars": 22520,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:57Z",
+   "upToDate": true
+  },
+  {
+   "slug": "avajs/ava",
+   "url": "https://github.com/avajs/ava",
+   "eco": "npm",
+   "deps": 41,
+   "outdated": 12,
+   "stars": 20820,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:21Z",
+   "upToDate": false
+  },
+  {
+   "slug": "11ty/buildawesome",
+   "url": "https://github.com/11ty/buildawesome",
+   "eco": "npm",
+   "deps": 26,
+   "outdated": 0,
+   "stars": 20103,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:16Z",
+   "upToDate": true
   },
   {
    "slug": "amir1376/ab-download-manager",
@@ -364,7 +474,7 @@
    "eco": "maven",
    "deps": 79,
    "outdated": 10,
-   "stars": 19877,
+   "stars": 20047,
    "archived": false,
    "scannedAt": "2026-12-14T14:11Z",
    "upToDate": false
@@ -375,7 +485,7 @@
    "eco": "maven",
    "deps": 2,
    "outdated": 1,
-   "stars": 18380,
+   "stars": 18382,
    "archived": false,
    "scannedAt": "2026-12-13T09:23Z",
    "upToDate": false
@@ -386,7 +496,7 @@
    "eco": "npm",
    "deps": 26,
    "outdated": 3,
-   "stars": 17501,
+   "stars": 17500,
    "archived": false,
    "scannedAt": "2026-12-13T09:25Z",
    "upToDate": false
@@ -397,20 +507,9 @@
    "eco": "maven",
    "deps": 3,
    "outdated": 3,
-   "stars": 17172,
+   "stars": 17170,
    "archived": false,
    "scannedAt": "2026-12-14T14:25Z",
-   "upToDate": false
-  },
-  {
-   "slug": "cryptomator/cryptomator",
-   "url": "https://github.com/cryptomator/cryptomator",
-   "eco": "maven",
-   "deps": 2,
-   "outdated": 1,
-   "stars": 16693,
-   "archived": false,
-   "scannedAt": "2026-12-13T09:25Z",
    "upToDate": false
   },
   {
@@ -419,9 +518,20 @@
    "eco": "pub",
    "deps": 97,
    "outdated": 37,
-   "stars": 16629,
+   "stars": 16783,
    "archived": false,
    "scannedAt": "2026-12-13T09:39Z",
+   "upToDate": false
+  },
+  {
+   "slug": "cryptomator/cryptomator",
+   "url": "https://github.com/cryptomator/cryptomator",
+   "eco": "maven",
+   "deps": 2,
+   "outdated": 1,
+   "stars": 16763,
+   "archived": false,
+   "scannedAt": "2026-12-13T09:25Z",
    "upToDate": false
   },
   {
@@ -430,7 +540,7 @@
    "eco": "maven",
    "deps": 95,
    "outdated": 17,
-   "stars": 16205,
+   "stars": 16608,
    "archived": false,
    "scannedAt": "2026-12-13T09:44Z",
    "upToDate": false
@@ -441,7 +551,7 @@
    "eco": "pub",
    "deps": 46,
    "outdated": 41,
-   "stars": 16189,
+   "stars": 16238,
    "archived": false,
    "scannedAt": "2026-12-13T09:28Z",
    "upToDate": false
@@ -452,7 +562,7 @@
    "eco": "nuget",
    "deps": 117,
    "outdated": 58,
-   "stars": 15340,
+   "stars": 15369,
    "archived": false,
    "scannedAt": "2026-12-14T14:18Z",
    "upToDate": false
@@ -463,9 +573,20 @@
    "eco": "pypi",
    "deps": 1,
    "outdated": 1,
-   "stars": 15303,
+   "stars": 15345,
    "archived": false,
    "scannedAt": "2026-12-13T09:55Z",
+   "upToDate": false
+  },
+  {
+   "slug": "paperjs/paper.js",
+   "url": "https://github.com/paperjs/paper.js",
+   "eco": "npm",
+   "deps": 1,
+   "outdated": 1,
+   "stars": 15276,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:53Z",
    "upToDate": false
   },
   {
@@ -474,7 +595,7 @@
    "eco": "pub",
    "deps": 37,
    "outdated": 14,
-   "stars": 14637,
+   "stars": 14723,
    "archived": false,
    "scannedAt": "2026-12-15T23:15Z",
    "upToDate": false
@@ -485,7 +606,7 @@
    "eco": "maven",
    "deps": 148,
    "outdated": 37,
-   "stars": 14387,
+   "stars": 14454,
    "archived": false,
    "scannedAt": "2026-12-14T14:46Z",
    "upToDate": false
@@ -496,7 +617,7 @@
    "eco": "cargo",
    "deps": 134,
    "outdated": 30,
-   "stars": 14243,
+   "stars": 14189,
    "archived": false,
    "scannedAt": "2026-12-13T09:51Z",
    "upToDate": false
@@ -507,7 +628,7 @@
    "eco": "pypi",
    "deps": 4,
    "outdated": 3,
-   "stars": 14075,
+   "stars": 14131,
    "archived": false,
    "scannedAt": "2026-12-12T03:11Z",
    "upToDate": false
@@ -518,7 +639,7 @@
    "eco": "npm",
    "deps": 19,
    "outdated": 10,
-   "stars": 13639,
+   "stars": 13746,
    "archived": false,
    "scannedAt": "2026-12-12T12:36Z",
    "upToDate": false
@@ -529,7 +650,7 @@
    "eco": "composer",
    "deps": 32,
    "outdated": 20,
-   "stars": 13580,
+   "stars": 13584,
    "archived": false,
    "scannedAt": "2026-12-13T09:44Z",
    "upToDate": false
@@ -540,7 +661,7 @@
    "eco": "pub",
    "deps": 31,
    "outdated": 30,
-   "stars": 12843,
+   "stars": 12836,
    "archived": false,
    "scannedAt": "2026-12-13T09:29Z",
    "upToDate": false
@@ -551,9 +672,42 @@
    "eco": "npm",
    "deps": 27,
    "outdated": 19,
-   "stars": 12251,
+   "stars": 12555,
    "archived": false,
    "scannedAt": "2026-12-13T09:45Z",
+   "upToDate": false
+  },
+  {
+   "slug": "cloudflare/cloudflare-os",
+   "url": "https://github.com/cloudflare/cloudflare-os",
+   "eco": "npm",
+   "deps": 81,
+   "outdated": 27,
+   "stars": 12204,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:24Z",
+   "upToDate": false
+  },
+  {
+   "slug": "spencermountain/compromise",
+   "url": "https://github.com/spencermountain/compromise",
+   "eco": "npm",
+   "deps": 10,
+   "outdated": 7,
+   "stars": 12176,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:58Z",
+   "upToDate": false
+  },
+  {
+   "slug": "MorpheApp/morphe-manager",
+   "url": "https://github.com/MorpheApp/morphe-manager",
+   "eco": "maven",
+   "deps": 59,
+   "outdated": 11,
+   "stars": 11967,
+   "archived": false,
+   "scannedAt": "2026-12-13T09:41Z",
    "upToDate": false
   },
   {
@@ -562,20 +716,9 @@
    "eco": "go",
    "deps": 11,
    "outdated": 3,
-   "stars": 11951,
+   "stars": 11948,
    "archived": false,
    "scannedAt": "2026-12-12T13:22Z",
-   "upToDate": false
-  },
-  {
-   "slug": "pressly/goose",
-   "url": "https://github.com/pressly/goose",
-   "eco": "go",
-   "deps": 122,
-   "outdated": 2,
-   "stars": 11938,
-   "archived": false,
-   "scannedAt": "2026-12-13T09:51Z",
    "upToDate": false
   },
   {
@@ -584,9 +727,20 @@
    "eco": "rubygems",
    "deps": 2,
    "outdated": 2,
-   "stars": 11933,
+   "stars": 11941,
    "archived": false,
    "scannedAt": "2026-12-13T17:53Z",
+   "upToDate": false
+  },
+  {
+   "slug": "pressly/goose",
+   "url": "https://github.com/pressly/goose",
+   "eco": "go",
+   "deps": 122,
+   "outdated": 2,
+   "stars": 11895,
+   "archived": false,
+   "scannedAt": "2026-12-13T09:51Z",
    "upToDate": false
   },
   {
@@ -595,7 +749,7 @@
    "eco": "pypi",
    "deps": 6,
    "outdated": 6,
-   "stars": 11807,
+   "stars": 11835,
    "archived": false,
    "scannedAt": "2026-12-14T14:41Z",
    "upToDate": false
@@ -606,42 +760,9 @@
    "eco": "npm",
    "deps": 18,
    "outdated": 3,
-   "stars": 11791,
+   "stars": 11804,
    "archived": false,
    "scannedAt": "2026-12-12T02:55Z",
-   "upToDate": false
-  },
-  {
-   "slug": "MorpheApp/morphe-manager",
-   "url": "https://github.com/MorpheApp/morphe-manager",
-   "eco": "maven",
-   "deps": 59,
-   "outdated": 11,
-   "stars": 11596,
-   "archived": false,
-   "scannedAt": "2026-12-13T09:41Z",
-   "upToDate": false
-  },
-  {
-   "slug": "HMCL-dev/HMCL",
-   "url": "https://github.com/HMCL-dev/HMCL",
-   "eco": "maven",
-   "deps": 36,
-   "outdated": 4,
-   "stars": 11201,
-   "archived": false,
-   "scannedAt": "2026-12-14T14:24Z",
-   "upToDate": false
-  },
-  {
-   "slug": "KaringX/clashmi",
-   "url": "https://github.com/KaringX/clashmi",
-   "eco": "pub",
-   "deps": 74,
-   "outdated": 28,
-   "stars": 11146,
-   "archived": false,
-   "scannedAt": "2026-12-13T09:40Z",
    "upToDate": false
   },
   {
@@ -650,9 +771,53 @@
    "eco": "maven",
    "deps": 27,
    "outdated": 25,
-   "stars": 10858,
+   "stars": 11467,
    "archived": false,
    "scannedAt": "2026-12-13T09:30Z",
+   "upToDate": false
+  },
+  {
+   "slug": "KaringX/clashmi",
+   "url": "https://github.com/KaringX/clashmi",
+   "eco": "pub",
+   "deps": 74,
+   "outdated": 28,
+   "stars": 11371,
+   "archived": false,
+   "scannedAt": "2026-12-13T09:40Z",
+   "upToDate": false
+  },
+  {
+   "slug": "HMCL-dev/HMCL",
+   "url": "https://github.com/HMCL-dev/HMCL",
+   "eco": "maven",
+   "deps": 36,
+   "outdated": 4,
+   "stars": 11292,
+   "archived": false,
+   "scannedAt": "2026-12-14T14:24Z",
+   "upToDate": false
+  },
+  {
+   "slug": "Eynnzerr/TelemetryCleaner",
+   "url": "https://github.com/Eynnzerr/TelemetryCleaner",
+   "eco": "maven",
+   "deps": 23,
+   "outdated": 18,
+   "stars": 11271,
+   "archived": false,
+   "scannedAt": "2026-12-13T09:31Z",
+   "upToDate": false
+  },
+  {
+   "slug": "openfilm/openfilm",
+   "url": "https://github.com/openfilm/openfilm",
+   "eco": "npm",
+   "deps": 13,
+   "outdated": 11,
+   "stars": 11233,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:52Z",
    "upToDate": false
   },
   {
@@ -661,9 +826,20 @@
    "eco": "pub",
    "deps": 125,
    "outdated": 64,
-   "stars": 10845,
+   "stars": 10848,
    "archived": false,
    "scannedAt": "2026-12-13T09:36Z",
+   "upToDate": false
+  },
+  {
+   "slug": "ollama/ollama-python",
+   "url": "https://github.com/ollama/ollama-python",
+   "eco": "pypi",
+   "deps": 13,
+   "outdated": 8,
+   "stars": 10843,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:52Z",
    "upToDate": false
   },
   {
@@ -672,7 +848,7 @@
    "eco": "npm",
    "deps": 12,
    "outdated": 0,
-   "stars": 10719,
+   "stars": 10768,
    "archived": false,
    "scannedAt": "2026-12-12T02:57Z",
    "upToDate": true
@@ -683,7 +859,7 @@
    "eco": "maven",
    "deps": 12,
    "outdated": 1,
-   "stars": 10564,
+   "stars": 10560,
    "archived": false,
    "scannedAt": "2026-12-13T09:27Z",
    "upToDate": false
@@ -694,10 +870,21 @@
    "eco": "pypi",
    "deps": 1,
    "outdated": 1,
-   "stars": 10333,
+   "stars": 10342,
    "archived": false,
    "scannedAt": "2026-12-14T14:36Z",
    "upToDate": false
+  },
+  {
+   "slug": "nvdriver/nvdriver",
+   "url": "https://github.com/nvdriver/nvdriver",
+   "eco": "cargo",
+   "deps": 3,
+   "outdated": 0,
+   "stars": 10211,
+   "archived": false,
+   "scannedAt": "2026-12-14T14:32Z",
+   "upToDate": true
   },
   {
    "slug": "ruby-grape/grape",
@@ -705,9 +892,20 @@
    "eco": "rubygems",
    "deps": 7,
    "outdated": 5,
-   "stars": 10007,
+   "stars": 10003,
    "archived": false,
    "scannedAt": "2026-12-13T09:53Z",
+   "upToDate": false
+  },
+  {
+   "slug": "dellacmatt/WOW",
+   "url": "https://github.com/dellacmatt/WOW",
+   "eco": "npm",
+   "deps": 4,
+   "outdated": 1,
+   "stars": 9882,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:29Z",
    "upToDate": false
   },
   {
@@ -716,9 +914,31 @@
    "eco": "maven",
    "deps": 26,
    "outdated": 10,
-   "stars": 9791,
+   "stars": 9795,
    "archived": false,
    "scannedAt": "2026-12-14T14:30Z",
+   "upToDate": false
+  },
+  {
+   "slug": "mattpocock/sandcastle",
+   "url": "https://github.com/mattpocock/sandcastle",
+   "eco": "npm",
+   "deps": 3,
+   "outdated": 1,
+   "stars": 9641,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:47Z",
+   "upToDate": false
+  },
+  {
+   "slug": "Sle2p/AniCh",
+   "url": "https://github.com/Sle2p/AniCh",
+   "eco": "pub",
+   "deps": 31,
+   "outdated": 23,
+   "stars": 9600,
+   "archived": false,
+   "scannedAt": "2026-12-13T17:54Z",
    "upToDate": false
   },
   {
@@ -727,7 +947,7 @@
    "eco": "maven",
    "deps": 4,
    "outdated": 0,
-   "stars": 9534,
+   "stars": 9547,
    "archived": false,
    "scannedAt": "2026-12-15T23:16Z",
    "upToDate": true
@@ -738,31 +958,20 @@
    "eco": "composer",
    "deps": 3,
    "outdated": 1,
-   "stars": 9408,
+   "stars": 9421,
    "archived": false,
    "scannedAt": "2026-12-13T09:53Z",
    "upToDate": false
   },
   {
-   "slug": "Sle2p/AniCh",
-   "url": "https://github.com/Sle2p/AniCh",
-   "eco": "pub",
-   "deps": 31,
-   "outdated": 23,
-   "stars": 9336,
+   "slug": "vercel-labs/ui",
+   "url": "https://github.com/vercel-labs/ui",
+   "eco": "npm",
+   "deps": 26,
+   "outdated": 21,
+   "stars": 9262,
    "archived": false,
-   "scannedAt": "2026-12-13T17:54Z",
-   "upToDate": false
-  },
-  {
-   "slug": "Eynnzerr/TelemetryCleaner",
-   "url": "https://github.com/Eynnzerr/TelemetryCleaner",
-   "eco": "maven",
-   "deps": 23,
-   "outdated": 18,
-   "stars": 9187,
-   "archived": false,
-   "scannedAt": "2026-12-13T09:31Z",
+   "scannedAt": "2026-12-17T00:02Z",
    "upToDate": false
   },
   {
@@ -771,10 +980,21 @@
    "eco": "maven",
    "deps": 20,
    "outdated": 4,
-   "stars": 9027,
+   "stars": 9035,
    "archived": false,
    "scannedAt": "2026-12-14T14:25Z",
    "upToDate": false
+  },
+  {
+   "slug": "kelektiv/node-cron",
+   "url": "https://github.com/kelektiv/node-cron",
+   "eco": "npm",
+   "deps": 2,
+   "outdated": 0,
+   "stars": 8960,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:45Z",
+   "upToDate": true
   },
   {
    "slug": "florisboard/florisboard",
@@ -782,7 +1002,7 @@
    "eco": "maven",
    "deps": 61,
    "outdated": 40,
-   "stars": 8849,
+   "stars": 8872,
    "archived": false,
    "scannedAt": "2026-12-13T09:31Z",
    "upToDate": false
@@ -799,23 +1019,12 @@
    "upToDate": false
   },
   {
-   "slug": "nvdriver/nvdriver",
-   "url": "https://github.com/nvdriver/nvdriver",
-   "eco": "cargo",
-   "deps": 3,
-   "outdated": 0,
-   "stars": 8684,
-   "archived": false,
-   "scannedAt": "2026-12-14T14:32Z",
-   "upToDate": true
-  },
-  {
    "slug": "rorkai/App-Store-Connect-CLI",
    "url": "https://github.com/rorkai/App-Store-Connect-CLI",
    "eco": "go",
    "deps": 76,
    "outdated": 38,
-   "stars": 8652,
+   "stars": 8711,
    "archived": false,
    "scannedAt": "2026-12-12T13:13Z",
    "upToDate": false
@@ -826,9 +1035,20 @@
    "eco": "pub",
    "deps": 33,
    "outdated": 10,
-   "stars": 8632,
+   "stars": 8634,
    "archived": false,
    "scannedAt": "2026-12-13T17:53Z",
+   "upToDate": false
+  },
+  {
+   "slug": "JetBrains/thinkrail",
+   "url": "https://github.com/JetBrains/thinkrail",
+   "eco": "npm",
+   "deps": 41,
+   "outdated": 21,
+   "stars": 8630,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:44Z",
    "upToDate": false
   },
   {
@@ -837,9 +1057,31 @@
    "eco": "composer",
    "deps": 1,
    "outdated": 1,
-   "stars": 8423,
+   "stars": 8422,
    "archived": false,
    "scannedAt": "2026-12-14T14:46Z",
+   "upToDate": false
+  },
+  {
+   "slug": "shaka-project/shaka-player",
+   "url": "https://github.com/shaka-project/shaka-player",
+   "eco": "npm",
+   "deps": 1,
+   "outdated": 0,
+   "stars": 8306,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:58Z",
+   "upToDate": true
+  },
+  {
+   "slug": "saadkamal/opensky",
+   "url": "https://github.com/saadkamal/opensky",
+   "eco": "npm",
+   "deps": 5,
+   "outdated": 2,
+   "stars": 8081,
+   "archived": false,
+   "scannedAt": "2026-12-23T10:12Z",
    "upToDate": false
   },
   {
@@ -848,20 +1090,20 @@
    "eco": "npm",
    "deps": 36,
    "outdated": 0,
-   "stars": 7711,
+   "stars": 7880,
    "archived": false,
    "scannedAt": "2026-12-12T03:08Z",
    "upToDate": true
   },
   {
-   "slug": "github-changelog-generator/github-changelog-generator",
-   "url": "https://github.com/github-changelog-generator/github-changelog-generator",
-   "eco": "rubygems",
-   "deps": 6,
-   "outdated": 5,
-   "stars": 7537,
+   "slug": "webpack/webpack-dev-server",
+   "url": "https://github.com/webpack/webpack-dev-server",
+   "eco": "npm",
+   "deps": 20,
+   "outdated": 2,
+   "stars": 7849,
    "archived": false,
-   "scannedAt": "2026-12-13T09:29Z",
+   "scannedAt": "2026-12-17T00:03Z",
    "upToDate": false
   },
   {
@@ -870,31 +1112,20 @@
    "eco": "npm",
    "deps": 131,
    "outdated": 8,
-   "stars": 7527,
+   "stars": 7561,
    "archived": false,
    "scannedAt": "2026-12-12T13:05Z",
    "upToDate": false
   },
   {
-   "slug": "yangzongzhuan/RuoYi-Vue3",
-   "url": "https://github.com/yangzongzhuan/RuoYi-Vue3",
-   "eco": "npm",
-   "deps": 25,
-   "outdated": 8,
-   "stars": 6821,
+   "slug": "github-changelog-generator/github-changelog-generator",
+   "url": "https://github.com/github-changelog-generator/github-changelog-generator",
+   "eco": "rubygems",
+   "deps": 6,
+   "outdated": 5,
+   "stars": 7533,
    "archived": false,
-   "scannedAt": "2026-12-12T03:14Z",
-   "upToDate": false
-  },
-  {
-   "slug": "cowrie/cowrie",
-   "url": "https://github.com/cowrie/cowrie",
-   "eco": "pypi",
-   "deps": 31,
-   "outdated": 7,
-   "stars": 6795,
-   "archived": false,
-   "scannedAt": "2026-12-12T12:13Z",
+   "scannedAt": "2026-12-13T09:29Z",
    "upToDate": false
   },
   {
@@ -903,9 +1134,97 @@
    "eco": "npm",
    "deps": 1,
    "outdated": 1,
-   "stars": 6460,
+   "stars": 7351,
    "archived": false,
    "scannedAt": "2026-12-15T23:16Z",
+   "upToDate": false
+  },
+  {
+   "slug": "awslabs/aidlc-workflows",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "eco": "npm",
+   "deps": 2,
+   "outdated": 2,
+   "stars": 7281,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:21Z",
+   "upToDate": false
+  },
+  {
+   "slug": "internetarchive/openlibrary",
+   "url": "https://github.com/internetarchive/openlibrary",
+   "eco": "pypi",
+   "deps": 56,
+   "outdated": 39,
+   "stars": 7043,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:43Z",
+   "upToDate": false
+  },
+  {
+   "slug": "cowrie/cowrie",
+   "url": "https://github.com/cowrie/cowrie",
+   "eco": "pypi",
+   "deps": 31,
+   "outdated": 7,
+   "stars": 6952,
+   "archived": false,
+   "scannedAt": "2026-12-12T12:13Z",
+   "upToDate": false
+  },
+  {
+   "slug": "yangzongzhuan/RuoYi-Vue3",
+   "url": "https://github.com/yangzongzhuan/RuoYi-Vue3",
+   "eco": "npm",
+   "deps": 25,
+   "outdated": 8,
+   "stars": 6830,
+   "archived": false,
+   "scannedAt": "2026-12-12T03:14Z",
+   "upToDate": false
+  },
+  {
+   "slug": "Choices-js/Choices",
+   "url": "https://github.com/Choices-js/Choices",
+   "eco": "npm",
+   "deps": 1,
+   "outdated": 1,
+   "stars": 6818,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:23Z",
+   "upToDate": false
+  },
+  {
+   "slug": "pixlcore/xyops",
+   "url": "https://github.com/pixlcore/xyops",
+   "eco": "npm",
+   "deps": 46,
+   "outdated": 14,
+   "stars": 6406,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:55Z",
+   "upToDate": false
+  },
+  {
+   "slug": "newton-physics/newton",
+   "url": "https://github.com/newton-physics/newton",
+   "eco": "pypi",
+   "deps": 1,
+   "outdated": 1,
+   "stars": 6247,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:50Z",
+   "upToDate": false
+  },
+  {
+   "slug": "brookhong/Surfingkeys",
+   "url": "https://github.com/brookhong/Surfingkeys",
+   "eco": "npm",
+   "deps": 8,
+   "outdated": 5,
+   "stars": 6238,
+   "archived": false,
+   "scannedAt": "2026-12-25T10:42Z",
    "upToDate": false
   },
   {
@@ -914,9 +1233,20 @@
    "eco": "npm",
    "deps": 4,
    "outdated": 4,
-   "stars": 6089,
+   "stars": 6150,
    "archived": false,
    "scannedAt": "2026-12-12T12:15Z",
+   "upToDate": false
+  },
+  {
+   "slug": "scenario-labs/skills",
+   "url": "https://github.com/scenario-labs/skills",
+   "eco": "pypi",
+   "deps": 60,
+   "outdated": 13,
+   "stars": 6065,
+   "archived": false,
+   "scannedAt": "2026-12-14T14:38Z",
    "upToDate": false
   },
   {
@@ -925,7 +1255,7 @@
    "eco": "npm",
    "deps": 26,
    "outdated": 3,
-   "stars": 5954,
+   "stars": 5979,
    "archived": false,
    "scannedAt": "2026-12-14T19:26Z",
    "upToDate": false
@@ -936,10 +1266,32 @@
    "eco": "pypi",
    "deps": 2,
    "outdated": 1,
-   "stars": 5870,
+   "stars": 5941,
    "archived": false,
    "scannedAt": "2026-12-12T03:12Z",
    "upToDate": false
+  },
+  {
+   "slug": "michael-denyer/pstack-claude",
+   "url": "https://github.com/michael-denyer/pstack-claude",
+   "eco": "npm",
+   "deps": 1,
+   "outdated": 1,
+   "stars": 5838,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:49Z",
+   "upToDate": false
+  },
+  {
+   "slug": "mscdex/ssh2",
+   "url": "https://github.com/mscdex/ssh2",
+   "eco": "npm",
+   "deps": 2,
+   "outdated": 0,
+   "stars": 5838,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:50Z",
+   "upToDate": true
   },
   {
    "slug": "phpseclib/phpseclib",
@@ -947,7 +1299,7 @@
    "eco": "composer",
    "deps": 8,
    "outdated": 4,
-   "stars": 5609,
+   "stars": 5612,
    "archived": false,
    "scannedAt": "2026-12-13T09:53Z",
    "upToDate": false
@@ -958,9 +1310,42 @@
    "eco": "maven",
    "deps": 51,
    "outdated": 34,
-   "stars": 5552,
+   "stars": 5554,
    "archived": false,
    "scannedAt": "2026-12-13T09:31Z",
+   "upToDate": false
+  },
+  {
+   "slug": "dubzzz/fast-check",
+   "url": "https://github.com/dubzzz/fast-check",
+   "eco": "npm",
+   "deps": 19,
+   "outdated": 6,
+   "stars": 5485,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:34Z",
+   "upToDate": false
+  },
+  {
+   "slug": "Minglink/dsh-infinite-gen-5",
+   "url": "https://github.com/Minglink/dsh-infinite-gen-5",
+   "eco": "npm",
+   "deps": 11,
+   "outdated": 6,
+   "stars": 5341,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:49Z",
+   "upToDate": false
+  },
+  {
+   "slug": "erkamyaman/unslop-anything",
+   "url": "https://github.com/erkamyaman/unslop-anything",
+   "eco": "npm",
+   "deps": 2,
+   "outdated": 1,
+   "stars": 5192,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:35Z",
    "upToDate": false
   },
   {
@@ -975,14 +1360,25 @@
    "upToDate": false
   },
   {
-   "slug": "scenario-labs/skills",
-   "url": "https://github.com/scenario-labs/skills",
-   "eco": "pypi",
-   "deps": 60,
-   "outdated": 13,
-   "stars": 5079,
+   "slug": "cssnano/cssnano",
+   "url": "https://github.com/cssnano/cssnano",
+   "eco": "npm",
+   "deps": 5,
+   "outdated": 2,
+   "stars": 4980,
    "archived": false,
-   "scannedAt": "2026-12-14T14:38Z",
+   "scannedAt": "2026-12-16T23:28Z",
+   "upToDate": false
+  },
+  {
+   "slug": "hafrey1/LunaTV-config",
+   "url": "https://github.com/hafrey1/LunaTV-config",
+   "eco": "npm",
+   "deps": 1,
+   "outdated": 1,
+   "stars": 4740,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:39Z",
    "upToDate": false
   },
   {
@@ -991,7 +1387,7 @@
    "eco": "rubygems",
    "deps": 93,
    "outdated": 44,
-   "stars": 4708,
+   "stars": 4722,
    "archived": false,
    "scannedAt": "2026-12-14T14:47Z",
    "upToDate": false
@@ -1002,9 +1398,20 @@
    "eco": "rubygems",
    "deps": 10,
    "outdated": 5,
-   "stars": 4496,
+   "stars": 4498,
    "archived": false,
    "scannedAt": "2026-12-13T09:43Z",
+   "upToDate": false
+  },
+  {
+   "slug": "cloudflare/kumo",
+   "url": "https://github.com/cloudflare/kumo",
+   "eco": "npm",
+   "deps": 25,
+   "outdated": 19,
+   "stars": 4413,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:24Z",
    "upToDate": false
   },
   {
@@ -1013,7 +1420,7 @@
    "eco": "maven",
    "deps": 3,
    "outdated": 0,
-   "stars": 4409,
+   "stars": 4410,
    "archived": false,
    "scannedAt": "2026-12-13T09:42Z",
    "upToDate": true
@@ -1030,25 +1437,58 @@
    "upToDate": true
   },
   {
+   "slug": "sindresorhus/file-type",
+   "url": "https://github.com/sindresorhus/file-type",
+   "eco": "npm",
+   "deps": 4,
+   "outdated": 3,
+   "stars": 4348,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:58Z",
+   "upToDate": false
+  },
+  {
    "slug": "euvl/vue-js-modal",
    "url": "https://github.com/euvl/vue-js-modal",
    "eco": "npm",
    "deps": 4,
    "outdated": 0,
-   "stars": 4297,
+   "stars": 4296,
    "archived": false,
    "scannedAt": "2026-12-14T14:18Z",
    "upToDate": true
   },
   {
-   "slug": "home-assistant/android",
-   "url": "https://github.com/home-assistant/android",
-   "eco": "maven",
-   "deps": 89,
-   "outdated": 10,
-   "stars": 4124,
+   "slug": "pydata/xarray",
+   "url": "https://github.com/pydata/xarray",
+   "eco": "pypi",
+   "deps": 3,
+   "outdated": 3,
+   "stars": 4266,
    "archived": false,
-   "scannedAt": "2026-12-14T14:23Z",
+   "scannedAt": "2026-12-16T23:57Z",
+   "upToDate": false
+  },
+  {
+   "slug": "timgit/pg-boss",
+   "url": "https://github.com/timgit/pg-boss",
+   "eco": "npm",
+   "deps": 17,
+   "outdated": 5,
+   "stars": 4240,
+   "archived": false,
+   "scannedAt": "2026-12-17T00:01Z",
+   "upToDate": false
+  },
+  {
+   "slug": "stumpy-dev/stumpy",
+   "url": "https://github.com/stumpy-dev/stumpy",
+   "eco": "pypi",
+   "deps": 4,
+   "outdated": 4,
+   "stars": 4197,
+   "archived": false,
+   "scannedAt": "2026-12-17T00:00Z",
    "upToDate": false
   },
   {
@@ -1057,9 +1497,31 @@
    "eco": "npm",
    "deps": 19,
    "outdated": 15,
-   "stars": 4085,
+   "stars": 4194,
    "archived": false,
    "scannedAt": "2026-12-12T13:43Z",
+   "upToDate": false
+  },
+  {
+   "slug": "home-assistant/android",
+   "url": "https://github.com/home-assistant/android",
+   "eco": "maven",
+   "deps": 89,
+   "outdated": 10,
+   "stars": 4140,
+   "archived": false,
+   "scannedAt": "2026-12-14T14:23Z",
+   "upToDate": false
+  },
+  {
+   "slug": "spencermountain/spacetime",
+   "url": "https://github.com/spencermountain/spacetime",
+   "eco": "npm",
+   "deps": 2,
+   "outdated": 2,
+   "stars": 4102,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:58Z",
    "upToDate": false
   },
   {
@@ -1068,10 +1530,32 @@
    "eco": "maven",
    "deps": 16,
    "outdated": 5,
-   "stars": 4061,
+   "stars": 4086,
    "archived": false,
    "scannedAt": "2026-12-14T14:29Z",
    "upToDate": false
+  },
+  {
+   "slug": "HolyArrs/HolyArrs",
+   "url": "https://github.com/HolyArrs/HolyArrs",
+   "eco": "go",
+   "deps": 52,
+   "outdated": 41,
+   "stars": 3997,
+   "archived": false,
+   "scannedAt": "2026-12-12T12:32Z",
+   "upToDate": false
+  },
+  {
+   "slug": "ethereum/consensus-specs",
+   "url": "https://github.com/ethereum/consensus-specs",
+   "eco": "pypi",
+   "deps": 9,
+   "outdated": 0,
+   "stars": 3982,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:36Z",
+   "upToDate": true
   },
   {
    "slug": "EhViewer-NekoInverter/EhViewer",
@@ -1079,9 +1563,20 @@
    "eco": "maven",
    "deps": 6,
    "outdated": 6,
-   "stars": 3890,
+   "stars": 3907,
    "archived": false,
    "scannedAt": "2026-12-13T09:31Z",
+   "upToDate": false
+  },
+  {
+   "slug": "Mangi-11/Eta",
+   "url": "https://github.com/Mangi-11/Eta",
+   "eco": "maven",
+   "deps": 41,
+   "outdated": 4,
+   "stars": 3859,
+   "archived": false,
+   "scannedAt": "2026-12-13T09:39Z",
    "upToDate": false
   },
   {
@@ -1096,12 +1591,23 @@
    "upToDate": false
   },
   {
+   "slug": "oxc-project/tsrs",
+   "url": "https://github.com/oxc-project/tsrs",
+   "eco": "cargo",
+   "deps": 40,
+   "outdated": 13,
+   "stars": 3826,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:53Z",
+   "upToDate": false
+  },
+  {
    "slug": "jin-yufeng/mp-html",
    "url": "https://github.com/jin-yufeng/mp-html",
    "eco": "npm",
    "deps": 19,
    "outdated": 14,
-   "stars": 3755,
+   "stars": 3754,
    "archived": false,
    "scannedAt": "2026-12-12T12:35Z",
    "upToDate": false
@@ -1112,31 +1618,42 @@
    "eco": "composer",
    "deps": 16,
    "outdated": 15,
-   "stars": 3705,
+   "stars": 3712,
    "archived": false,
    "scannedAt": "2026-12-14T14:24Z",
    "upToDate": false
   },
   {
-   "slug": "HolyArrs/HolyArrs",
-   "url": "https://github.com/HolyArrs/HolyArrs",
-   "eco": "go",
-   "deps": 52,
-   "outdated": 41,
-   "stars": 3651,
+   "slug": "openclaw/acpx",
+   "url": "https://github.com/openclaw/acpx",
+   "eco": "npm",
+   "deps": 6,
+   "outdated": 2,
+   "stars": 3567,
    "archived": false,
-   "scannedAt": "2026-12-12T12:32Z",
+   "scannedAt": "2026-12-16T23:52Z",
    "upToDate": false
   },
   {
-   "slug": "Mangi-11/Eta",
-   "url": "https://github.com/Mangi-11/Eta",
-   "eco": "maven",
-   "deps": 41,
-   "outdated": 4,
-   "stars": 3626,
+   "slug": "liyupi/sql-generator",
+   "url": "https://github.com/liyupi/sql-generator",
+   "eco": "npm",
+   "deps": 5,
+   "outdated": 5,
+   "stars": 3411,
    "archived": false,
-   "scannedAt": "2026-12-13T09:39Z",
+   "scannedAt": "2026-12-16T23:47Z",
+   "upToDate": false
+  },
+  {
+   "slug": "zcreativelabs/react-simple-maps",
+   "url": "https://github.com/zcreativelabs/react-simple-maps",
+   "eco": "npm",
+   "deps": 8,
+   "outdated": 4,
+   "stars": 3394,
+   "archived": false,
+   "scannedAt": "2026-12-17T00:03Z",
    "upToDate": false
   },
   {
@@ -1156,7 +1673,7 @@
    "eco": "pypi",
    "deps": 6,
    "outdated": 2,
-   "stars": 3303,
+   "stars": 3308,
    "archived": false,
    "scannedAt": "2026-12-13T09:41Z",
    "upToDate": false
@@ -1167,7 +1684,7 @@
    "eco": "npm",
    "deps": 14,
    "outdated": 3,
-   "stars": 3244,
+   "stars": 3245,
    "archived": false,
    "scannedAt": "2026-12-12T03:12Z",
    "upToDate": false
@@ -1195,25 +1712,36 @@
    "upToDate": false
   },
   {
-   "slug": "bitfireAT/davx5-ose",
-   "url": "https://github.com/bitfireAT/davx5-ose",
-   "eco": "maven",
-   "deps": 85,
-   "outdated": 16,
-   "stars": 3103,
-   "archived": false,
-   "scannedAt": "2026-12-14T14:12Z",
-   "upToDate": false
-  },
-  {
    "slug": "PimpinPumpkin/Vela",
    "url": "https://github.com/PimpinPumpkin/Vela",
    "eco": "maven",
    "deps": 53,
    "outdated": 37,
-   "stars": 3015,
+   "stars": 3133,
    "archived": false,
    "scannedAt": "2026-12-13T09:45Z",
+   "upToDate": false
+  },
+  {
+   "slug": "bitfireAT/davx5-ose",
+   "url": "https://github.com/bitfireAT/davx5-ose",
+   "eco": "maven",
+   "deps": 85,
+   "outdated": 16,
+   "stars": 3126,
+   "archived": false,
+   "scannedAt": "2026-12-14T14:12Z",
+   "upToDate": false
+  },
+  {
+   "slug": "googlemaps/google-maps-services-js",
+   "url": "https://github.com/googlemaps/google-maps-services-js",
+   "eco": "npm",
+   "deps": 5,
+   "outdated": 2,
+   "stars": 3061,
+   "archived": false,
+   "scannedAt": "2026-12-16T23:39Z",
    "upToDate": false
   },
   {
@@ -1222,7 +1750,7 @@
    "eco": "nuget",
    "deps": 8,
    "outdated": 2,
-   "stars": 2933,
+   "stars": 2977,
    "archived": false,
    "scannedAt": "2026-12-13T17:54Z",
    "upToDate": false
@@ -1233,9 +1761,31 @@
    "eco": "maven",
    "deps": 8,
    "outdated": 3,
-   "stars": 2927,
+   "stars": 2936,
    "archived": false,
    "scannedAt": "2026-12-14T14:30Z",
+   "upToDate": false
+  },
+  {
+   "slug": "lklynet/aurral",
+   "url": "https://github.com/lklynet/aurral",
+   "eco": "npm",
+   "deps": 45,
+   "outdated": 8,
+   "stars": 2924,
+   "archived": false,
+   "scannedAt": "2026-12-22T10:21Z",
+   "upToDate": false
+  },
+  {
+   "slug": "wickenico/WailBrew",
+   "url": "https://github.com/wickenico/WailBrew",
+   "eco": "npm",
+   "deps": 17,
+   "outdated": 4,
+   "stars": 2885,
+   "archived": false,
+   "scannedAt": "2026-12-24T10:30Z",
    "upToDate": false
   },
   {
@@ -1244,7 +1794,7 @@
    "eco": "npm",
    "deps": 132,
    "outdated": 75,
-   "stars": 2879,
+   "stars": 2881,
    "archived": false,
    "scannedAt": "2026-12-12T12:35Z",
    "upToDate": false
@@ -1255,20 +1805,9 @@
    "eco": "maven",
    "deps": 96,
    "outdated": 10,
-   "stars": 2780,
+   "stars": 2847,
    "archived": false,
    "scannedAt": "2026-12-13T09:26Z",
-   "upToDate": false
-  },
-  {
-   "slug": "apache/fineract",
-   "url": "https://github.com/apache/fineract",
-   "eco": "maven",
-   "deps": 30,
-   "outdated": 11,
-   "stars": 2728,
-   "archived": false,
-   "scannedAt": "2026-12-14T14:11Z",
    "upToDate": false
   },
   {
@@ -1277,10 +1816,76 @@
    "eco": "npm",
    "deps": 2,
    "outdated": 0,
-   "stars": 2666,
+   "stars": 2841,
    "archived": false,
    "scannedAt": "2026-12-12T03:11Z",
    "upToDate": true
+  },
+  {
+   "slug": "SabakiHQ/Sabaki",
+   "url": "https://github.com/SabakiHQ/Sabaki",
+   "eco": "npm",
+   "deps": 24,
+   "outdated": 3,
+   "stars": 2812,
+   "archived": false,
+   "scannedAt": "2026-12-23T10:12Z",
+   "upToDate": false
+  },
+  {
+   "slug": "billchurch/webssh2",
+   "url": "https://github.com/billchurch/webssh2",
+   "eco": "npm",
+   "deps": 12,
+   "outdated": 7,
+   "stars": 2784,
+   "archived": false,
+   "scannedAt": "2026-12-21T10:42Z",
+   "upToDate": false
+  },
+  {
+   "slug": "solana-foundation/solana-web3.js",
+   "url": "https://github.com/solana-foundation/solana-web3.js",
+   "eco": "npm",
+   "deps": 14,
+   "outdated": 8,
+   "stars": 2781,
+   "archived": false,
+   "scannedAt": "2026-12-23T10:13Z",
+   "upToDate": false
+  },
+  {
+   "slug": "apache/fineract",
+   "url": "https://github.com/apache/fineract",
+   "eco": "maven",
+   "deps": 30,
+   "outdated": 11,
+   "stars": 2754,
+   "archived": false,
+   "scannedAt": "2026-12-14T14:11Z",
+   "upToDate": false
+  },
+  {
+   "slug": "beercss/beercss",
+   "url": "https://github.com/beercss/beercss",
+   "eco": "npm",
+   "deps": 1,
+   "outdated": 1,
+   "stars": 2663,
+   "archived": false,
+   "scannedAt": "2026-12-21T10:42Z",
+   "upToDate": false
+  },
+  {
+   "slug": "jo-duchan/tapflow",
+   "url": "https://github.com/jo-duchan/tapflow",
+   "eco": "npm",
+   "deps": 108,
+   "outdated": 32,
+   "stars": 2663,
+   "archived": false,
+   "scannedAt": "2026-12-12T02:57Z",
+   "upToDate": false
   },
   {
    "slug": "thednp/kute.js",
@@ -1288,7 +1893,7 @@
    "eco": "npm",
    "deps": 8,
    "outdated": 0,
-   "stars": 2661,
+   "stars": 2660,
    "archived": false,
    "scannedAt": "2026-12-12T13:33Z",
    "upToDate": true
@@ -1299,7 +1904,7 @@
    "eco": "npm",
    "deps": 10,
    "outdated": 4,
-   "stars": 2630,
+   "stars": 2638,
    "archived": false,
    "scannedAt": "2026-12-12T13:33Z",
    "upToDate": false
@@ -1321,7 +1926,7 @@
    "eco": "maven",
    "deps": 110,
    "outdated": 29,
-   "stars": 2562,
+   "stars": 2587,
    "archived": false,
    "scannedAt": "2026-12-13T09:26Z",
    "upToDate": false
@@ -1332,7 +1937,7 @@
    "eco": "maven",
    "deps": 3,
    "outdated": 2,
-   "stars": 2553,
+   "stars": 2557,
    "archived": false,
    "scannedAt": "2026-12-14T14:42Z",
    "upToDate": false
@@ -1343,9 +1948,20 @@
    "eco": "maven",
    "deps": 38,
    "outdated": 5,
-   "stars": 2540,
+   "stars": 2541,
    "archived": false,
    "scannedAt": "2026-12-14T14:30Z",
+   "upToDate": false
+  },
+  {
+   "slug": "DDDMUC/dsh-free-search",
+   "url": "https://github.com/DDDMUC/dsh-free-search",
+   "eco": "npm",
+   "deps": 5,
+   "outdated": 3,
+   "stars": 2507,
+   "archived": false,
+   "scannedAt": "2026-12-12T12:16Z",
    "upToDate": false
   },
   {
@@ -1354,7 +1970,7 @@
    "eco": "maven",
    "deps": 59,
    "outdated": 17,
-   "stars": 2492,
+   "stars": 2497,
    "archived": false,
    "scannedAt": "2026-12-14T14:31Z",
    "upToDate": false
@@ -1365,9 +1981,20 @@
    "eco": "maven",
    "deps": 112,
    "outdated": 15,
-   "stars": 2475,
+   "stars": 2484,
    "archived": false,
    "scannedAt": "2026-12-13T09:44Z",
+   "upToDate": false
+  },
+  {
+   "slug": "keepassxreboot/keepassxc-browser",
+   "url": "https://github.com/keepassxreboot/keepassxc-browser",
+   "eco": "npm",
+   "deps": 1,
+   "outdated": 1,
+   "stars": 2463,
+   "archived": false,
+   "scannedAt": "2026-12-22T10:21Z",
    "upToDate": false
   },
   {
@@ -1393,14 +2020,25 @@
    "upToDate": false
   },
   {
-   "slug": "jo-duchan/tapflow",
-   "url": "https://github.com/jo-duchan/tapflow",
+   "slug": "chhoumann/quickadd",
+   "url": "https://github.com/chhoumann/quickadd",
    "eco": "npm",
-   "deps": 108,
-   "outdated": 32,
-   "stars": 2432,
+   "deps": 9,
+   "outdated": 4,
+   "stars": 2429,
    "archived": false,
-   "scannedAt": "2026-12-12T02:57Z",
+   "scannedAt": "2026-12-21T10:42Z",
+   "upToDate": false
+  },
+  {
+   "slug": "wasmi-labs/wasmi",
+   "url": "https://github.com/wasmi-labs/wasmi",
+   "eco": "cargo",
+   "deps": 20,
+   "outdated": 8,
+   "stars": 2374,
+   "archived": false,
+   "scannedAt": "2026-12-24T10:30Z",
    "upToDate": false
   },
   {
@@ -1409,7 +2047,7 @@
    "eco": "pypi",
    "deps": 4,
    "outdated": 4,
-   "stars": 2345,
+   "stars": 2354,
    "archived": false,
    "scannedAt": "2026-12-14T14:12Z",
    "upToDate": false
@@ -1420,9 +2058,20 @@
    "eco": "npm",
    "deps": 4,
    "outdated": 4,
-   "stars": 2312,
+   "stars": 2346,
    "archived": false,
    "scannedAt": "2026-12-12T03:11Z",
+   "upToDate": false
+  },
+  {
+   "slug": "kubai087/kubai-icons",
+   "url": "https://github.com/kubai087/kubai-icons",
+   "eco": "npm",
+   "deps": 34,
+   "outdated": 12,
+   "stars": 2341,
+   "archived": false,
+   "scannedAt": "2026-12-22T10:21Z",
    "upToDate": false
   },
   {
@@ -1431,7 +2080,7 @@
    "eco": "cargo",
    "deps": 22,
    "outdated": 0,
-   "stars": 2236,
+   "stars": 2245,
    "archived": false,
    "scannedAt": "2026-12-13T09:43Z",
    "upToDate": true
@@ -1442,7 +2091,7 @@
    "eco": "maven",
    "deps": 36,
    "outdated": 1,
-   "stars": 2194,
+   "stars": 2209,
    "archived": false,
    "scannedAt": "2026-12-13T09:42Z",
    "upToDate": false
@@ -1453,7 +2102,7 @@
    "eco": "pypi",
    "deps": 3,
    "outdated": 1,
-   "stars": 2189,
+   "stars": 2202,
    "archived": false,
    "scannedAt": "2026-12-14T14:23Z",
    "upToDate": false
@@ -1464,20 +2113,9 @@
    "eco": "maven",
    "deps": 37,
    "outdated": 25,
-   "stars": 2167,
+   "stars": 2199,
    "archived": false,
    "scannedAt": "2026-12-14T14:11Z",
-   "upToDate": false
-  },
-  {
-   "slug": "DDDMUC/dsh-free-search",
-   "url": "https://github.com/DDDMUC/dsh-free-search",
-   "eco": "npm",
-   "deps": 5,
-   "outdated": 3,
-   "stars": 2097,
-   "archived": false,
-   "scannedAt": "2026-12-12T12:16Z",
    "upToDate": false
   },
   {
@@ -1486,559 +2124,9 @@
    "eco": "maven",
    "deps": 53,
    "outdated": 12,
-   "stars": 2027,
+   "stars": 2065,
    "archived": false,
    "scannedAt": "2026-12-13T09:23Z",
-   "upToDate": false
-  },
-  {
-   "slug": "11ty/buildawesome",
-   "url": "https://github.com/11ty/buildawesome",
-   "eco": "npm",
-   "deps": 26,
-   "outdated": 0,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:16Z",
-   "upToDate": true
-  },
-  {
-   "slug": "521xueweihan/GitHub520",
-   "url": "https://github.com/521xueweihan/GitHub520",
-   "eco": "pypi",
-   "deps": 4,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:16Z",
-   "upToDate": false
-  },
-  {
-   "slug": "Automattic/mongoose",
-   "url": "https://github.com/Automattic/mongoose",
-   "eco": "npm",
-   "deps": 8,
-   "outdated": 2,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:21Z",
-   "upToDate": false
-  },
-  {
-   "slug": "avajs/ava",
-   "url": "https://github.com/avajs/ava",
-   "eco": "npm",
-   "deps": 41,
-   "outdated": 12,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:21Z",
-   "upToDate": false
-  },
-  {
-   "slug": "awslabs/aidlc-workflows",
-   "url": "https://github.com/awslabs/aidlc-workflows",
-   "eco": "npm",
-   "deps": 2,
-   "outdated": 2,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:21Z",
-   "upToDate": false
-  },
-  {
-   "slug": "beercss/beercss",
-   "url": "https://github.com/beercss/beercss",
-   "eco": "npm",
-   "deps": 1,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-21T10:42Z",
-   "upToDate": false
-  },
-  {
-   "slug": "billchurch/webssh2",
-   "url": "https://github.com/billchurch/webssh2",
-   "eco": "npm",
-   "deps": 12,
-   "outdated": 7,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-21T10:42Z",
-   "upToDate": false
-  },
-  {
-   "slug": "chhoumann/quickadd",
-   "url": "https://github.com/chhoumann/quickadd",
-   "eco": "npm",
-   "deps": 9,
-   "outdated": 4,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-21T10:42Z",
-   "upToDate": false
-  },
-  {
-   "slug": "Choices-js/Choices",
-   "url": "https://github.com/Choices-js/Choices",
-   "eco": "npm",
-   "deps": 1,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:23Z",
-   "upToDate": false
-  },
-  {
-   "slug": "cloudflare/cloudflare-os",
-   "url": "https://github.com/cloudflare/cloudflare-os",
-   "eco": "npm",
-   "deps": 81,
-   "outdated": 27,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:24Z",
-   "upToDate": false
-  },
-  {
-   "slug": "cloudflare/kumo",
-   "url": "https://github.com/cloudflare/kumo",
-   "eco": "npm",
-   "deps": 25,
-   "outdated": 19,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:24Z",
-   "upToDate": false
-  },
-  {
-   "slug": "cssnano/cssnano",
-   "url": "https://github.com/cssnano/cssnano",
-   "eco": "npm",
-   "deps": 5,
-   "outdated": 2,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:28Z",
-   "upToDate": false
-  },
-  {
-   "slug": "dellacmatt/WOW",
-   "url": "https://github.com/dellacmatt/WOW",
-   "eco": "npm",
-   "deps": 4,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:29Z",
-   "upToDate": false
-  },
-  {
-   "slug": "dubzzz/fast-check",
-   "url": "https://github.com/dubzzz/fast-check",
-   "eco": "npm",
-   "deps": 19,
-   "outdated": 6,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:34Z",
-   "upToDate": false
-  },
-  {
-   "slug": "erkamyaman/unslop-anything",
-   "url": "https://github.com/erkamyaman/unslop-anything",
-   "eco": "npm",
-   "deps": 2,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:35Z",
-   "upToDate": false
-  },
-  {
-   "slug": "ethereum/consensus-specs",
-   "url": "https://github.com/ethereum/consensus-specs",
-   "eco": "pypi",
-   "deps": 9,
-   "outdated": 0,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:36Z",
-   "upToDate": true
-  },
-  {
-   "slug": "googlemaps/google-maps-services-js",
-   "url": "https://github.com/googlemaps/google-maps-services-js",
-   "eco": "npm",
-   "deps": 5,
-   "outdated": 2,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:39Z",
-   "upToDate": false
-  },
-  {
-   "slug": "hafrey1/LunaTV-config",
-   "url": "https://github.com/hafrey1/LunaTV-config",
-   "eco": "npm",
-   "deps": 1,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:39Z",
-   "upToDate": false
-  },
-  {
-   "slug": "internetarchive/openlibrary",
-   "url": "https://github.com/internetarchive/openlibrary",
-   "eco": "pypi",
-   "deps": 56,
-   "outdated": 39,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:43Z",
-   "upToDate": false
-  },
-  {
-   "slug": "JetBrains/thinkrail",
-   "url": "https://github.com/JetBrains/thinkrail",
-   "eco": "npm",
-   "deps": 41,
-   "outdated": 21,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:44Z",
-   "upToDate": false
-  },
-  {
-   "slug": "keepassxreboot/keepassxc-browser",
-   "url": "https://github.com/keepassxreboot/keepassxc-browser",
-   "eco": "npm",
-   "deps": 1,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-22T10:21Z",
-   "upToDate": false
-  },
-  {
-   "slug": "kelektiv/node-cron",
-   "url": "https://github.com/kelektiv/node-cron",
-   "eco": "npm",
-   "deps": 2,
-   "outdated": 0,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:45Z",
-   "upToDate": true
-  },
-  {
-   "slug": "kovidgoyal/kitty",
-   "url": "https://github.com/kovidgoyal/kitty",
-   "eco": "pypi",
-   "deps": 34,
-   "outdated": 7,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:45Z",
-   "upToDate": false
-  },
-  {
-   "slug": "kubai087/kubai-icons",
-   "url": "https://github.com/kubai087/kubai-icons",
-   "eco": "npm",
-   "deps": 34,
-   "outdated": 12,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-22T10:21Z",
-   "upToDate": false
-  },
-  {
-   "slug": "liyupi/sql-generator",
-   "url": "https://github.com/liyupi/sql-generator",
-   "eco": "npm",
-   "deps": 5,
-   "outdated": 5,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:47Z",
-   "upToDate": false
-  },
-  {
-   "slug": "lklynet/aurral",
-   "url": "https://github.com/lklynet/aurral",
-   "eco": "npm",
-   "deps": 45,
-   "outdated": 8,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-22T10:21Z",
-   "upToDate": false
-  },
-  {
-   "slug": "lovell/sharp",
-   "url": "https://github.com/lovell/sharp",
-   "eco": "npm",
-   "deps": 14,
-   "outdated": 3,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:47Z",
-   "upToDate": false
-  },
-  {
-   "slug": "mattpocock/sandcastle",
-   "url": "https://github.com/mattpocock/sandcastle",
-   "eco": "npm",
-   "deps": 3,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:47Z",
-   "upToDate": false
-  },
-  {
-   "slug": "michael-denyer/pstack-claude",
-   "url": "https://github.com/michael-denyer/pstack-claude",
-   "eco": "npm",
-   "deps": 1,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:49Z",
-   "upToDate": false
-  },
-  {
-   "slug": "Minglink/dsh-infinite-gen-5",
-   "url": "https://github.com/Minglink/dsh-infinite-gen-5",
-   "eco": "npm",
-   "deps": 11,
-   "outdated": 6,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:49Z",
-   "upToDate": false
-  },
-  {
-   "slug": "mscdex/ssh2",
-   "url": "https://github.com/mscdex/ssh2",
-   "eco": "npm",
-   "deps": 2,
-   "outdated": 0,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:50Z",
-   "upToDate": true
-  },
-  {
-   "slug": "newton-physics/newton",
-   "url": "https://github.com/newton-physics/newton",
-   "eco": "pypi",
-   "deps": 1,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:50Z",
-   "upToDate": false
-  },
-  {
-   "slug": "ollama/ollama-python",
-   "url": "https://github.com/ollama/ollama-python",
-   "eco": "pypi",
-   "deps": 13,
-   "outdated": 8,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:52Z",
-   "upToDate": false
-  },
-  {
-   "slug": "openclaw/acpx",
-   "url": "https://github.com/openclaw/acpx",
-   "eco": "npm",
-   "deps": 6,
-   "outdated": 2,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:52Z",
-   "upToDate": false
-  },
-  {
-   "slug": "openfilm/openfilm",
-   "url": "https://github.com/openfilm/openfilm",
-   "eco": "npm",
-   "deps": 13,
-   "outdated": 11,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:52Z",
-   "upToDate": false
-  },
-  {
-   "slug": "oxc-project/tsrs",
-   "url": "https://github.com/oxc-project/tsrs",
-   "eco": "cargo",
-   "deps": 40,
-   "outdated": 13,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:53Z",
-   "upToDate": false
-  },
-  {
-   "slug": "paperjs/paper.js",
-   "url": "https://github.com/paperjs/paper.js",
-   "eco": "npm",
-   "deps": 1,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:53Z",
-   "upToDate": false
-  },
-  {
-   "slug": "pixlcore/xyops",
-   "url": "https://github.com/pixlcore/xyops",
-   "eco": "npm",
-   "deps": 46,
-   "outdated": 14,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:55Z",
-   "upToDate": false
-  },
-  {
-   "slug": "processing/p5.js",
-   "url": "https://github.com/processing/p5.js",
-   "eco": "npm",
-   "deps": 13,
-   "outdated": 5,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:56Z",
-   "upToDate": false
-  },
-  {
-   "slug": "pydata/xarray",
-   "url": "https://github.com/pydata/xarray",
-   "eco": "pypi",
-   "deps": 3,
-   "outdated": 3,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:57Z",
-   "upToDate": false
-  },
-  {
-   "slug": "react-grid-layout/react-grid-layout",
-   "url": "https://github.com/react-grid-layout/react-grid-layout",
-   "eco": "npm",
-   "deps": 2,
-   "outdated": 0,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:57Z",
-   "upToDate": true
-  },
-  {
-   "slug": "saadkamal/opensky",
-   "url": "https://github.com/saadkamal/opensky",
-   "eco": "npm",
-   "deps": 5,
-   "outdated": 2,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-23T10:12Z",
-   "upToDate": false
-  },
-  {
-   "slug": "SabakiHQ/Sabaki",
-   "url": "https://github.com/SabakiHQ/Sabaki",
-   "eco": "npm",
-   "deps": 24,
-   "outdated": 3,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-23T10:12Z",
-   "upToDate": false
-  },
-  {
-   "slug": "shaka-project/shaka-player",
-   "url": "https://github.com/shaka-project/shaka-player",
-   "eco": "npm",
-   "deps": 1,
-   "outdated": 0,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:58Z",
-   "upToDate": true
-  },
-  {
-   "slug": "sindresorhus/file-type",
-   "url": "https://github.com/sindresorhus/file-type",
-   "eco": "npm",
-   "deps": 4,
-   "outdated": 3,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:58Z",
-   "upToDate": false
-  },
-  {
-   "slug": "solana-foundation/solana-web3.js",
-   "url": "https://github.com/solana-foundation/solana-web3.js",
-   "eco": "npm",
-   "deps": 14,
-   "outdated": 8,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-23T10:13Z",
-   "upToDate": false
-  },
-  {
-   "slug": "soxoj/maigret",
-   "url": "https://github.com/soxoj/maigret",
-   "eco": "pypi",
-   "deps": 4,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:58Z",
-   "upToDate": false
-  },
-  {
-   "slug": "spencermountain/compromise",
-   "url": "https://github.com/spencermountain/compromise",
-   "eco": "npm",
-   "deps": 10,
-   "outdated": 7,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:58Z",
-   "upToDate": false
-  },
-  {
-   "slug": "spencermountain/spacetime",
-   "url": "https://github.com/spencermountain/spacetime",
-   "eco": "npm",
-   "deps": 2,
-   "outdated": 2,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-16T23:58Z",
-   "upToDate": false
-  },
-  {
-   "slug": "stumpy-dev/stumpy",
-   "url": "https://github.com/stumpy-dev/stumpy",
-   "eco": "pypi",
-   "deps": 4,
-   "outdated": 4,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-17T00:00Z",
    "upToDate": false
   },
   {
@@ -2047,73 +2135,18 @@
    "eco": "npm",
    "deps": 88,
    "outdated": 37,
-   "stars": null,
+   "stars": 2042,
    "archived": false,
    "scannedAt": "2026-12-23T10:13Z",
    "upToDate": false
   },
   {
-   "slug": "timgit/pg-boss",
-   "url": "https://github.com/timgit/pg-boss",
-   "eco": "npm",
-   "deps": 17,
-   "outdated": 5,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-17T00:01Z",
-   "upToDate": false
-  },
-  {
-   "slug": "vercel-labs/ui",
-   "url": "https://github.com/vercel-labs/ui",
-   "eco": "npm",
-   "deps": 26,
-   "outdated": 21,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-17T00:02Z",
-   "upToDate": false
-  },
-  {
-   "slug": "vuetifyjs/vuetify",
-   "url": "https://github.com/vuetifyjs/vuetify",
+   "slug": "Yurii0307/yurikey",
+   "url": "https://github.com/Yurii0307/yurikey",
    "eco": "npm",
    "deps": 1,
    "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-17T00:02Z",
-   "upToDate": false
-  },
-  {
-   "slug": "wasmi-labs/wasmi",
-   "url": "https://github.com/wasmi-labs/wasmi",
-   "eco": "cargo",
-   "deps": 20,
-   "outdated": 8,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-24T10:30Z",
-   "upToDate": false
-  },
-  {
-   "slug": "webpack/webpack-dev-server",
-   "url": "https://github.com/webpack/webpack-dev-server",
-   "eco": "npm",
-   "deps": 20,
-   "outdated": 2,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-17T00:03Z",
-   "upToDate": false
-  },
-  {
-   "slug": "wickenico/WailBrew",
-   "url": "https://github.com/wickenico/WailBrew",
-   "eco": "npm",
-   "deps": 17,
-   "outdated": 4,
-   "stars": null,
+   "stars": 2010,
    "archived": false,
    "scannedAt": "2026-12-24T10:30Z",
    "upToDate": false
@@ -2124,31 +2157,9 @@
    "eco": "go",
    "deps": 24,
    "outdated": 13,
-   "stars": null,
+   "stars": 2,
    "archived": false,
    "scannedAt": "2026-12-17T00:34Z",
-   "upToDate": false
-  },
-  {
-   "slug": "Yurii0307/yurikey",
-   "url": "https://github.com/Yurii0307/yurikey",
-   "eco": "npm",
-   "deps": 1,
-   "outdated": 1,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-24T10:30Z",
-   "upToDate": false
-  },
-  {
-   "slug": "zcreativelabs/react-simple-maps",
-   "url": "https://github.com/zcreativelabs/react-simple-maps",
-   "eco": "npm",
-   "deps": 8,
-   "outdated": 4,
-   "stars": null,
-   "archived": false,
-   "scannedAt": "2026-12-17T00:03Z",
    "upToDate": false
   }
  ]

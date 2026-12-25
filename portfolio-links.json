@@ -45,6 +45,14 @@
       "at": "2026-12-24T15:56:22Z",
       "kind": "release",
       "label": "v1.1.0-beta.0"
+    },
+    "beforeFix": {
+      "deps": 93,
+      "outdated": 45,
+      "vulnerable": 58,
+      "critical": 9,
+      "high": 129,
+      "scannedAt": "2026-12-12T02:04Z"
     }
   },
   "chojs23/concord": {
@@ -72,7 +80,15 @@
       ]
     },
     "verifiedAt": "2026-12-15T12:04Z",
-    "verifiedNote": "rescan at HEAD: no GHSA-hrxw-jjj6-2g2j on dompurify"
+    "verifiedNote": "rescan at HEAD: no GHSA-hrxw-jjj6-2g2j on dompurify",
+    "beforeFix": {
+      "deps": 35,
+      "outdated": 19,
+      "vulnerable": 1,
+      "critical": 0,
+      "high": 1,
+      "scannedAt": "2026-12-11T15:36Z"
+    }
   },
   "apache/pouchdb": {
     "pr": 9306,
@@ -106,6 +122,14 @@
       "url": "https://github.com/flowsint/flowsint/pull/260#issuecomment-7657626584",
       "quote": "@webxed Thanks! Merging.",
       "at": "2026-12-12T18:41:11Z"
+    },
+    "beforeFix": {
+      "deps": 176,
+      "outdated": 154,
+      "vulnerable": 17,
+      "critical": 4,
+      "high": 11,
+      "scannedAt": "2026-12-12T12:26Z"
     }
   },
   "getmaxun/maxun": {
@@ -124,7 +148,15 @@
       ]
     },
     "verifiedAt": "2026-12-15T15:28Z",
-    "verifiedNote": "deps-watch verify at HEAD: GHSA-v8fg-2rw7-q452, GHSA-345p-7cg4-v4c7 closed (was npm:sequelize@6.37.3, npm:@modelcontextprotocol/sdk@1.12.1)"
+    "verifiedNote": "deps-watch verify at HEAD: GHSA-v8fg-2rw7-q452, GHSA-345p-7cg4-v4c7 closed (was npm:sequelize@6.37.3, npm:@modelcontextprotocol/sdk@1.12.1)",
+    "beforeFix": {
+      "deps": 123,
+      "outdated": 97,
+      "vulnerable": 16,
+      "critical": 1,
+      "high": 33,
+      "scannedAt": "2026-12-12T12:27Z"
+    }
   },
   "dbgate/dbgate": {
     "pr": 1664,
@@ -158,6 +190,14 @@
       "url": "https://github.com/converge-ai-labs/agent-foundation/pull/2318#pullrequestreview-6349859701",
       "quote": "Thanks @webxed for the security audit and the clean, well-scoped dependency updates across the workspace and example lockfiles. LGTM — merging now.",
       "at": "2026-12-15T11:19:00Z"
+    },
+    "beforeFix": {
+      "deps": 276,
+      "outdated": 192,
+      "vulnerable": 51,
+      "critical": 6,
+      "high": 76,
+      "scannedAt": "2026-12-14T14:17Z"
     }
   },
   "prisma/studio": {
@@ -179,7 +219,15 @@
       ]
     },
     "verifiedAt": "2026-12-17T00:37Z",
-    "verifiedNote": "deps-watch verify at HEAD: GHSA-w7j2-35mf-95p7 closed (was cargo:rand_core@0.6)"
+    "verifiedNote": "deps-watch verify at HEAD: GHSA-w7j2-35mf-95p7 closed (was cargo:rand_core@0.6)",
+    "beforeFix": {
+      "deps": 249,
+      "outdated": 120,
+      "vulnerable": 13,
+      "critical": 2,
+      "high": 4,
+      "scannedAt": "2026-12-14T14:23Z"
+    }
   },
   "t8y2/motty": {
     "pr": 3191,
@@ -209,6 +257,14 @@
       "url": "https://github.com/t8y2/motty/pull/3191#issuecomment-7744574050",
       "quote": "Thanks for the contribution! Merged in 4e74320, will be released in the next version.",
       "at": "2026-12-15T17:55:49Z"
+    },
+    "beforeFix": {
+      "deps": 53,
+      "outdated": 34,
+      "vulnerable": 9,
+      "critical": 7,
+      "high": 4,
+      "scannedAt": "2026-12-14T14:48Z"
     }
   },
   "AstrBotDevs/AstrBot": {
@@ -260,7 +316,15 @@
       ]
     },
     "verifiedAt": "2026-12-17T11:04Z",
-    "verifiedNote": "deps-watch verify at HEAD: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659, RUSTSEC-2026-0592, GHSA-98hj-9722-w3j8, GHSA-mh32-jxcr-mh9f, GHSA-mpr7-6m5w-76rw, GHSA-r3h5-4585-7x3w closed (was cargo:serde_json@1.0.154, cargo:url@2.5.8, npm:astro@7.3.1)"
+    "verifiedNote": "deps-watch verify at HEAD: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659, RUSTSEC-2026-0592, GHSA-98hj-9722-w3j8, GHSA-mh32-jxcr-mh9f, GHSA-mpr7-6m5w-76rw, GHSA-r3h5-4585-7x3w closed (was cargo:serde_json@1.0.154, cargo:url@2.5.8, npm:astro@7.3.1)",
+    "beforeFix": {
+      "deps": 175,
+      "outdated": 96,
+      "vulnerable": 24,
+      "critical": 0,
+      "high": 0,
+      "scannedAt": "2026-12-17T05:10Z"
+    }
   },
   "longbridge/gpui-kit": {
     "pr": 5106,
@@ -305,6 +369,14 @@
       "url": "https://github.com/longbridge/gpui-kit/pull/5106#issuecomment-8009190497",
       "quote": "Thank you!",
       "at": "2026-12-23T21:17:57Z"
+    },
+    "beforeFix": {
+      "deps": 175,
+      "outdated": 91,
+      "vulnerable": 45,
+      "critical": 0,
+      "high": 1,
+      "scannedAt": "2026-12-23T15:57:47Z"
     }
   },
   "HuhDept/WinRust": {
@@ -321,7 +393,15 @@
       ]
     },
     "verifiedNote": "deps-watch verify at HEAD: RUSTSEC-2026-0620 closed (was cargo:curve25519-dalek@4.1.3)",
-    "verifiedAt": "2026-12-24T23:04Z"
+    "verifiedAt": "2026-12-24T23:04Z",
+    "beforeFix": {
+      "deps": 17,
+      "outdated": 9,
+      "vulnerable": 5,
+      "critical": 0,
+      "high": 0,
+      "scannedAt": "2026-12-24T16:50:29Z"
+    }
   },
   "physicsdolphin/nv-uefi-unlocker": {
     "pr": 353,
@@ -345,7 +425,15 @@
       "at": "2026-12-20T18:25:41Z"
     },
     "verifiedAt": "2026-12-25T15:26Z",
-    "verifiedNote": "deps-watch verify at HEAD: RUSTSEC-2026-0486 closed (was cargo:rustix@1.1.5)"
+    "verifiedNote": "deps-watch verify at HEAD: RUSTSEC-2026-0486 closed (was cargo:rustix@1.1.5)",
+    "beforeFix": {
+      "deps": 9,
+      "outdated": 7,
+      "vulnerable": 1,
+      "critical": 0,
+      "high": 0,
+      "scannedAt": "2026-12-16T23:55Z"
+    }
   },
   "AlexsJones/llmfit": {
     "pr": 1487,

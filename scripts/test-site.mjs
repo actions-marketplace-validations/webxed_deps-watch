@@ -287,6 +287,33 @@ async function run() {
     assert.match(await text('#onlyFixed'), /^★ Show only these \d+$/);
   });
 
+  await test('verified rows show before / after counts with direction colors', async () => {
+    await openPage('index.html');
+    const improved = ROWS.find((r) => r.verifiedAt && r.beforeFix && r.beforeFix.outdated > r.outdated);
+    const worsened = ROWS.find((r) => r.verifiedAt && r.beforeFix && r.beforeFix.vulnerable < r.vulnerable);
+    assert.ok(improved && worsened, 'fixture needs improved and worsened verified rows');
+    const info = await ev(`(() => {
+      const get = (slug, col) => {
+        const tr = [...document.querySelectorAll('#rows tr')].find((r) => r.dataset.slug === slug);
+        const td = tr.children[col];
+        const was = td.querySelector('.fix-was');
+        const now = td.querySelector('.fix-now');
+        return { was: was && was.textContent, now: now && now.textContent,
+          wasColor: was && getComputedStyle(was).color, nowColor: now && getComputedStyle(now).color,
+          better: !!(now && now.classList.contains('better')), worse: !!(now && now.classList.contains('worse')) };
+      };
+      return { good: get(${JSON.stringify(improved.slug)}, 6), bad: get(${JSON.stringify(worsened.slug)}, 7) };
+    })()`);
+    assert.equal(info.good.was, String(improved.beforeFix.outdated));
+    assert.equal(info.good.now, String(improved.outdated));
+    assert.equal(info.good.better, true);
+    assert.equal(info.good.worse, false);
+    assert.notEqual(info.good.wasColor, info.good.nowColor);
+    assert.equal(info.bad.was, String(worsened.beforeFix.vulnerable));
+    assert.equal(info.bad.now, String(worsened.vulnerable));
+    assert.equal(info.bad.worse, true);
+    assert.equal(info.bad.better, false);
+  });
   await test('author thanks from PRs and the Antares release are visible on the board', async () => {
     await openPage('index.html');
     const thanks = await ev('Array.from(document.querySelectorAll("#fixed .fixed-thanks")).map(e => e.textContent).join(" | ")');

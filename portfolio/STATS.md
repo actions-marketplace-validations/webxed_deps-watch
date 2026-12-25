@@ -1,24 +1,24 @@
 # Portfolio statistics
 
-Last refresh: 2026-12-25T15:28Z · deps-watch: 1.131.0
+Last refresh: 2026-12-25T15:52Z · deps-watch: 1.131.0
 
 | Metric | Value |
 |---|---:|
 | Projects | 1014 |
-| Dependencies | 104,585 |
-| Outdated | 58,087 |
-| Packages with advisories | 12,003 |
-| Advisory critical | 2,089 |
-| Advisory high | 15,809 |
+| Dependencies | 104,412 |
+| Outdated | 57,990 |
+| Packages with advisories | 11,943 |
+| Advisory critical | 2,073 |
+| Advisory high | 15,694 |
 
 ## By ecosystem
 
 | Ecosystem | Projects | Dependencies | Vulnerable | critical | high |
 |---|---:|---:|---:|---:|---:|
-| npm | 367 | 30428 | 4345 | 787 | 6949 |
-| pypi | 149 | 11067 | 1804 | 519 | 4464 |
-| cargo | 168 | 22692 | 3271 | 262 | 1587 |
-| go | 110 | 25020 | 1182 | 150 | 1146 |
+| npm | 367 | 30316 | 4296 | 782 | 6876 |
+| pypi | 149 | 11024 | 1810 | 516 | 4424 |
+| cargo | 168 | 22686 | 3258 | 261 | 1587 |
+| go | 110 | 25008 | 1178 | 143 | 1144 |
 | maven | 98 | 7447 | 665 | 258 | 916 |
 | composer | 52 | 2426 | 203 | 36 | 215 |
 | rubygems | 30 | 1607 | 171 | 25 | 179 |
@@ -49,5 +49,5 @@ Last refresh: 2026-12-25T15:28Z · deps-watch: 1.131.0
 | [isomorphic-git/isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) | npm | 27 | 143 |
 | [supabase/supabase](https://github.com/supabase/supabase) | npm | 25 | 126 |
 | [apostrophecms/apostrophe](https://github.com/apostrophecms/apostrophe) | npm | 14 | 134 |
-| [antares-sql/antares](https://github.com/antares-sql/antares) | npm | 9 | 129 |
 | [MemMachine/MemMachine](https://github.com/MemMachine/MemMachine) | pypi | 6 | 132 |
+| [jiangrui1994/CloudSaver](https://github.com/jiangrui1994/CloudSaver) | npm | 6 | 131 |

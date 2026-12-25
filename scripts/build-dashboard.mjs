@@ -106,6 +106,7 @@ const rows = projects
       verifiedAt: links[p.slug]?.verifiedAt ?? null,
       verifiedNote: links[p.slug]?.verifiedNote ?? null,
       finding: links[p.slug]?.finding ?? null,
+      thanks: links[p.slug]?.thanks ?? null,
     };
   })
   .sort((a, b) => b.critical * 3 + b.high - (a.critical * 3 + a.high) || b.risk - a.risk);
@@ -201,6 +202,8 @@ a.brand:hover h1 span { text-decoration:underline; }
   .fixed-chip { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; border:1px solid var(--line); border-radius:999px; padding:3px 10px; color:var(--fg); }
   .fixed-chip:hover { border-color:rgba(240,180,0,.6); text-decoration:none; color:var(--gold); }
   .star-inline { color:var(--gold); }
+  .fixed-thanks { margin:8px 0 0; padding:8px 10px; border-left:3px solid var(--gold); background:rgba(240,180,0,.08); border-radius:6px; font-size:13px; max-width:880px; }
+  .fixed-thanks a { color:var(--gold); }
   .req-strip { max-width:1200px; margin:14px auto 0; padding:0 24px; }
   .req-box { border:1px solid var(--line); background:var(--panel); border-radius:14px; padding:16px 18px; display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; justify-content:space-between; }
   .req-copy { min-width:0; max-width:560px; }
@@ -288,6 +291,8 @@ ${TETRIS_INVITE}
       <div class="fixed-head"><span class="star" aria-hidden="true">★</span><h2>Fixed by our pull requests</h2><span class="count">${fixed.length}</span></div>
       <p class="fixed-sub">Repositories where a pull request from <a href="https://github.com/webxed/deps-watch">deps-watch</a> closed the advisory and a rescan confirmed it. Click a chip to open the merged PR, or use the button to show only these rows in the table.</p>
       <div class="fixed-chips">${fixed.map((r) => `<a class="fixed-chip" href="${esc(r.pr)}" target="_blank" rel="noopener">${esc(r.slug)} ↗</a>`).join('')}</div>
+      ${fixed.filter((r) => r.thanks).map((r) => `<p class="fixed-thanks">🎉 ${esc(r.thanks.by)} thanked us in the <a href="${esc(r.thanks.url)}" target="_blank" rel="noopener">${esc(r.thanks.release)}</a> release: “${esc(r.thanks.quote)}”</p>`).join('\n      ')}
+
     </div>
     <button class="fixed-btn" id="onlyFixed" type="button" aria-pressed="false">★ Show only these ${fixed.length}</button>
   </div>
@@ -434,7 +439,7 @@ function render() {
     const high = r.high ? '<span class="num-high">' + r.high + '</span>' : '<span class="num-ok">0</span>';
     return '<tr data-slug="' + escHtml(r.slug) + '">' +
       '<td>' + (i + 1) + '</td>' +
-      '<td>' + (r.verifiedAt ? '<span class="star-inline" title="fix merged and verified">★</span> ' : '') + '<a class="slug" href="' + escHtml(r.url) + '" target="_blank" rel="noopener">' + escHtml(r.slug) + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
+      '<td>' + (r.verifiedAt ? '<span class="star-inline" title="fix merged and verified">★</span> ' : '') + (r.thanks ? '<span title="Author thanked us in the release">🎉</span> ' : '') + '<a class="slug" href="' + escHtml(r.url) + '" target="_blank" rel="noopener">' + escHtml(r.slug) + '</a>' + (r.archived ? ' <span class="tag">archived</span>' : '') + '</td>' +
       '<td><span class="tag">' + escHtml(r.eco) + '</span></td>' +
       '<td>' + r.deps + '</td>' +
       '<td>' + (r.stars === null ? '—' : fmt(r.stars)) + '</td>' +
@@ -469,6 +474,7 @@ tbody.addEventListener('click', (e) => {
     '</dl>' +
     (r.finding ? '<p><b>Pull request sent:</b> ' + escHtml(r.finding) + '</p>' : '') +
     (r.verifiedAt ? '<p><b>Fix confirmed by scan</b> (' + escHtml(r.verifiedAt.slice(0, 10)) + '): ' + escHtml(r.verifiedNote ?? 'the advisory is gone at HEAD') + '</p>' : '') +
+    (r.thanks ? '<p><b>Thanked in release:</b> <a href="' + escHtml(r.thanks.url) + '" target="_blank" rel="noopener">' + escHtml(r.thanks.release) + ' ↗</a> — “' + escHtml(r.thanks.quote) + '”</p>' : '') +
     '<p><a href="' + escHtml('https://github.com/' + r.slug) + '" target="_blank" rel="noopener">open repository ↗</a> · ' +
     '<a href="https://github.com/webxed/deps-watch/tree/main/portfolio" target="_blank" rel="noopener">portfolio data ↗</a> · ' +
     '<a href="' + escHtml('https://github.com/webxed/deps-watch/issues/new?template=data-correction.yml&labels=data-correction&title=' +

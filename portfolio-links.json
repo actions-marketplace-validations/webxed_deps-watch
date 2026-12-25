@@ -29,7 +29,14 @@
       ]
     },
     "verifiedAt": "2026-12-15T15:58Z",
-    "verifiedNote": "deps-watch verify at HEAD: GHSA-3f6p-5ww8-9rcr closed (was npm:mysql2@3.9.9)"
+    "verifiedNote": "deps-watch verify at HEAD: GHSA-3f6p-5ww8-9rcr closed (was npm:mysql2@3.9.9)",
+    "thanks": {
+      "by": "Fabio286",
+      "release": "v1.1.0-beta.0",
+      "url": "https://github.com/orgs/antares-sql/discussions/1100",
+      "quote": "Updated dependencies with known vulnerabilities, including the MySQL driver. Thanks to @webxed!",
+      "at": "2026-12-24T15:56:22Z"
+    }
   },
   "chojs23/concord": {
     "pr": 453,

@@ -287,6 +287,13 @@ async function run() {
     assert.match(await text('#onlyFixed'), /^★ Show only these \d+$/);
   });
 
+  await test('Antares release thanks is visible on the board', async () => {
+    await openPage('index.html');
+    assert.match(await text('#fixed .fixed-thanks'), /Thanks to @webxed!/);
+    assert.equal(await ev('document.querySelector("#fixed .fixed-thanks a").href'), 'https://github.com/orgs/antares-sql/discussions/1100');
+    assert.equal(await ev('Array.from(document.querySelectorAll("#fixed .fixed-chip")).some(a => a.href.includes("antares-sql/antares"))'), true);
+  });
+
   await test('row click opens detail; × and backdrop close it', async () => {
     await openPage('index.html');
     const first = await ev('document.querySelector("#rows tr").dataset.slug');

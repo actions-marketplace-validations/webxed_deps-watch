@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **1014** · dependencies: **103,826** ·
-packages with advisories: **11888** · critical/high advisories:
-**2041/15512**.
+Projects: **1014** · dependencies: **103,543** ·
+packages with advisories: **11844** · critical/high advisories:
+**2035/15361**.
 
-Last refresh: 2026-12-26T10:10Z · deps-watch: 1.131.0 ·
+Last refresh: 2026-12-27T10:25Z · deps-watch: 1.131.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -81,7 +81,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [payloadcms/payload](https://github.com/payloadcms/payload) | npm | 243 | 182 | 22 | 18 | 91 | — |
 | [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | pypi | 126 | 100 | 18 | 7 | 101 | [#11940](https://github.com/AstrBotDevs/AstrBot/pull/11940) |
 | [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | pypi | 41 | 33 | 12 | 13 | 93 | — |
-| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | npm | 98 | 17 | 34 | 4 | 102 | — |
 | [abhigyanpatwari/GitNexus](https://github.com/abhigyanpatwari/GitNexus) | npm | 154 | 72 | 32 | 8 | 97 | — |
 | [yetone/cumora](https://github.com/yetone/cumora) | npm | 83 | 72 | 46 | 6 | 96 | — |
 | [dlt-hub/dlt](https://github.com/dlt-hub/dlt) | pypi | 90 | 83 | 55 | 10 | 90 | — |
@@ -224,7 +223,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [vercel/chat](https://github.com/vercel/chat) | npm | 146 | 132 | 6 | 5 | 22 | — |
 | [hyperf/hyperf](https://github.com/hyperf/hyperf) | composer | 137 | 97 | 12 | 4 | 23 | — |
 | [oceanbase/powercontext](https://github.com/oceanbase/powercontext) | pypi | 232 | 168 | 49 | 5 | 22 | — |
-| [electerm/electerm](https://github.com/electerm/electerm) | npm | 79 | 11 | 5 | 1 | 25 | — |
 | [parse-community/parse-server](https://github.com/parse-community/parse-server) | npm | 84 | 22 | 8 | 1 | 25 | — |
 | [Soju06/codex-lb](https://github.com/Soju06/codex-lb) | pypi | 93 | 55 | 9 | 3 | 23 | — |
 | [jackotom/hongguo-drama](https://github.com/jackotom/hongguo-drama) | npm | 17 | 14 | 6 | 1 | 25 | — |
@@ -279,7 +277,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [anomalyco/opencode](https://github.com/anomalyco/opencode) | npm | 219 | 122 | 24 | 1 | 17 | — |
 | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | npm | 42 | 29 | 16 | 2 | 16 | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | pypi | 13 | 11 | 6 | 3 | 15 | — |
-| [epicmaxco/vuestic-ui](https://github.com/epicmaxco/vuestic-ui) | npm | 128 | 30 | 12 | 1 | 17 | — |
 | [looplj/axonhub](https://github.com/looplj/axonhub) | go | 379 | 182 | 14 | 8 | 10 | — |
 | [alchemy-run/alchemy](https://github.com/alchemy-run/alchemy) | npm | 93 | 81 | 17 | 2 | 16 | — |
 | [freescout-help-desk/freescout](https://github.com/freescout-help-desk/freescout) | composer | 54 | 53 | 12 | 4 | 14 | — |
@@ -305,7 +302,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [fission/fission](https://github.com/fission/fission) | go | 253 | 128 | 4 | 6 | 9 | — |
 | [homeassistant-ai/ha-mcp](https://github.com/homeassistant-ai/ha-mcp) | pypi | 55 | 47 | 8 | 2 | 13 | — |
 | [react/react-native](https://github.com/react/react-native) | cpp | 147 | 110 | 17 | 1 | 13 | — |
-| [ExplosiveCoderflome/AI-Novel-Writing-Assistant](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant) | npm | 97 | 37 | 2 | 0 | 14 | — |
 | [wechatsync/Wechatsync](https://github.com/wechatsync/Wechatsync) | npm | 69 | 32 | 10 | 4 | 10 | — |
 | [xingpingcn/enhanced-FaaS-in-China](https://github.com/xingpingcn/enhanced-FaaS-in-China) | pypi | 2 | 2 | 1 | 0 | 14 | — |
 | [Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio) | npm | 17 | 7 | 2 | 0 | 14 | — |
@@ -345,6 +341,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [blacklanternsecurity/bbot](https://github.com/blacklanternsecurity/bbot) | pypi | 33 | 29 | 7 | 0 | 11 | — |
 | [embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb) | pypi | 15 | 15 | 6 | 2 | 9 | — |
 | [PrefectHQ/fastmcp](https://github.com/PrefectHQ/fastmcp) | pypi | 44 | 27 | 4 | 2 | 9 | — |
+| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | npm | 128 | 66 | 15 | 1 | 9 | — |
 | [LMCache/LMCache](https://github.com/LMCache/LMCache) | pypi | 99 | 71 | 14 | 1 | 9 | — |
 | [varletjs/varlet](https://github.com/varletjs/varlet) | npm | 52 | 24 | 8 | 0 | 10 | — |
 | [BigPizzaV3/CodexPlusPlus](https://github.com/BigPizzaV3/CodexPlusPlus) | cargo | 78 | 60 | 34 | 1 | 9 | — |
@@ -426,9 +423,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [fatedier/frp](https://github.com/fatedier/frp) | go | 68 | 31 | 4 | 1 | 4 | — |
 | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | npm | 160 | 130 | 19 | 1 | 4 | — |
 | [tauri-apps/tauri](https://github.com/tauri-apps/tauri) | cargo | 181 | 105 | 13 | 0 | 5 | — |
-| [coreui/coreui-free-vue-admin-template](https://github.com/coreui/coreui-free-vue-admin-template) | npm | 22 | 6 | 4 | 1 | 4 | — |
-| [docmirror/dev-sidecar](https://github.com/docmirror/dev-sidecar) | npm | 38 | 2 | 2 | 0 | 5 | — |
-| [frappe/helpdesk](https://github.com/frappe/helpdesk) | npm | 41 | 25 | 5 | 0 | 5 | — |
+| [docmirror/dev-sidecar](https://github.com/docmirror/dev-sidecar) | npm | 11 | 2 | 2 | 0 | 5 | — |
 | [autobrr/qui](https://github.com/autobrr/qui) | go | 223 | 83 | 9 | 1 | 4 | — |
 | [cure53/DOMPurify](https://github.com/cure53/DOMPurify) | npm | 32 | 19 | 5 | 0 | 5 | — |
 | [bmax121/APatch](https://github.com/bmax121/APatch) | maven | 58 | 28 | 8 | 1 | 4 | — |
@@ -454,7 +449,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [denoland/deno](https://github.com/denoland/deno) | cargo | 402 | 189 | 20 | 1 | 3 | — |
 | [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | go | 442 | 165 | 9 | 0 | 4 | — |
 | [antares-sql/antares](https://github.com/antares-sql/antares) | npm | 51 | 🔴 ~~45~~ / 🟢 **23** | 🔴 ~~58~~ / 🟢 **7** | 🔴 ~~9~~ / 🟢 **0** | 🔴 ~~129~~ / 🟢 **4** | [#1084](https://github.com/antares-sql/antares/pull/1084) |
-| [fmhy/edit](https://github.com/fmhy/edit) | npm | 54 | 9 | 3 | 0 | 4 | — |
+| [epicmaxco/vuestic-ui](https://github.com/epicmaxco/vuestic-ui) | npm | 41 | 30 | 1 | 0 | 4 | — |
+| [fmhy/edit](https://github.com/fmhy/edit) | npm | 17 | 10 | 3 | 0 | 4 | — |
 | [mainsail-crew/mainsail](https://github.com/mainsail-crew/mainsail) | npm | 88 | 29 | 9 | 0 | 4 | — |
 | [ffroliva/gflow-cli](https://github.com/ffroliva/gflow-cli) | pypi | 46 | 29 | 3 | 0 | 4 | — |
 | [fishjar/kiss-translator](https://github.com/fishjar/kiss-translator) | npm | 63 | 55 | 7 | 1 | 3 | — |
@@ -542,6 +538,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [termux/termux-app](https://github.com/termux/termux-app) | maven | 17 | 12 | 2 | 0 | 2 | — |
 | [zed-industries/zed](https://github.com/zed-industries/zed) | cargo | 289 | 193 | 35 | 0 | 2 | — |
 | [ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) | pypi | 48 | 13 | 5 | 0 | 2 | — |
+| [ExplosiveCoderflome/AI-Novel-Writing-Assistant](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant) | npm | 70 | 42 | 2 | 0 | 2 | — |
+| [frappe/helpdesk](https://github.com/frappe/helpdesk) | npm | 32 | 27 | 3 | 0 | 2 | — |
 | [gkjohnson/three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | npm | 28 | 0 | 5 | 0 | 2 | — |
 | [NVIDIA/Megatron-LM](https://github.com/NVIDIA/Megatron-LM) | pypi | 17 | 15 | 4 | 1 | 1 | — |
 | [openai/codex-security](https://github.com/openai/codex-security) | npm | 65 | 19 | 2 | 0 | 2 | — |
@@ -600,9 +598,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [stablyai/orca](https://github.com/stablyai/orca) | npm | 101 | 43 | 3 | 0 | 1 | — |
 | [syncthing/syncthing](https://github.com/syncthing/syncthing) | go | 108 | 46 | 2 | 0 | 1 | — |
 | [buefy/buefy](https://github.com/buefy/buefy) | npm | 7 | 4 | 1 | 0 | 1 | — |
-| [experientiallabs/experiential](https://github.com/experientiallabs/experiential) | pypi | 74 | 41 | 2 | 0 | 1 | — |
-| [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) | npm | 14 | 5 | 1 | 0 | 1 | — |
-| [foliojs/pdfkit](https://github.com/foliojs/pdfkit) | npm | 43 | 6 | 2 | 0 | 1 | — |
+| [dofastted/vm2api](https://github.com/dofastted/vm2api) | npm | 107 | 63 | 6 | 0 | 1 | — |
+| [experientiallabs/experiential](https://github.com/experientiallabs/experiential) | pypi | 64 | 44 | 2 | 0 | 1 | — |
 | [FreeTubeApp/FreeTube](https://github.com/FreeTubeApp/FreeTube) | npm | 61 | 3 | 1 | 0 | 1 | — |
 | [marko-js/marko](https://github.com/marko-js/marko) | npm | 60 | 4 | 4 | 0 | 1 | — |
 | [MoeKoeMusic/MoeKoeMusic](https://github.com/MoeKoeMusic/MoeKoeMusic) | npm | 35 | 9 | 1 | 0 | 1 | — |
@@ -721,8 +718,11 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [automeris-io/WebPlotDigitizer](https://github.com/automeris-io/WebPlotDigitizer) | npm | 4 | 0 | 0 | 0 | 0 | — |
 | [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) | npm | 10 | 8 | 0 | 0 | 0 | — |
 | [BlockRunAI/ClawRouter](https://github.com/BlockRunAI/ClawRouter) | npm | 27 | 20 | 2 | 0 | 0 | — |
-| [dankogai/js-base64](https://github.com/dankogai/js-base64) | npm | 7 | 0 | 0 | 0 | 0 | — |
-| [dofastted/vm2api](https://github.com/dofastted/vm2api) | npm | 139 | 34 | 6 | 0 | 0 | — |
+| [coreui/coreui-free-vue-admin-template](https://github.com/coreui/coreui-free-vue-admin-template) | npm | 14 | 4 | 0 | 0 | 0 | — |
+| [electerm/electerm](https://github.com/electerm/electerm) | npm | 37 | 13 | 0 | 0 | 0 | — |
+| [elviscjn-cjn/antigravity-context-viewer](https://github.com/elviscjn-cjn/antigravity-context-viewer) | npm | 11 | 6 | 0 | 0 | 0 | — |
+| [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) | npm | 5 | 2 | 0 | 0 | 0 | — |
+| [foliojs/pdfkit](https://github.com/foliojs/pdfkit) | npm | 14 | 7 | 0 | 0 | 0 | — |
 | [google/tunix](https://github.com/google/tunix) | pypi | 6 | 6 | 1 | 0 | 0 | — |
 | [graphieros/vue-data-ui](https://github.com/graphieros/vue-data-ui) | npm | 28 | 1 | 0 | 0 | 0 | — |
 | [haraka/Haraka](https://github.com/haraka/Haraka) | npm | 21 | 1 | 1 | 0 | 0 | — |

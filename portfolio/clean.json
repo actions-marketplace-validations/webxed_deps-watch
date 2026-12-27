@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-26T10:10Z",
- "snapshot": "2026-12-26T10:10Z",
+ "generatedAt": "2026-12-27T10:25Z",
+ "snapshot": "2026-12-27T10:25Z",
  "appVersion": "1.131.0",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
  "totalScanned": 1013,
- "totalClean": 197,
+ "totalClean": 201,
  "byEco": {
-  "npm": 81,
+  "npm": 85,
   "pypi": 22,
   "nuget": 6,
   "maven": 39,
@@ -557,6 +557,17 @@
    "upToDate": false
   },
   {
+   "slug": "electerm/electerm",
+   "url": "https://github.com/electerm/electerm",
+   "eco": "npm",
+   "deps": 37,
+   "outdated": 13,
+   "stars": 15934,
+   "archived": false,
+   "scannedAt": "2026-12-27T10:24Z",
+   "upToDate": false
+  },
+  {
    "slug": "duplicati/duplicati",
    "url": "https://github.com/duplicati/duplicati",
    "eco": "nuget",
@@ -854,6 +865,17 @@
    "upToDate": true
   },
   {
+   "slug": "foliojs/pdfkit",
+   "url": "https://github.com/foliojs/pdfkit",
+   "eco": "npm",
+   "deps": 14,
+   "outdated": 7,
+   "stars": 10753,
+   "archived": false,
+   "scannedAt": "2026-12-27T10:24Z",
+   "upToDate": false
+  },
+  {
    "slug": "AppIntro/AppIntro",
    "url": "https://github.com/AppIntro/AppIntro",
    "eco": "maven",
@@ -1072,6 +1094,17 @@
    "archived": false,
    "scannedAt": "2026-12-16T23:58Z",
    "upToDate": true
+  },
+  {
+   "slug": "firecrawl/firecrawl-mcp-server",
+   "url": "https://github.com/firecrawl/firecrawl-mcp-server",
+   "eco": "npm",
+   "deps": 5,
+   "outdated": 2,
+   "stars": 8136,
+   "archived": false,
+   "scannedAt": "2026-12-27T10:24Z",
+   "upToDate": false
   },
   {
    "slug": "saadkamal/opensky",
@@ -1437,17 +1470,6 @@
    "upToDate": true
   },
   {
-   "slug": "dankogai/js-base64",
-   "url": "https://github.com/dankogai/js-base64",
-   "eco": "npm",
-   "deps": 7,
-   "outdated": 0,
-   "stars": 4361,
-   "archived": false,
-   "scannedAt": "2026-12-12T02:52Z",
-   "upToDate": true
-  },
-  {
    "slug": "sindresorhus/file-type",
    "url": "https://github.com/sindresorhus/file-type",
    "eco": "npm",
@@ -1613,6 +1635,17 @@
    "upToDate": false
   },
   {
+   "slug": "elviscjn-cjn/antigravity-context-viewer",
+   "url": "https://github.com/elviscjn-cjn/antigravity-context-viewer",
+   "eco": "npm",
+   "deps": 11,
+   "outdated": 6,
+   "stars": 3792,
+   "archived": false,
+   "scannedAt": "2026-12-27T10:24Z",
+   "upToDate": false
+  },
+  {
    "slug": "jin-yufeng/mp-html",
    "url": "https://github.com/jin-yufeng/mp-html",
    "eco": "npm",
@@ -1654,6 +1687,17 @@
    "stars": 3411,
    "archived": false,
    "scannedAt": "2026-12-16T23:47Z",
+   "upToDate": false
+  },
+  {
+   "slug": "coreui/coreui-free-vue-admin-template",
+   "url": "https://github.com/coreui/coreui-free-vue-admin-template",
+   "eco": "npm",
+   "deps": 14,
+   "outdated": 4,
+   "stars": 3405,
+   "archived": false,
+   "scannedAt": "2026-12-27T10:23Z",
    "upToDate": false
   },
   {

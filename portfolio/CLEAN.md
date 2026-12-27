@@ -9,10 +9,10 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-26T10:10Z · deps-watch 1.131.0 · catalog generated 2026-12-26T10:10Z
-- **197** of 1013 scanned repositories have no known advisories
-- 18 of them are also fully up to date (no outdated dependencies)
-- By ecosystem: npm 81 · maven 39 · pypi 22 · composer 13 · rubygems 11 · pub 11 · go 8 · nuget 6 · cargo 6
+- Snapshot: 2026-12-27T10:25Z · deps-watch 1.131.0 · catalog generated 2026-12-27T10:25Z
+- **201** of 1013 scanned repositories have no known advisories
+- 17 of them are also fully up to date (no outdated dependencies)
+- By ecosystem: npm 85 · maven 39 · pypi 22 · composer 13 · rubygems 11 · pub 11 · go 8 · nuget 6 · cargo 6
 
 Filter, sort and inspect: [the board · clean page](https://webxed.github.io/deps-watch/clean.html).
 The machine-readable form is [clean.json](clean.json). Corrections:
@@ -71,6 +71,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [cryptomator/cryptomator](https://github.com/cryptomator/cryptomator) | maven | 2 | 1 | 16,763 | 2026-12-13 |
 | [MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist) | maven | 95 | 17 | 16,608 | 2026-12-13 |
 | [bagisto/opensource-ecommerce-mobile-app](https://github.com/bagisto/opensource-ecommerce-mobile-app) | pub | 46 | 41 | 16,238 | 2026-12-13 |
+| [electerm/electerm](https://github.com/electerm/electerm) | npm | 37 | 13 | 15,934 | 2026-12-27 |
 | [duplicati/duplicati](https://github.com/duplicati/duplicati) | nuget | 117 | 58 | 15,369 | 2026-12-14 |
 | [scipy/scipy](https://github.com/scipy/scipy) | pypi | 1 | 1 | 15,345 | 2026-12-13 |
 | [paperjs/paper.js](https://github.com/paperjs/paper.js) | npm | 1 | 1 | 15,276 | 2026-12-16 |
@@ -98,6 +99,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [flame-engine/flame](https://github.com/flame-engine/flame) | pub | 125 | 64 | 10,848 | 2026-12-13 |
 | [ollama/ollama-python](https://github.com/ollama/ollama-python) | pypi | 13 | 8 | 10,843 | 2026-12-16 |
 | [leeoniya/uPlot](https://github.com/leeoniya/uPlot) | npm | 12 | 0 ✓ | 10,768 | 2026-12-12 |
+| [foliojs/pdfkit](https://github.com/foliojs/pdfkit) | npm | 14 | 7 | 10,753 | 2026-12-27 |
 | [AppIntro/AppIntro](https://github.com/AppIntro/AppIntro) | maven | 12 | 1 | 10,560 | 2026-12-13 |
 | [py-pdf/pypdf](https://github.com/py-pdf/pypdf) | pypi | 1 | 1 | 10,342 | 2026-12-14 |
 | [nvdriver/nvdriver](https://github.com/nvdriver/nvdriver) | cargo | 3 | 0 ✓ | 10,211 | 2026-12-14 |
@@ -118,6 +120,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [JetBrains/thinkrail](https://github.com/JetBrains/thinkrail) | npm | 41 | 21 | 8,630 | 2026-12-16 |
 | [symfony/finder](https://github.com/symfony/finder) | composer | 1 | 1 | 8,422 | 2026-12-14 |
 | [shaka-project/shaka-player](https://github.com/shaka-project/shaka-player) | npm | 1 | 0 ✓ | 8,306 | 2026-12-16 |
+| [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) | npm | 5 | 2 | 8,136 | 2026-12-27 |
 | [saadkamal/opensky](https://github.com/saadkamal/opensky) | npm | 5 | 2 | 8,081 | 2026-12-23 |
 | [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) | npm | 10 | 8 | 7,974 | 2026-12-26 |
 | [MrLesk/Backlog.md](https://github.com/MrLesk/Backlog.md) | npm | 36 | 0 ✓ | 7,880 | 2026-12-12 |
@@ -151,7 +154,6 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [octobox/octobox](https://github.com/octobox/octobox) | rubygems | 10 | 5 | 4,498 | 2026-12-13 |
 | [cloudflare/kumo](https://github.com/cloudflare/kumo) | npm | 25 | 19 | 4,413 | 2026-12-16 |
 | [LibrePDF/OpenPDF](https://github.com/LibrePDF/OpenPDF) | maven | 3 | 0 ✓ | 4,410 | 2026-12-13 |
-| [dankogai/js-base64](https://github.com/dankogai/js-base64) | npm | 7 | 0 ✓ | 4,361 | 2026-12-12 |
 | [sindresorhus/file-type](https://github.com/sindresorhus/file-type) | npm | 4 | 3 | 4,348 | 2026-12-16 |
 | [euvl/vue-js-modal](https://github.com/euvl/vue-js-modal) | npm | 4 | 0 ✓ | 4,296 | 2026-12-14 |
 | [pydata/xarray](https://github.com/pydata/xarray) | pypi | 3 | 3 | 4,266 | 2026-12-16 |
@@ -167,10 +169,12 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [Mangi-11/Eta](https://github.com/Mangi-11/Eta) | maven | 41 | 4 | 3,859 | 2026-12-13 |
 | [symfony/yaml](https://github.com/symfony/yaml) | composer | 3 | 3 | 3,834 | 2026-12-14 |
 | [oxc-project/tsrs](https://github.com/oxc-project/tsrs) | cargo | 40 | 13 | 3,826 | 2026-12-16 |
+| [elviscjn-cjn/antigravity-context-viewer](https://github.com/elviscjn-cjn/antigravity-context-viewer) | npm | 11 | 6 | 3,792 | 2026-12-27 |
 | [jin-yufeng/mp-html](https://github.com/jin-yufeng/mp-html) | npm | 19 | 14 | 3,754 | 2026-12-12 |
 | [laravel/boost](https://github.com/laravel/boost) | composer | 16 | 15 | 3,712 | 2026-12-14 |
 | [openclaw/acpx](https://github.com/openclaw/acpx) | npm | 6 | 2 | 3,567 | 2026-12-16 |
 | [liyupi/sql-generator](https://github.com/liyupi/sql-generator) | npm | 5 | 5 | 3,411 | 2026-12-16 |
+| [coreui/coreui-free-vue-admin-template](https://github.com/coreui/coreui-free-vue-admin-template) | npm | 14 | 4 | 3,405 | 2026-12-27 |
 | [zcreativelabs/react-simple-maps](https://github.com/zcreativelabs/react-simple-maps) | npm | 8 | 4 | 3,394 | 2026-12-17 |
 | [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | cargo | 9 | 7 | 3,390 | 2026-12-25 |
 | [zephir-lang/zephir](https://github.com/zephir-lang/zephir) | composer | 3 | 2 | 3,377 | 2026-12-16 |
@@ -233,7 +237,6 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 - [MrLesk/Backlog.md](https://github.com/MrLesk/Backlog.md) — npm, 36 deps
 - [mscdex/ssh2](https://github.com/mscdex/ssh2) — npm, 2 deps
 - [LibrePDF/OpenPDF](https://github.com/LibrePDF/OpenPDF) — maven, 3 deps
-- [dankogai/js-base64](https://github.com/dankogai/js-base64) — npm, 7 deps
 - [euvl/vue-js-modal](https://github.com/euvl/vue-js-modal) — npm, 4 deps
 - [ethereum/consensus-specs](https://github.com/ethereum/consensus-specs) — pypi, 9 deps
 - [apache/pdfbox](https://github.com/apache/pdfbox) — maven, 13 deps

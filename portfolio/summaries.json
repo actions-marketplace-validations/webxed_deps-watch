@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T10:25Z",
+ "updatedAt": "2026-12-27T15:34Z",
  "appVersion": "1.131.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -9761,13 +9761,13 @@
   "NomaDamas/k-skill": {
    "eco": "npm",
    "deps": 7,
-   "outdated": 3,
-   "vulnerable": 1,
+   "outdated": 4,
+   "vulnerable": 0,
    "critical": 0,
-   "high": 5,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-16T23:50Z",
-   "appVersion": "1.125.0",
+   "scannedAt": "2026-12-27T15:34Z",
+   "appVersion": "1.131.0",
    "commit": null
   },
   "npm/node-semver": {

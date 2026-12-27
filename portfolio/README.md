@@ -5,10 +5,10 @@ every run installs the latest published `deps-watch`, scans the next batch of pr
 their current default branch, and rewrites this file. No development session is involved.
 
 Projects: **1014** · dependencies: **103,543** ·
-packages with advisories: **11844** · critical/high advisories:
-**2035/15361**.
+packages with advisories: **11843** · critical/high advisories:
+**2035/15356**.
 
-Last refresh: 2026-12-27T10:25Z · deps-watch: 1.131.0 ·
+Last refresh: 2026-12-27T15:34Z · deps-watch: 1.131.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -38,6 +38,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | t8y2/motty | website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed | [#3191](https://github.com/t8y2/motty/pull/3191) | merged · verified |
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged · verified |
 | longbridge/nsh | 12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466 | [#6467](https://github.com/longbridge/nsh/pull/6467) | merged · verified |
+| NomaDamas/k-skill | lockfile only: fast-uri 3.1.5 -> 3.1.9 and nested 4.1.2 -> 4.2.4 clears 10 advisories; vulnerable packages 1 -> 0 (PR to dev, Korean per CONTRIBUTING) | [#837](https://github.com/NomaDamas/k-skill/pull/837) | merged · verified |
 | physicsdolphin/nv-uefi-unlocker | rustix 1.1.5 -> 1.1.6 (Cargo.lock only) clears RUSTSEC-2026-0486; vulnerable 1 -> 0; cargo xt passes | [#353](https://github.com/physicsdolphin/nv-uefi-unlocker/pull/353) | merged · verified |
 | xpresstoparadise/coop-cli | 13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advisories at scan; go build + go test pass | [#18](https://github.com/xpresstoparadise/coop-cli/pull/18) | merged |
 | longbridge/gpui-kit | 18 advisories cleared: Astro 7.3.1->7.5.3, Vite 8->8.4.5 (two Bun locks), Cookie 0.18.2->0.18.4, curve25519-dalek 5.0.0->5.1.0, p521 0.14.0->0.14.1; 62->44 advisories,45->40 packages | [#5106](https://github.com/longbridge/gpui-kit/pull/5106) | merged · verified |
@@ -440,7 +441,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [bevyengine/bevy](https://github.com/bevyengine/bevy) | cargo | 199 | 158 | 12 | 1 | 4 | — |
 | [BigBodyCobain/Shadowbroker](https://github.com/BigBodyCobain/Shadowbroker) | pypi | 69 | 45 | 34 | 1 | 4 | — |
 | [dbt-labs/dbt](https://github.com/dbt-labs/dbt) | cargo | 300 | 259 | 39 | 0 | 5 | — |
-| [NomaDamas/k-skill](https://github.com/NomaDamas/k-skill) | npm | 7 | 3 | 1 | 0 | 5 | — |
 | [ranaroussi/yfinance](https://github.com/ranaroussi/yfinance) | pypi | 11 | 11 | 4 | 0 | 5 | — |
 | [unovue/inspira-ui](https://github.com/unovue/inspira-ui) | npm | 41 | 29 | 3 | 0 | 5 | — |
 | [aubepkg/aube](https://github.com/aubepkg/aube) | cargo | 97 | 56 | 5 | 0 | 5 | — |
@@ -990,6 +990,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [mscdex/ssh2](https://github.com/mscdex/ssh2) | npm | 2 | 0 | 0 | 0 | 0 | — |
 | [netbox-community/netbox](https://github.com/netbox-community/netbox) | pypi | 67 | 23 | 1 | 0 | 0 | — |
 | [newton-physics/newton](https://github.com/newton-physics/newton) | pypi | 1 | 1 | 0 | 0 | 0 | — |
+| [NomaDamas/k-skill](https://github.com/NomaDamas/k-skill) | npm | 7 | 🔴 ~~3~~ / 🔴 **4** | 🔴 ~~1~~ / 🟢 **0** | 0 | 🔴 ~~5~~ / 🟢 **0** | [#837](https://github.com/NomaDamas/k-skill/pull/837) |
 | [ollama/ollama-python](https://github.com/ollama/ollama-python) | pypi | 13 | 8 | 0 | 0 | 0 | — |
 | [openclaw/acpx](https://github.com/openclaw/acpx) | npm | 6 | 2 | 0 | 0 | 0 | — |
 | [openfilm/openfilm](https://github.com/openfilm/openfilm) | npm | 13 | 11 | 0 | 0 | 0 | — |

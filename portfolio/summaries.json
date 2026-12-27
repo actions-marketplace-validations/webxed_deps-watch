@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T15:34Z",
+ "updatedAt": "2026-12-27T15:51Z",
  "appVersion": "1.131.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -11879,6 +11879,30 @@
    "high": 0,
    "errors": 0,
    "scannedAt": "2026-12-25T10:41Z",
+   "appVersion": "1.131.0",
+   "commit": null
+  },
+  "kalil0321/reverse-api-engineer": {
+   "eco": "pypi",
+   "deps": 38,
+   "outdated": 28,
+   "vulnerable": 1,
+   "critical": 0,
+   "high": 1,
+   "errors": 0,
+   "scannedAt": "2026-12-27T15:51Z",
+   "appVersion": "1.131.0",
+   "commit": null
+  },
+  "tiann/iDroid": {
+   "eco": "go",
+   "deps": 20,
+   "outdated": 8,
+   "vulnerable": 1,
+   "critical": 0,
+   "high": 1,
+   "errors": 0,
+   "scannedAt": "2026-12-27T15:51Z",
    "appVersion": "1.131.0",
    "commit": null
   }

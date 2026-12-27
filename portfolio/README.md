@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **1014** · dependencies: **103,543** ·
-packages with advisories: **11843** · critical/high advisories:
-**2035/15356**.
+Projects: **1016** · dependencies: **103,601** ·
+packages with advisories: **11845** · critical/high advisories:
+**2035/15358**.
 
-Last refresh: 2026-12-27T15:34Z · deps-watch: 1.131.0 ·
+Last refresh: 2026-12-27T15:51Z · deps-watch: 1.131.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -36,6 +36,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | esp-rs/esp-hal | optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check) | [#7114](https://github.com/esp-rs/esp-hal/pull/7114) | merged · verified |
 | antares-sql/antares | mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution) | [#1084](https://github.com/antares-sql/antares/pull/1084) | merged · verified |
 | t8y2/motty | website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed | [#3191](https://github.com/t8y2/motty/pull/3191) | merged · verified |
+| kalil0321/reverse-api-engineer | examples/ashby: brotli>=1.0.0 -> >=1.2.1 clears GHSA-2qfp-q593-8484, GHSA-5v8v-66v8-mwm7 and PYSEC-2026-4322; vulnerable packages 1 -> 0 | [#331](https://github.com/kalil0321/reverse-api-engineer/pull/331) | open |
+| tiann/iDroid | tools/fwprep: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 clears GHSA-hp87-p4gw-j4gq; vulnerable packages 1 -> 0 | [#5410](https://github.com/tiann/iDroid/pull/5410) | open |
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged · verified |
 | longbridge/nsh | 12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466 | [#6467](https://github.com/longbridge/nsh/pull/6467) | merged · verified |
 | NomaDamas/k-skill | lockfile only: fast-uri 3.1.5 -> 3.1.9 and nested 4.1.2 -> 4.2.4 clears 10 advisories; vulnerable packages 1 -> 0 (PR to dev, Korean per CONTRIBUTING) | [#837](https://github.com/NomaDamas/k-skill/pull/837) | merged · verified |
@@ -675,6 +677,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [google-deepmind/mujoco_playground](https://github.com/google-deepmind/mujoco_playground) | pypi | 16 | 8 | 1 | 0 | 1 | — |
 | [static-web-server/static-web-server](https://github.com/static-web-server/static-web-server) | cargo | 55 | 12 | 4 | 0 | 1 | — |
 | [tediousjs/node-mssql](https://github.com/tediousjs/node-mssql) | npm | 5 | 2 | 1 | 0 | 1 | — |
+| [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | pypi | 38 | 28 | 1 | 0 | 1 | [#331](https://github.com/kalil0321/reverse-api-engineer/pull/331) |
+| [tiann/iDroid](https://github.com/tiann/iDroid) | go | 20 | 8 | 1 | 0 | 1 | [#5410](https://github.com/tiann/iDroid/pull/5410) |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 4 | 0 | 0 | 0 | — |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 9 | 0 | 0 | 0 | — |
 | [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 49 | 29 | 0 | 0 | 0 | — |

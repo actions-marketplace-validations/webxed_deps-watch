@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T15:51:00.625Z",
+  "updatedAt": "2026-12-28T15:22:35.923Z",
   "prs": [
     {
       "repo": "phcode-dev/phoenix",
@@ -230,6 +230,11 @@
       "repo": "tiann/iDroid",
       "number": 5410,
       "note": "deps-watch scan #31: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 in tools/fwprep (GHSA-hp87-p4gw-j4gq high); vulnerable packages 1->0; go mod verify passes; DCO signed-off; fwprep CI"
+    },
+    {
+      "repo": "onlook-dev/onlook",
+      "number": 3505,
+      "note": "deps-watch scan #33: parse5 8.0.1->8.1.1, semver ~7.7.3->~7.8.6, vite ^7.3.6->^7.3.8 in apps/studio clears 8 advisories on 3 dev packages; vulnerable packages 3->0; lockfile + compliance inventory/NOTICE + empty changeset; typecheck + compliance builds pass"
     }
   ],
   "issues": [

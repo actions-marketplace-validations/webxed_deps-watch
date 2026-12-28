@@ -485,7 +485,7 @@
     "pr": 331,
     "url": "https://github.com/kalil0321/reverse-api-engineer/pull/331",
     "finding": "examples/ashby: brotli>=1.0.0 -> >=1.2.1 clears GHSA-2qfp-q593-8484, GHSA-5v8v-66v8-mwm7 and PYSEC-2026-4322; vulnerable packages 1 -> 0",
-    "status": "open",
+    "status": "merged",
     "verify": {
       "packages": [
         "brotli"
@@ -495,7 +495,25 @@
         "GHSA-5v8v-66v8-mwm7",
         "PYSEC-2026-4322"
       ]
-    }
+    },
+    "beforeFix": {
+      "deps": 38,
+      "outdated": 28,
+      "vulnerable": 1,
+      "critical": 0,
+      "high": 1,
+      "scannedAt": "2026-12-27T15:51Z"
+    },
+    "thanks": {
+      "by": "kalil0321",
+      "kind": "comment",
+      "label": "PR #331",
+      "url": "https://github.com/kalil0321/reverse-api-engineer/pull/331#issuecomment-8126159229",
+      "quote": "thanks!",
+      "at": "2026-12-27T17:25:14Z"
+    },
+    "verifiedAt": "2026-12-28T10:21Z",
+    "verifiedNote": "deps-watch verify at HEAD: GHSA-2qfp-q593-8484, GHSA-5v8v-66v8-mwm7, PYSEC-2026-4322 closed (was pypi:brotli@1.0.0)"
   },
   "tiann/iDroid": {
     "pr": 5410,

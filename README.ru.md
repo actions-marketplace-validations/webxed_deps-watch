@@ -56,7 +56,7 @@ git не требуется.
   <a href="https://webxed.github.io/deps-watch/"><img src="assets/board-table.png" alt="таблица доски deps-watch — репозитории по critical/high advisory, со звёздами, % устаревших, риском и verified PR" width="900"></a>
 </p>
 
-**1015 репозиториев на доске · 103 601 зависимостей · 11 845 пакетов с advisory · 2 035 critical и 15 358 high · 56% устаревших.**
+**1015 репозиториев на доске · 103 601 зависимостей · 11 844 пакетов с advisory · 2 035 critical и 15 357 high · 56% устаревших.**
 Снимок обновляется из CI опубликованным бинарём, и у каждой записи в
 [`portfolio/`](portfolio/README.md) стоит дата скана.
 

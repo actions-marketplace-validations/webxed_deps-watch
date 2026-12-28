@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T15:51Z",
+ "updatedAt": "2026-12-28T10:23Z",
  "appVersion": "1.131.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -11885,12 +11885,12 @@
   "kalil0321/reverse-api-engineer": {
    "eco": "pypi",
    "deps": 38,
-   "outdated": 28,
-   "vulnerable": 1,
+   "outdated": 27,
+   "vulnerable": 0,
    "critical": 0,
-   "high": 1,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-27T15:51Z",
+   "scannedAt": "2026-12-28T10:23Z",
    "appVersion": "1.131.0",
    "commit": null
   },

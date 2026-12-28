@@ -5,10 +5,10 @@ every run installs the latest published `deps-watch`, scans the next batch of pr
 their current default branch, and rewrites this file. No development session is involved.
 
 Projects: **1016** · dependencies: **103,601** ·
-packages with advisories: **11845** · critical/high advisories:
-**2035/15358**.
+packages with advisories: **11844** · critical/high advisories:
+**2035/15357**.
 
-Last refresh: 2026-12-27T15:51Z · deps-watch: 1.131.0 ·
+Last refresh: 2026-12-28T10:23Z · deps-watch: 1.131.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -36,7 +36,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | esp-rs/esp-hal | optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check) | [#7114](https://github.com/esp-rs/esp-hal/pull/7114) | merged · verified |
 | antares-sql/antares | mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution) | [#1084](https://github.com/antares-sql/antares/pull/1084) | merged · verified |
 | t8y2/motty | website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed | [#3191](https://github.com/t8y2/motty/pull/3191) | merged · verified |
-| kalil0321/reverse-api-engineer | examples/ashby: brotli>=1.0.0 -> >=1.2.1 clears GHSA-2qfp-q593-8484, GHSA-5v8v-66v8-mwm7 and PYSEC-2026-4322; vulnerable packages 1 -> 0 | [#331](https://github.com/kalil0321/reverse-api-engineer/pull/331) | open |
 | tiann/iDroid | tools/fwprep: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 clears GHSA-hp87-p4gw-j4gq; vulnerable packages 1 -> 0 | [#5410](https://github.com/tiann/iDroid/pull/5410) | open |
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged · verified |
 | longbridge/nsh | 12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466 | [#6467](https://github.com/longbridge/nsh/pull/6467) | merged · verified |
@@ -45,6 +44,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | xpresstoparadise/coop-cli | 13 outdated Go dependencies refreshed (lipgloss, x/ansi, sqlite, x/sys, modernc…); no advisories at scan; go build + go test pass | [#18](https://github.com/xpresstoparadise/coop-cli/pull/18) | merged |
 | longbridge/gpui-kit | 18 advisories cleared: Astro 7.3.1->7.5.3, Vite 8->8.4.5 (two Bun locks), Cookie 0.18.2->0.18.4, curve25519-dalek 5.0.0->5.1.0, p521 0.14.0->0.14.1; 62->44 advisories,45->40 packages | [#5106](https://github.com/longbridge/gpui-kit/pull/5106) | merged · verified |
 | HuhDept/WinRust | ed25519-dalek 2.2.0 -> 3.0.0 pulls curve25519-dalek 4.1.3 -> 5.1.0 and clears RUSTSEC-2026-0620; 5 -> 4 advisories (remaining unmaintained) | [#2173](https://github.com/HuhDept/WinRust/pull/2173) | merged · verified |
+| kalil0321/reverse-api-engineer | examples/ashby: brotli>=1.0.0 -> >=1.2.1 clears GHSA-2qfp-q593-8484, GHSA-5v8v-66v8-mwm7 and PYSEC-2026-4322; vulnerable packages 1 -> 0 | [#331](https://github.com/kalil0321/reverse-api-engineer/pull/331) | merged · verified |
 | chojs23/concord | rustls 0.23.44 -> 0.23.49: clears TLS 1.3 encryption-level boundary (GHSA-2mjx-qc3c-rqvc), session Debug secret leak (GHSA-c8m5-c952-6cm4) and brotli decompression DoS (GHSA-h2v8-394m-p7vv) | [#453](https://github.com/chojs23/concord/pull/453) | open |
 
 ## Scanned projects
@@ -677,7 +677,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [google-deepmind/mujoco_playground](https://github.com/google-deepmind/mujoco_playground) | pypi | 16 | 8 | 1 | 0 | 1 | — |
 | [static-web-server/static-web-server](https://github.com/static-web-server/static-web-server) | cargo | 55 | 12 | 4 | 0 | 1 | — |
 | [tediousjs/node-mssql](https://github.com/tediousjs/node-mssql) | npm | 5 | 2 | 1 | 0 | 1 | — |
-| [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | pypi | 38 | 28 | 1 | 0 | 1 | [#331](https://github.com/kalil0321/reverse-api-engineer/pull/331) |
 | [tiann/iDroid](https://github.com/tiann/iDroid) | go | 20 | 8 | 1 | 0 | 1 | [#5410](https://github.com/tiann/iDroid/pull/5410) |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 4 | 0 | 0 | 0 | — |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 9 | 0 | 0 | 0 | — |
@@ -1066,6 +1065,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [Yurii0307/yurikey](https://github.com/Yurii0307/yurikey) | npm | 1 | 1 | 0 | 0 | 0 | — |
 | [HuhDept/WinRust](https://github.com/HuhDept/WinRust) | cargo | 17 | 🔴 ~~9~~ / 🟢 **8** | 🔴 ~~5~~ / 🟢 **4** | 0 | 0 | [#2173](https://github.com/HuhDept/WinRust/pull/2173) |
 | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) | cargo | 34 | 2 | 5 | 0 | 0 | — |
+| [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | pypi | 38 | 🔴 ~~28~~ / 🟢 **27** | 🔴 ~~1~~ / 🟢 **0** | 0 | 🔴 ~~1~~ / 🟢 **0** | [#331](https://github.com/kalil0321/reverse-api-engineer/pull/331) |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 
 For ★ verified rows a changed counter is shown as “🔴 before / 🟢 after” (🔴 after when it went up): the last snapshot before the PR and the latest scan. Counts can also move from unrelated upstream or advisory-database changes between snapshots, so this is not a causal measurement.

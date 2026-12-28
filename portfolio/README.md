@@ -36,6 +36,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | esp-rs/esp-hal | optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check) | [#7114](https://github.com/esp-rs/esp-hal/pull/7114) | merged · verified |
 | antares-sql/antares | mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution) | [#1084](https://github.com/antares-sql/antares/pull/1084) | merged · verified |
 | t8y2/motty | website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed | [#3191](https://github.com/t8y2/motty/pull/3191) | merged · verified |
+| onlook-dev/onlook | apps/studio devDependencies: parse5 8.0.1 -> 8.1.1, semver ~7.7.3 -> ~7.8.6, vite ^7.3.6 -> ^7.3.8 clears 8 advisories on 3 packages; vulnerable packages 3 -> 0; lockfile + NOTICE/compliance + empty changeset | [#3505](https://github.com/onlook-dev/onlook/pull/3505) | open |
 | tiann/iDroid | tools/fwprep: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 clears GHSA-hp87-p4gw-j4gq; vulnerable packages 1 -> 0 | [#5410](https://github.com/tiann/iDroid/pull/5410) | open |
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged · verified |
 | longbridge/nsh | 12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466 | [#6467](https://github.com/longbridge/nsh/pull/6467) | merged · verified |
@@ -601,7 +602,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [experientiallabs/experiential](https://github.com/experientiallabs/experiential) | pypi | 64 | 44 | 2 | 0 | 1 | — |
 | [marko-js/marko](https://github.com/marko-js/marko) | npm | 60 | 4 | 4 | 0 | 1 | — |
 | [MoeKoeMusic/MoeKoeMusic](https://github.com/MoeKoeMusic/MoeKoeMusic) | npm | 35 | 9 | 1 | 0 | 1 | — |
-| [onlook-dev/onlook](https://github.com/onlook-dev/onlook) | npm | 62 | 3 | 1 | 0 | 1 | — |
+| [onlook-dev/onlook](https://github.com/onlook-dev/onlook) | npm | 62 | 3 | 1 | 0 | 1 | [#3505](https://github.com/onlook-dev/onlook/pull/3505) |
 | [timqian/chinese-independent-blogs](https://github.com/timqian/chinese-independent-blogs) | npm | 2 | 1 | 1 | 0 | 1 | — |
 | [TNTcraftHIM/Piik](https://github.com/TNTcraftHIM/Piik) | npm | 148 | 68 | 4 | 0 | 1 | — |
 | [anomalyco/rune](https://github.com/anomalyco/rune) | cargo | 137 | 73 | 9 | 0 | 1 | — |

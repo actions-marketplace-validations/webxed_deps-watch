@@ -3,7 +3,7 @@
 Persistent working table for the dependency-advisory PR campaign: repositories from the
 portfolio scan that still have a small advisory footprint and no PR/issue from us yet.
 
-- source: `portfolio/summaries.json` (updatedAt 2026-12-27T15:51Z, deps-watch 1.131.0) and `submissions.json` (46 PRs, 7 issues)
+- source: `portfolio/summaries.json` (updatedAt 2026-12-27T15:51Z, deps-watch 1.131.0) and `submissions.json` (47 PRs, 7 issues)
 - filter: `errors = 0`, `1 <= vulnerable <= 5`, repo not in `submissions.json`
 - `vulnerable` = packages with at least one advisory; `critical` / `high` = advisory counts (can exceed vulnerable)
 - sorted by vulnerable asc, high desc, critical desc, outdated asc; stars from `portfolio/repo-meta.json` (2026-12-14)
@@ -395,6 +395,7 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 | google/adk-go | go | skip | gated: base-branch, cla-required |
 | kalil0321/reverse-api-engineer | pypi | PR #331 | deps-watch scan #30: brotli>=1.0.0 -> >=1.2.1 in examples/ashby/requirements.txt clears GHSA-2qfp-q593-8484 + GHSA-5v8v-66v8-mwm7 + PYSEC-2026-4322; vulnerable 1 -> 0; uv lock resolves 1.2.1 |
 | tiann/iDroid | go | PR #5410 | deps-watch scan #31: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 in tools/fwprep clears GHSA-hp87-p4gw-j4gq; vulnerable 1 -> 0; go mod verify; DCO sign-off |
+| onlook-dev/onlook | npm | PR #3505 | deps-watch scan #33: parse5 8.0.1 -> 8.1.1, semver ~7.7.3 -> ~7.8.6, vite ^7.3.6 -> ^7.3.8 in apps/studio clears 8 advisories on 3 dev packages; vulnerable 3 -> 0; lockfile + compliance + empty changeset |
 
 ## Next scan shortlist — 2026-12-24
 

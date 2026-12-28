@@ -447,5 +447,86 @@
       "quote": "Thanks @webxed, clearing the `npm audit` findings in `llmfit-web` is worth doing.",
       "at": "2026-12-24T07:16:48Z"
     }
+  },
+  "NomaDamas/k-skill": {
+    "pr": 837,
+    "url": "https://github.com/NomaDamas/k-skill/pull/837",
+    "finding": "lockfile only: fast-uri 3.1.5 -> 3.1.9 and nested 4.1.2 -> 4.2.4 clears 10 advisories; vulnerable packages 1 -> 0 (PR to dev, Korean per CONTRIBUTING)",
+    "status": "merged",
+    "verify": {
+      "packages": [
+        "fast-uri"
+      ],
+      "advisories": [
+        "GHSA-333x-w4r6-6crp",
+        "GHSA-5jgf-p345-68v8",
+        "GHSA-f65p-4m7j-42xc",
+        "GHSA-fph4-wmhf-6fwf",
+        "GHSA-hrr3-gc8f-f4qj",
+        "GHSA-jqff-g426-hqxp",
+        "GHSA-qw65-cvwx-89v3",
+        "GHSA-w74x-v6f9-j3xg",
+        "GHSA-wjr9-j795-jxcr",
+        "GHSA-xhq7-xmqj-769h"
+      ]
+    },
+    "beforeFix": {
+      "deps": 7,
+      "outdated": 3,
+      "vulnerable": 1,
+      "critical": 0,
+      "high": 5,
+      "scannedAt": "2026-12-16T23:50Z"
+    },
+    "verifiedAt": "2026-12-27T15:33Z",
+    "verifiedNote": "deps-watch verify at HEAD: GHSA-333x-w4r6-6crp, GHSA-5jgf-p345-68v8, GHSA-f65p-4m7j-42xc, GHSA-fph4-wmhf-6fwf, GHSA-hrr3-gc8f-f4qj, GHSA-jqff-g426-hqxp, GHSA-qw65-cvwx-89v3, GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h closed (was npm:fast-uri@3.1.5)"
+  },
+  "kalil0321/reverse-api-engineer": {
+    "pr": 331,
+    "url": "https://github.com/kalil0321/reverse-api-engineer/pull/331",
+    "finding": "examples/ashby: brotli>=1.0.0 -> >=1.2.1 clears GHSA-2qfp-q593-8484, GHSA-5v8v-66v8-mwm7 and PYSEC-2026-4322; vulnerable packages 1 -> 0",
+    "status": "merged",
+    "verify": {
+      "packages": [
+        "brotli"
+      ],
+      "advisories": [
+        "GHSA-2qfp-q593-8484",
+        "GHSA-5v8v-66v8-mwm7",
+        "PYSEC-2026-4322"
+      ]
+    },
+    "beforeFix": {
+      "deps": 38,
+      "outdated": 28,
+      "vulnerable": 1,
+      "critical": 0,
+      "high": 1,
+      "scannedAt": "2026-12-27T15:51Z"
+    },
+    "thanks": {
+      "by": "kalil0321",
+      "kind": "comment",
+      "label": "PR #331",
+      "url": "https://github.com/kalil0321/reverse-api-engineer/pull/331#issuecomment-8126159229",
+      "quote": "thanks!",
+      "at": "2026-12-27T17:25:14Z"
+    },
+    "verifiedAt": "2026-12-28T10:21Z",
+    "verifiedNote": "deps-watch verify at HEAD: GHSA-2qfp-q593-8484, GHSA-5v8v-66v8-mwm7, PYSEC-2026-4322 closed (was pypi:brotli@1.0.0)"
+  },
+  "tiann/iDroid": {
+    "pr": 5410,
+    "url": "https://github.com/tiann/iDroid/pull/5410",
+    "finding": "tools/fwprep: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 clears GHSA-hp87-p4gw-j4gq; vulnerable packages 1 -> 0",
+    "status": "open",
+    "verify": {
+      "packages": [
+        "gopkg.in/yaml.v3"
+      ],
+      "advisories": [
+        "GHSA-hp87-p4gw-j4gq"
+      ]
+    }
   }
 }

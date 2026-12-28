@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T13:58Z",
+ "updatedAt": "2026-12-27T15:53Z",
  "projects": [
   {
    "slug": "0xPlaygrounds/rig",
@@ -1872,6 +1872,10 @@
   {
    "slug": "justjavac/wechat-miniapp-radar",
    "eco": "npm"
+  },
+  {
+   "slug": "kalil0321/reverse-api-engineer",
+   "eco": "pypi"
   },
   {
    "slug": "kanboard/kanboard",
@@ -3784,6 +3788,10 @@
   {
    "slug": "thunderbird/thunderbird-android",
    "eco": "maven"
+  },
+  {
+   "slug": "tiann/iDroid",
+   "eco": "go"
   },
   {
    "slug": "tiann/KernelSU",

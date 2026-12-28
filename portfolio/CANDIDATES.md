@@ -3,7 +3,7 @@
 Persistent working table for the dependency-advisory PR campaign: repositories from the
 portfolio scan that still have a small advisory footprint and no PR/issue from us yet.
 
-- source: `portfolio/summaries.json` (updatedAt 2026-12-24T10:30Z, deps-watch 1.130.1) and `submissions.json` (44 PRs, 7 issues)
+- source: `portfolio/summaries.json` (updatedAt 2026-12-27T15:51Z, deps-watch 1.131.0) and `submissions.json` (46 PRs, 7 issues)
 - filter: `errors = 0`, `1 <= vulnerable <= 5`, repo not in `submissions.json`
 - `vulnerable` = packages with at least one advisory; `critical` / `high` = advisory counts (can exceed vulnerable)
 - sorted by vulnerable asc, high desc, critical desc, outdated asc; stars from `portfolio/repo-meta.json` (2026-12-14)
@@ -393,6 +393,8 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 | buefy/buefy | npm | skip | issue-link-required + base-branch |
 | microsoft/playwright | npm | skip | gated: cla-required, external-merged-ratio |
 | google/adk-go | go | skip | gated: base-branch, cla-required |
+| kalil0321/reverse-api-engineer | pypi | PR #331 | deps-watch scan #30: brotli>=1.0.0 -> >=1.2.1 in examples/ashby/requirements.txt clears GHSA-2qfp-q593-8484 + GHSA-5v8v-66v8-mwm7 + PYSEC-2026-4322; vulnerable 1 -> 0; uv lock resolves 1.2.1 |
+| tiann/iDroid | go | PR #5410 | deps-watch scan #31: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 in tools/fwprep clears GHSA-hp87-p4gw-j4gq; vulnerable 1 -> 0; go mod verify; DCO sign-off |
 
 ## Next scan shortlist — 2026-12-24
 

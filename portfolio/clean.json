@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-28T11:41Z",
- "snapshot": "2026-12-28T11:41Z",
+ "generatedAt": "2026-12-29T11:08Z",
+ "snapshot": "2026-12-29T11:08Z",
  "appVersion": "1.131.0",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
- "totalScanned": 1013,
- "totalClean": 205,
+ "totalScanned": 1011,
+ "totalClean": 206,
  "byEco": {
-  "npm": 88,
+  "npm": 89,
   "pypi": 23,
   "nuget": 6,
   "maven": 39,
@@ -876,17 +876,6 @@
    "upToDate": false
   },
   {
-   "slug": "leeoniya/uPlot",
-   "url": "https://github.com/leeoniya/uPlot",
-   "eco": "npm",
-   "deps": 12,
-   "outdated": 0,
-   "stars": 10773,
-   "archived": false,
-   "scannedAt": "2026-12-12T02:57Z",
-   "upToDate": true
-  },
-  {
    "slug": "foliojs/pdfkit",
    "url": "https://github.com/foliojs/pdfkit",
    "eco": "npm",
@@ -1173,15 +1162,15 @@
    "upToDate": false
   },
   {
-   "slug": "MrLesk/Backlog.md",
-   "url": "https://github.com/MrLesk/Backlog.md",
+   "slug": "n8n-io/nod",
+   "url": "https://github.com/n8n-io/nod",
    "eco": "npm",
-   "deps": 36,
-   "outdated": 0,
-   "stars": 7924,
+   "deps": 55,
+   "outdated": 38,
+   "stars": 8090,
    "archived": false,
-   "scannedAt": "2026-12-12T03:08Z",
-   "upToDate": true
+   "scannedAt": "2026-12-29T11:08Z",
+   "upToDate": false
   },
   {
    "slug": "webpack/webpack-dev-server",
@@ -1280,6 +1269,17 @@
    "stars": 6816,
    "archived": false,
    "scannedAt": "2026-12-16T23:23Z",
+   "upToDate": false
+  },
+  {
+   "slug": "melonjs/melonJS",
+   "url": "https://github.com/melonjs/melonJS",
+   "eco": "npm",
+   "deps": 33,
+   "outdated": 8,
+   "stars": 6579,
+   "archived": false,
+   "scannedAt": "2026-12-29T11:08Z",
    "upToDate": false
   },
   {
@@ -1445,6 +1445,17 @@
    "stars": 5137,
    "archived": false,
    "scannedAt": "2026-12-13T09:53Z",
+   "upToDate": false
+  },
+  {
+   "slug": "Javis603/token-monitor",
+   "url": "https://github.com/Javis603/token-monitor",
+   "eco": "npm",
+   "deps": 14,
+   "outdated": 8,
+   "stars": 5028,
+   "archived": false,
+   "scannedAt": "2026-12-29T11:07Z",
    "upToDate": false
   },
   {
@@ -1979,11 +1990,11 @@
    "slug": "jo-duchan/tapflow",
    "url": "https://github.com/jo-duchan/tapflow",
    "eco": "npm",
-   "deps": 108,
-   "outdated": 32,
+   "deps": 60,
+   "outdated": 33,
    "stars": 2712,
    "archived": false,
-   "scannedAt": "2026-12-12T02:57Z",
+   "scannedAt": "2026-12-29T11:07Z",
    "upToDate": false
   },
   {

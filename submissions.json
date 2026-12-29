@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:22:35.923Z",
+  "updatedAt": "2026-12-29T05:06:28.393Z",
   "prs": [
     {
       "repo": "phcode-dev/phoenix",
@@ -235,6 +235,11 @@
       "repo": "onlook-dev/onlook",
       "number": 3505,
       "note": "deps-watch scan #33: parse5 8.0.1->8.1.1, semver ~7.7.3->~7.8.6, vite ^7.3.6->^7.3.8 in apps/studio clears 8 advisories on 3 dev packages; vulnerable packages 3->0; lockfile + compliance inventory/NOTICE + empty changeset; typecheck + compliance builds pass"
+    },
+    {
+      "repo": "tediousjs/node-mssql",
+      "number": 2016,
+      "note": "deps-watch scan #34: npm audit fix lockfile refresh; tedious 19.2.2->20.6.0 clears direct GHSA-2mw9-3rwf-qwcg (high); also es-toolkit/micromatch cleared; vulnerable packages 6->3 (remaining dev-only); npm ci and npm test 649 passing"
     }
   ],
   "issues": [

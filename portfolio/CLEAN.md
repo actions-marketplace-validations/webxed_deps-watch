@@ -9,10 +9,10 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-28T11:41Z · deps-watch 1.131.0 · catalog generated 2026-12-28T11:41Z
-- **205** of 1013 scanned repositories have no known advisories
-- 17 of them are also fully up to date (no outdated dependencies)
-- By ecosystem: npm 88 · maven 39 · pypi 23 · composer 13 · rubygems 11 · pub 11 · go 8 · nuget 6 · cargo 6
+- Snapshot: 2026-12-29T11:08Z · deps-watch 1.131.0 · catalog generated 2026-12-29T11:08Z
+- **206** of 1011 scanned repositories have no known advisories
+- 15 of them are also fully up to date (no outdated dependencies)
+- By ecosystem: npm 89 · maven 39 · pypi 23 · composer 13 · rubygems 11 · pub 11 · go 8 · nuget 6 · cargo 6
 
 Filter, sort and inspect: [the board · clean page](https://webxed.github.io/deps-watch/clean.html).
 The machine-readable form is [clean.json](clean.json). Corrections:
@@ -100,7 +100,6 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [HMCL-dev/HMCL](https://github.com/HMCL-dev/HMCL) | maven | 36 | 4 | 11,315 | 2026-12-14 |
 | [flame-engine/flame](https://github.com/flame-engine/flame) | pub | 125 | 64 | 10,847 | 2026-12-13 |
 | [ollama/ollama-python](https://github.com/ollama/ollama-python) | pypi | 13 | 8 | 10,846 | 2026-12-16 |
-| [leeoniya/uPlot](https://github.com/leeoniya/uPlot) | npm | 12 | 0 ✓ | 10,773 | 2026-12-12 |
 | [foliojs/pdfkit](https://github.com/foliojs/pdfkit) | npm | 14 | 7 | 10,753 | 2026-12-27 |
 | [AppIntro/AppIntro](https://github.com/AppIntro/AppIntro) | maven | 12 | 1 | 10,560 | 2026-12-13 |
 | [nvdriver/nvdriver](https://github.com/nvdriver/nvdriver) | cargo | 3 | 0 ✓ | 10,550 | 2026-12-14 |
@@ -127,7 +126,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [GUI-for-Cores/GUI.for.SingBox](https://github.com/GUI-for-Cores/GUI.for.SingBox) | npm | 45 | 6 | 8,247 | 2026-12-28 |
 | [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) | npm | 10 | 8 | 8,229 | 2026-12-26 |
 | [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) | npm | 5 | 2 | 8,151 | 2026-12-27 |
-| [MrLesk/Backlog.md](https://github.com/MrLesk/Backlog.md) | npm | 36 | 0 ✓ | 7,924 | 2026-12-12 |
+| [n8n-io/nod](https://github.com/n8n-io/nod) | npm | 55 | 38 | 8,090 | 2026-12-29 |
 | [webpack/webpack-dev-server](https://github.com/webpack/webpack-dev-server) | npm | 20 | 2 | 7,850 | 2026-12-17 |
 | [nicotsx/zerobyte](https://github.com/nicotsx/zerobyte) | npm | 131 | 8 | 7,569 | 2026-12-12 |
 | [github-changelog-generator/github-changelog-generator](https://github.com/github-changelog-generator/github-changelog-generator) | rubygems | 6 | 5 | 7,534 | 2026-12-13 |
@@ -137,6 +136,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [cowrie/cowrie](https://github.com/cowrie/cowrie) | pypi | 31 | 7 | 6,983 | 2026-12-12 |
 | [yangzongzhuan/RuoYi-Vue3](https://github.com/yangzongzhuan/RuoYi-Vue3) | npm | 25 | 8 | 6,832 | 2026-12-12 |
 | [Choices-js/Choices](https://github.com/Choices-js/Choices) | npm | 1 | 1 | 6,816 | 2026-12-16 |
+| [melonjs/melonJS](https://github.com/melonjs/melonJS) | npm | 33 | 8 | 6,579 | 2026-12-29 |
 | [pixlcore/xyops](https://github.com/pixlcore/xyops) | npm | 46 | 14 | 6,412 | 2026-12-16 |
 | [newton-physics/newton](https://github.com/newton-physics/newton) | pypi | 1 | 1 | 6,275 | 2026-12-16 |
 | [brookhong/Surfingkeys](https://github.com/brookhong/Surfingkeys) | npm | 8 | 5 | 6,238 | 2026-12-25 |
@@ -152,6 +152,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [Minglink/dsh-infinite-gen-5](https://github.com/Minglink/dsh-infinite-gen-5) | npm | 11 | 6 | 5,403 | 2026-12-16 |
 | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | npm | 2 | 1 | 5,305 | 2026-12-16 |
 | [rack/rack](https://github.com/rack/rack) | rubygems | 1 | 1 | 5,137 | 2026-12-13 |
+| [Javis603/token-monitor](https://github.com/Javis603/token-monitor) | npm | 14 | 8 | 5,028 | 2026-12-29 |
 | [cssnano/cssnano](https://github.com/cssnano/cssnano) | npm | 5 | 2 | 4,980 | 2026-12-16 |
 | [hafrey1/LunaTV-config](https://github.com/hafrey1/LunaTV-config) | npm | 1 | 1 | 4,754 | 2026-12-16 |
 | [TheOdinProject/theodinproject](https://github.com/TheOdinProject/theodinproject) | rubygems | 93 | 44 | 4,721 | 2026-12-14 |
@@ -200,7 +201,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [billchurch/webssh2](https://github.com/billchurch/webssh2) | npm | 12 | 7 | 2,785 | 2026-12-21 |
 | [solana-foundation/solana-web3.js](https://github.com/solana-foundation/solana-web3.js) | npm | 14 | 8 | 2,781 | 2026-12-23 |
 | [apache/fineract](https://github.com/apache/fineract) | maven | 30 | 11 | 2,765 | 2026-12-14 |
-| [jo-duchan/tapflow](https://github.com/jo-duchan/tapflow) | npm | 108 | 32 | 2,712 | 2026-12-12 |
+| [jo-duchan/tapflow](https://github.com/jo-duchan/tapflow) | npm | 60 | 33 | 2,712 | 2026-12-29 |
 | [DDDMUC/dsh-free-search](https://github.com/DDDMUC/dsh-free-search) | npm | 5 | 3 | 2,672 | 2026-12-12 |
 | [beercss/beercss](https://github.com/beercss/beercss) | npm | 1 | 1 | 2,665 | 2026-12-21 |
 | [thednp/kute.js](https://github.com/thednp/kute.js) | npm | 8 | 0 ✓ | 2,660 | 2026-12-12 |
@@ -233,12 +234,10 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 - [gofiber/fiber](https://github.com/gofiber/fiber) — go, 20 deps
 - [react-grid-layout/react-grid-layout](https://github.com/react-grid-layout/react-grid-layout) — npm, 2 deps
 - [11ty/buildawesome](https://github.com/11ty/buildawesome) — npm, 26 deps
-- [leeoniya/uPlot](https://github.com/leeoniya/uPlot) — npm, 12 deps
 - [nvdriver/nvdriver](https://github.com/nvdriver/nvdriver) — cargo, 3 deps
 - [WebGoat/WebGoat](https://github.com/WebGoat/WebGoat) — maven, 4 deps
 - [kelektiv/node-cron](https://github.com/kelektiv/node-cron) — npm, 2 deps
 - [shaka-project/shaka-player](https://github.com/shaka-project/shaka-player) — npm, 1 deps
-- [MrLesk/Backlog.md](https://github.com/MrLesk/Backlog.md) — npm, 36 deps
 - [mscdex/ssh2](https://github.com/mscdex/ssh2) — npm, 2 deps
 - [LibrePDF/OpenPDF](https://github.com/LibrePDF/OpenPDF) — maven, 3 deps
 - [euvl/vue-js-modal](https://github.com/euvl/vue-js-modal) — npm, 4 deps

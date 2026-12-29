@@ -1,22 +1,22 @@
 # Portfolio statistics
 
-Last refresh: 2026-12-28T11:41Z · deps-watch: 1.131.0
+Last refresh: 2026-12-29T11:08Z · deps-watch: 1.131.0
 
 | Metric | Value |
 |---|---:|
-| Projects | 1014 |
-| Dependencies | 103,250 |
-| Outdated | 58,099 |
-| Packages with advisories | 11,830 |
-| Advisory critical | 2,036 |
-| Advisory high | 15,381 |
+| Projects | 1012 |
+| Dependencies | 102,876 |
+| Outdated | 58,071 |
+| Packages with advisories | 11,791 |
+| Advisory critical | 2,035 |
+| Advisory high | 15,274 |
 
 ## By ecosystem
 
 | Ecosystem | Projects | Dependencies | Vulnerable | critical | high |
 |---|---:|---:|---:|---:|---:|
-| npm | 365 | 29188 | 4171 | 743 | 6506 |
-| pypi | 150 | 10970 | 1821 | 518 | 4480 |
+| npm | 363 | 28815 | 4131 | 741 | 6399 |
+| pypi | 150 | 10969 | 1822 | 519 | 4480 |
 | cargo | 168 | 22686 | 3258 | 261 | 1587 |
 | go | 111 | 25028 | 1179 | 143 | 1145 |
 | maven | 98 | 7447 | 665 | 258 | 916 |
@@ -50,4 +50,4 @@ Last refresh: 2026-12-28T11:41Z · deps-watch: 1.131.0
 | [supabase/supabase](https://github.com/supabase/supabase) | npm | 25 | 126 |
 | [apostrophecms/apostrophe](https://github.com/apostrophecms/apostrophe) | npm | 14 | 134 |
 | [MemMachine/MemMachine](https://github.com/MemMachine/MemMachine) | pypi | 6 | 132 |
-| [jiangrui1994/CloudSaver](https://github.com/jiangrui1994/CloudSaver) | npm | 6 | 131 |
+| [mudler/LocalAI](https://github.com/mudler/LocalAI) | go | 18 | 118 |

@@ -551,5 +551,23 @@
         "GHSA-rq7h-c2jc-7f22"
       ]
     }
+  },
+  "tediousjs/node-mssql": {
+    "pr": 2016,
+    "url": "https://github.com/tediousjs/node-mssql/pull/2016",
+    "finding": "lockfile refresh via npm audit fix: tedious 19.2.2 -> 20.6.0 clears direct GHSA-2mw9-3rwf-qwcg; es-toolkit and micromatch also fixed; vulnerable packages 6 -> 3 (remaining dev-only)",
+    "status": "open",
+    "verify": {
+      "packages": [
+        "tedious",
+        "es-toolkit",
+        "micromatch"
+      ],
+      "advisories": [
+        "GHSA-2mw9-3rwf-qwcg",
+        "GHSA-mc5p-3gj7-h877",
+        "GHSA-952p-6rrq-rcjv"
+      ]
+    }
   }
 }

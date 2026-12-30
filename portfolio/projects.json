@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T15:53Z",
+ "updatedAt": "2026-12-30T04:26Z",
  "projects": [
   {
    "slug": "0xPlaygrounds/rig",
@@ -3220,6 +3220,10 @@
   {
    "slug": "rushiranpise/Shizuku-Next",
    "eco": "maven"
+  },
+  {
+   "slug": "rust-glancer/rust-glancer",
+   "eco": "cargo"
   },
   {
    "slug": "rust-lang-nursery/rust-cookbook",

@@ -19,7 +19,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 
 | Project | Finding | Pull request | Status |
 |---|---|---|---|
-| phcode-dev/phoenix | critical cross-spawn@7.0.6 (GHSA-ghv9-86vm-4v8m, Windows command injection via batch files) — floor raised to ^7.1.0 | [#3321](https://github.com/phcode-dev/phoenix/pull/3321) | open |
+| phcode-dev/phoenix | critical cross-spawn@7.0.6 (GHSA-ghv9-86vm-4v8m, Windows command injection via batch files) — floor raised to ^7.1.0 | [#3321](https://github.com/phcode-dev/phoenix/pull/3321) | closed (superseded) |
 | AstrBotDevs/AstrBot | Python floors (pillow 13, aiohttp 3.14.5, pypdf 7.4, cryptography 51, filelock 4.6.1, mcp 1.30, pyjwt 2.15.1, pip 26.3.1, otel-api 1.46.1, certifi 2026.11.20) + dashboard npm pins; fixes #11939 — closed by maintainer (Soulter): dependency floor raises may break users upgrading from older AstrBot versions; issue #11939 closed as completed | [#11940](https://github.com/AstrBotDevs/AstrBot/pull/11940) | closed (superseded) |
 | flowsint/flowsint | maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed | [#260](https://github.com/flowsint/flowsint/pull/260) | merged · verified |
 | open-webui/open-webui | two critical advisories on the auth path: PyJWT 2.13.0 (GHSA-ffc3-869f-jxw9) and authlib 1.7.2 (GHSA-6v38-4h7w-rj9h); chromadb has no patched release. PR closed by the project bot: contributions need a maintainer invitation, base branch dev, a linked issue and CLA text | [#36168](https://github.com/open-webui/open-webui/pull/36168) | closed by project policy |

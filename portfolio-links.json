@@ -569,5 +569,11 @@
         "GHSA-952p-6rrq-rcjv"
       ]
     }
+  },
+  "rust-glancer/rust-glancer": {
+    "pr": 353,
+    "url": "https://github.com/rust-glancer/rust-glancer/pull/353",
+    "finding": "editors/code package-lock refresh via npm audit fix: npm audit 39 -> 18 vulnerabilities (critical 1 -> 0), deps-watch 86 -> 25 advisories and 25 -> 13 vulnerable packages; package.json unchanged; no forced majors; remaining Cargo/test-fixture and deeper npm findings left for follow-up",
+    "status": "open"
   }
 }

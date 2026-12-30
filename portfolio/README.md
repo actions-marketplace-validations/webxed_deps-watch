@@ -34,6 +34,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | closed (superseded) |
 | prisma/studio | vitest 4.0.17 -> 4.1.0 (critical UI server file read/exec), happy-dom 20.8.9 -> 21.0.4 (high import alias RCE); pnpm-lock refreshed | [#1668](https://github.com/prisma/studio/pull/1668) | open |
 | esp-rs/esp-hal | optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check) | [#7114](https://github.com/esp-rs/esp-hal/pull/7114) | merged · verified |
+| rust-glancer/rust-glancer | editors/code package-lock refresh via npm audit fix: npm audit 39 -> 18 vulnerabilities (critical 1 -> 0), deps-watch 86 -> 25 advisories and 25 -> 13 vulnerable packages; package.json unchanged; no forced majors; remaining Cargo/test-fixture and deeper npm findings left for follow-up | [#353](https://github.com/rust-glancer/rust-glancer/pull/353) | open |
 | antares-sql/antares | mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution) | [#1084](https://github.com/antares-sql/antares/pull/1084) | merged · verified |
 | t8y2/motty | website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed | [#3191](https://github.com/t8y2/motty/pull/3191) | merged · verified |
 | onlook-dev/onlook | apps/studio devDependencies: parse5 8.0.1 -> 8.1.1, semver ~7.7.3 -> ~7.8.6, vite ^7.3.6 -> ^7.3.8 clears 8 advisories on 3 packages; vulnerable packages 3 -> 0; lockfile + NOTICE/compliance + empty changeset | [#3505](https://github.com/onlook-dev/onlook/pull/3505) | open |
@@ -444,7 +445,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [aubepkg/aube](https://github.com/aubepkg/aube) | cargo | 97 | 56 | 5 | 0 | 5 | — |
 | [rust-lang/this-week-in-rust](https://github.com/rust-lang/this-week-in-rust) | pypi | 46 | 33 | 22 | 1 | 4 | — |
 | [uiua-lang/uiua](https://github.com/uiua-lang/uiua) | cargo | 88 | 61 | 22 | 2 | 3 | — |
-| [rust-glancer/rust-glancer](https://github.com/rust-glancer/rust-glancer) | cargo | 69 | 41 | 9 | 0 | 5 | — |
+| [rust-glancer/rust-glancer](https://github.com/rust-glancer/rust-glancer) | cargo | 69 | 41 | 9 | 0 | 5 | [#353](https://github.com/rust-glancer/rust-glancer/pull/353) |
 | [denoland/deno](https://github.com/denoland/deno) | cargo | 402 | 189 | 20 | 1 | 3 | — |
 | [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | go | 442 | 165 | 9 | 0 | 4 | — |
 | [antares-sql/antares](https://github.com/antares-sql/antares) | npm | 51 | 🔴 ~~45~~ / 🟢 **23** | 🔴 ~~58~~ / 🟢 **7** | 🔴 ~~9~~ / 🟢 **0** | 🔴 ~~129~~ / 🟢 **4** | [#1084](https://github.com/antares-sql/antares/pull/1084) |

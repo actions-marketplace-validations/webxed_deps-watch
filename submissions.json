@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T05:06:28.393Z",
+  "updatedAt": "2026-12-30T04:35:26.224Z",
   "prs": [
     {
       "repo": "phcode-dev/phoenix",
@@ -240,6 +240,11 @@
       "repo": "tediousjs/node-mssql",
       "number": 2016,
       "note": "deps-watch scan #34: npm audit fix lockfile refresh; tedious 19.2.2->20.6.0 clears direct GHSA-2mw9-3rwf-qwcg (high); also es-toolkit/micromatch cleared; vulnerable packages 6->3 (remaining dev-only); npm ci and npm test 649 passing"
+    },
+    {
+      "repo": "rust-glancer/rust-glancer",
+      "number": 353,
+      "note": "deps-watch scan #38: npm audit fix in editors/code (lockfile only) reduces npm audit 39->18 vulnerabilities (critical 1->0) and deps-watch 86->25 advisories / 25->13 vulnerable packages; extension check, lint, test:unit, compile pass; remaining Cargo-lock/test fixtures and deeper npm dev findings left for follow-up"
     }
   ],
   "issues": [

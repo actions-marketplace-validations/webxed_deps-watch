@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T11:08Z",
+ "updatedAt": "2026-12-30T04:27Z",
  "appVersion": "1.131.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -11903,6 +11903,18 @@
    "high": 1,
    "errors": 0,
    "scannedAt": "2026-12-27T15:51Z",
+   "appVersion": "1.131.0",
+   "commit": null
+  },
+  "rust-glancer/rust-glancer": {
+   "eco": "cargo",
+   "deps": 69,
+   "outdated": 41,
+   "vulnerable": 9,
+   "critical": 0,
+   "high": 5,
+   "errors": 0,
+   "scannedAt": "2026-12-30T04:27Z",
    "appVersion": "1.131.0",
    "commit": null
   }

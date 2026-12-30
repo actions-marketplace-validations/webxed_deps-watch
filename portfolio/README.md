@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **1012** · dependencies: **102,876** ·
-packages with advisories: **11791** · critical/high advisories:
-**2035/15274**.
+Projects: **1013** · dependencies: **102,945** ·
+packages with advisories: **11800** · critical/high advisories:
+**2035/15279**.
 
-Last refresh: 2026-12-29T11:08Z · deps-watch: 1.131.0 ·
+Last refresh: 2026-12-30T04:27Z · deps-watch: 1.131.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -444,6 +444,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [aubepkg/aube](https://github.com/aubepkg/aube) | cargo | 97 | 56 | 5 | 0 | 5 | — |
 | [rust-lang/this-week-in-rust](https://github.com/rust-lang/this-week-in-rust) | pypi | 46 | 33 | 22 | 1 | 4 | — |
 | [uiua-lang/uiua](https://github.com/uiua-lang/uiua) | cargo | 88 | 61 | 22 | 2 | 3 | — |
+| [rust-glancer/rust-glancer](https://github.com/rust-glancer/rust-glancer) | cargo | 69 | 41 | 9 | 0 | 5 | — |
 | [denoland/deno](https://github.com/denoland/deno) | cargo | 402 | 189 | 20 | 1 | 3 | — |
 | [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | go | 442 | 165 | 9 | 0 | 4 | — |
 | [antares-sql/antares](https://github.com/antares-sql/antares) | npm | 51 | 🔴 ~~45~~ / 🟢 **23** | 🔴 ~~58~~ / 🟢 **7** | 🔴 ~~9~~ / 🟢 **0** | 🔴 ~~129~~ / 🟢 **4** | [#1084](https://github.com/antares-sql/antares/pull/1084) |

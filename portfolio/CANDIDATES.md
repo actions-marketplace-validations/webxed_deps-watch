@@ -397,6 +397,7 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 | tiann/iDroid | go | PR #5410 | deps-watch scan #31: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 in tools/fwprep clears GHSA-hp87-p4gw-j4gq; vulnerable 1 -> 0; go mod verify; DCO sign-off |
 | onlook-dev/onlook | npm | PR #3505 | deps-watch scan #33: parse5 8.0.1 -> 8.1.1, semver ~7.7.3 -> ~7.8.6, vite ^7.3.6 -> ^7.3.8 in apps/studio clears 8 advisories on 3 dev packages; vulnerable 3 -> 0; lockfile + compliance + empty changeset |
 | tediousjs/node-mssql | npm | PR #2016 | deps-watch scan #34: npm audit fix lockfile refresh; tedious 19.2.2 -> 20.6.0 clears direct GHSA-2mw9-3rwf-qwcg; es-toolkit and micromatch also cleared; vulnerable packages 6 -> 3 (remaining dev-only); npm test 649 passing |
+| rust-glancer/rust-glancer | cargo | no PR — policy | deps-watch scan #38: 86 advisories on 25 packages, 52 outdated; repo AGENTS forbids AI-authored commits/PRs; added to portfolio |
 
 ## Next scan shortlist — 2026-12-24
 
